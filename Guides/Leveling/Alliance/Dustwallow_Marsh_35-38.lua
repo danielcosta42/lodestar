@@ -5,10 +5,14 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (35-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Thousand Needles (30-41)",
-	rev = "d4c2a2f8",
+	rev = "28e72432",
 }, [[
 step
   ding 34
+step
+  only Warlock completed(1805,1804)
+  talk Strahad Farsan##6251
+  accept The Binding##1795 |goto The Barrens 62.63,35.5
 step
   note {fp}Baldruc
   goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
@@ -226,6 +230,14 @@ step
   only Warlock completed(4784)
   talk Menara Voidrender##6266
   turnin The Completed Robe##4786 |goto The Barrens 62.51,35.45 |tip {turninat}The Barrens
+step
+  only Warlock completed(1805,1804)
+  note Using the Tome of the Cabal, summon and subdue a felhunter, then return the Tome of the Cabal to Strahad Farsan in Ratchet.
+  use Summoned Felhunter##6268 |q 1795 |goto The Barrens 62.6,35.31 |tip {useit}
+step
+  only Warlock completed(1805,1804)
+  talk Strahad Farsan##6251
+  turnin The Binding##1795 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
 step
   only Warlock completed(4782)
   note Bring 10 Vials of Hatefury Blood and 1 Lesser Infernal Stone to Menara Voidrender in the Barrens.

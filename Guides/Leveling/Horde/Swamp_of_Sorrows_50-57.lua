@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (50-57)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tirisfal Glades (53-60)",
-	rev = "cd8b9ebd",
+	rev = "b27982ea",
 }, [[
 step
   ding 49
@@ -178,76 +178,6 @@ step
   note Return to the Fallen Hero of the Horde with your findings.
   talk Fallen Hero of the Horde##7572
   turnin The Cover of Darkness##2743 |goto Swamp of Sorrows 34.29,66.14
-step
-  talk Fallen Hero of the Horde##7572
-  accept The Demon Hunter##2744 |goto Swamp of Sorrows 34.29,66.14
-step
-  note Speak with Loramus Thalipedes in Azshara.
-  talk Loramus Thalipedes##7783 |q 2744 |goto Azshara 60.82,66.35
-step
-  talk Loramus Thalipedes##7783
-  turnin The Demon Hunter##2744 |goto Azshara 60.82,66.35 |tip {turninat}Azshara
-step
-  talk Loramus Thalipedes##7783
-  accept Loramus##3141 |goto Azshara 60.82,66.35
-step
-  note Listen to Loramus Thalipedes tell his story.
-  talk Loramus Thalipedes##7783 |q 3141 |goto Azshara 60.82,66.35
-step
-  talk Loramus Thalipedes##7783
-  turnin Loramus##3141 |goto Azshara 60.82,66.35 |tip {turninat}Azshara
-step
-  talk Loramus Thalipedes##7783
-  accept Breaking the Ward##3508 |goto Azshara 60.82,66.35
-step
-  note Wait for Loramus to complete the enlightenment spell.
-  talk Loramus Thalipedes##7783
-  turnin Breaking the Ward##3508 |goto Azshara 60.82,66.35 |tip {turninat}Azshara
-step
-  talk Loramus Thalipedes##7783
-  accept The Name of the Beast##3509 |goto Azshara 60.82,66.35
-step
-  note Speak with Lord Arkkoroc in Azshara. Begin your search at the waters edge to find the Temple of Arkkoran.
-  talk Lord Arkkoroc##6134
-  turnin The Name of the Beast##3509 |goto Azshara 77.13,42.79 |tip {turninat}Azshara
-step
-  only level>=58
-  talk Lord Arkkoroc##6134
-  accept The Name of the Beast##3510 |goto Azshara 77.13,42.79
-step
-  only haveq(3510)
-  note Slay Hetaera and bring back Hetaera's Bloodied Head, Hetaera's Beaten Head, and Hetaera's Bruised Head to Lord Arkkoroc.
-  kill Hetaera##6140 |q 3510 |goto Azshara 56.73,44.79 |elite
-  collect Hetaera's Beaten Head##10599 |q 3510 |goto Azshara 56.73,44.79
-step
-  only haveq(3510)
-  talk Lord Arkkoroc##6134
-  turnin The Name of the Beast##3510 |goto Azshara 77.13,42.79 |tip {turninat}Azshara
-step
-  only completed(3510)
-  talk Lord Arkkoroc##6134
-  accept The Name of the Beast##3511 |goto Azshara 77.13,42.79
-step
-  only haveq(3511)
-  note Take the temper back to Loramus Thalipedes.
-  talk Loramus Thalipedes##7783
-  turnin The Name of the Beast##3511 |goto Azshara 60.82,66.35 |tip {turninat}Azshara
-step
-  only completed(3511)
-  talk Loramus Thalipedes##7783
-  accept Azsharite##3602 |goto Azshara 60.82,66.35
-step
-  only haveq(3602)
-  note Recover twenty Crystallized Azsharite from southern Azshara. You may use the Felhound to assist you in 'sniffing' out the location of cleverly hidden deposits.
-  collect Crystallized Azsharite##10714 |q 3602 |goto Azshara 55.65,83.31 |tip {dropsfrom}Azsharite Formation
-step
-  only haveq(3602)
-  talk Loramus Thalipedes##7783
-  turnin Azsharite##3602 |goto Azshara 60.82,66.35 |tip {turninat}Azshara
-step
-  only completed(3602)
-  talk Loramus Thalipedes##7783
-  accept The Formation of Felbane##3621 |goto Azshara 60.82,66.35
 step
   note {travel}Tirisfal Glades
   goto Tirisfal Glades 83.13,68.94

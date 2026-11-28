@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (43-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-48)",
-	rev = "1142c793",
+	rev = "89f6d9bc",
 }, [[
 step
   ding 41
@@ -307,9 +307,6 @@ step
 step
   click Musty Scroll##2555
   accept Cortello's Riddle##626 |goto Dustwallow Marsh 31.11,66.14
-step
-  note Solve the riddle!
-  turnin Cortello's Riddle##626 |goto The Hinterlands 80.79,46.82 |tip {turninat}The Hinterlands
 step
   note {travel}The Hinterlands
   goto The Hinterlands 14.83,44.57

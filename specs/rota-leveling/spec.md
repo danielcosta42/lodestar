@@ -24,25 +24,37 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
 - **R5 Season of Discovery.** As correntes de runa (76000-85999) ficam fora do leveling, menos as de xamã, que já
   estavam.
 - **R6 Quests que dão bolsa (#137).** Toda quest de leveling cuja recompensa é uma bolsa entra no guia, junto com a
-  cadeia que leva a ela. São 31, nas duas facções; a reputação, a Darkmoon e a Season of Discovery ficam de fora.
+  cadeia que leva a ela. São 29, nas duas facções; ficam de fora a reputação, a Darkmoon, a Season of Discovery e as
+  de nível 60 (Rakh'likh).
   - **De onde sai o conjunto (`Router.bolsas`):** os itens da classe Container com `questRewards` no banco corrigido.
     O `questiedb.py` põe essas bolsas no items.json, sem lista fixa.
   - **Filtros:** o `longe` (objetivo ou entrega noutro continente) e a passada final não tiram a quest de bolsa nem
     os pré-requisitos dela fora de classe. A dependente de um pré-requisito tirado vira `completed()`.
-  - **Onde cai (`bolsa_na_cadeia`):** a quest vai com o guia do elo anterior quando ele é posterior na cadeia ou fica
-    noutro continente. O título dos guias e as zonas que eles visitam saem da atribuição de antes, então nenhum
-    arquivo muda de nome e a ordem dos guias fica a mesma.
+  - **Onde cai (`bolsa_na_cadeia`):**
+    - A quest vai com o guia do elo anterior quando ele é posterior na cadeia ou fica noutro continente.
+    - O elo que pede mais nível que a saída do guia passa para o primeiro guia seguinte do mesmo continente que chega
+      lá. A saída é a simulada, com teto no título e no 59. Exemplos: Vyrin's Revenge, de Loch Modan para Redridge;
+      The Binding do bruxo da Aliança, para Dustwallow.
+    - Se nenhum guia chega ao nível, a cadeia inteira sai, junto com os passos que só esperariam por ela. Foi o caso
+      de Rakh'likh, de nível 60: sem a ida a Azshara, e sem os passos mortos de Azshara e das Plaguelands.
+    - O título dos guias e as zonas que eles visitam saem da atribuição de antes, então nenhum arquivo muda de nome.
+  - **Entrega adiada:** a quest de bolsa pode ter a entrega adiada para um guia que passa pela zona dela, mesmo que
+    ele já tenha passado lá antes. Exemplo: Cortello's Riddle (626) entrega nas Hinterlands.
   - **Masmorra (`gen_special.bolsas_de_masmorra`):** a cadeia que começa dentro de uma masmorra vai para o guia dela
     (The Platinum Discs em Uldaman).
-  - **Resultado:** Cortello's Riddle no fim de Stranglethorn 43-50; a cadeia de Rakh'likh (The Demon Hunter → The
-    Formation of Felbane → Azshara) a partir de Swamp of Sorrows; Making Do em Darkshore, que agora faz ida e volta
-    de barco a Stormwind; o The Binding de bruxo da Horda em Thousand Needles.
-  - **Verificação:** a demo do router (`bolsas_nos_guias`) confere que cada quest de bolsa tem `accept` e `turnin`
-    num guia e que todo `completed()` do caminho é satisfeito por algum guia. Ela falha sem bolsas no items.json.
+  - **Diário (`aberto`):** o limite é de 20 por personagem: as quests do guia, mais as levadas deste guia para um
+    seguinte (`transito`), mais a classe com mais quests abertas.
+  - **Resultado:** Cortello's Riddle em Stranglethorn 43-50, com a entrega nas Hinterlands; Making Do em Darkshore
+    (ida e volta de barco a Stormwind, ~13 min a pé); o The Binding do bruxo da Horda em Thousand Needles.
+  - **Verificação:** a demo do router (`bolsas_nos_guias`) confere três coisas e falha sem bolsas no items.json:
+    - cada quest de bolsa tem `accept` e `turnin` num guia;
+    - todo `completed()` do caminho é satisfeito por algum guia;
+    - nenhum `level>=` do caminho passa do teto do guia.
+  - **Derivados regerados:** QuestLevels.lua e Caves.lua (Bloodfen Burrow).
 
 ## Critérios de aceite
 
-- validate_guides.py APROVADO (0 ocorrências), check_special.py 0 problemas, self-test do router ok (com as 31
+- validate_guides.py APROVADO (0 ocorrências), check_special.py 0 problemas, self-test do router ok (com as 29
   quests de bolsa nos guias).
 - Toda raça chega ao 60 na simulação. Em relação ao antes: menos quest cinza e menos grind por facção.
 - docs/rota-auditoria-2026-11.md com antes × depois; a suíte Lua inteira verde.

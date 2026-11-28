@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "94208253",
+	rev = "14f068af",
 }, [[
 step
   ding 20
@@ -461,18 +461,6 @@ step
   note Speak with Wharfmaster Dizzywig in Ratchet.
   talk Wharfmaster Dizzywig##3453
   turnin The Barrens Port##1039 |goto The Barrens 63.35,38.45 |tip {turninat}The Barrens
-step
-  only Warlock completed(1805,1804) level>=30
-  talk Strahad Farsan##6251
-  accept The Binding##1795 |goto The Barrens 62.63,35.5
-step
-  only Warlock completed(1805,1804) haveq(1795)
-  note Using the Tome of the Cabal, summon and subdue a felhunter, then return the Tome of the Cabal to Strahad Farsan in Ratchet.
-  use Summoned Felhunter##6268 |q 1795 |goto The Barrens 62.6,35.31 |tip {useit}
-step
-  only Warlock completed(1805,1804) haveq(1795)
-  talk Strahad Farsan##6251
-  turnin The Binding##1795 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
 step
   only Warrior completed(1718) level>=30
   talk Klannoc Macleod##6236

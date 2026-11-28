@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Redridge Mountains (15-24)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "f204fed0",
+	rev = "012bac38",
 }, [[
 step
   ding 14
@@ -451,6 +451,15 @@ step
   talk Lucius##6966
   turnin Alther's Mill##2282 |goto Redridge Mountains 22.97,52.04
 step
+  only completed(258) level>=20
+  talk Vyrin Swiftwind##1156
+  accept Vyrin's Revenge##271 |goto Loch Modan 81.73,64.14
+step
+  only completed(258) haveq(271)
+  note Kill Ol' Sooty then show your handiwork to Daryl the Youngling at the Farstrider Lodge.
+  kill Ol' Sooty##1225 |q 271 |goto Loch Modan 37.92,63.38 |elite
+  collect Ol' Sooty's Head##2713 |q 271 |goto Loch Modan 37.92,63.38
+step
   only level>=19
   talk Mountaineer Kadrell##1340
   accept Report to Mountaineer Rockgar##468 |goto Loch Modan 32.63,49.74
@@ -463,6 +472,19 @@ step
   only level>=19
   talk Mountaineer Rockgar##1342
   accept The Algaz Gauntlet##455 |goto Loch Modan 25.44,10.38
+step
+  only completed(258) haveq(271)
+  talk Daryl the Youngling##1187
+  turnin Vyrin's Revenge##271 |goto Loch Modan 83.47,65.46 |tip {turninat}Loch Modan
+step
+  only completed(258) completed(271)
+  talk Daryl the Youngling##1187
+  accept Vyrin's Revenge##531 |goto Loch Modan 83.47,65.46
+step
+  only completed(258) haveq(531)
+  note Bring Ol' Sooty's head to Vyrin Swiftwind at the Farstrider Lodge.
+  talk Vyrin Swiftwind##1156
+  turnin Vyrin's Revenge##531 |goto Loch Modan 81.73,64.14 |tip {turninat}Loch Modan
 step
   only Dwarf Priest not completed(5641) not completed(5647) not haveq(5641) not haveq(5647) haveq(5645)
   note Speak to High Priest Rohan in Ironforge.

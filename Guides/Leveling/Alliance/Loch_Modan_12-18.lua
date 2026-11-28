@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "520fa354",
+	rev = "485fb73c",
 }, [[
 step
   ding 11
@@ -270,28 +270,6 @@ step
   talk Khara Deepwater##1684
   turnin Silver of the Waves##86614 |goto Loch Modan 40.28,39.28
 step
-  only level>=20
-  talk Vyrin Swiftwind##1156
-  accept Vyrin's Revenge##271 |goto Loch Modan 81.73,64.14
-step
-  only haveq(271)
-  note Kill Ol' Sooty then show your handiwork to Daryl the Youngling at the Farstrider Lodge.
-  kill Ol' Sooty##1225 |q 271 |goto Loch Modan 37.92,63.38 |elite
-  collect Ol' Sooty's Head##2713 |q 271 |goto Loch Modan 37.92,63.38
-step
-  only haveq(271)
-  talk Daryl the Youngling##1187
-  turnin Vyrin's Revenge##271 |goto Loch Modan 83.47,65.46
-step
-  only completed(271) level>=15
-  talk Daryl the Youngling##1187
-  accept Vyrin's Revenge##531 |goto Loch Modan 83.47,65.46
-step
-  only haveq(531)
-  note Bring Ol' Sooty's head to Vyrin Swiftwind at the Farstrider Lodge.
-  talk Vyrin Swiftwind##1156
-  turnin Vyrin's Revenge##531 |goto Loch Modan 81.73,64.14
-step
   only level>=22
   click WANTED##256
   accept WANTED: Chok'sul##256 |goto Loch Modan 37.3,46.52
@@ -319,38 +297,38 @@ step
   talk Roy Lewells##268568
   accept Reading Room##97234 |goto Stormwind City 38.84,62.35
 step
-  only not Dwarf not NightElf Mage
+  only not Dwarf not NightElf Mage level>=15
   talk Jennea Cannon##5497
   accept Investigate the Blue Recluse##1920 |goto Stormwind City 49.56,85.8
 step
-  only not Dwarf not NightElf Mage
+  only not Dwarf not NightElf Mage haveq(1920)
   note Obtain a Cantation of Manifestation and a Chest of Containment coffers from behind Jennea Cannon. Bring 3 Filled Containment Coffers to Jennea at the Wizard's Sanctum.
   collect Cantation of Manifestation##7308 |q 1920/3 |goto Stormwind City 49.61,85.42
   collect Chest of Containment Coffers##7247 |q 1920/2 |goto Stormwind City 49.51,85.6
   collect 3 Filled Containment Coffer##7292 |q 1920
 step
-  only not Dwarf not NightElf Mage
+  only not Dwarf not NightElf Mage haveq(1920)
   talk Jennea Cannon##5497
   turnin Investigate the Blue Recluse##1920 |goto Stormwind City 49.56,85.8 |tip {turninat}Stormwind City
 step
-  only not Dwarf not NightElf Mage
+  only not Dwarf not NightElf Mage completed(1920) level>=15
   talk Jennea Cannon##5497
   accept Gathering Materials##1921 |goto Stormwind City 49.56,85.8
 step
-  only not Dwarf not NightElf Mage
+  only not Dwarf not NightElf Mage haveq(1921)
   note Bring 10 Linen Cloth and the 6 Charged Rift Gems to Wynne Larson in Stormwind.
   collect 10 Linen Cloth##2589 |q 1921/1 |tip {dropsfrom}humanoids
   collect 6 Charged Rift Gem##7249 |q 1921 |goto Loch Modan 35.3,24.38 |tip {dropsfrom}Miners' League Crates
 step
-  only not Dwarf not NightElf Mage
+  only not Dwarf not NightElf Mage haveq(1921)
   talk Wynne Larson##1309
   turnin Gathering Materials##1921 |goto Stormwind City 51.84,83.51 |tip {turninat}Stormwind City
 step
-  only not Dwarf not NightElf not Skyborne Mage
+  only not Dwarf not NightElf not Skyborne Mage completed(1921) level>=15
   talk Wynne Larson##1309
   accept Manaweave Robe##1941 |goto Stormwind City 51.84,83.51
 step
-  only not Dwarf not NightElf not Skyborne Mage
+  only not Dwarf not NightElf not Skyborne Mage haveq(1941)
   talk Wynne Larson##1309
   turnin Manaweave Robe##1941 |goto Stormwind City 51.84,83.51 |tip {turninat}Stormwind City
 step

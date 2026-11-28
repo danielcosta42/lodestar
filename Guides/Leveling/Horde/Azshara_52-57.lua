@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-57)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "cc7e7ca9",
+	rev = "3fe5f090",
 }, [[
 step
   ding 51
@@ -162,9 +162,6 @@ step
   talk Korsa##236770
   accept Master Feardred##86777 |goto Azshara 63.01,21.43
 step
-  talk Korsa##236770
-  accept Return to Rageroar##86797 |goto Azshara 63.01,21.43
-step
   only Warlock not completed(8420) not haveq(8420)
   note Bring a piece of felcloth to Impsy in Felwood.
   collect Felcloth##14256 |q 8419 |goto Azshara 61.79,23.59 |tip {dropsfrom}Legashi Satyr, Legashi Rogue, Legashi Hellcaller
@@ -186,6 +183,19 @@ step
 step
   talk Korsa##236770
   turnin Master Feardred##86777 |goto Azshara 63.01,21.43
+step
+  talk Korsa##236770
+  accept Return to Rageroar##86797 |goto Azshara 63.01,21.43
+step
+  talk Kim'jael##8420
+  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
+step
+  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
+step
+  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
+step
+  talk Kim'jael##8420
+  accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
 step
   note Speak with Gatekeeper Rageroar at Ursolan.
   talk Gatekeeper Rageroar##236573
@@ -222,18 +232,8 @@ step
   talk Elder Bramblesnap##235906
   turnin Potential Panacea##86813 |goto Azshara 41.67,19.54
 step
-  talk Kim'jael##8420
-  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
-step
   note Find a way to get Legashi Firewater in the Legashi Encampment.
   turnin An Unlikely Source##86804 |goto Azshara 57.7,21.02
-step
-  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
-step
-  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
-step
-  talk Kim'jael##8420
-  accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
 step
   talk Graal##237007
   accept Later, Satyr##86796 |goto Azshara 66.58,14.57
