@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "48d118e3",
+	rev = "fdbb563d",
 }, [[
 step
   ding 12
@@ -648,6 +648,17 @@ step
   note Take the mysterious fossil to Chief Archaeologist Greywhisker in Darnassus.
   talk Chief Archaeologist Greywhisker##2912
   turnin The Absent Minded Prospector##741 |goto Darnassus 31.24,84.51 |tip {turninat}Darnassus
+step
+  note Bring Thundris' Letter to Baros Alexston in Stormwind.
+  talk Baros Alexston##1646
+  turnin Expanding Horizons##97914 |goto Stormwind City 57.74,47.86 |tip {turninat}Stormwind City
+step
+  talk Baros Alexston##1646
+  accept Making Do##97926 |goto Stormwind City 57.74,47.86
+step
+  note Bring Alexston's Reply to Thundris Windweaver in Auberdine in Darkshore.
+  talk Thundris Windweaver##3649
+  turnin Making Do##97926 |goto Darkshore 37.4,40.13
 step
   note {travel}The Barrens
   goto The Barrens 62.68,36.23

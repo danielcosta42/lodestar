@@ -119,6 +119,25 @@ def dungeon_quests(r, dA):
     return dq
 
 
+def bolsas_de_masmorra(r, dA):
+    """{masmorra: quests} da cadeia de uma bolsa (#137) que começa lá dentro — quem dá a quest (NPC ou
+    objeto) só existe na masmorra: ela vai inteira para o guia dela, até a bolsa. The Platinum Discs
+    pega a 2278 e a da facção (2279/2280) nos Discs of Norgannon de Uldaman e dá a Thawpelt Sack em
+    Ironforge ou Thunder Bluff (2439/2440); fora daqui só o leveling a tinha, atrás do `completed()`
+    da de dentro."""
+    out = defaultdict(list)
+    for b in sorted(r.bolsas):
+        cadeia = r.cadeia({b})
+        for qid in sorted(cadeia):
+            q = r.quests.get(str(qid)) or {}
+            onde = {int(a) for a in r._areas(q.get("startNpcs") or [], r.npc) | r._areas(q.get("startObjects") or [], r.obj)}
+            if onde and onde <= set(dA):
+                dung = dA[min(onde)]
+                out[dung] += [x for x in sorted(cadeia) if x not in out[dung]]
+                break
+    return out
+
+
 def fname(title):
     return (title.replace(" ", "_").replace("(", "").replace(")", "")
             .replace("/", "-").replace(",", "").replace("'", "").replace(":", "") + ".lua")
@@ -164,9 +183,13 @@ def main():
     print("=== Dungeons ===")
     dA = dungeon_areas(Z)
     dq = dungeon_quests(routers["N"], dA)
+    bolsa = bolsas_de_masmorra(routers["N"], dA)
+    for name in bolsa:
+        dq.setdefault(name, [])
     sintonia = {q for _, _, seeds, _ in ATTUNEMENTS for q in walk_chain(Q, seeds)}
     repetivel = {int(k) for k, v in Q.items() if (v.get("specialFlags") or 0) & 1}
     for name, qids in sorted(dq.items(), key=lambda kv: -len(kv[1])):
+        qids = qids + [q for q in bolsa.get(name, []) if q not in qids]
         qids = [q for q in qids if q not in sintonia and not troca_de_raide(Q, name, q)]
         # repetível que abre uma cadeia (What Is Going On?, a escolta da princesa; The
         # Medallion of Faith, o Aurius) fica: a quest seguinte a pede

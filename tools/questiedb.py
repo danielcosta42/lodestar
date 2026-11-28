@@ -319,7 +319,8 @@ def zonas(pasta):
 
 
 def itens(raw, quests):
-    """De onde vem cada item que alguma quest pede ou que começa uma quest."""
+    """De onde vem cada item que alguma quest pede ou que começa uma quest; e as bolsas que
+    alguma quest dá."""
     def ids(v):
         return [x for x in (v.values() if isinstance(v, dict) else []) if isinstance(x, int)]
     precisa = set()
@@ -328,6 +329,9 @@ def itens(raw, quests):
         precisa.update(q["startItems"])
         if q.get("sourceItem"):          # o nome: "Bring a Timberling Seed" é entregar o que ela dá
             precisa.add(q["sourceItem"])
+    # e a bolsa (classe 1, Container) que alguma quest dá: o roteador acha por ela as quests de
+    # bolsa (`recompensa`), que não saem do guia (#137)
+    precisa.update(k for k, v in raw.items() if v.get(12) == 1 and ids(v.get(6)))
     # item montado de pedaços: Pamela's Doll sai de "Pamela's Doll's Head", "...'s Left Side"...
     possessivos = [(v.get(1), k) for k, v in raw.items() if "'s " in (v.get(1) or "")]
     out = {}

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "99a5fb49",
+	rev = "335e6d45",
 }, [[
 step
   ding 20
@@ -19,11 +19,6 @@ step
   talk Collin Mauren##4078
   turnin A Scroll from Mauren##1075 |goto Stormwind City 53.02,86.64 |tip {turninat}Stormwind City
 step
-  only haveq(97914)
-  note Bring Thundris' Letter to Baros Alexston in Stormwind.
-  talk Baros Alexston##1646
-  turnin Expanding Horizons##97914 |goto Stormwind City 57.74,47.86 |tip {turninat}Stormwind City
-step
   only Paladin
   talk Ada Gelhardt##205153
   accept A Taste of Darkness##95771 |goto Duskwood 4.39,28.4
@@ -34,6 +29,13 @@ step
   only Paladin
   talk Ada Gelhardt##205153
   turnin A Taste of Darkness##95771 |goto Duskwood 4.39,28.4
+step
+  note Kill 12 Starving Dire Wolves and 8 Rabid Dire Wolves, then return to Lars at Sven's Camp on the western border of Duskwood.
+  kill Rabid Dire Wolf##565 |q 226/2 |goto Duskwood 20.39,28.09
+  kill Starving Dire Wolf##213 |q 226 |goto Duskwood 33.64,24.48
+step
+  talk Lars##893
+  turnin Wolves at Our Heels##226 |goto Duskwood 7.71,33.2
 step
   talk Watcher Dodds##888
   accept Eight-Legged Menaces##245 |goto Duskwood 45.12,67.03
@@ -55,19 +57,12 @@ step
   talk Sirra Von'Indi##268
   accept The Valor Family##96139 |goto Duskwood 72.62,47.62
 step
-  note Kill 12 Starving Dire Wolves and 8 Rabid Dire Wolves, then return to Lars at Sven's Camp on the western border of Duskwood.
-  kill Starving Dire Wolf##213 |q 226/1 |goto Duskwood 33.64,24.48
-  kill Rabid Dire Wolf##565 |q 226 |goto Duskwood 20.39,28.09
-step
   note Kill 15 Pygmy Venom Web Spiders, and then report back to Watcher Dodds in Duskwood.
   kill Pygmy Venom Web Spider##539 |q 245 |goto Duskwood 23.85,27.8
 step
   note Deliver the supplies to Sven.
   talk Sven Yorgen##311
   turnin Deliveries to Sven##164 |goto Duskwood 7.78,34.07
-step
-  talk Lars##893
-  turnin Wolves at Our Heels##226 |goto Duskwood 7.71,33.2
 step
   note Find out what is haunting Raven Hill.
   talk Jitters##288
@@ -111,6 +106,23 @@ step
   talk Chef Grual##272
   accept Return to Jitters##240 |goto Duskwood 73.75,43.48
 step
+  note Return to Jitters with the Dusky Crab Cakes.
+  talk Jitters##288
+  turnin Return to Jitters##240 |goto Duskwood 18.38,56.37
+step
+  only hasitem(281143)
+  use Ira's Dagger##281143 |tip It starts the quest.
+  accept Ira's Dagger##96137
+step
+  only haveq(96137)
+  note Defeat 10 Young Black Ravagers and 7 Black Ravagers then return to Sirra Von'Indi in Darkshire for more information.
+  kill Young Black Ravager##923 |q 96137/1 |goto Duskwood 48.99,65.24
+  kill Black Ravager##628 |q 96137 |goto Duskwood 68.37,33.3
+step
+  only haveq(96137)
+  talk Sirra Von'Indi##268
+  turnin Ira's Dagger##96137 |goto Duskwood 72.62,47.62
+step
   talk Madame Eva##265
   accept The Totem of Infliction##101 |goto Duskwood 75.79,45.32
 step
@@ -135,24 +147,11 @@ step
   collect 5 Vial of Spider Venom##1130 |q 101/2 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
   collect 10 Skeleton Finger##2378 |q 101 |goto Duskwood 80.57,70.2 |tip {dropsfrom}Skeletal Warrior, Skeletal Horror, Skeletal Mage
 step
-  note Return to Jitters with the Dusky Crab Cakes.
-  talk Jitters##288
-  turnin Return to Jitters##240 |goto Duskwood 18.38,56.37
-step
-  only hasitem(281143)
-  use Ira's Dagger##281143 |tip It starts the quest.
-  accept Ira's Dagger##96137
-step
   note Go to Sven's Farm and find what was buried behind the old stump.
   turnin Sven's Revenge##95 |goto Duskwood 49.85,77.71
 step
   click Mound of loose dirt##59
   accept Sven's Camp##230 |goto Duskwood 49.85,77.71
-step
-  only haveq(96137)
-  note Defeat 10 Young Black Ravagers and 7 Black Ravagers then return to Sirra Von'Indi in Darkshire for more information.
-  kill Young Black Ravager##923 |q 96137/1 |goto Duskwood 48.99,65.24
-  kill Black Ravager##628 |q 96137 |goto Duskwood 68.37,33.3
 step
   talk Madame Eva##265
   turnin The Totem of Infliction##101 |goto Duskwood 75.79,45.32
@@ -160,10 +159,6 @@ step
   note Speak with Madame Eva.
   talk Madame Eva##265
   turnin Supplies from Darkshire##148 |goto Duskwood 75.79,45.32
-step
-  only haveq(96137)
-  talk Sirra Von'Indi##268
-  turnin Ira's Dagger##96137 |goto Duskwood 72.62,47.62
 step
   talk Madame Eva##265
   accept Ghost Hair Thread##149 |goto Duskwood 75.79,45.32
@@ -278,6 +273,7 @@ step
   talk Abercrombie##289
   turnin Ghoulish Effigy##133 |goto Duskwood 28.11,31.46
 step
+  only level>=22
   talk Madame Eva##265
   accept The Legend of Stalvan##66 |goto Duskwood 75.79,45.32
 step
@@ -285,10 +281,12 @@ step
   talk Calor##663
   accept Worgen in the Woods##173 |goto Duskwood 75.75,47.57
 step
+  only haveq(66)
   note Seek out the Clerk Daltry in the Darkshire Town Hall.
   talk Clerk Daltry##267
   turnin The Legend of Stalvan##66 |goto Duskwood 72.54,46.87
 step
+  only completed(66) level>=22
   talk Clerk Daltry##267
   accept The Legend of Stalvan##67 |goto Duskwood 72.54,46.87
 step
@@ -315,9 +313,11 @@ step
   talk Sven Yorgen##311
   accept Seeking Wisdom##269 |goto Duskwood 7.78,34.07
 step
+  only haveq(67)
   note Travel to the Moonbrook Schoolhouse and bring back any updated information about Stalvan to Clerk Daltry.
   turnin The Legend of Stalvan##67 |goto Westfall 41.51,66.73 |tip {turninat}Westfall
 step
+  only completed(67)
   click Old Footlocker##3643
   accept The Legend of Stalvan##68 |goto Westfall 41.51,66.73
 step
@@ -330,10 +330,12 @@ step
   talk Viktori Prism'Antras##276
   accept Look To The Stars##175 |goto Duskwood 79.8,48.02
 step
+  only haveq(68)
   note Take the Dusty Unsent Letter to Clerk Daltry.
   talk Clerk Daltry##267
   turnin The Legend of Stalvan##68 |goto Duskwood 72.54,46.87
 step
+  only completed(68)
   talk Clerk Daltry##267
   accept The Legend of Stalvan##69 |goto Duskwood 72.54,46.87
 step

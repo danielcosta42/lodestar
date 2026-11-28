@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "f1060c0f",
+	rev = "e706df11",
 }, [[
 step
   ding 41
@@ -330,6 +330,9 @@ step
   note Solve the riddle!
   turnin Cortello's Riddle##624 |goto Swamp of Sorrows 22.87,48.19 |tip {turninat}Swamp of Sorrows
 step
+  click A Soggy Scroll##2553
+  accept Cortello's Riddle##625 |goto Swamp of Sorrows 22.87,48.19
+step
   only haveq(1429)
   note Bring the Bundle of Atal'ai Artifacts to the Atal'ai Exile in the Hinterlands.
   talk Atal'ai Exile##5598
@@ -400,6 +403,15 @@ step
   only Shaman haveq(8412)
   talk Bath'rah the Windwatcher##6176
   turnin Spirit Totem##8412 |goto Alterac Mountains 80.5,66.92 |tip {turninat}Alterac Mountains
+step
+  note Solve the riddle!
+  turnin Cortello's Riddle##625 |goto Dustwallow Marsh 31.11,66.14 |tip {turninat}Dustwallow Marsh
+step
+  click Musty Scroll##2555
+  accept Cortello's Riddle##626 |goto Dustwallow Marsh 31.11,66.14
+step
+  note Solve the riddle!
+  turnin Cortello's Riddle##626 |goto The Hinterlands 80.79,46.82 |tip {turninat}The Hinterlands
 step
   note {travel}Undercity
   goto Undercity 73.06,32.85

@@ -308,6 +308,11 @@ def gen_faction(router, faction, level_max, min_quests):
                 fila += [int(d) for d, qd in router.quests.items() if k in qd["preSingle"] + qd["preGroup"]]
     ilha = set().union(*(cap_assign[i] for i in list(cap_assign)))
     entre_continentes = 0
+    # A cadeia de uma bolsa que o leveling deixava de fora por estar longe (#137) — o `longe` do
+    # roteador (`so_bolsa`) ou o breadcrumb de capital entre continentes, aqui — volta, mas sem
+    # decidir nada da passada 1 (que guias há, a faixa, o tamanho, a cadeia): quest -> o guia (`i`)
+    # onde ela nasce. Entra na atribuição depois da passada 1 e vai para o guia do elo anterior
+    bolsa_de = {}
     for qid, q in router.quests.items():
         if int(qid) in ilha:
             continue
@@ -339,7 +344,9 @@ def gen_faction(router, faction, level_max, min_quests):
             # Thunder Bluff: ida e volta de zepelim por 470 de XP no meio de Blasted Lands)
             capital_la = {continente(int(it["ec"][0]), faction)} - {continente(c, faction) for c in caps} \
                 if it["ec"] and int(it["ec"][0]) in CAPITAIS[faction] and not areas and not q["classes"] else set()
-            if destino and not destino & {continente(c, faction) for c in caps} or capital_la:
+            longe_ = destino and not destino & {continente(c, faction) for c in caps} or capital_la
+            # (a da cadeia de uma bolsa vai, #137: Making Do, de Stormwind, dá a bolsa em Auberdine)
+            if longe_ and int(qid) not in router.cadeia_bolsa:
                 entre_continentes += 1
                 continue
             cont = destino or {continente(c, faction) for c in caps}
@@ -353,11 +360,14 @@ def gen_faction(router, faction, level_max, min_quests):
                                             0 if zones[i]["lo"] <= ql <= zones[i]["hi"] else 1,
                                             0 if zones[i]["area"] in casa else 1,
                                             abs(zones[i]["median"] - ql)))
+            if longe_:    # fica fora da passada 1, como a que só o `longe` da bolsa deixa (`bolsa_de`)
+                bolsa_de[int(qid)] = tgt
+                continue
             cap_assign[tgt].add(int(qid))            # por guia: a zona pode ter duas faixas
     print("  [%s] breadcrumbs de capital entre continentes fora: %d" % (faction, entre_continentes))
 
     def gerar(i, used, next_key=None, travel=None, title="?", fixas=None, lo=None,
-              adiar_zonas=None, adiar_fixo=None, herdadas=None):
+              adiar_zonas=None, adiar_fixo=None, herdadas=None, extras=None):
         """`used`: o que os guias gerados antes já levam — fica de fora daqui, e o
         pré-requisito que está lá conta como feito. `lo`: o nível de baixo das quests que
         o guia leva (o da descoberta, a zona inteira, punha Tanaris 53-60 a começar no 56)."""
@@ -377,7 +387,7 @@ def gen_faction(router, faction, level_max, min_quests):
             next_key=next_key, exclude=used | fora, travel_to=travel,
             include=cap_assign.get(i, set()) - used, fp=not inicial,
             feitas=used, nivel_inicial=1 if inicial else max(1, (lo or z["lo"]) - 1), fixas=fixas,
-            adiar_zonas=adiar_zonas, adiar_fixo=adiar_fixo, herdadas=herdadas)
+            adiar_zonas=adiar_zonas, adiar_fixo=adiar_fixo, herdadas=herdadas, extras=extras)
 
     # Passada 1: o que cada guia leva. Título e faixa saem daí, não da descoberta:
     # um grupinho de nível 60 que a descoberta colou na zona (as de Onyxia em
@@ -386,6 +396,8 @@ def gen_faction(router, faction, level_max, min_quests):
     used, feitos = set(), []
     for i, z in enumerate(zones):
         text, n, qids = gerar(i, used)
+        for q in router.so_bolsa & router.cadeia_bolsa:     # a da bolsa que o `longe` tirou
+            bolsa_de.setdefault(q, i)
         if not text or n == 0:
             continue
         used.update(qids)
@@ -711,13 +723,75 @@ def gen_faction(router, faction, level_max, min_quests):
           % (faction, sum(guia_de[q] != origem[q] for q in guia_de)))
     if CADEIA == "sim":
         cinza_na_entrada(guia_de)
+
+    def bolsa_na_cadeia():
+        """A cadeia de uma bolsa (#137) entra agora, com os guias e o lugar do resto decididos: o elo de
+        `bolsa_de` no guia onde ele nasce (ou, se esse não ficou, no do elo anterior), e todo elo da
+        cadeia no guia do anterior quando este vem depois na trilha, como acima, ou fica noutro
+        continente — a viagem é a cadeia: Cortello's Riddle vai inteira no guia de Stranglethorn, que
+        pega a primeira; a do Rakh'likh em Azshara, no de Swamp of Sorrows, que dá a The Demon Hunter. A
+        de classe não cruza (o guia de classe leva a cadeia). E, como acima, a que pede mais que o teto
+        do guia vai ao seguinte da trilha que chega lá (The Binding, 30, de The Barrens a Thousand
+        Needles). Devolve o que entrou ou mudou de guia."""
+        vivos, leva = {f["i"] for f in feitos}, defaultdict(set)
+        for q, i in guia_de.items():
+            leva[i].add(q)
+        teto = {f["i"]: (faixa_do_guia(router, leva[f["i"]]) or (0, f["hi"], 0))[1] for f in feitos}
+        for f in feitos:
+            if f.get("nivel_sai"):
+                teto[f["i"]] = min(teto[f["i"]], int(f["nivel_sai"]) + TETO_FOLGA)
+        mexeu = {q for q, i in bolsa_de.items() if q not in guia_de and i in vivos}
+        guia_de.update({q: bolsa_de[q] for q in mexeu})
+        sem = {q for q in bolsa_de if q not in guia_de}
+        for _ in range(100):
+            mudou = False
+            for q in sorted(router.cadeia_bolsa & (set(guia_de) | sem)):
+                qq = router.quests[str(q)]
+                antes = [guia_de[p] for p in qq["preGroup"] if p in guia_de]
+                opcoes = [guia_de[p] for p in qq["preSingle"] if p in guia_de]
+                if opcoes:
+                    antes.append(min(opcoes, key=lambda j: gidx.get(j, -1)))   # a primeira na cadeia
+                i = guia_de.get(q)
+                alvo = antes if i is None else [
+                    j for j in antes if j != i and (pos[j][0] == pos[i][0] and pos[j][1] > pos[i][1]
+                                                    or pos[j][0] != pos[i][0] and not qq["classes"])]
+                if alvo:
+                    guia_de[q] = max(alvo, key=lambda j: gidx.get(j, -1))
+                    sem.discard(q)
+                    mexeu.add(q)
+                    mudou = True
+                    continue
+                req = router.nivel_pedido(q, qq)
+                if q in mexeu and i in teto and req > teto[i]:
+                    adiante = [g for g in trilha.get(pos[i][0], []) if pos[g["i"]][1] > pos[i][1]]
+                    if (qq.get("reqLevel") or 0) <= teto[i]:     # só o nível de grupo: outra faixa da zona
+                        adiante = [g for g in adiante if g["z"]["area"] == zones[i]["area"]
+                                   and teto[g["i"]] >= req and g["lo"] <= req + 4]
+                    if adiante:
+                        guia_de[q] = next((g for g in adiante if teto[g["i"]] >= req), adiante[-1])["i"]
+                        mudou = True
+            if not mudou:
+                break
+        else:
+            sys.exit("cadeia de bolsa sem lugar estável: %s" % sorted(mexeu))
+        if sem:
+            print("  [%s] cadeia de bolsa sem guia: %s" % (faction, sorted(sem)))
+        return mexeu
+
+    # a faixa, o título e por onde o guia passa (`visita`) são do que ele levava sem a bolsa (`peso`):
+    # a ida a Dustwallow de Cortello's Riddle não faz de Stranglethorn um guia que passa lá
+    peso = defaultdict(set)
+    for q, i in guia_de.items():
+        peso[i].add(q)
+    da_bolsa = bolsa_na_cadeia()
+    print("  [%s] cadeia de bolsa: %d quests entraram ou mudaram de guia" % (faction, len(da_bolsa)))
     conj = defaultdict(set)
     for q, i in guia_de.items():
         conj[i].add(q)
     # o título acompanha o que o guia leva depois da realocação
     titulos = set()
     for f in feitos:
-        f["lo"], f["hi"], f["med"] = faixa_do_guia(router, conj[f["i"]]) or (f["lo"], f["hi"], f["med"])
+        f["lo"], f["hi"], f["med"] = faixa_do_guia(router, peso[f["i"]]) or (f["lo"], f["hi"], f["med"])
         f["titulo"] = "%s (%d-%d)" % (f["z"]["name"], f["lo"], f["hi"])
         if f["titulo"] in titulos:
             f["titulo"] = "%s (%d-%d)" % (f["z"]["name"], f["z"]["lo"], f["z"]["hi"])
@@ -754,7 +828,7 @@ def gen_faction(router, faction, level_max, min_quests):
         guia ia lá só pela herdada (Mazen's Behest levava Badlands 37-43 a Blasted Lands por uma
         entrega que Hinterlands também adiava). Sem ela, Duskwood 21-28 não "ia" a Ironforge e
         Darkshore atravessava o mar por The Powers Below."""
-        info = router._info({q: router.quests[str(q)] for q in conj[g] if router.para_todos(router.quests[str(q)])},
+        info = router._info({q: router.quests[str(q)] for q in peso[g] if router.para_todos(router.quests[str(q)])},
                             zones[g]["area"])   # quest de classe ou raça não leva todo mundo lá
         return {zones[g]["area"]} | {int(p[0]) for it in info.values() for p in (it["gc"], it["oc"]) if p} \
             | {int(it["ec"][0]) for q, it in info.items() if it["ec"] and ficam is not None and q in ficam}
@@ -784,7 +858,7 @@ def gen_faction(router, faction, level_max, min_quests):
     while True:
         rodada += 1
         if decide and rodada > 1:     # a visita com as entregas que ficaram na rodada anterior
-            zonas_de = {f["i"]: visita(f["i"], conj[f["i"]] - set(adiou.get(f["i"], {}))) for f in feitos}
+            zonas_de = {f["i"]: visita(f["i"], peso[f["i"]] - set(adiou.get(f["i"], {}))) for f in feitos}
             adiante = {f["i"]: mais_adiante(f["i"]) for f in feitos}
         escreve = fase == "escreve"
         used, files, perdidas = set(), [], 0
@@ -803,7 +877,7 @@ def gen_faction(router, faction, level_max, min_quests):
                                   adiar_zonas={a: (b, por_i[g]["lo"]) for a, (g, b) in adiante[i].items()}
                                   if decide else None,
                                   adiar_fixo={q for q, a in adiou.get(i, {}).items() if a in adiante[i]} if not decide else None,
-                                  herdadas=herd[i])
+                                  herdadas=herd[i], extras=da_bolsa)
             if not text:              # a cadeia aponta para ele
                 sys.exit("guia vazio na passada 2: %s" % f["titulo"])
             perdidas += len(conj[i] - set(qids))

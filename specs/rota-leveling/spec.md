@@ -23,9 +23,26 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
   primeiro, com o pfQuest como reserva. ForeverData.lua foi regerado.
 - **R5 Season of Discovery.** As correntes de runa (76000-85999) ficam fora do leveling, menos as de xamã, que já
   estavam.
+- **R6 Quests que dão bolsa (#137).** Toda quest de leveling cuja recompensa é uma bolsa entra no guia, junto com a
+  cadeia que leva a ela. São 31, nas duas facções; a reputação, a Darkmoon e a Season of Discovery ficam de fora.
+  - **De onde sai o conjunto (`Router.bolsas`):** os itens da classe Container com `questRewards` no banco corrigido.
+    O `questiedb.py` põe essas bolsas no items.json, sem lista fixa.
+  - **Filtros:** o `longe` (objetivo ou entrega noutro continente) e a passada final não tiram a quest de bolsa nem
+    os pré-requisitos dela fora de classe. A dependente de um pré-requisito tirado vira `completed()`.
+  - **Onde cai (`bolsa_na_cadeia`):** a quest vai com o guia do elo anterior quando ele é posterior na cadeia ou fica
+    noutro continente. O título dos guias e as zonas que eles visitam saem da atribuição de antes, então nenhum
+    arquivo muda de nome e a ordem dos guias fica a mesma.
+  - **Masmorra (`gen_special.bolsas_de_masmorra`):** a cadeia que começa dentro de uma masmorra vai para o guia dela
+    (The Platinum Discs em Uldaman).
+  - **Resultado:** Cortello's Riddle no fim de Stranglethorn 43-50; a cadeia de Rakh'likh (The Demon Hunter → The
+    Formation of Felbane → Azshara) a partir de Swamp of Sorrows; Making Do em Darkshore, que agora faz ida e volta
+    de barco a Stormwind; o The Binding de bruxo da Horda em Thousand Needles.
+  - **Verificação:** a demo do router (`bolsas_nos_guias`) confere que cada quest de bolsa tem `accept` e `turnin`
+    num guia e que todo `completed()` do caminho é satisfeito por algum guia. Ela falha sem bolsas no items.json.
 
 ## Critérios de aceite
 
-- validate_guides.py APROVADO (0 ocorrências), check_special.py 0 problemas, self-test do router ok.
+- validate_guides.py APROVADO (0 ocorrências), check_special.py 0 problemas, self-test do router ok (com as 31
+  quests de bolsa nos guias).
 - Toda raça chega ao 60 na simulação. Em relação ao antes: menos quest cinza e menos grind por facção.
 - docs/rota-auditoria-2026-11.md com antes × depois; a suíte Lua inteira verde.

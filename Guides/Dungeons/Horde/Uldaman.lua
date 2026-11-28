@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Uldaman", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "35bf324a",
+	rev = "5ff5e968",
 }, [[
 step
   only Mage completed(1955)
@@ -17,6 +17,9 @@ step
   talk Jangdor Swiftstrider##7854
   accept Wild Leather Armor##2854 |goto Feralas 74.43,42.91
 step
+  click The Discs of Norgannon##131474
+  accept The Platinum Discs##2278 |goto Uldaman - Dungeon -1,-1
+step
   only Mage completed(1955)
   note Retrieve an Obsidian Power Source and bring it to Tabetha in Dustwallow Marsh.
   collect Obsidian Power Source##8053 |q 1956 |goto Uldaman - Dungeon -1,-1 |elite |tip {dropsfrom}Obsidian Sentinel
@@ -28,6 +31,9 @@ step
   talk Lhara##14846
   collect 10 Thick Leather##4304 |q 2854 |goto Elwynn Forest 41.2,69.9
 step
+  note Speak with stone watcher and learn what ancient lore it keeps. Once you have learned what lore it has to offer, activate the Discs of Norgannon.
+  talk Lore Keeper of Norgannon##7172 |q 2278
+step
   only Mage completed(1955)
   talk Tabetha##6546
   turnin Power in Uldaman##1956 |goto Dustwallow Marsh 46.06,57.09
@@ -38,11 +44,16 @@ step
   talk Jangdor Swiftstrider##7854
   turnin Wild Leather Armor##2854 |goto Feralas 74.43,42.91
 step
+  turnin The Platinum Discs##2278 |goto Uldaman - Dungeon -1,-1
+step
   talk Dran Droffers##6986
   accept Necklace Recovery, Take 2##2284 |goto Orgrimmar 59.49,36.57
 step
   talk Jangdor Swiftstrider##7854
   accept Wild Leather Shoulders##2855 |goto Feralas 74.43,42.91
+step
+  click The Discs of Norgannon##131474
+  accept The Platinum Discs##2280 |goto Uldaman - Dungeon -1,-1
 step
   note Bring 6 Thick Armor Kits and a Wildvine to Jangdor Swiftstrider in Camp Mojache.
   collect 6 Thick Armor Kit##8173 |q 2855 |goto Uldaman - Dungeon -1,-1 |elite |tip {dropsfrom}Olaf
@@ -54,12 +65,23 @@ step
   talk Jangdor Swiftstrider##7854
   turnin Wild Leather Shoulders##2855 |goto Feralas 74.43,42.91
 step
+  note Take the miniature version of the Discs of Norgannon to the one of the sages in Thunder Bluff.
+  talk Sage Truthseeker##3978
+  turnin The Platinum Discs##2280 |goto Thunder Bluff 34.4,46.87
+step
   talk Remains of a Paladin##6912
   accept Translating the Journal##2318 |goto Uldaman - Dungeon -1,-1
+step
+  talk Sage Truthseeker##3978
+  accept The Platinum Discs##2440 |goto Thunder Bluff 34.4,46.87
 step
   note Find someone who can translate the paladin's journal. The closest location that might have someone is Kargath, in the Badlands.
   talk Jarkal Mossmeld##6868
   turnin Translating the Journal##2318 |goto Badlands 2.42,46.06
+step
+  note Take the reward voucher to Bena Winterhoof in Thunder Bluff.
+  talk Bena Winterhoof##3009
+  turnin The Platinum Discs##2440 |goto Thunder Bluff 46.62,33.17
 step
   talk Jarkal Mossmeld##6868
   accept Translating the Journal##2338 |goto Badlands 2.42,46.06

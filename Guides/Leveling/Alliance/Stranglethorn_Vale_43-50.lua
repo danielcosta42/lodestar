@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (43-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-48)",
-	rev = "05acfa5a",
+	rev = "1142c793",
 }, [[
 step
   ding 41
@@ -258,6 +258,9 @@ step
   note Solve the riddle!
   turnin Cortello's Riddle##624 |goto Swamp of Sorrows 22.87,48.19 |tip {turninat}Swamp of Sorrows
 step
+  click A Soggy Scroll##2553
+  accept Cortello's Riddle##625 |goto Swamp of Sorrows 22.87,48.19
+step
   only completed(2204)
   talk Talvash del Kissel##6826
   turnin Restoring the Necklace##2361 |goto Ironforge 36.38,3.61 |tip {turninat}Ironforge
@@ -298,6 +301,15 @@ step
 step
   talk Whiskey Slim##2491
   turnin Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
+step
+  note Solve the riddle!
+  turnin Cortello's Riddle##625 |goto Dustwallow Marsh 31.11,66.14 |tip {turninat}Dustwallow Marsh
+step
+  click Musty Scroll##2555
+  accept Cortello's Riddle##626 |goto Dustwallow Marsh 31.11,66.14
+step
+  note Solve the riddle!
+  turnin Cortello's Riddle##626 |goto The Hinterlands 80.79,46.82 |tip {turninat}The Hinterlands
 step
   note {travel}The Hinterlands
   goto The Hinterlands 14.83,44.57

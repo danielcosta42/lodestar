@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (27-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mulgore (29-30)",
-	rev = "151d54f9",
+	rev = "74e7c075",
 }, [[
 step
   ding 26
@@ -356,6 +356,10 @@ step
   talk Wharfmaster Dizzywig##3453
   accept Parts for Kravel##1112 |goto The Barrens 63.35,38.45
 step
+  only Warlock completed(1805,1804) level>=30
+  talk Strahad Farsan##6251
+  accept The Binding##1795 |goto The Barrens 62.63,35.5
+step
   only Warlock completed(4782) level>=31
   talk Menara Voidrender##6266
   accept Components for the Enchanted Gold Bloodrobe##4783 |goto The Barrens 62.51,35.45
@@ -371,6 +375,14 @@ step
   only Warlock completed(4784) haveq(4786)
   talk Menara Voidrender##6266
   turnin The Completed Robe##4786 |goto The Barrens 62.51,35.45 |tip {turninat}The Barrens
+step
+  only Warlock completed(1805,1804) haveq(1795)
+  note Using the Tome of the Cabal, summon and subdue a felhunter, then return the Tome of the Cabal to Strahad Farsan in Ratchet.
+  use Summoned Felhunter##6268 |q 1795 |goto The Barrens 62.6,35.31 |tip {useit}
+step
+  only Warlock completed(1805,1804) haveq(1795)
+  talk Strahad Farsan##6251
+  turnin The Binding##1795 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
 step
   only haveq(1148)
   talk Korran##3428

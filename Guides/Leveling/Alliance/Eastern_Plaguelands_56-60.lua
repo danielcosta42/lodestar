@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Winterspring (54-59)",
-	rev = "4fe13ec5",
+	rev = "c4bc8301",
 }, [[
 step
   ding 55
@@ -199,6 +199,11 @@ step
   only haveq(9126)
   talk Rohan the Assassin##16131
   turnin Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
+  only haveq(3621)
+  note Take the Shipment to Galvan the Ancient in Stranglethorn Vale.
+  talk Galvan the Ancient##7802
+  turnin The Formation of Felbane##3621 |goto Stranglethorn Vale 50.62,20.48 |tip {turninat}Stranglethorn Vale
 step
   only completed(3621)
   talk Galvan the Ancient##7802

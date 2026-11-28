@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Western Plaguelands (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Eastern Plaguelands (56-60)",
-	rev = "6ef90f82",
+	rev = "71399707",
 }, [[
 step
   ding 53
@@ -26,18 +26,6 @@ step
   talk Mulgris Deepriver##10739
   accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
 step
-  only not completed(5601) not haveq(5601)
-  talk Marlene Redpath##10927
-  accept Little Pamela##5142 |goto Western Plaguelands 49.17,78.57
-step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
-step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
-step
   click Mrs. Dalson's Diary##175926
   accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
@@ -55,6 +43,12 @@ step
 step
   talk Mulgris Deepriver##10739
   turnin The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
+step
+  talk Mulgris Deepriver##10739
+  accept The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
+step
+  note Destroy 8 Diseased Grizzlies, and then return to Mulgris Deepriver at the Writhing Haunt, Western Plaguelands.
+  kill Diseased Grizzly##1816 |q 4985 |goto Western Plaguelands 59.01,51.61
 step
   only completed(5902)
   click Termite Barrel##177491
@@ -82,8 +76,23 @@ step
   talk Chromie##10667
   accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
 step
+  only not completed(5601) not haveq(5601)
+  talk Marlene Redpath##10927
+  accept Little Pamela##5142 |goto Western Plaguelands 49.17,78.57
+step
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
+step
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
+step
   talk Mulgris Deepriver##10739
-  accept The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
+  turnin The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
+step
+  talk Mulgris Deepriver##10739
+  accept Glyphed Oaken Branch##4987 |goto Western Plaguelands 53.73,64.66
 step
   only haveq(4971)
   note Use the Temporal Displacer near one of Andorhal's silos and uncover Temporal Parasites.
@@ -104,23 +113,6 @@ step
   only haveq(4972)
   talk Chromie##10667
   turnin Counting Out Time##4972 |goto Western Plaguelands 39.46,66.76
-step
-  note Destroy 8 Diseased Grizzlies, and then return to Mulgris Deepriver at the Writhing Haunt, Western Plaguelands.
-  kill Diseased Grizzly##1816 |q 4985 |goto Western Plaguelands 59.01,51.61
-step
-  talk Mulgris Deepriver##10739
-  turnin The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
-step
-  talk Mulgris Deepriver##10739
-  accept Glyphed Oaken Branch##4987 |goto Western Plaguelands 53.73,64.66
-step
-  only level>=53
-  talk Fallen Skyborne##270191
-  accept River Ends##7790 |goto Western Plaguelands 70.09,44.15
-step
-  only haveq(7790)
-  note Look for the cause of the Skyborne struggle along Thondroril River.
-  turnin River Ends##7790 |goto Western Plaguelands 70.09,44.12
 step
   talk Kirsta Deepshadow##11610
   turnin Unfinished Business##6004 |goto Western Plaguelands 51.92,28.06
@@ -143,6 +135,14 @@ step
 step
   talk Kirsta Deepshadow##11610
   turnin Unfinished Business##6025 |goto Western Plaguelands 51.92,28.06
+step
+  only level>=53
+  talk Fallen Skyborne##270191
+  accept River Ends##7790 |goto Western Plaguelands 70.09,44.15
+step
+  only haveq(7790)
+  note Look for the cause of the Skyborne struggle along Thondroril River.
+  turnin River Ends##7790 |goto Western Plaguelands 70.09,44.12
 step
   only completed(5162) level>=57
   talk Jeziba##10976
@@ -190,6 +190,11 @@ step
 step
   talk Tirion Fordring##1855
   turnin Carrion Grubbage##5544 |goto Eastern Plaguelands 5.16,35.57 |tip {turninat}Eastern Plaguelands
+step
+  only haveq(3621)
+  note Take the Shipment to Galvan the Ancient in Stranglethorn Vale.
+  talk Galvan the Ancient##7802
+  turnin The Formation of Felbane##3621 |goto Stranglethorn Vale 50.62,20.48 |tip {turninat}Stranglethorn Vale
 step
   only completed(3621)
   talk Galvan the Ancient##7802
@@ -245,6 +250,15 @@ step
   click Scourge Cauldron##177289
   accept Return to the Bulwark##5232 |goto Western Plaguelands 46.18,51.9
 step
+  only completed(5229)
+  note Bring the Filled Dalson's Tears Bottle to Shadow Priestess Vandis at the Bulwark, Western Plaguelands.
+  talk Shadow Priestess Vandis##11055
+  turnin Return to the Bulwark##5232 |goto Tirisfal Glades 83.04,71.91 |tip {turninat}Tirisfal Glades
+step
+  only completed(5229)
+  talk Shadow Priestess Vandis##11055
+  accept Target: Writhing Haunt##5233 |goto Tirisfal Glades 83.04,71.91
+step
   only completed(3621)
   note Return to the Fallen Hero of the Horde.
   talk Fallen Hero of the Horde##7572
@@ -255,13 +269,15 @@ step
   accept Uniting the Shattered Amulet##3627 |goto Swamp of Sorrows 34.29,66.14
 step
   only completed(5229)
-  note Bring the Filled Dalson's Tears Bottle to Shadow Priestess Vandis at the Bulwark, Western Plaguelands.
-  talk Shadow Priestess Vandis##11055
-  turnin Return to the Bulwark##5232 |goto Tirisfal Glades 83.04,71.91 |tip {turninat}Tirisfal Glades
+  note Go to the Writhing Haunt in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Writhing Haunt Bottle with you to secure a sample of the poisons used inside the cauldron.
+  collect Writhing Haunt Cauldron Key##13197 |q 5233 |goto Western Plaguelands 52.88,66.08 |tip {dropsfrom}Cauldron Lord Razarch
 step
   only completed(5229)
-  talk Shadow Priestess Vandis##11055
-  accept Target: Writhing Haunt##5233 |goto Tirisfal Glades 83.04,71.91
+  turnin Target: Writhing Haunt##5233 |goto Western Plaguelands 53.02,65.61
+step
+  only completed(5229)
+  click Scourge Cauldron##176393
+  accept Return to the Bulwark##5234 |goto Western Plaguelands 53.02,65.61
 step
   only completed(3621) haveq(3627)
   note Slay Grol the Destroyer, Lady Sevine, and Archmage Allistarj. From their corpses take the Amulet of Grol, the Amulet of Sevine, and the Amulet of Allistarj.
@@ -281,15 +297,13 @@ step
   accept You Are Rakh'likh, Demon##3628 |goto Swamp of Sorrows 34.29,66.14
 step
   only completed(5229)
-  note Go to the Writhing Haunt in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Writhing Haunt Bottle with you to secure a sample of the poisons used inside the cauldron.
-  collect Writhing Haunt Cauldron Key##13197 |q 5233 |goto Western Plaguelands 52.88,66.08 |tip {dropsfrom}Cauldron Lord Razarch
+  note Bring the Filled Writhing Haunt Bottle to Shadow Priestess Vandis at The Bulwark, Western Plaguelands.
+  talk Shadow Priestess Vandis##11055
+  turnin Return to the Bulwark##5234 |goto Tirisfal Glades 83.04,71.91 |tip {turninat}Tirisfal Glades
 step
   only completed(5229)
-  turnin Target: Writhing Haunt##5233 |goto Western Plaguelands 53.02,65.61
-step
-  only completed(5229)
-  click Scourge Cauldron##176393
-  accept Return to the Bulwark##5234 |goto Western Plaguelands 53.02,65.61
+  talk Shadow Priestess Vandis##11055
+  accept Target: Gahrron's Withering##5235 |goto Tirisfal Glades 83.04,71.91
 step
   only completed(3621) haveq(3628)
   note Destroy Razelikh the Defiler and return the Severed Horn of the Defiler to the Fallen Hero of the Horde. You will also need to return the Ward of the Defiler so that the Fallen Hero can destroy it, preventing it from ever falling into the wrong hands.
@@ -299,15 +313,6 @@ step
   only completed(3621) haveq(3628)
   talk Fallen Hero of the Horde##7572
   turnin You Are Rakh'likh, Demon##3628 |goto Swamp of Sorrows 34.29,66.14 |tip {turninat}Swamp of Sorrows
-step
-  only completed(5229)
-  note Bring the Filled Writhing Haunt Bottle to Shadow Priestess Vandis at The Bulwark, Western Plaguelands.
-  talk Shadow Priestess Vandis##11055
-  turnin Return to the Bulwark##5234 |goto Tirisfal Glades 83.04,71.91 |tip {turninat}Tirisfal Glades
-step
-  only completed(5229)
-  talk Shadow Priestess Vandis##11055
-  accept Target: Gahrron's Withering##5235 |goto Tirisfal Glades 83.04,71.91
 step
   only completed(5229)
   note Go to Gahrron's Withering in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Gahrron's Withering Bottle with you to secure a sample of the poisons used inside the cauldron.

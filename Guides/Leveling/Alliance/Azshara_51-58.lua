@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Azshara (51-58)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Un'Goro Crater (50-55)",
-	rev = "33ce7de7",
+	rev = "25bb6db7",
 }, [[
 step
   ding 50
@@ -220,6 +220,9 @@ step
   talk Korsa##236770
   accept Return to Rageroar##86797 |goto Azshara 63.01,21.43
 step
+  talk Korsa##236770
+  accept Thinning Their Forces##86792 |goto Azshara 63.01,21.43
+step
   note Kill 5 Legashi Satyr, 5 Legashi Rogues, and 5 Legashi Hellcallers for Ekkal at the Ruins of Eldarth.
   kill Legashi Satyr##6200 |q 86746/1 |goto Azshara 61.79,23.59
   kill Legashi Rogue##6201 |q 86746/2 |goto Azshara 61.24,23.41
@@ -227,6 +230,11 @@ step
 step
   note Kill Master Feardred, and bring his amulet to Korsa.
   collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.35,25.05 |tip {dropsfrom}Master Feardred
+step
+  note Kill 6 Legashi Hellraisers, 4 Legashi Soulstealers, and 2 Legashi Blackguards for Korsa outside Legashi Stronghold.
+  kill Legashi Hellraiser##236874 |q 86792/1 |goto Azshara 65.66,18.6
+  kill Legashi Soulstealer##236867 |q 86792/2 |goto Azshara 65.74,18.58
+  kill Legashi Blackguard##236876 |q 86792 |goto Azshara 65.57,18.12
 step
   note Find a Legashi Firewater Recipe from satyr in the Legashi Encampment.
   collect Legashi Firewater Recipe##235645 |q 86925 |goto Azshara 61.79,23.59 |tip {dropsfrom}Legashi Satyr, Legashi Rogue, Legashi Hellcaller
@@ -237,14 +245,6 @@ step
 step
   talk Korsa##236770
   turnin Master Feardred##86777 |goto Azshara 63.01,21.43
-step
-  talk Korsa##236770
-  accept Thinning Their Forces##86792 |goto Azshara 63.01,21.43
-step
-  note Kill 6 Legashi Hellraisers, 4 Legashi Soulstealers, and 2 Legashi Blackguards for Korsa outside Legashi Stronghold.
-  kill Legashi Hellraiser##236874 |q 86792/1 |goto Azshara 65.66,18.6
-  kill Legashi Soulstealer##236867 |q 86792/2 |goto Azshara 65.74,18.58
-  kill Legashi Blackguard##236876 |q 86792 |goto Azshara 65.57,18.12
 step
   talk Korsa##236770
   turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
@@ -306,6 +306,31 @@ step
   talk Elder Bramblesnap##235906
   turnin Transmuted Tincture##86812 |goto Azshara 41.67,19.54
 step
+  talk Gatekeeper Rageroar##236573
+  accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
+step
+  talk Lorekeeper Nok##249853
+  accept The Twin Bears##92066 |goto Azshara 41.31,20.1
+step
+  note Find the Totem of Ursoc and the Totem of Ursol inside Blackmaw Hold. Then, return them to Lorekeeper Nok at Ursolan.
+  collect Totem of Ursoc##249694 |q 92066/1
+  collect Totem of Ursol##249693 |q 92066
+step
+  talk Lorekeeper Nok##249853
+  turnin The Twin Bears##92066 |goto Azshara 41.31,20.1
+step
+  only hasitem(249698)
+  use Feathered Charm Necklace##249698 |tip It starts the quest.
+  accept A Lost Memento##92070
+step
+  only haveq(92070)
+  note Find the owner of the Feathered Charm Necklace.
+  collect Feathered Charm Necklace##249698 |q 92070 |goto Azshara 35.13,24.07 |tip {dropsfrom}Swarming Imp, Legashi Satyr, Legashi Slayer
+step
+  only haveq(92070)
+  talk Unele##249855
+  turnin A Lost Memento##92070 |goto Azshara 43.17,18.09
+step
   talk Kim'jael##8420
   turnin Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
 step
@@ -337,34 +362,9 @@ step
   talk Ogtinc##8405
   turnin Wavethrashing##8231 |goto Azshara 42.4,42.62
 step
-  only hasitem(249698)
-  use Feathered Charm Necklace##249698 |tip It starts the quest.
-  accept A Lost Memento##92070
-step
-  only haveq(92070)
-  note Find the owner of the Feathered Charm Necklace.
-  collect Feathered Charm Necklace##249698 |q 92070 |goto Azshara 35.13,24.07 |tip {dropsfrom}Swarming Imp, Legashi Satyr, Legashi Slayer
-step
-  only haveq(92070)
-  talk Unele##249855
-  turnin A Lost Memento##92070 |goto Azshara 43.17,18.09
-step
-  talk Gatekeeper Rageroar##236573
-  accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
-step
-  talk Lorekeeper Nok##249853
-  accept The Twin Bears##92066 |goto Azshara 41.31,20.1
-step
-  note Find the Totem of Ursoc and the Totem of Ursol inside Blackmaw Hold. Then, return them to Lorekeeper Nok at Ursolan.
-  collect Totem of Ursoc##249694 |q 92066/1
-  collect Totem of Ursol##249693 |q 92066
-step
-  talk Lorekeeper Nok##249853
-  turnin The Twin Bears##92066 |goto Azshara 41.31,20.1
-step
-  only Rogue completed(8234) haveq(8235)
-  talk Archmage Xylem##8379
-  turnin Encoded Fragments##8235 |goto Azshara 29.25,40.21
+  only Priest completed(8254) haveq(8256)
+  note Acquire an Ichor of Undeath for Ogtinc in Azshara. Ogtinc resides atop the cliffs northeast the Ruins of Eldarath.
+  collect Ichor of Undeath##7972 |q 8256 |goto Azshara 17.27,70.71 |tip {dropsfrom}Highborne Apparition, Highborne Lichling, Lingering Highborne
 step
   talk Commander Truesong##239822
   turnin Preserving Eldarath##88809 |goto Azshara 11.81,78.36
@@ -380,6 +380,10 @@ step
   talk Commander Truesong##239822
   accept Beneath Nordrassil##92345 |goto Azshara 11.81,78.36
 step
+  only Rogue completed(8234) haveq(8235)
+  talk Archmage Xylem##8379
+  turnin Encoded Fragments##8235 |goto Azshara 29.25,40.21
+step
   note Kill 5 Spitelash Battlemasters, 5 Spitelash Enchantresses, and nullify the 3 Naga Power Stones near Ravencrest Monument for Commander Truesong in Azshara.
   kill Spitelash Battlemaster##7885 |q 88812 |goto Azshara 69.75,90.54
 step
@@ -389,20 +393,6 @@ step
   only completed(3449)
   talk Pilot Xiggs Fuselighter##8392
   accept Return to Tymor##3461 |goto Azshara 77.81,91.4
-step
-  only Priest completed(8254) haveq(8256)
-  note Acquire an Ichor of Undeath for Ogtinc in Azshara. Ogtinc resides atop the cliffs northeast the Ruins of Eldarath.
-  collect Ichor of Undeath##7972 |q 8256 |goto Azshara 17.27,70.71 |tip {dropsfrom}Highborne Apparition, Highborne Lichling, Lingering Highborne
-step
-  talk Commander Truesong##239822
-  turnin Reclaiming Ravencrest##88812 |goto Azshara 11.81,78.36
-step
-  talk Commander Truesong##239822
-  accept The Head of the Serpent##88813 |goto Azshara 11.81,78.36
-step
-  only Priest completed(8254) haveq(8256)
-  talk Ogtinc##8405
-  turnin The Ichor of Undeath##8256 |goto Azshara 42.4,42.62
 step
   talk Saria Fairmoon##239831
   turnin A Monumental Task##89038 |goto Azshara 50.56,42.7
@@ -416,15 +406,19 @@ step
   click Saria's Knapsack##527828
   accept Ill Tidings##89470 |goto Azshara 49.42,41.81
 step
-  note Bring Warlord Krellian's head to Commander Truesong in Azshara.
-  collect Krellian's Head##238057 |q 88813 |goto Azshara 41.02,53.05 |tip {dropsfrom}Warlord Krellian
+  only Priest completed(8254) haveq(8256)
+  talk Ogtinc##8405
+  turnin The Ichor of Undeath##8256 |goto Azshara 42.4,42.62
 step
   talk Commander Truesong##239822
-  turnin The Head of the Serpent##88813 |goto Azshara 11.81,78.36
+  turnin Reclaiming Ravencrest##88812 |goto Azshara 11.81,78.36
 step
   note Bring Saria's Knapsack back to Commander Truesong at Talrendis Point.
   talk Commander Truesong##239822
   turnin Ill Tidings##89470 |goto Azshara 11.81,78.36
+step
+  talk Commander Truesong##239822
+  accept The Head of the Serpent##88813 |goto Azshara 11.81,78.36
 step
   only completed(89228,91610) level>=56
   talk Berdun Cliffbrew##240482
@@ -435,21 +429,15 @@ step
   kill Mammoth Shark##12125 |q 89015 |goto Azshara 76.28,74.94 |elite
   collect Mammoth Shark Steak##238507 |q 89015 |goto Azshara 76.28,74.94
 step
+  note Bring Warlord Krellian's head to Commander Truesong in Azshara.
+  collect Krellian's Head##238057 |q 88813 |goto Azshara 41.02,53.05 |tip {dropsfrom}Warlord Krellian
+step
+  talk Commander Truesong##239822
+  turnin The Head of the Serpent##88813 |goto Azshara 11.81,78.36
+step
   only completed(89228,91610) haveq(89015)
   talk Berdun Cliffbrew##240482
   turnin Deadliest Catch##89015 |goto Azshara 12.6,77.36
-step
-  only completed(2744)
-  talk Loramus Thalipedes##7783
-  accept Loramus##3141 |goto Azshara 60.82,66.35
-step
-  only completed(2744)
-  note Listen to Loramus Thalipedes tell his story.
-  talk Loramus Thalipedes##7783 |q 3141 |goto Azshara 60.82,66.35
-step
-  only completed(2744)
-  talk Loramus Thalipedes##7783
-  turnin Loramus##3141 |goto Azshara 60.82,66.35
 step
   only level>=55
   talk Loramus Thalipedes##7783
@@ -458,33 +446,6 @@ step
   only level>=55
   talk Duke Hydraxis##13278
   accept Stormers and Rumblers##6805 |goto Azshara 79.28,73.7
-step
-  only completed(2744)
-  talk Loramus Thalipedes##7783
-  accept Breaking the Ward##3508 |goto Azshara 60.82,66.35
-step
-  only completed(2744)
-  note Wait for Loramus to complete the enlightenment spell.
-  talk Loramus Thalipedes##7783
-  turnin Breaking the Ward##3508 |goto Azshara 60.82,66.35
-step
-  only completed(2744)
-  talk Loramus Thalipedes##7783
-  accept The Name of the Beast##3509 |goto Azshara 60.82,66.35
-step
-  only completed(2744)
-  note Speak with Lord Arkkoroc in Azshara. Begin your search at the waters edge to find the Temple of Arkkoran.
-  talk Lord Arkkoroc##6134
-  turnin The Name of the Beast##3509 |goto Azshara 77.13,42.79
-step
-  only completed(2744) level>=58
-  talk Lord Arkkoroc##6134
-  accept The Name of the Beast##3510 |goto Azshara 77.13,42.79
-step
-  only completed(2744) haveq(3510)
-  note Slay Hetaera and bring back Hetaera's Bloodied Head, Hetaera's Beaten Head, and Hetaera's Bruised Head to Lord Arkkoroc.
-  kill Hetaera##6140 |q 3510 |goto Azshara 56.73,44.79 |elite
-  collect Hetaera's Beaten Head##10599 |q 3510 |goto Azshara 56.73,44.79
 step
   only level>=58
   talk Ogtinc##8405
@@ -533,31 +494,6 @@ step
   only haveq(96246)
   talk Ekkal##235903
   turnin Blackmaw Pouches##96246 |goto Azshara 42,38.88
-step
-  only completed(2744) haveq(3510)
-  talk Lord Arkkoroc##6134
-  turnin The Name of the Beast##3510 |goto Azshara 77.13,42.79
-step
-  only completed(2744) completed(3510)
-  talk Lord Arkkoroc##6134
-  accept The Name of the Beast##3511 |goto Azshara 77.13,42.79
-step
-  only completed(2744) haveq(3511)
-  note Take the temper back to Loramus Thalipedes.
-  talk Loramus Thalipedes##7783
-  turnin The Name of the Beast##3511 |goto Azshara 60.82,66.35
-step
-  only completed(2744) completed(3511)
-  talk Loramus Thalipedes##7783
-  accept Azsharite##3602 |goto Azshara 60.82,66.35
-step
-  only completed(2744) haveq(3602)
-  note Recover twenty Crystallized Azsharite from southern Azshara. You may use the Felhound to assist you in 'sniffing' out the location of cleverly hidden deposits.
-  collect Crystallized Azsharite##10714 |q 3602 |goto Azshara 55.65,83.31 |tip {dropsfrom}Azsharite Formation
-step
-  only completed(2744) haveq(3602)
-  talk Loramus Thalipedes##7783
-  turnin Azsharite##3602 |goto Azshara 60.82,66.35
 step
   only not completed(92346) not haveq(92346)
   note Speak to Mathrengyl Bearwalker at the Cenarion Enclave in Darnassus.
