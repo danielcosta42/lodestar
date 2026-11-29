@@ -374,10 +374,56 @@ check(T.Remaining(comPedra, P(0, 0, 0), 7) == 10, "o tempo mostrado é o real")
 check(T.Remaining(comPedra, P(0, 0, 0), 7, nil, true) == 310, "a comparação com rota nova conta o gasto, como o plano")
 check(T.ShouldReplace({ s = T.Remaining(comPedra, P(0, 0, 0), 7, nil, true) }, { s = 250 }),
 	"quem recusou a pedra e foi a pé: a rota a pé assume quando compensa")
+;(function()
+	-- a pedra ou o Astral Recall (#138): empatados, o Recall (a recarga dele é a menor); o gasto é por fonte
+	local h = T.PickHearth(0, 0)
+	check(h.spell == 556 and h.gasto == T.GASTO.recall, "os dois prontos: o Astral Recall")
+	h = T.PickHearth(0, nil)
+	check(h.spell == nil and h.gasto == T.GASTO.pedra, "só a pedra: a pedra, com o gasto dela")
+	h = T.PickHearth(0, 300)
+	check(h.spell == nil and h.wait == 0, "o Recall em recarga e a pedra pronta: a pedra")
+	check(T.PickHearth(nil, nil) == nil, "sem pedra nem Recall: nada")
+	check(T.GASTO.recall < T.GASTO.pedra and T.GASTO.magia < T.GASTO.pedra, "a pedra (1 h) custa mais que o Recall e a magia")
+	-- poupa uns 2 min: o Recall entra, a pedra não (o gasto dela é maior)
+	local dPedra = { nodes = {}, flights = {}, ships = {} }
+	local function viaPedra(gasto)
+		local r = J.Plan(P(0, 0, 0), P(0, 1400, 0), { data = dPedra, fac = "A", known = {}, speed = 7, teleports = {},
+			hearth = { c = 0, x = 1390, y = 0, wait = 0, gasto = gasto } })
+		return r and r.legs[1].k == "hearth"
+	end
+	check(viaPedra(T.GASTO.recall) and not viaPedra(T.GASTO.pedra), "200 s a pé: o Recall vale, a pedra não")
+	local r = J.Plan(P(0, 0, 0), P(0, 1400, 0), { data = dPedra, fac = "A", known = {}, speed = 7,
+		teleports = { { c = 0, x = 1390, y = 0, cast = 10, label = "Teleporte", spell = 1, gasto = T.GASTO.magia } } })
+	check(r and r.legs[1].k == "teleport" and r.legs[1].gasto == T.GASTO.magia, "o teleporte de mago vale com o gasto dele")
+	local r2 = J.Plan(P(0, 0, 0), P(0, 1400, 0), { data = dPedra, fac = "A", known = {}, speed = 7,
+		teleports = { { c = 0, x = 1390, y = 0, cast = 10, label = "Teleporte", spell = 1, wait = 600, gasto = T.GASTO.magia } } })
+	check(r2 and r2.legs[1].k == "walk", "teleporte em recarga longa: a pé")
+	check(T.ItemTeleportNode({ [39] = { n = "Gadgetzan, Tanaris", f = "A" }, [40] = { n = "Gadgetzan, Tanaris", f = "H" } },
+		"Gadgetzan", "H") == 40, "o mestre de voo da chegada, da facção")
+end)()
+
 local gravada = { name = "Razor Hill", c = 1, x = 10, y = 20 }
 local c1 = contexto(gravada, false)
-check(c1.hearth and c1.hearth.x == 10 and c1.hearth.wait == 0, "pedra num lugar gravado entra no plano")
+check(c1.hearth and c1.hearth.x == 10 and c1.hearth.wait == 0 and c1.hearth.spell == 556,
+	"pedra num lugar gravado entra no plano (com o Recall conhecido, ele)")
 check(#c1.teleports == 1 and c1.teleports[1].label == "Teleporte", "teleporte conhecido entra no plano")
+;(function()
+	-- o transportador de engenharia na bolsa (#138): entra com o mestre de voo da chegada e o gasto de item
+	UnitFactionGroup = function() return "Horde" end
+	GetRealmName = function() return "Reino" end
+	C_Container = { GetItemCooldown = function() return 0, 0, 1 end }
+	C_Item = { GetItemSpell = function(id) return "Transporte", id == 18986 and 23453 or nil end }
+	local ctx = load("Travel.lua", { Journey = J, char = { taxi = {} }, db = {},
+		travel = { nodes = { [40] = { n = "Gadgetzan, Tanaris", c = 1, x = -7049, y = -3780, f = "H" } }, teleports = {} },
+		ItemCount = function(id) return id == 18986 and 1 or 0 end, IsSpellKnown = function() return false end,
+		SpellCooldown = function() return nil end, SpellName = function() return "?" end,
+		ItemInfo = function(id) return "Ultrasafe Transporter: Gadgetzan" end,
+	}).Travel:Context()
+	UnitFactionGroup, GetRealmName, C_Container, C_Item = nil, nil, nil, nil
+	local tp = ctx.teleports[1]
+	check(#ctx.teleports == 1 and tp.item == 18986 and tp.x == -7049 and tp.gasto == 300 and tp.spell == 23453,
+		"o transportador de Gadgetzan entra no plano")
+end)()
 check(contexto({ name = "Deathknell" }, false).hearth == nil, "sem lugar gravado: sem pedra")
 local aqui, ali = P(0, 100, 200), P(0, 900, 900)
 local b = T.LearnBind(nil, "Shadow Grave", "Shadow Grave", aqui)

@@ -15,6 +15,10 @@ ns.Travel = T
 local ARRIVE = { walk = 15 }       -- jardas para dar a perna por feita (o resto: 60)
 local REPLAN_EVERY = 10            -- s entre recálculos enquanto anda
 local HEARTH_ITEM, ASTRAL_RECALL, RUNE_TELEPORT = 6948, 556, 17031
+-- o gasto de cada deslocamento (#138): o tempo que ele precisa poupar para valer, pela recarga ou o reagente perdido
+T.GASTO = { pedra = 300, recall = 90, magia = 60, item = 300 }
+-- os transportadores de engenharia: o item e o mestre de voo da chegada (até o primeiro uso ensinar o ponto)
+T.ITEM_TELEPORTS = { { item = 18986, node = "Gadgetzan" }, { item = 18984, node = "Everlook" } }
 
 local function dist(a, b)
 	local dx, dy = a.x - b.x, a.y - b.y
@@ -232,20 +236,29 @@ function T.LearnBind(bind, name, subzone, pos, bound)
 	return bind
 end
 
+-- A pedra ou o Astral Recall, o que sai antes; empatados (os dois prontos), o Recall: a recarga dele é a menor.
+-- `pedra`, `recall`: a espera de cada um (s) ou nil sem ele -> { wait, spell, gasto } | nil
+function T.PickHearth(pedra, recall)
+	if recall and (not pedra or recall <= pedra) then return { wait = recall, spell = ASTRAL_RECALL, gasto = T.GASTO.recall } end
+	if pedra then return { wait = pedra, gasto = T.GASTO.pedra } end
+	return nil
+end
+
+local function getItemCd(id)
+	local f = (C_Container and C_Container.GetItemCooldown) or GetItemCooldown
+	if not f then return 0 end
+	return cooldownLeft(f(id))
+end
+
 local function hearth()
 	local bind = ns.char and ns.char.bind
 	if not (bind and bind.c) then return nil end
-	local wait, spell
-	if ns.ItemCount(HEARTH_ITEM) > 0 then
-		local getCd = (C_Container and C_Container.GetItemCooldown) or GetItemCooldown
-		wait = cooldownLeft(getCd(HEARTH_ITEM))
-	end
-	if ns.IsSpellKnown(ASTRAL_RECALL) then
-		local w = cooldownLeft(ns.SpellCooldown(ASTRAL_RECALL))
-		if not wait or w < wait then wait, spell = w, ASTRAL_RECALL end   -- o Retorno sai antes
-	end
-	if not wait then return nil end
-	return { c = bind.c, x = bind.x, y = bind.y, wait = wait, spell = spell }
+	local pedra = ns.ItemCount(HEARTH_ITEM) > 0 and getItemCd(HEARTH_ITEM) or nil
+	local recall = ns.IsSpellKnown(ASTRAL_RECALL) and cooldownLeft(ns.SpellCooldown(ASTRAL_RECALL)) or nil
+	local h = T.PickHearth(pedra, recall)
+	if not h then return nil end
+	h.c, h.x, h.y = bind.c, bind.x, bind.y
+	return h
 end
 
 -- Onde o teleporte deixa o jogador: o ponto aprendido no primeiro uso (o destino é do
@@ -255,16 +268,45 @@ function T.TeleportPoint(t, nodes, learned)
 	return p and { c = p.c, x = p.x, y = p.y } or nil
 end
 
+-- O mestre de voo da chegada de um transportador (pelo começo do nome, da facção)
+function T.ItemTeleportNode(nodes, prefixo, fac)
+	for id, v in pairs(nodes or {}) do
+		if v.n and v.f and v.n:sub(1, #prefixo) == prefixo and v.f:find(fac, 1, true) then return id end
+	end
+end
+
+-- o feitiço que o item lança (a chegada aprendida fica por ele, como a dos teleportes)
+local function itemSpell(item)
+	local f = (C_Item and C_Item.GetItemSpell) or GetItemSpell
+	if not f then return nil end
+	local _, id = f(item)
+	return id
+end
+
 local function teleports()
 	local out = {}
 	local data = ns.travel
 	if not data then return out end
+	local learned = ns.db and ns.db.teleportArrival
 	local hasRune = ns.ItemCount(RUNE_TELEPORT) > 0
 	for _, t in ipairs(data.teleports or {}) do
-		local pt = T.TeleportPoint(t, data.nodes, ns.db and ns.db.teleportArrival)
+		local pt = T.TeleportPoint(t, data.nodes, learned)
 		local mage = t.spell ~= 18960
 		if pt and ns.IsSpellKnown(t.spell) and (not mage or hasRune) then
-			out[#out + 1] = { c = pt.c, x = pt.x, y = pt.y, cast = 10, label = ns.SpellName(t.spell), spell = t.spell }
+			out[#out + 1] = { c = pt.c, x = pt.x, y = pt.y, cast = 10, label = ns.SpellName(t.spell), spell = t.spell,
+				wait = cooldownLeft(ns.SpellCooldown(t.spell)), gasto = T.GASTO.magia }
+		end
+	end
+	-- os transportadores de engenharia, na bolsa (a espera da recarga conta)
+	local fac = faction()
+	for _, it in ipairs(T.ITEM_TELEPORTS) do
+		if ns.ItemCount(it.item) > 0 then
+			local sp = itemSpell(it.item)
+			local pt = T.TeleportPoint({ spell = sp, node = T.ItemTeleportNode(data.nodes, it.node, fac) }, data.nodes, learned)
+			if pt then
+				out[#out + 1] = { c = pt.c, x = pt.x, y = pt.y, cast = 10, label = (ns.ItemInfo(it.item)) or it.node,
+					item = it.item, spell = sp, wait = getItemCd(it.item), gasto = T.GASTO.item }
+			end
 		end
 	end
 	return out
@@ -736,6 +778,11 @@ function T:Describe()
 		local e = ns.routeErr and ns.routeErr[quem]
 		if e then parts[#parts + 1] = ("%s error: %s"):format(quem, tostring(e):sub(1, 120)) end
 	end
+	-- os deslocamentos que a rota pode usar (#138): o ponto da pedra, a pedra ou o Recall e os teleportes
+	local bind = ns.char and ns.char.bind
+	local h = hearth()
+	parts[#parts + 1] = ("bind %s · %s · tp %d"):format(bind and bind.c and "ok" or (bind and bind.name and "?" or "none"),
+		h and ("%s %ds"):format(h.spell and "recall" or "stone", math.floor(h.wait or 0)) or "no hearth", #teleports())
 	return table.concat(parts, " · ")
 end
 
@@ -772,6 +819,9 @@ ns:On("UNIT_SPELLCAST_SUCCEEDED", function(_, unit, _, spell)
 	if unit ~= "player" then return end
 	for _, t in ipairs(ns.travel and ns.travel.teleports or {}) do
 		if t.spell == spell then pendingTp = { spell = spell, from = T.PlayerWorld(), t = GetTime() } end
+	end
+	for _, it in ipairs(T.ITEM_TELEPORTS) do          -- o transportador: a chegada fica pelo feitiço do item
+		if spell and itemSpell(it.item) == spell then pendingTp = { spell = spell, from = T.PlayerWorld(), t = GetTime() } end
 	end
 end)
 

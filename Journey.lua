@@ -6,8 +6,8 @@
 --   local route = ns.Journey.Plan(from, to, ctx)
 --   from/to: { c = continente, x = norte, y = oeste } (coordenada de mundo)
 --   ctx: { data = ns.travel, fac = "A"|"H", known = {[nó]=true}, speed = jd/s,
---          hearth = { c, x, y, wait = s, spell = Retorno Astral | nil } | nil,
---          teleports = { { c, x, y, cast, label, spell } },
+--          hearth = { c, x, y, wait = s, spell = Retorno Astral | nil, gasto = s } | nil,
+--          teleports = { { c, x, y, cast, label, spell | item, wait, gasto } },
 --          now = hora do servidor, sched = { [id do transporte] = horário aprendido (Schedule) } }
 --          desvios = { { a, b, f } }: a pé de a a b custa f vezes a reta (o caminho pelo terreno, #125) }
 --   route: { s = total, legs = { { k, a, b, s, name, p, discover, ship } } } ou nil
@@ -123,14 +123,17 @@ function J.Plan(from, to, ctx)
 		link(a, b, data.tram.s, { k = "tram" })
 		link(b, a, data.tram.s, { k = "tram" })
 	end
+	-- o gasto é por fonte (#138): a recarga ou o reagente que se perde — a pedra (1 h) custa mais que o Astral Recall
 	if ctx.hearth then
 		local h = add({ c = ctx.hearth.c, x = ctx.hearth.x, y = ctx.hearth.y }, "hearth")
-		link(START, h, HEARTH_CAST + (ctx.hearth.wait or 0) + GASTO,
-			{ k = "hearth", spell = ctx.hearth.spell, gasto = GASTO })
+		local g = ctx.hearth.gasto or GASTO
+		link(START, h, HEARTH_CAST + (ctx.hearth.wait or 0) + g, { k = "hearth", spell = ctx.hearth.spell, gasto = g })
 	end
 	for _, t in ipairs(ctx.teleports or {}) do
 		local h = add({ c = t.c, x = t.x, y = t.y }, "teleport")
-		link(START, h, (t.cast or 10) + GASTO, { k = "teleport", name = t.label, spell = t.spell, gasto = GASTO })
+		local g = t.gasto or GASTO
+		link(START, h, (t.cast or 10) + (t.wait or 0) + g,
+			{ k = "teleport", name = t.label, spell = t.spell, item = t.item, gasto = g })
 	end
 
 	-- a pé: a reta, ou f vezes ela onde o caminho pelo terreno já mostrou o desvio (penhasco, serra: #125). Vale para
