@@ -13,7 +13,9 @@ do Polestar é copiado.
 
 - **R1 Contador.** Objetivo ligado a quest (`|q id[/obj]`) mostra a contagem do jogo depois do texto: `3/8`; sem
   índice e com vários objetivos, `3/8 · 1/5`. `collect` sem quest e com conta mostra a bolsa: `2/5`. Feito, sem conta.
-  A prévia "A seguir" mostra o mesmo.
+  A prévia "A seguir" mostra o mesmo. O objetivo fecha com a contagem, ou quando o jogo dá a quest como concluída no
+  diário (`C_QuestLog.IsComplete`): a quest de evento, que o servidor conclui sem objetivo contável (os pylons de
+  Un'Goro), anda ao clicar, sem esperar a entrega (#140).
 - **R2 Tempo.** Quest com tempo mostra o que resta no objetivo (`4:59`, `1:02:03` acima de uma hora), atualizado a cada
   segundo. Aos 5 min e a 1 min um toast e um som, uma vez por quest e limite ("Avisos de quest com tempo", ligado).
 - **R3 Falhada.** Quest falhada (escolta, tempo) mostra o objetivo apagado com "falhou: abandone e pegue de novo".
