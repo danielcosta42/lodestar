@@ -22,7 +22,10 @@ end
 ns.IsQuestInLog, ns.IsQuestDone = IsQuestInLog, IsQuestComplete
 -- `obj`: aquele objetivo. Sem índice, a quest inteira: o passo cita o 1º alvo e a nota diz o
 -- resto — concluir no 1º avançava o guia com objetivos por fazer.
+-- A quest que o jogo dá como concluída no diário tem tudo feito, com ou sem objetivos: a de evento (os pylons de
+-- Un'Goro) o servidor conclui sem objetivo contável, a lista vem vazia e o passo só andava na entrega (#140).
 local function QuestObjectiveDone(id, obj)
+	if QuestLog.IsComplete and IsQuestInLog(id) and QuestLog.IsComplete(id) then return true end
 	local objectives
 	if QuestLog.GetQuestObjectives then objectives = QuestLog.GetQuestObjectives(id) end
 	if not objectives then return false end

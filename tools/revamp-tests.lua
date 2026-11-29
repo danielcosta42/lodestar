@@ -247,6 +247,27 @@ check(not ns:IsStepComplete(msteps[2]), "com objetivo rastreável, a marca não 
 inLog[101] = true
 check(ns:IsStepComplete(msteps[2]), "o aceite rastreável fecha o passo")
 
+-- quest de evento (#140): o servidor conclui sem objetivo contável (os pylons de Un'Goro); a lista vem vazia
+ns:RegisterGuide("Leveling/Alliance/Evento (50-55)", {}, table.concat({
+	"step",
+	"  click Eastern Crystal Pylon##164957 |q 4287",
+	"step",
+	"  kill 8 Javali##5 |q 102/1",
+}, "\n"))
+local esteps = ns.ensureParsed(ns.guides["Leveling/Alliance/Evento (50-55)"])
+local concluidas = {}
+C_QuestLog.IsComplete = function(id) return concluidas[id] or false end
+inLog[4287], inLog[102] = true, true
+check(not ns:IsStepComplete(esteps[1]), "evento por fazer, sem objetivos: o passo espera")
+concluidas[4287] = true
+check(ns:IsStepComplete(esteps[1]), "evento feito (a quest concluída no diário): o passo anda")
+inLog[4287] = nil
+check(not ns:IsStepComplete(esteps[1]), "fora do diário e sem entregar: não conta pela marca de concluída")
+check(not ns:IsStepComplete(esteps[2]), "objetivo por fazer: espera")
+concluidas[102] = true
+check(ns:IsStepComplete(esteps[2]), "a quest concluída no diário fecha também o objetivo com índice")
+C_QuestLog.IsComplete, inLog[102] = nil, nil
+
 -- GoToStep segura o passo como o Voltar
 ns.currentGuide = ns.guides["Leveling/Alliance/Teste (1-10)"]
 ns.char.currentStep = 3
