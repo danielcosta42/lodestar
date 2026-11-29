@@ -264,9 +264,12 @@ check(ns:IsStepComplete(esteps[1]), "evento feito (a quest concluída no diário
 inLog[4287] = nil
 check(not ns:IsStepComplete(esteps[1]), "fora do diário e sem entregar: não conta pela marca de concluída")
 check(not ns:IsStepComplete(esteps[2]), "objetivo por fazer: espera")
+local objs0 = C_QuestLog.GetQuestObjectives
+C_QuestLog.GetQuestObjectives = function(id) return id == 102 and { { finished = false } } or {} end
+check(not ns:IsStepComplete(esteps[2]), "objetivo por fazer, com a lista: espera")
 concluidas[102] = true
-check(ns:IsStepComplete(esteps[2]), "a quest concluída no diário fecha também o objetivo com índice")
-C_QuestLog.IsComplete, inLog[102] = nil, nil
+check(ns:IsStepComplete(esteps[2]), "a quest concluída no diário fecha o objetivo com índice, mesmo que ele diga por fazer")
+C_QuestLog.IsComplete, C_QuestLog.GetQuestObjectives, inLog[102] = nil, objs0, nil
 
 -- GoToStep segura o passo como o Voltar
 ns.currentGuide = ns.guides["Leveling/Alliance/Teste (1-10)"]
