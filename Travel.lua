@@ -15,6 +15,10 @@ ns.Travel = T
 local ARRIVE = { walk = 15 }       -- jardas para dar a perna por feita (o resto: 60)
 local REPLAN_EVERY = 10            -- s entre recálculos enquanto anda
 local HEARTH_ITEM, ASTRAL_RECALL, RUNE_TELEPORT = 6948, 556, 17031
+-- o gasto de cada deslocamento (#138): o tempo que ele precisa poupar para valer, pela recarga ou o reagente perdido
+T.GASTO = { pedra = 300, recall = 90, magia = 60, item = 300 }
+-- os transportadores de engenharia: o item e o mestre de voo da chegada (até o primeiro uso ensinar o ponto)
+T.ITEM_TELEPORTS = { { item = 18986, node = "Gadgetzan" }, { item = 18984, node = "Everlook" } }
 
 local function dist(a, b)
 	local dx, dy = a.x - b.x, a.y - b.y
@@ -83,18 +87,37 @@ function T.Remaining(route, pos, speed, now, reta)
 	return s
 end
 
+-- O contexto de um trecho da cadeia (o `o` do PlanChain): sai `o.at` s depois; sem a pedra se já foi usada, e sem os
+-- transportadores já usados
+function T.SegmentContext(ctx, o)
+	local usados = o.itens and next(o.itens) ~= nil
+	if not ((o.at or 0) > 0 or o.hearth or usados) then return ctx end
+	local c = {}
+	for k, v in pairs(ctx) do c[k] = v end
+	c.now = ctx.now and ctx.now + (o.at or 0)
+	if o.hearth then c.hearth = nil end
+	if usados and ctx.teleports then
+		c.teleports = {}
+		for _, t in ipairs(ctx.teleports) do
+			if not (t.item and o.itens[t.item]) then c.teleports[#c.teleports + 1] = t end
+		end
+	end
+	return c
+end
+
 -- Rota pelas paradas até o destino (#117): um trecho do Journey por par (jogador -> parada 1 -> ... -> destino),
 -- emendados numa rota só. `chain` = { { dest, kind }, ... } (Destinations:Chain); `worldOf(dest)` -> { c, x, y } | nil;
 -- `plan(a, b, opts)` -> rota do Journey | nil, com opts = { at = s de viagem antes do trecho, hearth = a pedra já
--- foi usada num trecho anterior }. A última perna até cada parada leva `parada` e entra em `stops`. Trecho sem rota
--- corta a cadeia ali: a rota vai até a última alcançada (o resto se tenta de novo de lá); sem o primeiro, nil. Ponto
--- que não cai no mapa (`worldOf` nil: zona que não se conhece) fica de fora, sem cortar o resto (#117).
+-- foi usada num trecho anterior, itens = { [id] = true } dos transportadores já usados }. A última perna até cada
+-- parada leva `parada` e entra em `stops`. Trecho sem rota corta a cadeia ali: a rota vai até a última alcançada (o
+-- resto se tenta de novo de lá); sem o primeiro, nil. Ponto que não cai no mapa (`worldOf` nil: zona que não se conhece) fica de fora, sem cortar o resto (#117).
 -- `cave(dest, a)` (opcional, #135): o destino dentro de uma caverna -> { nome, entrada, pts, dentro } | nil. O trecho vai
 -- até a entrada e a última perna segue o caminho de dentro (`cave` = o nome; o caminho já vem pronto); já lá dentro,
 -- só o resto do caminho.
 function T.PlanChain(from, chain, worldOf, plan, cave, speed)
 	local legs, stops, s, a, last = {}, {}, 0, from, nil
 	local at, hearth = 0, false               -- `s` soma o plano (com o gasto da pedra); `at`, o tempo de verdade
+	local itens = {}                          -- os transportadores já usados: a recarga (horas) não volta na viagem
 	for n, t in ipairs(chain) do
 		local b = worldOf(t.dest)
 		local cv = b and cave and cave(t.dest, a, n == 1)          -- "já dentro" só vale do jogador: o primeiro trecho
@@ -104,7 +127,7 @@ function T.PlanChain(from, chain, worldOf, plan, cave, speed)
 				seg = { s = 0, legs = {} }
 				cv.pts = ns.Cavernas.Rest(cv.pts, a)
 			else
-				seg = plan(a, cv and cv.entrada or b, { at = at, hearth = hearth })
+				seg = plan(a, cv and cv.entrada or b, { at = at, hearth = hearth, itens = itens })
 			end
 			if cv and seg then
 				local fim = { c = b.c, x = b.x, y = b.y }
@@ -118,6 +141,7 @@ function T.PlanChain(from, chain, worldOf, plan, cave, speed)
 				legs[#legs + 1] = leg
 				at = at + (leg.s or 0)
 				if leg.k == "hearth" then hearth = true end
+				if leg.k == "teleport" and leg.item then itens[leg.item] = true end
 			end
 			s = s + seg.s
 			if t.kind == "stop" then
@@ -232,20 +256,27 @@ function T.LearnBind(bind, name, subzone, pos, bound)
 	return bind
 end
 
+-- A pedra ou o Astral Recall: os dois levam ao mesmo ponto, então vale o de menor custo para o planejador (espera +
+-- gasto); empatados, o Recall. `pedra`, `recall`: a espera de cada um (s) ou nil sem ele -> { wait, spell, gasto } | nil
+function T.PickHearth(pedra, recall)
+	if recall and (not pedra or recall + T.GASTO.recall <= pedra + T.GASTO.pedra) then
+		return { wait = recall, spell = ASTRAL_RECALL, gasto = T.GASTO.recall }
+	end
+	if pedra then return { wait = pedra, gasto = T.GASTO.pedra } end
+	return nil
+end
+
+local function getItemCd(id) return cooldownLeft(ns.ItemCooldown(id)) end
+
 local function hearth()
 	local bind = ns.char and ns.char.bind
 	if not (bind and bind.c) then return nil end
-	local wait, spell
-	if ns.ItemCount(HEARTH_ITEM) > 0 then
-		local getCd = (C_Container and C_Container.GetItemCooldown) or GetItemCooldown
-		wait = cooldownLeft(getCd(HEARTH_ITEM))
-	end
-	if ns.IsSpellKnown(ASTRAL_RECALL) then
-		local w = cooldownLeft(ns.SpellCooldown(ASTRAL_RECALL))
-		if not wait or w < wait then wait, spell = w, ASTRAL_RECALL end   -- o Retorno sai antes
-	end
-	if not wait then return nil end
-	return { c = bind.c, x = bind.x, y = bind.y, wait = wait, spell = spell }
+	local pedra = ns.ItemCount(HEARTH_ITEM) > 0 and getItemCd(HEARTH_ITEM) or nil
+	local recall = ns.IsSpellKnown(ASTRAL_RECALL) and cooldownLeft(ns.SpellCooldown(ASTRAL_RECALL)) or nil
+	local h = T.PickHearth(pedra, recall)
+	if not h then return nil end
+	h.c, h.x, h.y = bind.c, bind.x, bind.y
+	return h
 end
 
 -- Onde o teleporte deixa o jogador: o ponto aprendido no primeiro uso (o destino é do
@@ -255,16 +286,40 @@ function T.TeleportPoint(t, nodes, learned)
 	return p and { c = p.c, x = p.x, y = p.y } or nil
 end
 
+-- O mestre de voo da chegada de um transportador (pelo começo do nome, da facção)
+function T.ItemTeleportNode(nodes, prefixo, fac)
+	for id, v in pairs(nodes or {}) do
+		if v.n and v.f and v.n:sub(1, #prefixo) == prefixo and v.f:find(fac, 1, true) then return id end
+	end
+end
+
+-- o feitiço que o item lança (a chegada aprendida fica por ele, como a dos teleportes)
+local function itemSpell(item) return (select(2, ns.ItemSpell(item))) end
+
 local function teleports()
 	local out = {}
 	local data = ns.travel
 	if not data then return out end
+	local learned = ns.db and ns.db.teleportArrival
 	local hasRune = ns.ItemCount(RUNE_TELEPORT) > 0
 	for _, t in ipairs(data.teleports or {}) do
-		local pt = T.TeleportPoint(t, data.nodes, ns.db and ns.db.teleportArrival)
+		local pt = T.TeleportPoint(t, data.nodes, learned)
 		local mage = t.spell ~= 18960
 		if pt and ns.IsSpellKnown(t.spell) and (not mage or hasRune) then
-			out[#out + 1] = { c = pt.c, x = pt.x, y = pt.y, cast = 10, label = ns.SpellName(t.spell), spell = t.spell }
+			out[#out + 1] = { c = pt.c, x = pt.x, y = pt.y, cast = 10, label = ns.SpellName(t.spell), spell = t.spell,
+				wait = cooldownLeft(ns.SpellCooldown(t.spell)), gasto = T.GASTO.magia }
+		end
+	end
+	-- os transportadores de engenharia, na bolsa (a espera da recarga conta)
+	local fac = faction()
+	for _, it in ipairs(T.ITEM_TELEPORTS) do
+		if ns.ItemCount(it.item) > 0 and ns.IsUsableItem(it.item) ~= false then      -- sem a especialização: fora
+			local sp = itemSpell(it.item)
+			local pt = T.TeleportPoint({ spell = sp, node = T.ItemTeleportNode(data.nodes, it.node, fac) }, data.nodes, learned)
+			if pt then
+				out[#out + 1] = { c = pt.c, x = pt.x, y = pt.y, cast = 10, label = (ns.ItemInfo(it.item)) or it.node,
+					item = it.item, spell = sp, wait = getItemCd(it.item), gasto = T.GASTO.item }
+			end
 		end
 	end
 	return out
@@ -390,16 +445,10 @@ function T:Replan(force)
 		for _, dv in ipairs(ctx.desvios or {}) do lista[#lista + 1] = dv end
 		ctx.desvios = lista
 	end
-	-- cada trecho sai mais tarde (o horário do barco conta da hora em que se chega ao cais) e a pedra vale uma vez
+	-- cada trecho sai mais tarde (o horário do barco conta da hora em que se chega ao cais); a pedra e cada
+	-- transportador valem uma vez
 	local new = T.PlanChain(from, ch, worldOf, function(a, b, o)
-		local c = ctx
-		if o.at > 0 or o.hearth then
-			c = {}
-			for k, v in pairs(ctx) do c[k] = v end
-			c.now = ctx.now and ctx.now + o.at
-			if o.hearth then c.hearth = nil end
-		end
-		return ns.Journey.Plan(a, b, c)
+		return ns.Journey.Plan(a, b, T.SegmentContext(ctx, o))
 	end, function(dest, a, primeiro)
 		return ns.Cavernas and ns.Cavernas.Route and ns.Cavernas:Route(dest, a, primeiro)
 	end, speed)
@@ -736,6 +785,13 @@ function T:Describe()
 		local e = ns.routeErr and ns.routeErr[quem]
 		if e then parts[#parts + 1] = ("%s error: %s"):format(quem, tostring(e):sub(1, 120)) end
 	end
+	-- os deslocamentos que a rota pode usar (#138): o ponto da pedra, a pedra ou o Recall e os teleportes
+	local bind = ns.char and ns.char.bind
+	local ctx = T:Context()                    -- o mesmo que o plano vê (fantasma: nada)
+	local h = ctx.hearth
+	parts[#parts + 1] = ("bind %s · %s · tp %d"):format(bind and bind.c and "ok" or (bind and bind.name and "?" or "none"),
+		h and ("%s %ds"):format(h.spell and "recall" or "stone", math.floor(h.wait or 0)) or "no hearth",
+		#(ctx.teleports or {}))
 	return table.concat(parts, " · ")
 end
 
@@ -768,10 +824,19 @@ end
 
 -- teleporte lançado: grava onde ele deixou o jogador (o primeiro ponto longe de onde lançou)
 local pendingTp
+local TP_PERTO = 600          -- jd do mestre de voo da cidade: a chegada do transportador que se aprende
 ns:On("UNIT_SPELLCAST_SUCCEEDED", function(_, unit, _, spell)
 	if unit ~= "player" then return end
 	for _, t in ipairs(ns.travel and ns.travel.teleports or {}) do
 		if t.spell == spell then pendingTp = { spell = spell, from = T.PlayerWorld(), t = GetTime() } end
+	end
+	-- o transportador: a chegada fica pelo feitiço do item, se cair perto da cidade (o defeito dele joga longe)
+	for _, it in ipairs(T.ITEM_TELEPORTS) do
+		if spell and itemSpell(it.item) == spell then
+			local nodes = ns.travel and ns.travel.nodes
+			local id = T.ItemTeleportNode(nodes, it.node, faction())
+			pendingTp = { spell = spell, from = T.PlayerWorld(), t = GetTime(), perto = id and nodes[id] }
+		end
 	end
 end)
 
@@ -820,8 +885,11 @@ ns:Every(1, function()
 		if now - pendingTp.t > 60 then
 			pendingTp = nil
 		elseif not f or f.c ~= pos.c or dist(f, pos) > 300 then
-			ns.db.teleportArrival = ns.db.teleportArrival or {}
-			ns.db.teleportArrival[pendingTp.spell] = { c = pos.c, x = pos.x, y = pos.y }
+			local p = pendingTp.perto
+			if not p or (p.c == pos.c and dist(p, pos) <= TP_PERTO) then
+				ns.db.teleportArrival = ns.db.teleportArrival or {}
+				ns.db.teleportArrival[pendingTp.spell] = { c = pos.c, x = pos.x, y = pos.y }
+			end
 			pendingTp = nil
 		end
 	end

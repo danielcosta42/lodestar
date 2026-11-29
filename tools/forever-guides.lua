@@ -577,7 +577,7 @@ issecretvalue = nil
 -- com a API; lá é C_Item e companhia.
 local REMOVIDOS = { "GetItemInfo", "GetItemInfoInstant", "GetItemCount", "GetItemIcon", "GetItemStats",
 	"IsEquippableItem", "GetSpellInfo", "GetSpellCooldown", "GetSpellTexture", "GetCoinTextureString",
-	"GetNumSkillLines", "GetSkillLineInfo" }
+	"GetNumSkillLines", "GetSkillLineInfo", "GetItemSpell", "IsUsableItem" }
 local toc = assert(io.open(ROOT .. "/Lodestar.toc"))
 local arquivos = 0
 for linha in toc:lines() do

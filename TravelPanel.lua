@@ -481,8 +481,8 @@ function TP.Refresh()
 			r.time:SetTextColor(unpackc(current and C.tip or C.muted))
 			local tint = done and C.doneSoft or current and C.tip or C.chip
 			r.dot:SetVertexColor(unpackc(tint))
-			local tex = (leg.k == "hearth" or leg.k == "teleport") and (leg.spell and ns.SpellIcon(leg.spell)
-				or leg.k == "hearth" and ns.ItemIcon(6948))
+			local tex = (leg.k == "hearth" or leg.k == "teleport") and (leg.item and ns.ItemIcon(leg.item)
+				or leg.spell and ns.SpellIcon(leg.spell) or leg.k == "hearth" and ns.ItemIcon(6948))
 			if tex then r.tex:SetTexture(tex); r.tex:Show(); r.icon:Hide()
 			else
 				r.tex:Hide(); r.icon:Show()

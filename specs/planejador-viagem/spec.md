@@ -129,13 +129,20 @@ bonde, o lugar da pedra e os teleportes conhecidos; Dijkstra.
 | voo | `s` + 10 | origem conhecida, ou não descoberta alcançada a pé (vira `discover`); destino conhecido |
 | barco/zepelim | `wait` + `s` | — |
 | bonde | fixo | — |
-| pedra de lar / Astral Recall (nunca para fantasma, e só se poupar 5 min: gasta recarga, #61; o lugar é aprendido: o cliente só dá o nome, que é o da subzona, e o ponto se grava ao vincular ou ao pisar nela, então o personagem novo já nasce sabendo) | 10 + recarga restante | item ou feitiço disponível; destino = posição gravada ao vincular, senão a estalagem da cidade de `GetBindLocation()` |
-| teleporte de mago / druida | conjuração | feitiço conhecido |
+| pedra de lar / Astral Recall (nunca para fantasma, e só se poupar o gasto da recarga, #61/#138; dos dois, o de menor espera + gasto; o lugar é aprendido: o cliente só dá o nome, que é o da subzona, e o ponto se grava ao vincular ou ao pisar nela, então o personagem novo já nasce sabendo) | 10 + recarga restante + gasto (pedra 300, Recall 90) | item ou feitiço disponível; destino = posição gravada ao vincular, senão a estalagem da cidade de `GetBindLocation()` |
+| teleporte de mago / druida | conjuração + recarga restante + gasto 60 | feitiço conhecido |
+| transportador de engenharia (Gadgetzan 18986, Everlook 18984) | 10 + recarga restante + gasto 300 | item na bolsa e usável (com a especialização); destino = a chegada aprendida no uso (só se cair a até 600 jd da cidade: o defeito joga longe), senão o mestre de voo da cidade, da facção; vale uma vez na cadeia de paradas |
 
 A velocidade a pé é medida enquanto o jogador anda (montaria e buffs entram sozinhos). Voos
 conhecidos: `LodestarCharDB.taxi[id] = true`, gravado ao abrir o mapa de voo e ao descobrir um voo.
 Recalcula quando o destino muda, quando uma perna termina (chegada ou pouso) e a cada 10 s andando;
 uma rota nova só substitui a atual se for ≥ 15% ou ≥ 30 s mais rápida.
+
+O gasto (`T.GASTO`) é o preço de queimar a recarga: a pedra (1 h) e o transportador (4 h) só valem para
+poupar 5 min; o Recall (15 min) e o teleporte de mago, bem menos. Os portais de mago vão para os mesmos
+lugares dos teleportes, e as formas de viagem (lobo, chita) entram pela velocidade medida — nenhum vira
+ligação (#138). O relatório (`/ls report`) diz o vínculo, a pedra ou o Recall e quantos teleportes
+entram no plano.
 
 `TravelPlanner.lua` vira um adaptador fino sobre o `Journey` (`InZone`, `PlayerZoneEng`,
 `HearthZone` seguem) enquanto os consumidores migram, e depois sai.

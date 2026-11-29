@@ -226,6 +226,7 @@ end
 local function legIcon(leg)
 	if leg.k == "hearth" and leg.spell then return ns.SpellIcon(leg.spell) end
 	if leg.k == "hearth" then return ns.ItemIcon(6948) end
+	if leg.k == "teleport" and leg.item then return ns.ItemIcon(leg.item) end      -- transportador de engenharia
 	if leg.k == "teleport" and leg.spell then return ns.SpellIcon(leg.spell) end
 end
 

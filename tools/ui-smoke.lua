@@ -852,6 +852,13 @@ step("Fresh route after entering world", function()
 		assert(r1 and r1.legs[1], "sem rota")
 		r1.legs[1].path, r1.legs[1].pathFail, r1.legs[1].pathAt = false, true, { c = 0, x = -10500, y = 1050 }
 		assert(T:Describe():find("fail"), "o relatório não mostra a falha do caminho")
+		-- os deslocamentos que o plano vê (#138): o vínculo, a pedra ou o Recall e os teleportes
+		assert(T:Describe():find("bind ? · no hearth · tp 0", 1, true), "o relatório sem a pedra: " .. T:Describe())
+		local bind0, count0 = ns.char.bind, ns.ItemCount
+		ns.char.bind = { name = "Goldshire", c = 0, x = -9460, y = 50 }
+		ns.ItemCount = function(id) return id == 6948 and 1 or 0 end
+		assert(T:Describe():find("bind ok · stone 0s · tp 0", 1, true), "o relatório não mostra a pedra: " .. T:Describe())
+		ns.char.bind, ns.ItemCount = bind0, count0
 		-- tela de carregamento comum (masmorra, pedra, barco entre continentes): não refaz
 		ns.fire("PLAYER_ENTERING_WORLD", false, false); ns.fire("LOADING_SCREEN_DISABLED")
 		for _ = 1, 4 do upd(ns.eventFrame, 1.01) end

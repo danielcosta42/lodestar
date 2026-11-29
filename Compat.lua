@@ -100,6 +100,8 @@ ns.ItemIcon        = Item.GetItemIconByID or nada
 ns.IsEquippable    = Item.IsEquippableItem or nada
 ns.IsEquipped      = Item.IsEquippedItem or nada
 ns.ItemCount       = Item.GetItemCount or function() return 0 end
+ns.ItemSpell       = Item.GetItemSpell or nada        -- nome e id do feitiço que o item lança
+ns.IsUsableItem    = Item.IsUsableItem or function() return true end
 ns.SpellIcon       = Spell.GetSpellTexture or nada
 ns.IsSpellKnown    = Book.IsSpellKnown or IsSpellKnown or nada
 ns.NumSkillLines   = Skill.GetNumSkillLines or function() return 0 end
@@ -116,6 +118,15 @@ function ns.SpellCooldown(id)
 	local info = Spell.GetSpellCooldown and Spell.GetSpellCooldown(id)
 	if not info or ns.IsSecret(info.startTime, info.duration) then return nil end
 	return info.startTime, info.duration
+end
+
+-- A recarga de um item (início, duração). Secreta ou sem a API: sem resposta, que é o mesmo que pronta.
+function ns.ItemCooldown(id)
+	local f = (C_Container and C_Container.GetItemCooldown) or Item.GetItemCooldown
+	if not f then return nil end
+	local start, duration = f(id)
+	if ns.IsSecret(start, duration) then return nil end
+	return start, duration
 end
 
 function ns.CoinText(copper)
