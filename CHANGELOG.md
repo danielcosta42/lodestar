@@ -1,7 +1,7 @@
-## [2.27.0](https://github.com/danielcosta42/lodestar/compare/v2.26.0...v2.27.0) (2026-11-29)
+## [2.27.1](https://github.com/danielcosta42/lodestar/compare/v2.27.0...v2.27.1) (2026-11-29)
 
 
-### Features
+### Bug Fixes
 
-* **travel:** Astral Recall, teleportes e transportadores pelo custo real ([#138](https://github.com/danielcosta42/lodestar/issues/138)) ([#139](https://github.com/danielcosta42/lodestar/issues/139)) ([203845e](https://github.com/danielcosta42/lodestar/commit/203845ebbcedd3d315d78435dcf24370a8fdc3c7))
+* **guide:** quest de evento concluída no diário fecha o passo ([#140](https://github.com/danielcosta42/lodestar/issues/140)) ([#141](https://github.com/danielcosta42/lodestar/issues/141)) ([631ade3](https://github.com/danielcosta42/lodestar/commit/631ade3d6b5470d27dcd1a6d3ab93598a117ca05))
 
