@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Hinterlands (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Searing Gorge (48-50)",
-	rev = "4114ef75",
+	rev = "7e4dca55",
 }, [[
 step
   ding 41
@@ -60,6 +60,10 @@ step
 step
   note Bring 5 Troll Tribal Necklaces to Fraggar Thundermantle in Aerie Peak.
   collect 5 Troll Tribal Necklace##9259 |q 2880 |goto The Hinterlands 46.28,66.93 |tip {dropsfrom}Vilebranch Axe Thrower, Witherbark Scalper, Witherbark Zealot
+step
+  only haveq(626)
+  note Solve the riddle!
+  turnin Cortello's Riddle##626 |goto The Hinterlands 80.79,46.82
 step
   only completed(3843)
   note Bring 5 Silvermane Stalker Flanks to Agnar Beastamer in Hinterlands.

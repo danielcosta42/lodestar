@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Winterspring (54-59)",
-	rev = "4fe13ec5",
+	rev = "31496206",
 }, [[
 step
   ding 55
@@ -150,29 +150,14 @@ step
   talk Rohan the Assassin##16131
   accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
 step
-  only level>=55
-  talk Korfax, Champion of the Light##16112
-  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
-step
-  only level>=55
-  talk Emmisary Whitebeard##17069
-  accept Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
-step
-  only haveq(9664)
-  note Capture Crown Guard Tower, Eastwall Tower, Northpass Tower and Plaguewood Tower in the Eastern Plaguelands, then return to Emmisary Whitebeard at Light's Hope Chapel.
-  goto Eastern Plaguelands 59.04,39.41 |q 9664/2
-  goto Eastern Plaguelands 49.25,18.2 |q 9664/3
-  goto Eastern Plaguelands 18.16,25.06 |q 9664/4
-  goto Eastern Plaguelands 34.09,64.1 |q 9664
-step
   only completed(5522) haveq(5531)
   note Bring the Frozen Eggs to Betina Bigglezink.
   talk Betina Bigglezink##11035
   turnin Betina Bigglezink##5531 |goto Eastern Plaguelands 71.66,49.94
 step
-  only haveq(9664)
-  talk Emmisary Whitebeard##17069
-  turnin Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
+  only level>=55
+  talk Korfax, Champion of the Light##16112
+  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
 step
   note Kill Infiltrator Hameya. Use his key on the Mound of Dirt behind the Undercroft.
   collect Hameya's Key##15767 |q 6024 |goto Eastern Plaguelands 61.96,11.11 |tip {dropsfrom}Infiltrator Hameya
@@ -200,21 +185,17 @@ step
   talk Rohan the Assassin##16131
   turnin Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
 step
-  only completed(3621)
-  talk Galvan the Ancient##7802
-  accept Enchanted Azsharite Fel Weaponry##3625 |goto Stranglethorn Vale 50.62,20.48
+  talk Emmisary Whitebeard##17069
+  accept Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
 step
-  only completed(3621)
-  note Wait for Galvan to finish forging the weaponry.
-  talk Galvan the Ancient##7802 |q 3625 |goto Stranglethorn Vale 50.62,20.48
+  note Capture Crown Guard Tower, Eastwall Tower, Northpass Tower and Plaguewood Tower in the Eastern Plaguelands, then return to Emmisary Whitebeard at Light's Hope Chapel.
+  goto Eastern Plaguelands 59.04,39.41 |q 9664/2
+  goto Eastern Plaguelands 49.25,18.2 |q 9664/3
+  goto Eastern Plaguelands 18.16,25.06 |q 9664/4
+  goto Eastern Plaguelands 34.09,64.1 |q 9664
 step
-  only completed(3621)
-  talk Galvan the Ancient##7802
-  turnin Enchanted Azsharite Fel Weaponry##3625 |goto Stranglethorn Vale 50.62,20.48 |tip {turninat}Stranglethorn Vale
-step
-  only completed(3621)
-  talk Galvan the Ancient##7802
-  accept Return to the Blasted Lands##3626 |goto Stranglethorn Vale 50.62,20.48
+  talk Emmisary Whitebeard##17069
+  turnin Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
 step
   only completed(5464) haveq(5465)
   note Return to Magistrate Marduke in Caer Darrow. Show him the Soulbound Keepsake.
@@ -301,41 +282,6 @@ step
   only completed(5848)
   talk Tirion Fordring##1855
   turnin In Dreams##5944 |goto Eastern Plaguelands 5.16,35.57
-step
-  only completed(3621)
-  note Return to the Fallen Hero of the Horde.
-  talk Fallen Hero of the Horde##7572
-  turnin Return to the Blasted Lands##3626 |goto Swamp of Sorrows 34.29,66.14 |tip {turninat}Swamp of Sorrows
-step
-  only completed(3621) level>=60
-  talk Fallen Hero of the Horde##7572
-  accept Uniting the Shattered Amulet##3627 |goto Swamp of Sorrows 34.29,66.14
-step
-  only completed(3621) haveq(3627)
-  note Slay Grol the Destroyer, Lady Sevine, and Archmage Allistarj. From their corpses take the Amulet of Grol, the Amulet of Sevine, and the Amulet of Allistarj.
-  kill Archmage Allistarj##7666 |q 3627/1 |goto Blasted Lands 66.69,29.24 |elite
-  collect Amulet of Allistarj##10755 |q 3627/1 |goto Blasted Lands 66.69,29.24
-  kill Lady Sevine##7667 |q 3627/3 |goto Blasted Lands 40.75,29.97 |elite
-  collect Amulet of Sevine##10754 |q 3627/3 |goto Blasted Lands 40.75,29.97
-  kill Grol the Destroyer##7665 |q 3627 |goto Blasted Lands 42.57,13.01 |elite
-  collect Amulet of Grol##10753 |q 3627 |goto Blasted Lands 42.57,13.01
-step
-  only completed(3621) haveq(3627)
-  talk Fallen Hero of the Horde##7572
-  turnin Uniting the Shattered Amulet##3627 |goto Swamp of Sorrows 34.29,66.14 |tip {turninat}Swamp of Sorrows
-step
-  only completed(3621) completed(3627) level>=60
-  talk Fallen Hero of the Horde##7572
-  accept You Are Rakh'likh, Demon##3628 |goto Swamp of Sorrows 34.29,66.14
-step
-  only completed(3621) haveq(3628)
-  note Destroy Razelikh the Defiler and return the Severed Horn of the Defiler to the Fallen Hero of the Horde. You will also need to return the Ward of the Defiler so that the Fallen Hero can destroy it, preventing it from ever falling into the wrong hands.
-  kill Razelikh the Defiler##7664 |q 3628 |goto Blasted Lands 47.64,29.83 |elite
-  collect Severed Horn of the Defiler##10759 |q 3628 |goto Blasted Lands 47.64,29.83
-step
-  only completed(3621) haveq(3628)
-  talk Fallen Hero of the Horde##7572
-  turnin You Are Rakh'likh, Demon##3628 |goto Swamp of Sorrows 34.29,66.14 |tip {turninat}Swamp of Sorrows
 step
   note Bring Davil's Libram and Redpath's Shield to Carlin Redpath.
   collect Davil's Libram##12954 |q 5168/1 |goto Western Plaguelands 42.52,18.99

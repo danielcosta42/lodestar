@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Western Plaguelands (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Eastern Plaguelands (56-60)",
-	rev = "6ef90f82",
+	rev = "7b198886",
 }, [[
 step
   ding 53
@@ -191,22 +191,6 @@ step
   talk Tirion Fordring##1855
   turnin Carrion Grubbage##5544 |goto Eastern Plaguelands 5.16,35.57 |tip {turninat}Eastern Plaguelands
 step
-  only completed(3621)
-  talk Galvan the Ancient##7802
-  accept Enchanted Azsharite Fel Weaponry##3625 |goto Stranglethorn Vale 50.62,20.48
-step
-  only completed(3621)
-  note Wait for Galvan to finish forging the weaponry.
-  talk Galvan the Ancient##7802 |q 3625 |goto Stranglethorn Vale 50.62,20.48
-step
-  only completed(3621)
-  talk Galvan the Ancient##7802
-  turnin Enchanted Azsharite Fel Weaponry##3625 |goto Stranglethorn Vale 50.62,20.48 |tip {turninat}Stranglethorn Vale
-step
-  only completed(3621)
-  talk Galvan the Ancient##7802
-  accept Return to the Blasted Lands##3626 |goto Stranglethorn Vale 50.62,20.48
-step
   note Check with the Royal Overseers of the Undercity to learn the whereabouts of a Jeremiah Felstone. There is usually a census officer located near guild and tabard registration.
   talk Royal Overseer Bauhaus##10781
   turnin Better Late Than Never##5023 |goto Undercity 69.79,43.16 |tip {turninat}Undercity
@@ -245,15 +229,6 @@ step
   click Scourge Cauldron##177289
   accept Return to the Bulwark##5232 |goto Western Plaguelands 46.18,51.9
 step
-  only completed(3621)
-  note Return to the Fallen Hero of the Horde.
-  talk Fallen Hero of the Horde##7572
-  turnin Return to the Blasted Lands##3626 |goto Swamp of Sorrows 34.29,66.14 |tip {turninat}Swamp of Sorrows
-step
-  only completed(3621) level>=60
-  talk Fallen Hero of the Horde##7572
-  accept Uniting the Shattered Amulet##3627 |goto Swamp of Sorrows 34.29,66.14
-step
   only completed(5229)
   note Bring the Filled Dalson's Tears Bottle to Shadow Priestess Vandis at the Bulwark, Western Plaguelands.
   talk Shadow Priestess Vandis##11055
@@ -262,23 +237,6 @@ step
   only completed(5229)
   talk Shadow Priestess Vandis##11055
   accept Target: Writhing Haunt##5233 |goto Tirisfal Glades 83.04,71.91
-step
-  only completed(3621) haveq(3627)
-  note Slay Grol the Destroyer, Lady Sevine, and Archmage Allistarj. From their corpses take the Amulet of Grol, the Amulet of Sevine, and the Amulet of Allistarj.
-  kill Archmage Allistarj##7666 |q 3627/1 |goto Blasted Lands 66.69,29.24 |elite
-  collect Amulet of Allistarj##10755 |q 3627/1 |goto Blasted Lands 66.69,29.24
-  kill Lady Sevine##7667 |q 3627/3 |goto Blasted Lands 40.75,29.97 |elite
-  collect Amulet of Sevine##10754 |q 3627/3 |goto Blasted Lands 40.75,29.97
-  kill Grol the Destroyer##7665 |q 3627 |goto Blasted Lands 42.57,13.01 |elite
-  collect Amulet of Grol##10753 |q 3627 |goto Blasted Lands 42.57,13.01
-step
-  only completed(3621) haveq(3627)
-  talk Fallen Hero of the Horde##7572
-  turnin Uniting the Shattered Amulet##3627 |goto Swamp of Sorrows 34.29,66.14 |tip {turninat}Swamp of Sorrows
-step
-  only completed(3621) completed(3627) level>=60
-  talk Fallen Hero of the Horde##7572
-  accept You Are Rakh'likh, Demon##3628 |goto Swamp of Sorrows 34.29,66.14
 step
   only completed(5229)
   note Go to the Writhing Haunt in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Writhing Haunt Bottle with you to secure a sample of the poisons used inside the cauldron.
@@ -290,15 +248,6 @@ step
   only completed(5229)
   click Scourge Cauldron##176393
   accept Return to the Bulwark##5234 |goto Western Plaguelands 53.02,65.61
-step
-  only completed(3621) haveq(3628)
-  note Destroy Razelikh the Defiler and return the Severed Horn of the Defiler to the Fallen Hero of the Horde. You will also need to return the Ward of the Defiler so that the Fallen Hero can destroy it, preventing it from ever falling into the wrong hands.
-  kill Razelikh the Defiler##7664 |q 3628 |goto Blasted Lands 47.64,29.83 |elite
-  collect Severed Horn of the Defiler##10759 |q 3628 |goto Blasted Lands 47.64,29.83
-step
-  only completed(3621) haveq(3628)
-  talk Fallen Hero of the Horde##7572
-  turnin You Are Rakh'likh, Demon##3628 |goto Swamp of Sorrows 34.29,66.14 |tip {turninat}Swamp of Sorrows
 step
   only completed(5229)
   note Bring the Filled Writhing Haunt Bottle to Shadow Priestess Vandis at The Bulwark, Western Plaguelands.

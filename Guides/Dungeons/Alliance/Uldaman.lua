@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Uldaman", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "2147b9cf",
+	rev = "18c3a1e0",
 }, [[
 step
   click Crumpled Map##2868
@@ -23,6 +23,9 @@ step
   talk Pratt McGrubben##7852
   accept Wild Leather Armor##2847 |goto Feralas 30.63,42.71
 step
+  click The Discs of Norgannon##131474
+  accept The Platinum Discs##2278 |goto Uldaman - Dungeon -1,-1
+step
   only Mage completed(1955)
   note Retrieve an Obsidian Power Source and bring it to Tabetha in Dustwallow Marsh.
   collect Obsidian Power Source##8053 |q 1956 |goto Uldaman - Dungeon -1,-1 |elite |tip {dropsfrom}Obsidian Sentinel
@@ -30,6 +33,9 @@ step
   note Bring 10 Thick Leather to Pratt McGrubben in Feathermoon Stronghold.
   talk Lhara##14846
   collect 10 Thick Leather##4304 |q 2847 |goto Elwynn Forest 41.2,69.9
+step
+  note Speak with stone watcher and learn what ancient lore it keeps. Once you have learned what lore it has to offer, activate the Discs of Norgannon.
+  talk Lore Keeper of Norgannon##7172 |q 2278
 step
   note Find Prospector Ryedol and let him know Hammertoe Grez is alive.
   talk Prospector Ryedol##2910
@@ -50,6 +56,8 @@ step
   talk Pratt McGrubben##7852
   turnin Wild Leather Armor##2847 |goto Feralas 30.63,42.71
 step
+  turnin The Platinum Discs##2278 |goto Uldaman - Dungeon -1,-1
+step
   talk Prospector Ryedol##2910
   accept A Sign of Hope##721 |goto Badlands 53.42,43.39
 step
@@ -58,6 +66,9 @@ step
 step
   talk Pratt McGrubben##7852
   accept Wild Leather Shoulders##2848 |goto Feralas 30.63,42.71
+step
+  click The Discs of Norgannon##131474
+  accept The Platinum Discs##2279 |goto Uldaman - Dungeon -1,-1
 step
   note Bring five silver bars to Talvash del Kissel in Ironforge.
   collect Silver Bar##2842 |q 2199 |goto Redridge Mountains 15.87,36.18 |tip {dropsfrom}Battered Chest
@@ -75,11 +86,18 @@ step
   talk Pratt McGrubben##7852
   turnin Wild Leather Shoulders##2848 |goto Feralas 30.63,42.71
 step
+  note Take the miniature version of the Discs of Norgannon to the Explorers' League in Ironforge.
+  talk High Explorer Magellas##5387
+  turnin The Platinum Discs##2279 |goto Ironforge 69.93,18.55
+step
   talk Hammertoe Grez##2909
   accept Amulet of Secrets##722 |goto Badlands 37.9,10.59
 step
   talk Talvash del Kissel##6826
   accept Back to Uldaman##2200 |goto Ironforge 36.38,3.61
+step
+  talk High Explorer Magellas##5387
+  accept The Platinum Discs##2439 |goto Ironforge 69.93,18.55
 step
   note Find Hammertoe's Amulet and return it to him in Uldaman.
   kill Magregan Deepshadow##2932 |q 722 |goto Badlands 38.99,19.73 |elite
@@ -91,6 +109,10 @@ step
   note Search for clues as to the current disposition of Talvash's necklace within Uldaman. The slain paladin he mentioned was the person who had it last.
   talk Remains of a Paladin##6912
   turnin Back to Uldaman##2200 |goto Uldaman - Dungeon -1,-1
+step
+  note Take your reward voucher to Dinita Stonemantle in the Vault of Ironforge.
+  talk Dinita Stonemantle##7292
+  turnin The Platinum Discs##2439 |goto Ironforge 33.88,59.15
 step
   talk Hammertoe Grez##2909
   accept Prospect of Faith##723 |goto Badlands 37.9,10.59

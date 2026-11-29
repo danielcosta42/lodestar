@@ -15,7 +15,7 @@ import json
 import os
 import hashlib
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 # O banco do Forever (import_forever.py). O Lodestar é Forever e só; a pasta
 # build/ de cima é o Questie do Anniversary, de onde vinham as rotas antigas.
@@ -108,6 +108,8 @@ FORA_DO_LEVELING = {-22, -284, -364, -365, -366, -367, -368, -369, -344, -1,
 CARTEL = {21, 369, 470, 577}
 # (e os 30 Core of Elements de The Elemental Equation, reputação com a Argent Dawn)
 SO_REPUTACAO = {20558, 20559, 20560, 2592, 4306, 4338, 14047, 12844, 22527}
+# Classe de item da bolsa (Container): a quest que dá uma é "de bolsa" e não sai do guia (#137)
+BOLSA = 1
 
 # Continente de cada zona (areaID): o que não está em Kalimdor é Reinos do Leste,
 # menos a ilha da raça nova, que é de cada facção — o Skyborne da Aliança sai pelo
@@ -133,6 +135,7 @@ def continente(area, faction):
 # Carga
 # ---------------------------------------------------------------------------
 DIARIO = 18                  # missões no diário, com folga para as de classe
+DIARIO_MAX = 20              # o diário do cliente
 
 
 def load_data():
@@ -583,6 +586,26 @@ class Router:
                                           or (q["preSingle"] and all(fora(p) for p in q["preSingle"]))):
                     self.quests[k] = dict(q, fora=True)
                     mudou = True
+        # Quest de bolsa (#137): a que dá um item de classe `BOLSA` (a `recompensa` do item no banco),
+        # e a cadeia que leva a ela. O guia não as deixa cair por estar longe (`generate_zone`), e a
+        # cadeia fica junta (generate_all)
+        self.bolsas = {int(q) for it in self.items.values() if it.get("class") == BOLSA
+                       for q in it.get("recompensa") or []}
+        self.cadeia_bolsa = self.cadeia(self.bolsas)
+
+    def cadeia(self, ids):
+        """`ids` e os pré-requisitos deles (o preGroup e as opções do preSingle), em cascata — menos
+        o de classe: a cadeia de classe está inteira no guia de classe (Tome of the Cabal, antes da
+        Box of Souls do bruxo), e no de leveling a seguinte fica atrás do `completed()`."""
+        out, pilha = set(), [int(i) for i in ids]
+        while pilha:
+            q = pilha.pop()
+            if q in out or str(q) not in self.quests:
+                continue
+            out.add(q)
+            v = self.quests[str(q)]
+            pilha += [p for p in v["preSingle"] + v["preGroup"] if not (self.quests.get(str(p)) or {}).get("classes")]
+        return out
 
     def _lado(self, q, faction):
         """Quest das duas facções lista quem dá/recebe dos dois lados (The Hunter's
@@ -827,15 +850,17 @@ class Router:
 
 
     @staticmethod
-    def _tira(sel, fora):
+    def _tira(sel, fora, fica=()):
         """Tira de `sel` as quests de `fora` e, em cascata, as que dependem delas
-        (preGroup com uma delas, ou preSingle só com elas). Devolve o que saiu."""
+        (preGroup com uma delas, ou preSingle só com elas). As de `fica` não saem em
+        cascata: sem o pré-requisito, o `_portoes` as põe atrás do `completed()`.
+        Devolve o que saiu."""
         fora = {q for q in fora if q in sel}
         mudou = bool(fora)
         while mudou:
             mudou = False
             for qid, q in sel.items():
-                if qid in fora:
+                if qid in fora or qid in fica:
                     continue
                 pre_s = [p for p in q["preSingle"] if p in sel]
                 if any(p in fora for p in q["preGroup"]) or (pre_s and all(p in fora for p in pre_s)):
@@ -1690,7 +1715,8 @@ class Router:
     # -- geração de uma zona ------------------------------------------------
     def generate_zone(self, area, faction, title, level_max, next_key=None, exclude=None,
                       travel_to=None, include=None, fp=True, feitas=None, nivel_inicial=None,
-                      fixas=None, adiar_zonas=None, adiar_fixo=None, herdadas=None):
+                      fixas=None, adiar_zonas=None, adiar_fixo=None, herdadas=None, extras=None,
+                      transito=0):
         """Guia de uma zona. `exclude`: quests de outros guias/faixas. `feitas`: as
         que guias anteriores já entregam (pré-requisito delas vale). `nivel_inicial`:
         o nível de quem começa o guia (1 na zona inicial). `fixas`: o conjunto exato de
@@ -1698,9 +1724,14 @@ class Router:
         Entrega numa zona de um guia mais adiante na cadeia espera por ele: `adiar_zonas`
         ({área: (quests que não podem esperar, nível de entrada do guia de lá)}) decide,
         `adiar_fixo` repete a decisão de antes, `self.adiou` diz o que foi; o guia de lá
-        recebe as `herdadas`, já no diário, e as entrega com `haveq`."""
-        self.adiou = {}
+        recebe as `herdadas`, já no diário, e as entrega com `haveq`. `extras`: as que a cadeia
+        de uma bolsa trouxe (#137) — vão no guia, mas não contam no ritmo dele (a faixa e o nível
+        estimado), como as de classe: a ida de Stranglethorn a Dustwallow por Cortello's Riddle
+        não muda o nível em que o resto do guia abre. `transito`: quantas o jogador leva no diário
+        pelo meio deste guia, entregues num guia mais adiante (contam no limite do diário)."""
+        self.adiou, self.so_bolsa = {}, set()
         exclude = set(exclude or ())
+        extras = set(extras or ())
         feitas = set(feitas or ())
         if fixas is not None:
             # passada final: exatamente o que a atribuição deu a este guia — refiltrar
@@ -1711,8 +1742,8 @@ class Router:
             # classe (guia de classe), a de masmorra (guia da masmorra) e o "fale com"
             # de que nada depende. Ficavam no fim, opcionais por um nível acima da faixa
             # (Vyletongue Corruption pedia 41 em Desolace 33-40; antes, o "!" cinza).
-            lv = sorted(v["questLevel"] for v in sel.values() if (v["questLevel"] or 0) > 0
-                        and not v["classes"])
+            lv = sorted(v["questLevel"] for q, v in sel.items() if (v["questLevel"] or 0) > 0
+                        and not v["classes"] and q not in extras)
             if lv:
                 teto = lv[min(len(lv) - 1, int(len(lv) * 0.85))]
                 pedidas = {p for v in sel.values() for p in v["preSingle"] + v["preGroup"]}
@@ -1861,8 +1892,20 @@ class Router:
             return perigo or len(outras - casa - {area}) > 1 or any(
                 p and (int(p[0]) not in casa or q["classes"]) and continente(p[0], faction) != cont
                 for p in [it["ec"], it["oc"]] + it["ics"] + ([it["gc"]] if q["classes"] else []))
-        # a herdada só se entrega aqui: o objetivo dela (noutro continente, às vezes) já foi feito
-        for qid in self._tira(sel, {qid for qid, it in info.items() if longe(it) and qid not in herd}):
+        # a herdada só se entrega aqui: o objetivo dela (noutro continente, às vezes) já foi feito.
+        # A cadeia de uma bolsa (`cadeia_bolsa`) fica, longe ou não: a viagem é a cadeia (Cortello's
+        # Riddle vai de Stranglethorn a Swamp of Sorrows, Dustwallow e The Hinterlands), e o
+        # generate_all a põe no guia do elo anterior — ou a deixa de fora, se ela pede mais nível do que
+        # o jogador tem ao sair do guia (a do Rakh'likh, de 60). A de
+        # classe não: a cadeia que cruza o mar é do guia de classe, e a bolsa fica atrás do
+        # `completed()` (The Binding da Box of Souls do bruxo, sem o Tome of the Cabal de Undercity em
+        # The Barrens). Só na passada final (`fixas`): na que escolhe, elas saem como as outras e vão em
+        # `so_bolsa` — o que só fica por isso —, e o generate_all as atribui sem que decidam nada
+        bolsa = self.cadeia_bolsa
+        longes = {qid for qid, it in info.items() if longe(it) and qid not in herd}
+        tira = {qid for qid in longes if not (qid in bolsa and not sel[qid]["classes"])}
+        self.so_bolsa = self._tira(dict(sel), longes) - self._tira(dict(sel), tira, bolsa)
+        for qid in self._tira(sel, *((tira, bolsa) if fixas is not None else (longes,))):
             del info[qid]
         if not sel:
             return None, 0, []
@@ -1912,7 +1955,7 @@ class Router:
                     espera.add(q)
                     mudou_ = True
         niveis = sorted(v["questLevel"] for q, v in sel.items() if (v["questLevel"] or 0) > 0
-                        and not v["classes"] and q not in herd and q not in espera) \
+                        and not v["classes"] and q not in herd and q not in espera and q not in extras) \
             or sorted(v["questLevel"] for v in sel.values() if (v["questLevel"] or 0) > 0) or [1]
         n_lo = niveis[int(len(niveis) * 0.15)]
         n_hi = niveis[min(len(niveis) - 1, int(len(niveis) * 0.85))]
@@ -1933,7 +1976,7 @@ class Router:
         # ou duas por jogador, ficam fora das duas contas.
         # A folga de +1 é para o nível da quest; o reqLevel é trava do servidor — no
         # nível 1 o NPC mostra o "!" cinza da The Damned (reqLevel 2) e não a entrega.
-        geral = {qid for qid, q in sel.items() if not q["classes"]} or set(sel)
+        geral = {qid for qid, q in sel.items() if not q["classes"] and qid not in extras} or set(sel)
         xpq = {qid: xp_quest(qid, sel[qid], self.xp, self.items) for qid in geral}
 
         class Estado:
@@ -1993,10 +2036,17 @@ class Router:
         # Sem o teto, The Barrens 12-20 chegava a 20 para o guerreiro orc.
         adiadas = []                         # entregas noutra zona deixadas para o fim (sobras)
 
+        # E o diário de verdade de cada personagem é o comum, o que ele leva a guias mais adiante pelo
+        # meio deste (`transito`: as de Un'Goro que Azshara 52-57 atravessa a caminho de Felwood e
+        # Winterspring) e as da classe dele: com ele no limite (DIARIO_MAX), o comum espera — o caçador e
+        # o sacerdote da Horda chegavam a 21 em Azshara: 15 do guia, as de Un'Goro em trânsito e a de classe.
         def aberto(st=None):                 # as adiadas seguem no diário até o fim do guia
             st = st or real
             fora = sum(1 for q in adiadas if not sel[q]["classes"]) if st is real else 0
-            return fora + sum(1 for q in st.acc if q not in st.tur and not sel[q]["classes"])
+            comum = fora + sum(1 for q in st.acc if q not in st.tur and not sel[q]["classes"])
+            classe = Counter(b for q in st.acc if q not in st.tur and sel[q]["classes"]
+                             for b in CLASS_BIT if sel[q]["classes"] & b)
+            return max(comum, comum + transito + max(classe.values(), default=0) - (DIARIO_MAX - DIARIO))
 
         # Quest cujo `reqLevel` passa do nível que a XP dá (a curva da faixa adianta; a rota
         # travada sobe na marra) fica opcional por nível, em vez de travar o guia num
@@ -2303,7 +2353,10 @@ class Router:
             # cavalo do bruxo esperava 15 níveis atrás de Summon Felsteed
             if z != area and qid not in pedidas and qid not in herd and not sel[qid]["classes"] and (
                     qid in adiar_fixo if adiar_fixo is not None
-                    else z in (adiar_zonas or {}) and qid not in adiar_zonas[z][0] and not vai_la(z, qid)
+                    # (a da bolsa espera mesmo que este guia passe lá: Cortello's Riddle 626 é entregue
+                    # em The Hinterlands no guia de lá, o seguinte, e não numa volta antes dele)
+                    else z in (adiar_zonas or {}) and qid not in adiar_zonas[z][0]
+                    and (qid in extras or not vai_la(z, qid))
                     # e não cinza lá: o jogador chega lá no topo deste guia, pelo menos (Return to
                     # Thunder Bluff, de 23, saía no meio de Thousand Needles 27-35, com 10% da XP).
                     # Noutro continente basta o guia de lá não começar acima deste: entregar agora
@@ -2958,9 +3011,72 @@ def demo():
     barrens = next(i for i, g in enumerate(cadeia) if re.match(r"Leveling/Horde/The Barrens \(1\d-", g))
     hills = next(i for i, g in enumerate(cadeia) if g.startswith("Leveling/Horde/Hillsbrad Foothills (3"))
     assert barrens < hills, "cadeia do morto-vivo sem Kalimdor antes de Hillsbrad 32-39: %s" % cadeia[:8]
+    bolsas = bolsas_nos_guias(os.path.join(guias, "..", ".."))
     print("ok: router — antecessores alternativos, verbo kill, nível, tarefa sem objetivo, rota das zonas "
-          "iniciais, ding, vários alvos, saída da ilha, explorar, cadeia intercalada")
+          "iniciais, ding, vários alvos, saída da ilha, explorar, cadeia intercalada, %d quests de bolsa" % bolsas)
 
+
+def bolsas_nos_guias(raiz):
+    """Toda quest de bolsa (#137) de leveling ou de masmorra está num guia da facção e se alcança por ele:
+    aceite e entrega, e cada `completed()` do aceite entregue em algum guia, em cascata (a 3628 estava
+    no guia, mas atrás de `completed(3621)`, que guia nenhum dava) — e no nível do guia: aceite com
+    `level>=N` acima do topo da faixa do título não conta (o Rakh'likh pedia 60 num Western Plaguelands
+    54-58). Fora: a que não é rota (reputação, feriado, Season of Discovery), a de zona onde a facção não
+    tem guia (Captain Sander's Hidden Treasure, de Westfall, para a Horda) e a cadeia que pede o nível
+    máximo e guia nenhum leva (You Are Rakh'likh, Demon: os amuletos e o Razelikh são elites de 60).
+    Devolve quantas conferiu."""
+    data, conferidas = load_data(), 0
+    for fac, nome in (("A", "Alliance"), ("H", "Horde")):
+        r = Router(data, fac)
+        assert r.bolsas, "items.json sem as bolsas (classe %d com `recompensa`): rode o import_forever.py" % BOLSA
+        aceite, entrega, zonas = defaultdict(list), set(), set()
+        for d, _, fs in os.walk(raiz):
+            for f in fs:
+                if not f.endswith(".lua"):
+                    continue
+                t = open(os.path.join(d, f), encoding="utf-8").read()
+                m = re.search(r'faction = "(\w+)"', t)
+                if m and m.group(1) != nome:
+                    continue
+                m = re.search(r'RegisterGuide\("Leveling/%s/(.+) \(\d+-(\d+)\)"' % nome, t)
+                if m:
+                    zonas.add(m.group(1))
+                topo = int(m.group(2)) if m else 60
+                for bloco in t.split("\nstep\n"):
+                    cond = (re.search(r"^  only (.*)$", bloco, re.M) or [None, ""])[1]
+                    for q in re.findall(r"^  accept [^\n]*##(\d+)", bloco, re.M):
+                        aceite[int(q)].append((cond, topo, f))
+                    entrega |= {int(q) for q in re.findall(r"^  turnin [^\n]*##(\d+)", bloco, re.M)}
+        memo, alto = {}, []
+
+        def alcanca(q, pilha=()):
+            if q not in memo:
+                ok = False
+                for cond, topo, f in aceite.get(q, []):
+                    nivel = max((int(n) for n in re.findall(r"level>=(\d+)", cond)), default=0)
+                    if nivel > topo:
+                        alto.append("%d em %s pede %d" % (q, f, nivel))
+                        continue
+                    ok = ok or all(any(alcanca(int(p), pilha + (q,)) for p in ids.split(","))
+                                   for ids in re.findall(r"(?<!not )completed\(([\d,]+)\)", cond))
+                memo[q] = q not in pilha and q in entrega and ok
+            return memo[q]
+        casa = {r.zone_name(c) for c in CAPITAIS[fac]}
+        for b in sorted(r.bolsas):
+            q = r.quests[str(b)]
+            if not (r.de_leveling(q, fac, 60) or (r.em_masmorra(q) and not q.get("fora"))):
+                continue
+            z = q["zoneOrSort"]
+            if z > 0 and str(z) in r.zones and not r._instancia(z) and r.zone_name(z) not in zonas | casa:
+                continue
+            # (a de 60 só fica fora se guia nenhum a tem: se tem, tem de dar no nível dele)
+            if b not in aceite and any(r.nivel_pedido(p, r.quests[str(p)]) >= 60 for p in r.cadeia({b})):
+                continue
+            del alto[:]
+            assert alcanca(b), "%s: quest de bolsa fora dos guias ou sem como chegar: %d %s%s" % (
+                nome, b, q["name"], " (acima do guia: %s)" % "; ".join(alto) if alto else "")
+            conferidas += 1
+    return conferidas
 
 if __name__ == "__main__":
     demo()

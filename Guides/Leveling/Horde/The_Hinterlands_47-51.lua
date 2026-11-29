@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Hinterlands (47-51)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Searing Gorge (48-50)",
-	rev = "f7f3e004",
+	rev = "0c31105e",
 }, [[
 step
   ding 46
@@ -35,10 +35,9 @@ step
   note Recover 10 bottles of Hinterlands Honey Ripple from the crates located around the abandoned Horde base in Skulk Rock.
   collect Hinterlands Honey Ripple##8684 |q 77 |goto The Hinterlands 57.27,41.09 |tip {dropsfrom}Horde Supply Crate
 step
-  turnin Rin'ji is Trapped!##2742 |goto The Hinterlands 86.3,59.01
-step
-  click Rin'ji's Secret##142127
-  accept Rin'ji's Secret##2782 |goto The Hinterlands 86.3,59.01
+  only haveq(626)
+  note Solve the riddle!
+  turnin Cortello's Riddle##626 |goto The Hinterlands 80.79,46.82
 step
   note {fp}Gorkas
   goto The Hinterlands 81.7,81.76 |tip {vendor}
@@ -64,6 +63,16 @@ step
 step
   talk Mystic Yayo'jin##14739
   accept Cannibalistic Cousins##7844 |goto The Hinterlands 78.8,78.25
+step
+  turnin Rin'ji is Trapped!##2742 |goto The Hinterlands 86.3,59.01
+step
+  click Rin'ji's Secret##142127
+  accept Rin'ji's Secret##2782 |goto The Hinterlands 86.3,59.01
+step
+  only haveq(7816)
+  note Katoom the Angler at Revantusk Village in the Hinterlands wants you to kill Gammerita and retrieve Katoom's Best Lure from her corpse.
+  kill Gammerita##7977 |q 7816 |goto The Hinterlands 80.4,58.23 |elite
+  collect Katoom's Best Lure##19023 |q 7816 |goto The Hinterlands 80.4,58.23
 step
   note Huntsman Markhor at Revantusk Village in the Hinterlands wants you to kill 10 Silvermane Stalkers and 10 Silvermane Howlers. Return to him once the task is complete.
   kill Silvermane Stalker##2926 |q 7828/1 |goto The Hinterlands 68,52.86
@@ -113,9 +122,9 @@ step
   kill Highvale Scout##2692 |q 7841/1 |goto The Hinterlands 31.92,49.51
   kill Highvale Outrunner##2691 |q 7841 |goto The Hinterlands 33.04,51.52
 step
-  only completed(1429)
-  talk Atal'ai Exile##5598
-  accept Return to Fel'Zerul##1444 |goto The Hinterlands 33.75,75.21
+  only haveq(7816)
+  talk Katoom the Angler##14740
+  turnin Gammerita, Mon!##7816 |goto The Hinterlands 80.33,81.54
 step
   talk Huntsman Markhor##14741
   turnin Stalking the Stalkers##7828 |goto The Hinterlands 79.16,79.53
@@ -163,23 +172,21 @@ step
   note Katoom the Angler at Revantusk Village in the Hinterlands wants you to kill 15 Saltwater Snapjaw turtles. Return to him when you have completed this task.
   kill Saltwater Snapjaw##2505 |q 7815 |goto The Hinterlands 81.48,60.46
 step
-  only haveq(7816)
-  note Katoom the Angler at Revantusk Village in the Hinterlands wants you to kill Gammerita and retrieve Katoom's Best Lure from her corpse.
-  kill Gammerita##7977 |q 7816 |goto The Hinterlands 80.4,58.23 |elite
-  collect Katoom's Best Lure##19023 |q 7816 |goto The Hinterlands 80.4,58.23
-step
   note Lard at Revantusk Village in the Hinterlands wants you to find Lard's Lunch. Return to him when this task is complete.
   collect Lard's Lunch##19034 |q 7840 |goto The Hinterlands 84.6,41.2 |tip {dropsfrom}Vilebranch Kidnapper, Lard's Picnic Basket
 step
   note Otho Moji'ko at Revantusk Village in the Hinterlands wants you to bring him 10 Long Elegant Feathers from the gryphons that inhabit the Hinterlands. Return to him once this task is complete.
   collect 10 Long Elegant Feather##4589 |q 7842 |goto The Hinterlands 31.13,58.54 |tip {dropsfrom}Witherbark Hideskinner, Trained Razorbeak, Razorbeak Gryphon
 step
+  note Kill the Witherbark witch doctor known as Ti'ik in a cave west of Hiri'watha and return with his head.
+  collect Ti'ik's Head##279913 |q 98203 |goto The Hinterlands 26.05,65.34 |tip {dropsfrom}Witch Doctor Ti'ik
+step
+  only completed(1429)
+  talk Atal'ai Exile##5598
+  accept Return to Fel'Zerul##1444 |goto The Hinterlands 33.75,75.21
+step
   talk Katoom the Angler##14740
   turnin Snapjaws, Mon!##7815 |goto The Hinterlands 80.33,81.54
-step
-  only haveq(7816)
-  talk Katoom the Angler##14740
-  turnin Gammerita, Mon!##7816 |goto The Hinterlands 80.33,81.54
 step
   talk Lard##14731
   turnin Lard Lost His Lunch##7840 |goto The Hinterlands 78.14,81.38
@@ -193,20 +200,11 @@ step
   talk Primal Torntusk##14736
   turnin Dark Vessels##7850 |goto The Hinterlands 78.2,81.18
 step
-  talk Otho Moji'ko##14738
-  accept The Final Message to the Wildhammer##7843 |goto The Hinterlands 79.38,79.08
-step
-  note Kill the Witherbark witch doctor known as Ti'ik in a cave west of Hiri'watha and return with his head.
-  collect Ti'ik's Head##279913 |q 98203 |goto The Hinterlands 26.05,65.34 |tip {dropsfrom}Witch Doctor Ti'ik
-step
-  note Otho Moji'ko at Revantusk Village in the Hinterlands wants you to travel to Aerie Peak in the western region of the Hinterlands and place the Final Message to the Wildhammer by the well in the center of town. Return to him once this task is complete.
-  goto The Hinterlands 14.34,48.07 |tip Message to the Wildhammer Delivered
-step
-  talk Otho Moji'ko##14738
-  turnin The Final Message to the Wildhammer##7843 |goto The Hinterlands 79.38,79.08
-step
   talk Qujo##270780
   turnin Witch Doctor Ti'ik##98203 |goto The Hinterlands 77.95,77.83
+step
+  talk Otho Moji'ko##14738
+  accept The Final Message to the Wildhammer##7843 |goto The Hinterlands 79.38,79.08
 step
   talk Primal Torntusk##14736
   accept Kidnapped Elder Torntusk!##7845 |goto The Hinterlands 78.2,81.18
@@ -251,6 +249,12 @@ step
   only completed(7846)
   talk Elder Torntusk##14757
   accept Return to Primal Torntusk##7847 |goto The Hinterlands 59.69,77.84
+step
+  note Otho Moji'ko at Revantusk Village in the Hinterlands wants you to travel to Aerie Peak in the western region of the Hinterlands and place the Final Message to the Wildhammer by the well in the center of town. Return to him once this task is complete.
+  goto The Hinterlands 14.34,48.07 |tip Message to the Wildhammer Delivered
+step
+  talk Otho Moji'ko##14738
+  turnin The Final Message to the Wildhammer##7843 |goto The Hinterlands 79.38,79.08
 step
   only haveq(7847)
   note Elder Torntusk at Jintha'alor wants you to return to Primal Torntusk at Revantusk Village with news of his rescue.

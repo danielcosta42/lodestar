@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "bda8a7dd",
+	rev = "efd0200f",
 }, [[
 step
   ding 34
@@ -179,23 +179,14 @@ step
   talk Commander Aggro'gosh##2464
   accept Report to Rog'mar##95141 |goto Stranglethorn Vale 32.17,28.9
 step
-  talk Gemmil##269166
-  accept Weed Whacked##97453 |goto Stranglethorn Vale 32.77,28.45
-step
   note Hemet Nesingwary wants you to kill 10 Lashtail Raptors.
   kill Lashtail Raptor##686 |q 195 |goto Stranglethorn Vale 33.4,24.55
 step
   note Commander Aggro'gosh of the Grom'gol base camp wants you to kill 15 Lashtail Raptors.
   kill Lashtail Raptor##686 |q 568 |goto Stranglethorn Vale 33.4,24.55
 step
-  note Slay 6 Carnivorous Weeds south of Grom'gol and then inform Gemmil's mother.
-  kill Carnivorous Weed##269175 |q 97453 |goto Stranglethorn Vale 33.99,28.45
-step
   talk Commander Aggro'gosh##2464
   turnin The Defense of Grom'gol##568 |goto Stranglethorn Vale 32.17,28.9
-step
-  talk Nerrist##1148
-  turnin Weed Whacked##97453 |goto Stranglethorn Vale 32.7,29.23
 step
   talk Commander Aggro'gosh##2464
   accept The Defense of Grom'gol##569 |goto Stranglethorn Vale 32.17,28.9
@@ -226,19 +217,6 @@ step
 step
   note Bring 10 Singing Crystal Shards to Crank Fizzlebub.
   collect 10 Singing Crystal Shard##3918 |q 605 |goto Stranglethorn Vale 34.68,6.74 |tip {dropsfrom}Stone Maw Basilisk, Crystal Spine Basilisk, Cold Eye Basilisk
-step
-  talk Wendel Mathers##218230
-  accept The Cook in the Cage##97047 |goto Stranglethorn Vale 44.27,7.9
-step
-  note Find a key to Wendel's cage, and a disguise for him to sneak out, within the Kurzen compound.
-  collect Compound Cage Key##216616 |q 97047/1 |goto Stranglethorn Vale 47.88,6.86 |tip {dropsfrom}Kurzen Elite, Kurzen Subchief, Colonel Kurzen
-  collect Kurzen Fighter's Uniform##216617 |q 97047 |goto Stranglethorn Vale 49.62,7.75 |tip {dropsfrom}Kurzen Supply Crate
-step
-  talk Wendel Mathers##218230
-  turnin The Cook in the Cage##97047 |goto Stranglethorn Vale 44.27,7.9
-step
-  talk Wendel Mathers##218230
-  accept Returning to Port##97048 |goto Stranglethorn Vale 44.27,7.9
 step
   note Retrieve 8 Tumbled Crystals and return them to Kebok in Booty Bay.
   collect 8 Tumbled Crystal##4106 |q 213 |goto Stranglethorn Vale 44.23,20.09 |tip {dropsfrom}Venture Co. Geologist
@@ -275,11 +253,33 @@ step
   talk Nimboya##2497
   accept Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
 step
+  talk Gemmil##269166
+  accept Weed Whacked##97453 |goto Stranglethorn Vale 32.77,28.45
+step
+  note Slay 6 Carnivorous Weeds south of Grom'gol and then inform Gemmil's mother.
+  kill Carnivorous Weed##269175 |q 97453 |goto Stranglethorn Vale 33.99,28.45
+step
+  talk Nerrist##1148
+  turnin Weed Whacked##97453 |goto Stranglethorn Vale 32.7,29.23
+step
   note Bring 20 Shrunken Heads to Nimboya at the Grom'gol Base Camp.
   collect 20 Shrunken Head##1532 |q 582 |goto Stranglethorn Vale 22.94,10.16 |tip {dropsfrom}Bloodscalp Headhunter
 step
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
+step
+  talk Wendel Mathers##218230
+  accept The Cook in the Cage##97047 |goto Stranglethorn Vale 44.27,7.9
+step
+  note Find a key to Wendel's cage, and a disguise for him to sneak out, within the Kurzen compound.
+  collect Compound Cage Key##216616 |q 97047/1 |goto Stranglethorn Vale 47.88,6.86 |tip {dropsfrom}Kurzen Elite, Kurzen Subchief, Colonel Kurzen
+  collect Kurzen Fighter's Uniform##216617 |q 97047 |goto Stranglethorn Vale 49.62,7.75 |tip {dropsfrom}Kurzen Supply Crate
+step
+  talk Wendel Mathers##218230
+  turnin The Cook in the Cage##97047 |goto Stranglethorn Vale 44.27,7.9
+step
+  talk Wendel Mathers##218230
+  accept Returning to Port##97048 |goto Stranglethorn Vale 44.27,7.9
 step
   talk Kebok##737
   turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
