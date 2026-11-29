@@ -1,17 +1,16 @@
-## [2.25.0](https://github.com/danielcosta42/lodestar/compare/v2.24.0...v2.25.0) (2026-11-28)
+## [2.26.0](https://github.com/danielcosta42/lodestar/compare/v2.25.0...v2.26.0) (2026-11-29)
 
 
 ### Features
 
-* **compras:** compras do guia na casa de leilões — lista, linha no guia e busca ([#134](https://github.com/danielcosta42/lodestar/issues/134)) ([b9f5257](https://github.com/danielcosta42/lodestar/commit/b9f5257ce1d8ae7a5455abab69598f1468c438cb))
-* **grupo:** aviso ao grupo com a estrela e "Lodestar -" na frente ([#131](https://github.com/danielcosta42/lodestar/issues/131)) ([0522de6](https://github.com/danielcosta42/lodestar/commit/0522de64eab5cff379ab083be3caae8b2e8096c2))
-* **voo:** o cartão esconde o timer de voo do OneForAll em voo ([#133](https://github.com/danielcosta42/lodestar/issues/133)) ([8e547a6](https://github.com/danielcosta42/lodestar/commit/8e547a61a66fc8e760b3a95e934fbec41e3fa093))
+* **cavernas:** alvo dentro de caverna — a rota vai à entrada e desce pelo caminho de dentro ([#135](https://github.com/danielcosta42/lodestar/issues/135)) ([46a92e3](https://github.com/danielcosta42/lodestar/commit/46a92e37c2470a6d2c39d75ed73ca599b3411fa7))
+* **guias:** todas as quests que dão bolsa entram nos guias, com a cadeia ([#137](https://github.com/danielcosta42/lodestar/issues/137)) ([53bea3d](https://github.com/danielcosta42/lodestar/commit/53bea3dda81b096c81b082dfde1f36534053f5ba))
 
 
 ### Bug Fixes
 
-* **compras:** conta pelo diário, só objetivo de quest, passos à frente simulados, desconto certo, Compat e cache ([#134](https://github.com/danielcosta42/lodestar/issues/134)) ([823b609](https://github.com/danielcosta42/lodestar/commit/823b609e86fd49bc74506dfc20a478eb98a75a37))
-* **compras:** o pedido do diário só do objetivo deste item, não da quest inteira ([#134](https://github.com/danielcosta42/lodestar/issues/134)) ([37dbcd7](https://github.com/danielcosta42/lodestar/commit/37dbcd7487f567ac2f973bc417456c23f561edaf))
-* **grupo:** linha do aviso até 255 bytes; teste confere o texto exato; estrela no exemplo das Configurações ([#131](https://github.com/danielcosta42/lodestar/issues/131)) ([a87863b](https://github.com/danielcosta42/lodestar/commit/a87863b7f50b6ae1c18d4da51714736dd281589b))
-* **voo:** esconde todos os filhos do timer do OneForAll, devolve também o frame trocado, gancho no SetAlpha ([#133](https://github.com/danielcosta42/lodestar/issues/133)) ([bd26f07](https://github.com/danielcosta42/lodestar/commit/bd26f07d15b5f50401af75ad6cf5c9abca8b1839))
+* **cavernas:** a lembrança de "dentro" some ao sair para lugar aberto ([#135](https://github.com/danielcosta42/lodestar/issues/135)) ([31c7f10](https://github.com/danielcosta42/lodestar/commit/31c7f10b73cdaada63cf605ebf4739a4cf39b9ca))
+* **cavernas:** perna da caverna chega pelo caminho, vigia de entrar/sair, sem herdar caminho; classificação só com pista de interior ([#135](https://github.com/danielcosta42/lodestar/issues/135)) ([567d4b9](https://github.com/danielcosta42/lodestar/commit/567d4b98981eef4a4307a1850091d950d082419f))
+* **cavernas:** quem entrou fica dentro até sair para lugar aberto ([#135](https://github.com/danielcosta42/lodestar/issues/135)) ([2a0b622](https://github.com/danielcosta42/lodestar/commit/2a0b622ecfa31f43c6c319c6eb08610eb51a032e))
+* **guias:** cadeia de bolsa fora do nível sai (Rakh'likh), Cortello entrega nas Hinterlands, diário até 20, derivados regerados ([#137](https://github.com/danielcosta42/lodestar/issues/137)) ([221408c](https://github.com/danielcosta42/lodestar/commit/221408c6bd2e0a5527bb5652c194ca6db7fd7290))
 
