@@ -360,13 +360,14 @@ local function contexto(bind, fantasma)
 	UnitFactionGroup = function() return "Horde" end
 	UnitIsGhost = function() return fantasma end
 	GetRealmName = function() return "Reino" end
-	C_Container = { GetItemCooldown = function() return 0, 0, 1 end }
 	local c = load("Travel.lua", { Journey = J, char = { bind = bind, taxi = { [1] = true } }, db = {},
 		travel = { nodes = { [1] = { c = 1, x = 5, y = 5, f = "H" } }, teleports = { { spell = 18960, node = 1 } } },
-		ItemCount = function() return 1 end, IsSpellKnown = function() return true end,
+		ItemCount = function(id) return id == 6948 and 1 or 0 end, IsSpellKnown = function() return true end,
 		SpellCooldown = function() return nil end, SpellName = function() return "Teleporte" end,
+		ItemCooldown = function() return 0, 0 end, ItemSpell = function() return nil end,
+		IsUsableItem = function() return true end,
 	}).Travel:Context()
-	UnitFactionGroup, UnitIsGhost, GetRealmName, C_Container = nil, nil, nil, nil
+	UnitFactionGroup, UnitIsGhost, GetRealmName = nil, nil, nil
 	return c
 end
 local comPedra = { leg = 1, legs = { { k = "hearth", s = 10, gasto = 300, a = P(0, 0, 0), b = P(0, 3000, 0) } } }
@@ -378,10 +379,14 @@ check(T.ShouldReplace({ s = T.Remaining(comPedra, P(0, 0, 0), 7, nil, true) }, {
 	-- a pedra ou o Astral Recall (#138): empatados, o Recall (a recarga dele é a menor); o gasto é por fonte
 	local h = T.PickHearth(0, 0)
 	check(h.spell == 556 and h.gasto == T.GASTO.recall, "os dois prontos: o Astral Recall")
+	-- vale a espera + o gasto: o Recall com um resto de recarga (ou a recarga global de 1,5 s) ainda vence a pedra pronta
+	check(T.PickHearth(0, 1.5).spell == 556 and T.PickHearth(0, 30).spell == 556, "o Recall quase pronto: o Recall")
+	check(T.PickHearth(0, 211).spell == nil and T.PickHearth(0, 210).spell == 556,
+		"o Recall só perde quando a espera passa a diferença de gasto (210 s)")
 	h = T.PickHearth(0, nil)
 	check(h.spell == nil and h.gasto == T.GASTO.pedra, "só a pedra: a pedra, com o gasto dela")
 	h = T.PickHearth(0, 300)
-	check(h.spell == nil and h.wait == 0, "o Recall em recarga e a pedra pronta: a pedra")
+	check(h.spell == nil and h.wait == 0, "o Recall em recarga longa e a pedra pronta: a pedra")
 	check(T.PickHearth(nil, nil) == nil, "sem pedra nem Recall: nada")
 	check(T.GASTO.recall < T.GASTO.pedra and T.GASTO.magia < T.GASTO.pedra, "a pedra (1 h) custa mais que o Recall e a magia")
 	-- poupa uns 2 min: o Recall entra, a pedra não (o gasto dela é maior)
@@ -411,18 +416,31 @@ check(#c1.teleports == 1 and c1.teleports[1].label == "Teleporte", "teleporte co
 	-- o transportador de engenharia na bolsa (#138): entra com o mestre de voo da chegada e o gasto de item
 	UnitFactionGroup = function() return "Horde" end
 	GetRealmName = function() return "Reino" end
-	C_Container = { GetItemCooldown = function() return 0, 0, 1 end }
-	C_Item = { GetItemSpell = function(id) return "Transporte", id == 18986 and 23453 or nil end }
-	local ctx = load("Travel.lua", { Journey = J, char = { taxi = {} }, db = {},
-		travel = { nodes = { [40] = { n = "Gadgetzan, Tanaris", c = 1, x = -7049, y = -3780, f = "H" } }, teleports = {} },
-		ItemCount = function(id) return id == 18986 and 1 or 0 end, IsSpellKnown = function() return false end,
-		SpellCooldown = function() return nil end, SpellName = function() return "?" end,
-		ItemInfo = function(id) return "Ultrasafe Transporter: Gadgetzan" end,
-	}).Travel:Context()
-	UnitFactionGroup, GetRealmName, C_Container, C_Item = nil, nil, nil, nil
-	local tp = ctx.teleports[1]
-	check(#ctx.teleports == 1 and tp.item == 18986 and tp.x == -7049 and tp.gasto == 300 and tp.spell == 23453,
-		"o transportador de Gadgetzan entra no plano")
+	local gt = GetTime
+	GetTime = function() return 1000 end
+	local usavel, aprendido = true, nil
+	local function ctx()
+		local L = load("Travel.lua", { Journey = J, char = { taxi = {} }, db = { teleportArrival = aprendido },
+			travel = { nodes = { [39] = { n = "Gadgetzan, Tanaris", c = 1, x = -7100, y = -3800, f = "A" },
+				[40] = { n = "Gadgetzan, Tanaris", c = 1, x = -7049, y = -3780, f = "H" } }, teleports = {} },
+			ItemCount = function(id) return id == 18986 and 1 or 0 end, IsSpellKnown = function() return false end,
+			SpellCooldown = function() return nil end, SpellName = function() return "?" end,
+			ItemInfo = function() return "Ultrasafe Transporter: Gadgetzan" end,
+			ItemCooldown = function(id) return id == 18986 and 900 or 0, id == 18986 and 300 or 0 end,
+			ItemSpell = function(id) return "Transporte", id == 18986 and 23453 or nil end,
+			IsUsableItem = function() return usavel end,
+		}).Travel
+		return L:Context()
+	end
+	local tp = ctx().teleports[1]
+	check(tp and tp.item == 18986 and tp.x == -7049 and tp.gasto == 300 and tp.spell == 23453 and tp.wait == 200,
+		"o transportador de Gadgetzan entra no plano: o mestre de voo da facção e a recarga que falta")
+	aprendido = { [23453] = { c = 1, x = -7000, y = -3700 } }
+	tp = ctx().teleports[1]
+	check(tp and tp.x == -7000, "a chegada aprendida vence o mestre de voo")
+	usavel = false
+	check(#ctx().teleports == 0, "sem a especialização de engenharia (o item não se usa): fora do plano")
+	UnitFactionGroup, GetRealmName, GetTime = nil, nil, gt
 end)()
 check(contexto({ name = "Deathknell" }, false).hearth == nil, "sem lugar gravado: sem pedra")
 local aqui, ali = P(0, 100, 200), P(0, 900, 900)
@@ -1482,6 +1500,24 @@ end)()
 		"pedra usada num trecho: os seguintes não contam com ela")
 	check(vistos[1].at == 0 and vistos[2].at == 10 and vistos[3].at == 60,
 		"cada trecho sai depois do anterior, pelo tempo de verdade")
+	-- o transportador (4 h de recarga) também vale uma vez (#138); o teleporte de mago, sem recarga, não entra na conta
+	local itens = {}
+	T.PlanChain(P(0, 0, 0), cadeia, porPonto, function(de, para, o)
+		local usados = {}
+		for id in pairs(o.itens or {}) do usados[#usados + 1] = id end
+		itens[#itens + 1] = table.concat(usados, ",")
+		if #itens == 1 then
+			return { s = 310, legs = { { k = "teleport", item = 18986, spell = 23453, s = 10, gasto = 300, a = de, b = para } } }
+		end
+		return { s = 70, legs = { { k = "teleport", spell = 3567, s = 10, gasto = 60, a = de, b = para } } }
+	end)
+	check(itens[1] == "" and itens[2] == "18986" and itens[3] == "18986",
+		"transportador usado num trecho: os seguintes não contam com ele (" .. table.concat(itens, "|") .. ")")
+	local base = { now = 100, hearth = { x = 1 }, teleports = { { item = 18986 }, { spell = 3567 } } }
+	check(T.SegmentContext(base, { at = 0, hearth = false, itens = {} }) == base, "o primeiro trecho: o contexto todo")
+	local seg = T.SegmentContext(base, { at = 50, hearth = true, itens = { [18986] = true } })
+	check(seg.now == 150 and seg.hearth == nil and #seg.teleports == 1 and seg.teleports[1].spell == 3567
+		and #base.teleports == 2 and base.hearth, "depois: sem a pedra e o transportador usados, o resto fica")
 
 	-- a chave da cadeia: parada nova ou tirada refaz; a mesma, não
 	local k1 = T.ChainKey({ { dest = reparo, kind = "stop" }, { dest = passo, kind = "guide" } })
