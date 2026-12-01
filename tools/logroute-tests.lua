@@ -76,6 +76,19 @@ for _, q in ipairs({ C, D }) do
 	check(pos(o2, function(n) return n.q == q and not n.ender end) < pos(o2, function(n) return n.q == q and n.ender end),
 		"com volta: entrega depois do objetivo (" .. q.id .. ")")
 end
+-- a melhora acha o que a gulosa não acha: três entregas numa linha (70, 210, -77 jd), a gulosa vai à de 70, à de 210 e
+-- volta à de -77 (10 + 20 + 41 s); movendo a de -77 para a frente, 11 + 21 + 20 s
+local function pronta(id, x) return quest(id, 1000, {}, { 0, x, 0 }) end
+local linha = nodes({ pronta(40, 70), pronta(41, 210), pronta(42, -77) })
+local _, guloso = LR.Tour(P(0, 0, 0), nil, linha, travel, 0)
+local o4, melhor = LR.Tour(P(0, 0, 0), nil, linha, travel)
+check(math.abs(guloso - 71) < 1e-6 and math.abs(melhor - 52) < 1e-6 and o4[1].q.id == 42,
+	("a melhora mudou a ordem da gulosa (%.0f -> %.0f s)"):format(guloso, melhor))
+-- a gulosa vai ao mais perto, sem somar o tempo do ponto (que é o mesmo em qualquer ordem)
+local lento = { q = quest(43, 1, {}, { 0, 7, 0 }), ender = true, w = P(0, 7, 0), secs = 500 }
+local rapido = { q = quest(44, 1, {}, { 0, 70, 0 }), ender = true, w = P(0, 70, 0), secs = 0 }
+local o5 = LR.Tour(P(0, 0, 0), nil, { rapido, lento }, travel, 0)
+check(o5[1] == lento, "a gulosa pelo mais perto, não pelo tempo do ponto")
 -- precedência sob a melhora: muitos objetivos e entrega no começo do caminho
 local E = quest(5, 9000, { { 900, 0 }, { 950, 0 }, { 1000, 0 } }, { 0, 5, 0 })
 local o3 = LR.Tour(P(0, 0, 0), P(0, 0, 0), nodes({ E }), travel)
@@ -114,6 +127,12 @@ check(#plan.order == 3 and plan.order[#plan.order].ender, "a rota: objetivo e as
 -- sem referência (0): tudo que não é abandono por motivo fica
 local p0 = LR.Plan({ quest(20, 10, { { 0, 9000 } }, { 0, 0, 9000 }) }, P(0, 0, 0), nil, travel, 0)
 check(#p0.keep == 1 and #p0.drop == 0, "sem ritmo de referência: não corta por valor")
+-- sem a posição do jogador: só a classificação, sem rota (a janela ainda lista as cinzas)
+local sp = LR.Plan({ quest(21, 10, {}, { 0, 5, 0 }), quest(22, 10, {}, { 0, 5, 0 }, { grey = true }),
+	quest(23, 10, {}, { 0, 5, 0 }, { nodata = true }) }, nil, nil, travel, ref)
+check(sp.noPos and #sp.order == 0 and #sp.keep == 1 and #sp.drop == 1 and sp.drop[1].why == "grey" and #sp.nodata == 1
+	and sp.keep[1].secs == nil, "sem posição: as listas sem a rota")
+check(plan.extra and plan.extra <= plan.total, "o desvio não passa do total")
 -- vazio
 local pv = LR.Plan({}, P(0, 0, 0), P(0, 10, 0), travel, ref)
 check(#pv.order == 0 and #pv.keep == 0, "diário sem candidatas: rota vazia")

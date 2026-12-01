@@ -950,6 +950,11 @@ step("LogRoute", function()
 	assert(#st == 2 and st[1].goals[1].verb == "kill" and st[1].goals[1].q.id == 9 and st[1].goals[1].q.obj == 1
 		and st[2].goals[1].verb == "turnin", "os passos da rota")
 	assert(ns.char.logRoute and ns.char.logRoute.next == back, "a rota não guardou o guia de antes")
+	-- com a aba da rota aberta, a rota do Arrumar o diário é o guia de antes, do passo dele (a aba não conta: as quests
+	-- dela seguem candidatas, e refazer a rota não as perde)
+	local rl = QLT.RouteLists()
+	assert(rl[1] and rl[1].steps == ns.guides[back].steps and rl[1].from == backStep, "a rota contou a aba do diário")
+	for _, l in ipairs(rl) do assert(l.steps ~= ns.currentGuide.steps, "a aba do diário entrou na rota") end
 	ns.char.currentStep = #st
 	ns:AdvanceStep(1)
 	assert(ns.currentGuide.key == back and ns.char.currentStep == backStep, "no fim, não voltou ao guia de antes")

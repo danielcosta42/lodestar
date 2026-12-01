@@ -14,18 +14,25 @@ local UI = ns.UI
 local W, ROW_H, MAX_ROWS = 460, 24, 12
 local frame, rows = nil, {}
 
--- o que a rota ainda vai fazer
+-- o que a rota ainda vai fazer. A aba da rota do diário (#144) não é rota: as quests dela são as candidatas; com ela
+-- aberta, conta o guia de antes, do passo em que ficou
 local function routeLists()
 	local lists, seen = {}, {}
+	local dyn = ns.LogRoute and ns.LogRoute.KEY
+	if dyn then seen[dyn] = true end
 	local function add(g, from)
 		if g and not seen[g.key] then
 			seen[g.key] = true
 			lists[#lists + 1] = { steps = ns.ensureParsed(g), from = from }
 		end
 	end
-	local g = ns.currentGuide
+	local g, from = ns.currentGuide, ns.char.currentStep
+	if g and g.key == dyn then
+		local prev = g.meta and g.meta.next
+		g, from = prev and ns.guides[prev], prev and ns.char.steps[prev] or 1
+	end
 	if g then
-		add(g, ns.char.currentStep)
+		add(g, from)
 		local nxt, n = ns:NextGuideKey(g), 0
 		while nxt and n < 4 do
 			n = n + 1
@@ -36,6 +43,8 @@ local function routeLists()
 	for _, k in ipairs(ns.char.openGuides or {}) do add(ns.guides[k], ns.char.steps[k] or 1) end
 	return lists
 end
+
+T.RouteLists = routeLists
 
 local function logEntries()
 	local out, QL = {}, C_QuestLog or {}
@@ -80,8 +89,9 @@ function T.Sections(plan, L)
 	local worth, drop, nodata = {}, {}, {}
 	if not plan then return worth, drop, nodata end
 	for _, q in ipairs(plan.keep) do
-		worth[#worth + 1] = { id = q.id, level = q.level, title = q.title,
-			note = L.LOGR_WORTH:format(q.xp or 0, math.max(1, math.floor((q.secs or 0) / 60 + 0.5))) }
+		local note = q.secs and L.LOGR_WORTH:format(q.xp or 0, math.max(1, math.floor(q.secs / 60 + 0.5)))
+			or L.LOGR_WORTH_XP:format(q.xp or 0)          -- sem posição: sem o tempo
+		worth[#worth + 1] = { id = q.id, level = q.level, title = q.title, note = note }
 	end
 	for _, d in ipairs(plan.drop) do
 		local q = d.q
@@ -129,17 +139,18 @@ function T:Refresh()
 	end
 	local total = 0
 	for _, q in ipairs(plan and plan.keep or {}) do total = total + (q.xp or 0) end
-	frame.headWorth:SetText(#worth > 0 and L.LOGR_H_WORTH_N:format(
-		math.max(1, math.floor((plan.total or 0) / 60 + 0.5)), total) or L.LOGR_H_WORTH)
+	local rota = #worth > 0 and plan and not plan.noPos
+	frame.headWorth:SetText(rota and L.LOGR_H_WORTH_N:format(math.max(1, math.floor((plan.extra or 0) / 60 + 0.5)),
+		total) or L.LOGR_H_WORTH)
 	frame.go:ClearAllPoints(); frame.go:SetPoint("TOPRIGHT", frame.content, "TOPRIGHT", -10, -y + 3)
-	frame.go:SetShown(#worth > 0)
+	frame.go:SetShown(rota and true or false)
 	section(frame.headWorth, worth, L.LOGR_NONE_WORTH)
 	y = y + 8
 	section(frame.headDrop, drop, L.LOGR_NONE_DROP)
 	y = y + 8
 	section(frame.headNoData, nodata, L.TIDY_NONE_DONE)
 	frame.content:SetHeight(y)
-	frame:SetHeight(56 + y + 34)
+	frame:SetHeight(56 + y + 20 + math.max(14, frame.foot:GetStringHeight() or 14))
 end
 
 local function build()
@@ -178,6 +189,7 @@ local function build()
 	UI.SetFont(foot, 10, { color = C.muted })
 	foot:SetPoint("BOTTOMLEFT", 12, 10); foot:SetPoint("BOTTOMRIGHT", -12, 10)
 	foot:SetJustifyH("LEFT"); foot:SetWordWrap(true); foot:SetText(ns.L.TIDY_FOOT)
+	frame.foot = foot
 
 	frame:SetScript("OnShow", function() T:Refresh() end)
 	frame:Hide()

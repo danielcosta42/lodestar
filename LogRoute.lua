@@ -9,9 +9,11 @@
 --   LR.ObjSecs(kind, left)                      -> s para fazer um objetivo (o que falta dele)
 --   LR.Travel(a, b, speed)                      -> s de viagem entre dois pontos de mundo { c, x, y } (estimativa)
 --   LR.Cost(start, finish, order, travel)       -> s da rota: viagem + o tempo de cada ponto (+ a volta)
---   LR.Tour(start, finish, nodes, travel)       -> a ordem (objetivo antes da entrega da mesma quest), s
+--   LR.Tour(start, finish, nodes, travel, passes) -> a ordem (objetivo antes da entrega da mesma quest), s
 --   LR.Classify(q)                              -> "grey" | "failed" | "group" | "nodata" | nil
---   LR.Plan(quests, start, finish, travel, ref) -> { order, total, keep, drop = { { q, why, secs } }, nodata }
+--   LR.Split(quests)                            -> keep, drop = { { q, why } }, nodata (só a classificação)
+--   LR.Plan(quests, start, finish, travel, ref) -> { order, total, extra (o que a rota soma à ida direta), keep,
+--                                                  drop = { { q, why, secs } }, nodata, noPos (sem `start`) }
 --   LR.Body(order)                              -> o texto do guia dinâmico
 --   LR.RefRate(level, xpMax, measured)          -> XP/s de referência
 --   LR.XPGuess(level, objetivos)                -> XP estimada de quest sem a do jogo
@@ -66,7 +68,7 @@ end
 
 -- A ordem de menor tempo, gulosa pelo mais perto (a entrega só depois dos objetivos da quest), melhorada movendo um
 -- ponto de cada vez para o lugar onde ele custa menos, enquanto a soma cair.
-function LR.Tour(start, finish, nodes, travel)
+function LR.Tour(start, finish, nodes, travel, passes)
 	local pend = {}
 	for _, n in ipairs(nodes) do if not n.ender then pend[n.q] = (pend[n.q] or 0) + 1 end end
 	local order, used, cur = {}, {}, start
@@ -74,7 +76,7 @@ function LR.Tour(start, finish, nodes, travel)
 		local best, bc
 		for i, n in ipairs(nodes) do
 			if not used[i] and (not n.ender or (pend[n.q] or 0) == 0) then
-				local c = travel(cur, n.w) + (n.secs or 0)
+				local c = travel(cur, n.w)
 				if not bc or c < bc then best, bc = i, c end
 			end
 		end
@@ -87,7 +89,7 @@ function LR.Tour(start, finish, nodes, travel)
 	end
 	local N = #order
 	local function at(list, i) return list[i] and list[i].w end
-	for _ = 1, LR.PASSES do
+	for _ = 1, passes or LR.PASSES do
 		local melhorou = false
 		for i = 1, N do
 			local n = order[i]
@@ -141,9 +143,7 @@ local function nodesOf(list)
 	return out
 end
 
--- As que valem, na melhor ordem; a de menor XP/s abaixo de `ref`·MIN_FRAC sai e a rota se refaz, até não sobrar
--- nenhuma abaixo. `ref` = XP/s de referência.
-function LR.Plan(quests, start, finish, travel, ref)
+function LR.Split(quests)
 	local keep, drop, nodata = {}, {}, {}
 	for _, q in ipairs(quests) do
 		local why = LR.Classify(q)
@@ -155,10 +155,21 @@ function LR.Plan(quests, start, finish, travel, ref)
 			keep[#keep + 1] = q
 		end
 	end
+	return keep, drop, nodata
+end
+
+-- As que valem, na melhor ordem; a de menor XP/s abaixo de `ref`·MIN_FRAC sai e a rota se refaz, até não sobrar
+-- nenhuma abaixo. `ref` = XP/s de referência. O corte refaz só a gulosa (a melhora vai uma vez, no fim). Sem
+-- `start` (sem a posição do jogador: masmorra, tela de carregamento), só a classificação.
+function LR.Plan(quests, start, finish, travel, ref)
+	local keep, drop, nodata = LR.Split(quests)
+	if not start then
+		return { order = {}, total = 0, extra = 0, keep = keep, drop = drop, nodata = nodata, noPos = true }
+	end
 	local limite = (ref or 0) * LR.MIN_FRAC
 	local order, total
 	while true do
-		order, total = LR.Tour(start, finish, nodesOf(keep), travel)
+		order, total = LR.Tour(start, finish, nodesOf(keep), travel, 0)
 		local pior, piorR, piorS
 		for i, q in ipairs(keep) do
 			local sem = {}
@@ -172,11 +183,18 @@ function LR.Plan(quests, start, finish, travel, ref)
 		drop[#drop + 1] = { q = keep[pior], why = "low", secs = piorS }
 		table.remove(keep, pior)
 	end
+	order, total = LR.Tour(start, finish, nodesOf(keep), travel)
+	for _, q in ipairs(keep) do                  -- o tempo de cada uma na ordem final
+		local sem = {}
+		for _, n in ipairs(order) do if n.q ~= q then sem[#sem + 1] = n end end
+		q.secs = max(LR.MIN_SECS, total - LR.Cost(start, finish, sem, travel))
+	end
 	-- as que valem na ordem em que a rota as entrega
 	local pos = {}
 	for i, n in ipairs(order) do if n.ender then pos[n.q] = i end end
 	table.sort(keep, function(a, b) return (pos[a] or 0) < (pos[b] or 0) end)
-	return { order = order, total = total, keep = keep, drop = drop, nodata = nodata }
+	return { order = order, total = total, extra = max(0, total - LR.Cost(start, finish, {}, travel)), keep = keep,
+		drop = drop, nodata = nodata }
 end
 
 local function clean(s) return (tostring(s or ""):gsub("[#|\r\n]", ""):gsub("^%s+", ""):gsub("%s+$", "")) end
@@ -233,21 +251,25 @@ local function grupo(e)
 	return false
 end
 
+-- a XP do jogo (0 no nível máximo, ou cinza demais); a estimativa só sem a função
 local function xpOf(e, objetivos)
 	if type(GetQuestLogRewardXP) == "function" then
 		local ok, xp = pcall(GetQuestLogRewardXP, e.id)
-		if ok and type(xp) == "number" and xp > 0 then return xp end
+		if ok and type(xp) == "number" then return xp end
 	end
 	local lvl = e.level or (ns.questLevel and ns.questLevel[e.id])
 	return LR.XPGuess(lvl or UnitLevel("player"), objetivos)
 end
 
--- a maior área (mais pontos) do objetivo que cai no mapa
-local function melhorArea(o)
-	local best, bw
+-- a área do objetivo: no continente do jogador, se houver; dela, a de mais pontos
+local function melhorArea(o, from)
+	local best, bw, bc
 	for _, a in ipairs(o.areas or {}) do
 		local w = a.zone and world(a.zone, a.x, a.y)
-		if w and (not best or (a.n or 0) > (best.n or 0)) then best, bw = a, w end
+		if w then
+			local c = from and w.c == from.c
+			if not best or (c and not bc) or (c == bc and (a.n or 0) > (best.n or 0)) then best, bw, bc = a, w, c end
+		end
 	end
 	return best, bw
 end
@@ -272,9 +294,10 @@ end
 local function questOf(e, complete, plvl, from)
 	local QS, SA, AG = ns.QuestState, ns.SpawnAreas, ns.AreaGoals
 	local q = { id = e.id, title = e.title or (QS and QS.Title(e.id)) or tostring(e.id), level = e.level, objs = {} }
-	q.grey = QS and QS.IsGreyQuest(e.id, plvl) or false
+	-- a concluída só falta entregar: cinza ou de grupo, o difícil já foi; quem decide é o valor
+	q.grey = not complete and QS and QS.IsGreyQuest(e.id, plvl) or false
 	q.failed = QS and QS.IsFailed(e.id) or false
-	q.group = grupo(e)
+	q.group = not complete and grupo(e) or false
 	local objs = not complete and QS and QS.Objectives(e.id) or nil
 	q.xp = xpOf(e, objs and #objs > 0)
 	if objs then
@@ -288,7 +311,7 @@ local function questOf(e, complete, plvl, from)
 			if not o.finished then
 				local d = inv[j] and entry[inv[j]]
 				local a, w
-				if d then a, w = melhorArea(d) end
+				if d then a, w = melhorArea(d, from) end
 				if not a then
 					q.nodata = true
 				else
@@ -328,19 +351,22 @@ local function volta()
 	return nil
 end
 
--- As três listas e a rota: { order, total, keep, drop, nodata } | nil (sem posição do jogador)
+-- As três listas e a rota (LR.Plan); sem a posição do jogador, só as listas (noPos)
 function LR:Analyze()
 	local T = ns.Travel
 	local from = T and T.PlayerWorld()
-	if not (from and ns.QuestLogTidy) then return nil end
+	if not ns.QuestLogTidy then return nil end
 	local unused, finished = ns.QuestLogTidy:Lists()
 	local plvl = UnitLevel("player")
 	local quests = {}
 	for _, e in ipairs(unused) do quests[#quests + 1] = questOf(e, false, plvl, from) end
 	for _, e in ipairs(finished) do quests[#quests + 1] = questOf(e, true, plvl, from) end
 	local speed = T.Speed and T:Speed() or 7
-	local ref = LR.RefRate(plvl, UnitXPMax("player"), ns.XPHud and ns.XPHud.SessionRate and ns.XPHud.SessionRate())
-	return LR.Plan(quests, from, volta(), function(a, b) return LR.Travel(a, b, speed) end, ref)
+	local ref = 0                                -- no nível máximo, XP não decide
+	if plvl < (ns.Client and ns.Client.maxLevel or 60) then
+		ref = LR.RefRate(plvl, UnitXPMax("player"), ns.XPHud and ns.XPHud.SessionRate and ns.XPHud.SessionRate())
+	end
+	return LR.Plan(quests, from, from and volta(), function(a, b) return LR.Travel(a, b, speed) end, ref)
 end
 
 -- o guia dinâmico (de novo no /reload: o texto fica no personagem)
@@ -351,6 +377,10 @@ end
 -- Fazer a rota: a aba "Quests do diário" com a ordem de agora; no fim, volta ao guia de antes
 function LR:Start()
 	local plan = self:Analyze()
+	if plan and plan.noPos then
+		ns:Print(L.LOGR_NOPOS)
+		return false
+	end
 	if not (plan and #plan.order > 0) then
 		ns:Print(L.LOGR_NONE)
 		return false
@@ -367,7 +397,8 @@ function LR:Start()
 	for k in pairs(ns.char.completedGoals or {}) do
 		if type(k) == "string" and k:sub(1, #pre) == pre then ns.char.completedGoals[k] = nil end
 	end
-	ns:LoadGuide(LR.KEY, false)
+	ns:LoadGuide(LR.KEY, false, true)
+	ns:Print(L.LOGR_STARTED:format(#plan.keep, math.max(1, math.floor(plan.extra / 60 + 0.5))))
 	return true
 end
 
