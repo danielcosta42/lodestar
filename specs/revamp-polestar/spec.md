@@ -51,7 +51,8 @@ do Polestar é copiado.
   conversa ou na saudação de várias quests) e com o NPC sem quest nenhuma (#142: o Knight of Mourning só dá a série
   dele ao paladino); neste último caso, se o NPC tem opção de conversa, não pula (a quest pode abrir nela). Quest de
   nível acima do jogador (`ns.questReq`) não pula: o NPC a esconde por isso; o chat diz o nível em que ela abre e o
-  passo fica. Aceitar a quest à mão a devolve ao guia e tira a anotação. A quest pulada fica anotada na conta para o
+  passo fica. Aceitar a quest à mão a devolve ao guia e, na mesma classe e raça de quem anotou, tira a anotação (o alt
+  de outra classe que a aceita só confirma a restrição). A quest pulada fica anotada na conta para o
   relatório (R12), as 30 mais recentes primeiro.
 - **R13 Avisar o grupo** (ligado desde #127; desliga nas Configurações — a linha "Lodestar - …" também divulga o addon).
   Em grupo (não raide, não instância de campo), uma linha no chat do grupo quando uma quest do diário fica pronta para

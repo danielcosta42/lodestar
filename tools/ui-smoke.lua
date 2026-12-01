@@ -848,6 +848,9 @@ step("SkipUnavailable", function()
 	_G.GetNumActiveQuests = function() return 0 end
 	ns.fire("QUEST_GREETING")
 	assert(ns.char.currentStep == 2, "pulou com a quest do passo na saudação")
+	oferta = nil
+	ns.fire("QUEST_GREETING")
+	assert(ns.char.currentStep == 2, "saudação com quest sem id: decidiu")
 	oferta = 4
 	ns.fire("QUEST_GREETING")
 	assert(ns.char.currentStep == 3 and ns.char.dropped[990031], "saudação sem a quest do passo: não pulou")
@@ -865,7 +868,10 @@ step("SkipUnavailable", function()
 	ns.questReq[990032] = req0
 	ns.fire("GOSSIP_SHOW")
 	assert(ns.char.currentStep == 4, "no nível: o NPC sem quest pula")
-	-- aceitar à mão devolve a quest e tira a anotação
+	-- aceitar à mão devolve a quest e tira a anotação; de outra classe, a anotação fica (confirma a restrição)
+	ns.db.unavailable[990031].class = "PALADIN"
+	ns.fire("QUEST_ACCEPTED", 990031)
+	assert(ns.db.unavailable[990031], "o alt de outra classe apagou a anotação")
 	ns.fire("QUEST_ACCEPTED", 990030)
 	assert(not ns.char.dropped[990030] and not ns.db.unavailable[990030], "aceitar à mão não tirou a anotação")
 	_G.UnitGUID, GI.GetAvailableQuests, GI.GetActiveQuests, GI.GetOptions, _G.IsShiftKeyDown = saved[1], saved[2],
@@ -874,7 +880,12 @@ step("SkipUnavailable", function()
 		saved[8], saved[9]
 	ns.char.dropped, ns.db.unavailable = nil, nil
 	if back then ns:LoadGuide(back, true) end
-	ns.guides["Leveling/Horde/Teste Indisponivel (50-60)"] = nil
+	local tk = "Leveling/Horde/Teste Indisponivel (50-60)"
+	ns.guides[tk] = nil
+	if ns.char.steps then ns.char.steps[tk] = nil end
+	for i = #(ns.char.openGuides or {}), 1, -1 do
+		if ns.char.openGuides[i] == tk then table.remove(ns.char.openGuides, i) end
+	end
 	-- o núcleo: com a lista, sem quest, com opção; o nível que falta
 	local SB, nada = ns.StepBlocked, function() return false end
 	assert(SB({ 1 }, { [2] = true }, true, false, nada) and not SB({ 1 }, { [1] = true }, true, false, nada)
