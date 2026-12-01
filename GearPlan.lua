@@ -294,10 +294,15 @@ local pendingLoad, cache = {}, nil
 
 local function routeQuestIDs()
 	local ids = {}
-	local g = ns.currentGuide
+	local g, cur = ns.currentGuide, ns.char.currentStep
+	-- na aba da rota do diário (#144), a rota é o guia de antes, do passo em que ficou
+	if g and ns.LogRoute and g.key == ns.LogRoute.KEY then
+		local prev = g.meta and g.meta.next
+		g, cur = prev and ns.guides[prev], prev and ns.char.steps[prev] or 1
+	end
 	if not g then return ids end
 	local steps, n = ns.ensureParsed(g), 0
-	for i = ns.char.currentStep or 1, #steps do
+	for i = cur or 1, #steps do
 		for _, goal in ipairs(steps[i].goals) do
 			if goal.verb == "turnin" and goal.id then ids[goal.id] = steps[i].index or i end
 		end

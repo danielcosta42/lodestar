@@ -398,7 +398,7 @@ function LR:Start()
 		if type(k) == "string" and k:sub(1, #pre) == pre then ns.char.completedGoals[k] = nil end
 	end
 	ns:LoadGuide(LR.KEY, false, true)
-	if not (ns.currentGuide and ns.currentGuide.key == LR.KEY) then return false end    -- o guia não abriu
+	if ns.currentGuide ~= ns.guides[LR.KEY] then return false end    -- o guia novo não abriu
 	ns:Print(L.LOGR_STARTED:format(#plan.keep, math.max(1, math.floor(plan.extra / 60 + 0.5))))
 	return true
 end
