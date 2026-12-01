@@ -429,6 +429,12 @@ end
 ns:On("QUEST_ACCEPTED", function(_, a, b)       -- (id) ou (índice no diário, id)
 	local q = b or a
 	if q and ns.char and ns.char.dropped then ns.char.dropped[q] = nil end
+	-- deu: não era dado errado (#142) — se for a mesma classe e raça de quem anotou; o alt de outra classe que a
+	-- aceita só confirma a restrição
+	local u = q and ns.db and ns.db.unavailable and ns.db.unavailable[q]
+	if u and u.class == select(2, UnitClass("player")) and u.race == select(2, UnitRace("player")) then
+		ns.db.unavailable[q] = nil
+	end
 end)
 
 -- Um goal é "rastreável" se dá pra detectar conclusão automaticamente.

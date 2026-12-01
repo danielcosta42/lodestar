@@ -43,7 +43,17 @@ do Polestar é copiado.
   escolha de recompensa, uma seta verde na melhor melhoria ("Dicas de equipamento", ligado).
 - **R12 Relatório.** "Relatar um problema" (menu ⋯, Configurações > Ferramentas, `/ls report`): uma janela com texto
   pronto para copiar (versão, cliente, guia, passo e seus objetivos, mapa e coordenada, nível, classe, raça, facção,
-  quests do passo no diário, outros addons ligados) e o endereço das issues. Nada sai sozinho.
+  quests do passo no diário, outros addons ligados) e o endereço das issues. Nada sai sozinho. Leva também as quests
+  que o guia pulou por o NPC não as dar (R15), com NPC, classe, raça e nível: o dado para corrigir a rota.
+- **R15 NPC que não dá a quest** ("Pular passo indisponível", ligado). No NPC do passo, se ele não oferece nenhuma
+  das quests a aceitar (e elas não estão no diário nem entregues), a quest sai do guia para o personagem (os passos
+  de objetivo e entrega dela também) e o passo anda, com aviso no chat. Vale com o NPC listando outras quests (na
+  conversa ou na saudação de várias quests) e com o NPC sem quest nenhuma (#142: o Knight of Mourning só dá a série
+  dele ao paladino); neste último caso, se o NPC tem opção de conversa, não pula (a quest pode abrir nela). Quest de
+  nível acima do jogador (`ns.questReq`) não pula: o NPC a esconde por isso; o chat diz o nível em que ela abre e o
+  passo fica. Aceitar a quest à mão a devolve ao guia e, na mesma classe e raça de quem anotou, tira a anotação (o alt
+  de outra classe que a aceita só confirma a restrição). A quest pulada fica anotada na conta para o
+  relatório (R12), as 30 mais recentes primeiro.
 - **R13 Avisar o grupo** (ligado desde #127; desliga nas Configurações — a linha "Lodestar - …" também divulga o addon).
   Em grupo (não raide, não instância de campo), uma linha no chat do grupo quando uma quest do diário fica pronta para
   entregar e quando um objetivo dela fecha. Formato (#131, `PartyTell.Line`): a estrela (`{rt1}`, a marca amarela),

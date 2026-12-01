@@ -51,6 +51,11 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     - todo `completed()` do caminho é satisfeito por algum guia;
     - nenhum `level>=` do caminho passa do teto do guia.
   - **Derivados regerados:** QuestLevels.lua e Caves.lua (Bloodfen Burrow).
+- **R7 Classe que o banco não traz (#142).** `CLASSE_OVERRIDES` no router dá a classe a quest nova do Forever que o
+  banco deixa para todos e o jogo não oferece: The Knight of Mourning (93030) abre a série da The Reliquary of Tyr
+  (99187, paladino) no mesmo NPC e não é oferecida a um xamã da Horda; sai do Tirisfal Glades 53-60 de quem não é
+  paladino e entra no guia de classe. Novas entradas vêm das quests que o relatório lista como não oferecidas
+  (revamp-polestar R15).
 
 ## Critérios de aceite
 

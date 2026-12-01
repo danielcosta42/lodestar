@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Class/Horde/Paladin", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "f05b30ad",
+	rev = "29a71d73",
 }, [[
 step
   talk Shadow Priest Sarvis##1569
@@ -361,6 +361,15 @@ step
   note Speak with Danitha Morr to learn to summon your Warhorse.
   talk Danitha Morr##246378
   turnin A Paladin's Steed##94971 |goto Tirisfal Glades 22.09,44.66
+step
+  only Undead Paladin
+  talk Knight of Mourning##276110
+  accept The Knight of Mourning##93030 |goto Tirisfal Glades 17.58,67.6
+step
+  only Undead Paladin
+  note Speak with the Knight of Mourning to learn more about his unfinished quest.
+  talk Knight of Mourning##276110
+  turnin The Knight of Mourning##93030 |goto Tirisfal Glades 17.58,67.6
 step
   only Undead Paladin
   talk Knight of Mourning##276110

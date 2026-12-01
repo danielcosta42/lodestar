@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (53-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Western Plaguelands (54-58)",
-	rev = "bdc03382",
+	rev = "2e842e02",
 }, [[
 step
   ding 51
@@ -33,6 +33,7 @@ step
   talk Argent Officer Garush##10839
   turnin Argent Dawn Commission##5405 |goto Tirisfal Glades 83.19,68.45
 step
+  only Paladin
   talk Knight of Mourning##276110
   accept The Knight of Mourning##93030 |goto Tirisfal Glades 17.58,67.6
 step
@@ -44,6 +45,7 @@ step
   note Travel to Blackmaw Hold in Kalimdor, and recover the Reliquary of Tyr.
   collect Reliquary of Tyr##286415 |q 99187 |goto Tirisfal Glades 17.58,67.6 |elite |tip {dropsfrom}Elder Shaman Bloodmane
 step
+  only Paladin
   note Speak with the Knight of Mourning to learn more about his unfinished quest.
   talk Knight of Mourning##276110
   turnin The Knight of Mourning##93030 |goto Tirisfal Glades 17.58,67.6

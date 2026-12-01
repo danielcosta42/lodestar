@@ -12,10 +12,32 @@ R.ISSUES = "https://github.com/danielcosta42/lodestar/issues"
 
 local function yn(v) return v and "on" or "off" end
 
+-- As quests puladas por o NPC não as dar (StepTracker, #142), em texto: "93030 npc 276110 SHAMAN TAUREN 52"; as `max`
+-- (30) mais recentes, e "(+N more)" se passar
+function R.Unavailable(list, max)
+	local ids = {}
+	for id in pairs(list or {}) do ids[#ids + 1] = id end
+	table.sort(ids, function(a, b)
+		local ta, tb = list[a].t or 0, list[b].t or 0
+		if ta ~= tb then return ta > tb end
+		return a > b
+	end)
+	max = max or 30
+	local out = {}
+	for i = 1, math.min(#ids, max) do
+		local u = list[ids[i]]
+		out[i] = ("%d npc %s %s %s %s"):format(ids[i], tostring(u.npc or "?"), u.class or "?", u.race or "?",
+			tostring(u.level or "?"))
+	end
+	if #ids > max then out[#out + 1] = ("(+%d more)"):format(#ids - max) end
+	return out
+end
+
 -- ctx: { version, client, locale, guide, step, total, goals = { {verb, text, id, q, done} }, zone, map, x, y, level,
 -- class, race, faction, quests = { {id, title, inLog, done, progress} }, auto = { [nome] = bool }, addons = { nome },
 -- route = texto do estado da rota (Travel:Describe), passages = { texto }, areaGoals = texto do "Nesta área"
--- (AreaGoals.Describe: as linhas e os objetivos sem par no diário) }
+-- (AreaGoals.Describe: as linhas e os objetivos sem par no diário), unavailable = { texto } (as quests que o NPC não
+-- deu e o guia pulou, #142) }
 function R.ReportText(ctx, what)
 	ctx = ctx or {}
 	local out = {}
@@ -64,6 +86,10 @@ function R.ReportText(ctx, what)
 	end
 	if ctx.areaGoals then
 		add("In this area: " .. ctx.areaGoals)
+	end
+	if ctx.unavailable and #ctx.unavailable > 0 then
+		add("Quests the NPC did not offer (skipped):")
+		for _, u in ipairs(ctx.unavailable) do add("  " .. u) end
 	end
 	if ctx.passages and #ctx.passages > 0 then
 		add("Recorded passages (/ls passagem):")
@@ -134,6 +160,7 @@ local function context()
 	end
 	ctx.route = ns.Travel and ns.Travel.Describe and ns.Travel:Describe() or nil
 	ctx.areaGoals = ns.AreaGoals and ns.AreaGoals.Describe and ns.AreaGoals.Describe() or nil
+	ctx.unavailable = R.Unavailable(ns.db.unavailable)
 	ctx.passages = {}
 	if ns.Passages then
 		for _, p in ipairs(ns.db.passages or {}) do ctx.passages[#ctx.passages + 1] = ns.Passages.Encode(p) end

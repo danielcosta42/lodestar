@@ -231,6 +231,7 @@ L.ANT_TRAIL      = "ant trail:"
 L.QUEST_ITEM     = "quest item button:"
 L.CHOOSE_REWARD  = "Choose the reward (multiple options)."
 L.SKIP_UNAVAILABLE = "quest unavailable here — skipping this step."
+L.SKIP_LEVEL = "this NPC's quest opens at level %d — come back then (the step stays)."
 -- Leveling report card / ghost racing
 L.CARD_DEATHS    = "Deaths"
 L.CARD_QUESTS    = "Quests"
