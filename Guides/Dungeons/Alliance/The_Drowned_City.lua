@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/The Drowned City", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "25a32197",
+	rev = "1b335946",
 }, [[
 step
   talk Sergeant Yohwa##733
@@ -98,4 +98,18 @@ step
 step
   talk Loremaster Dibbs##2277
   turnin Magics of the Drowned City##95788 |goto Hillsbrad Foothills 50.57,57.09
+step
+  talk Loremaster Dibbs##2277
+  accept The Web of Magic##95798 |goto Hillsbrad Foothills 50.57,57.09
+step
+  talk Loremaster Dibbs##2277
+  accept Findings for the Explorer's League##95799 |goto Hillsbrad Foothills 50.57,57.09
+step
+  note Bring the I'lalai Fetish to Abra Cadabra in Dalaran.
+  talk Abra Cadabra##252019
+  turnin The Web of Magic##95798 |goto Alterac Mountains 12.01,70.45
+step
+  note Bring Loremaster Dibbs' I'lalai Translations to Historian Karnik in Ironforge.
+  talk Historian Karnik##2916
+  turnin Findings for the Explorer's League##95799 |goto Ironforge 77.54,11.82
 ]])

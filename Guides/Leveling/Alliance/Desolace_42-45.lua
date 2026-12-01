@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (42-45)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dustwallow Marsh (42-53)",
-	rev = "260923eb",
+	rev = "47d617a6",
 }, [[
 step
   ding 36
@@ -66,11 +66,14 @@ step
   note Explore Shen'dralas in an effort to find other pylons like the one you found.
   goto Shen'dralas 47.46,76.58 |tip Temple pylon found
 step
-  talk Mordent Evenshade##253471
-  turnin Strange Pylons##92914 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
+  only completed(93404)
+  talk Woodwyrd##254674
+  accept Passing the Blame##93601 |goto Shen'dralas 69.66,71.78
 step
-  talk Mordent Evenshade##253471
-  accept Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61
+  only completed(93404)
+  note Seek out a quilboar of significance at the Bristleback Retreat.
+  talk Kog'thug the Brave##253527
+  turnin Passing the Blame##93601 |goto Shen'dralas 72.73,31.17 |tip {turninat}Shen'dralas
 step
   only completed(93604)
   talk Kog'thug the Brave##253527
@@ -83,6 +86,12 @@ step
   only completed(93604)
   talk Quolga the Wise##255678
   turnin Not on Squealing Terms##93606 |goto Shen'dralas 58.15,14.78 |tip {turninat}Shen'dralas
+step
+  talk Mordent Evenshade##253471
+  turnin Strange Pylons##92914 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
+step
+  talk Mordent Evenshade##253471
+  accept Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61
 step
   note Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade.
   collect Pylon Fragment##255656 |q 96010/1 |goto Desolace 68.06,78.91 |tip {dropsfrom}Pylon Shard
@@ -150,27 +159,11 @@ step
   talk Woodwyrd##254674
   turnin Word of the Woods##93594 |goto Shen'dralas 69.66,71.78 |tip {turninat}Shen'dralas
 step
-  talk Woodwyrd##254674
-  accept Rot and Regret##93404 |goto Shen'dralas 69.66,71.78
-step
-  note Venture to Maraudon and recover a Vial of Earth Song Water and return it to Woodwyrd at the Forlorn Gardens in Desolace.
-  talk Woodwyrd##254674 |q 93404 |goto Shen'dralas 69.66,71.78
-step
-  talk Woodwyrd##254674
-  turnin Rot and Regret##93404 |goto Shen'dralas 69.66,71.78 |tip {turninat}Shen'dralas
-step
-  talk Woodwyrd##254674
-  accept Passing the Blame##93601 |goto Shen'dralas 69.66,71.78
-step
   talk Mithera##254578
   turnin What They've Done to My Peonies##93362 |goto Shen'dralas 53.32,76.02 |tip {turninat}Shen'dralas
 step
   note Slay a Decrepit Pylon Protector for their Depleted Crystal Heart and bring it to Historian Biraxas within the temple of Shen'dralas.
   collect Depleted Crystal Heart##286647 |q 99257 |goto Shen'dralas 46.5,32.06 |tip {dropsfrom}Decrepit Pylon Protector
-step
-  note Seek out a quilboar of significance at the Bristleback Retreat.
-  talk Kog'thug the Brave##253527
-  turnin Passing the Blame##93601 |goto Shen'dralas 72.73,31.17 |tip {turninat}Shen'dralas
 step
   talk Historian Biraxas##255486
   turnin A Heart of Crystal##99257 |goto Shen'dralas 46,78.22 |tip {turninat}Shen'dralas

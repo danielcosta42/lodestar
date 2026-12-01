@@ -415,7 +415,10 @@ def gen_faction(router, faction, level_max, min_quests):
                        "key": guide_key(faction, titulo), "qids": set(qids),
                        "entrada": (primeiro.group(1), primeiro.group(2), primeiro.group(3))
                        if primeiro else z["entry"]})
-    feitos.sort(key=lambda f: (f["med"], f["lo"], f["i"]))
+    # a trilha de cada continente pela mediana inteira, e no empate a entrada e o topo (#146): sem as quests de
+    # Blackmaw Hold, a mediana de Azshara 52-56 caiu um pouco abaixo da de Un'Goro 51-55 e Azshara passou à frente
+    # (o `ding 51` no 49,9 da simulação da auditoria: +80k XP de grind na Horda)
+    feitos.sort(key=lambda f: (int(f["med"]), f["lo"], f["hi"], f["med"], f["i"]))
 
     def xp_lista(qids):
         """[(nível, XP)] das quests de todo jogador do guia, em ordem de nível."""

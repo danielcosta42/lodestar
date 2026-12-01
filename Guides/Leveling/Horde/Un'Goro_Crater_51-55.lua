@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Un'Goro Crater (51-55)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "d64d7f7f",
+	next = "Leveling/Horde/Azshara (52-56)",
+	rev = "4fef0745",
 }, [[
 step
   ding 50
@@ -246,15 +246,6 @@ step
   talk Torwa Pathfinder##9619
   turnin Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
 step
-  talk Torwa Pathfinder##9619
-  accept The Bait for Lar'korwi##4292 |goto Un'Goro Crater 71.64,75.96
-step
-  note Using the contents of Torwa's Pouch, summon Lar'korwi and defeat him. Then bring Lar'korwi's Head to Torwa Pathfinder near the entrance to Un'Goro Crater.
-  collect Lar'korwi's Head##11510 |q 4292 |goto Un'Goro Crater 79.65,49.83 |tip {dropsfrom}Lar'korwi
-step
-  talk Torwa Pathfinder##9619
-  turnin The Bait for Lar'korwi##4292 |goto Un'Goro Crater 71.64,75.96
-step
   talk Ringo##9999
   turnin Lost!##4492 |goto Un'Goro Crater 51.9,49.85
 step
@@ -297,6 +288,15 @@ step
   talk Torwa Pathfinder##9619
   turnin The Mighty U'cha##4301 |goto Un'Goro Crater 71.64,75.96
 step
+  talk Torwa Pathfinder##9619
+  accept The Bait for Lar'korwi##4292 |goto Un'Goro Crater 71.64,75.96
+step
+  note Using the contents of Torwa's Pouch, summon Lar'korwi and defeat him. Then bring Lar'korwi's Head to Torwa Pathfinder near the entrance to Un'Goro Crater.
+  collect Lar'korwi's Head##11510 |q 4292 |goto Un'Goro Crater 79.65,49.83 |tip {dropsfrom}Lar'korwi
+step
+  talk Torwa Pathfinder##9619
+  turnin The Bait for Lar'korwi##4292 |goto Un'Goro Crater 71.64,75.96
+step
   only level>=55
   talk Hol'anyee Marshal##9271
   accept Hol'anyee's Big Book of Big Lizards##92020 |goto Un'Goro Crater 43.89,7.24
@@ -323,33 +323,6 @@ step
   talk Jes'rimon##8659
   turnin Bone-Bladed Weapons##4300 |goto Orgrimmar 55.52,34.08 |tip {turninat}Orgrimmar
 step
-  talk Eitrigg##3144
-  accept The Missing Kor'kron##95283 |goto Orgrimmar 34.28,39.35
-step
-  note Speak with Nazeer Bloodspike in Brackenwall Village.
-  talk Nazeer Bloodpike##4791
-  turnin The Missing Kor'kron##95283 |goto Dustwallow Marsh 35.21,30.66 |tip {turninat}Dustwallow Marsh
-step
-  talk Nazeer Bloodpike##4791
-  accept The Elite of the Elite##95284 |goto Dustwallow Marsh 35.21,30.66
-step
-  note Find the missing Kor'kron Elites.
-  talk Sergeant Ulka##260383
-  turnin The Elite of the Elite##95284 |goto Dustwallow Marsh 70.3,18.85 |tip {turninat}Dustwallow Marsh
-step
-  talk Sergeant Ulka##260383
-  accept Right Place, Wrong Time##95285 |goto Dustwallow Marsh 70.3,18.85
-step
-  note Speak with Sergeant Ulka to learn more about the situation on Alcaz Isle.
-  talk Sergeant Ulka##260383 |q 95285 |goto Dustwallow Marsh 70.3,18.85
-step
-  talk Sergeant Ulka##260383
-  turnin Right Place, Wrong Time##95285 |goto Dustwallow Marsh 70.3,18.85 |tip {turninat}Dustwallow Marsh
-step
-  note Travel to Marvon Rivetseeker's workshop in Ratchet.
-  talk Liv Rizzlefix##8496
-  turnin Marvon's Workshop##4147 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
-step
-  note {travel}The Barrens
-  goto The Barrens 62.45,38.73
+  note {travel}Orgrimmar
+  goto Orgrimmar 75.23,34.24
 ]])

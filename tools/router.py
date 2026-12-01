@@ -1033,6 +1033,23 @@ class Router:
         return sum(len(c) for ids, tab in ((it.get("npc") or [], self.npc), (it.get("obj") or [], self.obj))
                    for i in ids for z, c in ((tab(i) or {}).get("spawns") or {}).items() if not self._instancia(z))
 
+    ENTRA = re.compile(r"\b(?:enter|inside|within|venture (?:to|into)|heart of|deep (?:in|inside|within)|"
+                       r"depths of)\s+(?:the\s+)?", re.I)
+
+    def _texto_entra(self):
+        """{(zona, nome)} das quests de masmorra cujo texto manda entrar nela (`ENTRA` + o nome)."""
+        if not hasattr(self, "_entra"):
+            self._entra = set()
+            for q in self.quests.values():
+                zona = (self.zones.get(str(q["zoneOrSort"])) or {}).get("name", "")
+                if " - Dungeon" not in zona:
+                    continue
+                nome = re.sub(r"^The ", "", zona.replace(" - Dungeon", ""))
+                texto = " ".join(q["objText"] or [])
+                if any(m.end() <= len(texto) and texto[m.end():].startswith(nome) for m in self.ENTRA.finditer(texto)):
+                    self._entra.add((q["zoneOrSort"], q["name"]))
+        return self._entra
+
     def em_masmorra(self, q):
         """Quest cujo objetivo, ou quem a recebe, só existe dentro de masmorra ou
         raide (a cabeça do VanCleef, os passos de Stratholme). No guia de leveling
@@ -1073,6 +1090,12 @@ class Router:
         # hidden in the Deadmines"; A Bijou for Zanza: "found in Zul'Gurub")
         nome = zona["name"].replace(" - Dungeon", "")
         if not objetivo and re.sub(r"^The ", "", nome) in " ".join(q["objText"]):
+            return True
+        # com objetivo também, o texto que manda entrar (#146): Blackmaw Pouches ("Enter Blackmaw Hold and
+        # recover..."), Mother's Milk ("In the heart of Blackrock Spire"), Rot and Regret ("Venture to
+        # Maraudon") — uma fonte do item fora, comum e de um ponto só, não faz dela quest de fora. A
+        # gêmea da outra facção sem texto (96246) vai junto, pelo nome na mesma masmorra.
+        if (q["zoneOrSort"], q["name"]) in self._texto_entra():
             return True
         # o QuestieDB põe os elites da masmorra também no mapa de fora (os de Scarlet Monastery em
         # Tirisfal): alvo que fora dela é só elite é da masmorra (Hearts of Zeal); Red Silk Bandanas

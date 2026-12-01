@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "d32b63f1",
+	rev = "66c2376c",
 }, [[
 step
   ding 53
@@ -16,6 +16,11 @@ step
 step
   talk Liv Rizzlefix##8496
   accept Volcanic Activity##4502 |goto The Barrens 62.45,38.73
+step
+  only haveq(4147)
+  note Travel to Marvon Rivetseeker's workshop in Ratchet.
+  talk Liv Rizzlefix##8496
+  turnin Marvon's Workshop##4147 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
 step
   talk Grazle##11554
   accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
@@ -93,6 +98,9 @@ step
   talk Winna Hazzard##9996
   accept Well of Corruption##4505 |goto Felwood 34.21,52.34
 step
+  talk Trull Failbane##10306
+  accept Wild Guardians##4521 |goto Felwood 34.73,52.79
+step
   only completed(5202)
   talk Captured Arko'narin##11016
   accept Rescue From Jaedenar##5203 |goto Felwood 36.21,55.47
@@ -119,9 +127,6 @@ step
 step
   talk Winna Hazzard##9996
   accept Corrupted Sabers##4506 |goto Felwood 34.21,52.34
-step
-  talk Trull Failbane##10306
-  accept Wild Guardians##4521 |goto Felwood 34.73,52.79
 step
   note Take Winna's kitten to the corrupted moonwell, release it, then bring it back to Winna.
   talk Winna Hazzard##9996

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Desolace (40-45)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (43-48)",
-	rev = "6b966d59",
+	rev = "7fb71096",
 }, [[
 step
   ding 36
@@ -156,21 +156,31 @@ step
   talk Hagiak##253851
   accept Threat of Starvation##93129 |goto Shen'dralas 59.27,53.93
 step
-  only completed(93066)
-  note Maintain your reputation with the Magram clan and slay 2 Outcast Scouts, 6 Outcast Marauders, and 8 Outcast Necromancers then return to Hagiak at the Magram Front.
-  kill Outcast Marauder##254284 |q 93072/2 |goto Shen'dralas 38.41,66.08
-  kill Outcast Scout##254283 |q 93072/1 |goto Shen'dralas 37.43,65.36
-  kill Outcast Necromancer##11559 |q 93072 |goto Desolace 63.87,90.46
+  only completed(93404)
+  talk Woodwyrd##254674
+  accept Passing the Blame##93601 |goto Shen'dralas 69.66,71.78
+step
+  note Explore Shen'dralas in an effort to find other pylons like the one you found.
+  goto Shen'dralas 47.46,76.58 |tip Temple pylon found
+step
+  talk Rokren##254040
+  accept Going Home##93125 |goto Shen'dralas 34.13,77.89
 step
   only completed(93066)
   note Maintain your reputation with the Magram, and bring 6 Stolen Supplies back to Hagiak at the Magram Front.
   collect 6 Stolen Supplies##256892 |q 93129 |goto Shen'dralas 30.33,73.02 |tip {dropsfrom}Centaur Supplies
 step
-  talk Rokren##254040
-  accept Going Home##93125 |goto Shen'dralas 34.13,77.89
+  only completed(93066)
+  note Maintain your reputation with the Magram clan and slay 2 Outcast Scouts, 6 Outcast Marauders, and 8 Outcast Necromancers then return to Hagiak at the Magram Front.
+  kill Outcast Scout##254283 |q 93072/1 |goto Shen'dralas 37.43,65.36
+  kill Outcast Marauder##254284 |q 93072/2 |goto Shen'dralas 38.41,66.08
+  kill Outcast Necromancer##11559 |q 93072 |goto Desolace 63.87,90.46
 step
-  note Explore Shen'dralas in an effort to find other pylons like the one you found.
-  goto Shen'dralas 47.46,76.58 |tip Temple pylon found
+  talk Mordent Evenshade##253471
+  turnin Strange Pylons##92914 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
+step
+  talk Mordent Evenshade##253471
+  accept Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61
 step
   only completed(93066)
   talk Hagiak##253851
@@ -184,15 +194,10 @@ step
   talk Hagiak##253851
   accept Return to Orgrul##93188 |goto Shen'dralas 59.27,53.93
 step
-  talk Mordent Evenshade##253471
-  turnin Strange Pylons##92914 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
-step
-  talk Mordent Evenshade##253471
-  accept Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61
-step
-  note Maintain your reputation with the Gelkis, and escort Rokren out of the Outcast Hideaway. Then inform Nerlokh near the Valley of Bones about what happened.
-  talk Nerlokh##253177
-  turnin Going Home##93125 |goto Shen'dralas 20.93,22.68 |tip {turninat}Shen'dralas
+  only completed(93404)
+  note Seek out a quilboar of significance at the Bristleback Retreat.
+  talk Kog'thug the Brave##253527
+  turnin Passing the Blame##93601 |goto Shen'dralas 72.73,31.17 |tip {turninat}Shen'dralas
 step
   only completed(93604)
   talk Kog'thug the Brave##253527
@@ -205,6 +210,10 @@ step
   only completed(93604)
   talk Quolga the Wise##255678
   turnin Not on Squealing Terms##93606 |goto Shen'dralas 58.15,14.78 |tip {turninat}Shen'dralas
+step
+  note Maintain your reputation with the Gelkis, and escort Rokren out of the Outcast Hideaway. Then inform Nerlokh near the Valley of Bones about what happened.
+  talk Nerlokh##253177
+  turnin Going Home##93125 |goto Shen'dralas 20.93,22.68 |tip {turninat}Shen'dralas
 step
   only completed(2935) haveq(2936)
   note Read from the Tablet of Theka to learn the name of the Witherbark spider god, then return to Master Gadrin.
@@ -297,27 +306,11 @@ step
   talk Woodwyrd##254674
   turnin Word of the Woods##93594 |goto Shen'dralas 69.66,71.78 |tip {turninat}Shen'dralas
 step
-  talk Woodwyrd##254674
-  accept Rot and Regret##93404 |goto Shen'dralas 69.66,71.78
-step
-  note Venture to Maraudon and recover a Vial of Earth Song Water and return it to Woodwyrd at the Forlorn Gardens in Desolace.
-  talk Woodwyrd##254674 |q 93404 |goto Shen'dralas 69.66,71.78
-step
-  talk Woodwyrd##254674
-  turnin Rot and Regret##93404 |goto Shen'dralas 69.66,71.78 |tip {turninat}Shen'dralas
-step
-  talk Woodwyrd##254674
-  accept Passing the Blame##93601 |goto Shen'dralas 69.66,71.78
-step
   talk Mithera##254578
   turnin What They've Done to My Peonies##93362 |goto Shen'dralas 53.32,76.02 |tip {turninat}Shen'dralas
 step
   note Slay a Decrepit Pylon Protector for their Depleted Crystal Heart and bring it to Historian Biraxas within the temple of Shen'dralas.
   collect Depleted Crystal Heart##286647 |q 99257 |goto Shen'dralas 46.5,32.06 |tip {dropsfrom}Decrepit Pylon Protector
-step
-  note Seek out a quilboar of significance at the Bristleback Retreat.
-  talk Kog'thug the Brave##253527
-  turnin Passing the Blame##93601 |goto Shen'dralas 72.73,31.17 |tip {turninat}Shen'dralas
 step
   talk Historian Biraxas##255486
   turnin A Heart of Crystal##99257 |goto Shen'dralas 46,78.22 |tip {turninat}Shen'dralas

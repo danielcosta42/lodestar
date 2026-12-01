@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Tanaris (50-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Azshara (51-57)",
+	next = "Leveling/Alliance/Azshara (48-56)",
 	rev = "0f1f0196",
 }, [[
 step

@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Tanaris (50-54)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Azshara (52-56)",
-	rev = "12cfa677",
+	next = "Leveling/Horde/Un'Goro Crater (51-55)",
+	rev = "ce5b2db2",
 }, [[
 step
   ding 49
@@ -171,6 +171,6 @@ step
   talk Karus##3309
   turnin Calm Before the Storm##4511 |goto Orgrimmar 49.58,69.12 |tip {turninat}Orgrimmar
 step
-  note {travel}Orgrimmar
-  goto Orgrimmar 75.23,34.24
+  note {travel}Thunder Bluff
+  goto Thunder Bluff 78.62,28.56
 ]])

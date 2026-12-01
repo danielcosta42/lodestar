@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Un'Goro Crater (51-55)",
-	rev = "16577194",
+	next = "Leveling/Horde/Felwood (54-58)",
+	rev = "c977bff9",
 }, [[
 step
   ding 51
@@ -32,6 +32,12 @@ step
 step
   talk Belgrom Rockmaul##4485
   accept Betrayed##3504 |goto Orgrimmar 75.23,34.24
+step
+  talk Eitrigg##3144
+  accept The Missing Kor'kron##95283 |goto Orgrimmar 34.28,39.35
+step
+  talk Nazeer Bloodpike##4791
+  accept The Elite of the Elite##95284 |goto Dustwallow Marsh 35.21,30.66
 step
   talk Loh'atu##11548
   accept Spiritual Unrest##5535 |goto Azshara 11.37,78.17
@@ -448,15 +454,15 @@ step
   note Bring 6 Wavethrasher Scales to Ogtinc in Azshara. Ogtinc resides atop the cliffs northeast the Ruins of Eldarath.
   collect 6 Wavethrasher Scales##20087 |q 8231 |goto Azshara 86.31,12.61 |tip {dropsfrom}Young Wavethrasher, Wavethrasher, Great Wavethrasher
 step
+  only Hunter
+  talk Ogtinc##8405
+  turnin Wavethrashing##8231 |goto Azshara 42.4,42.62
+step
   click Kaldorei Tome of Summoning##151286
   accept Betrayed##3506 |goto Azshara 59.51,31.3
 step
   note Destroy the arcane focusing crystal tied to Magus Rimtori and then slay her. Afterwards, take the Head of Magus Rimtori to Ag'tor Bloodfist in Azshara.
   collect Head of Magus Rimtori##10597 |q 3506 |goto Azshara 59.51,31.37 |tip {dropsfrom}Magus Rimtori
-step
-  only Hunter
-  talk Ogtinc##8405
-  turnin Wavethrashing##8231 |goto Azshara 42.4,42.62
 step
   talk Ag'tor Bloodfist##8576
   turnin Betrayed##3506 |goto Azshara 22.26,51.48
@@ -485,32 +491,26 @@ step
   talk Duke Hydraxis##13278
   accept Stormers and Rumblers##6805 |goto Azshara 79.28,73.7
 step
-  only level>=55
-  talk Ekkal##235903
-  accept Blackmaw Pouches##97327 |goto Azshara 42,38.88
-step
-  only haveq(97327)
-  note Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara.
-  collect 5 Blackmaw Pouch##273050 |q 97327 |goto Azshara 35.13,24.07 |tip {dropsfrom}Swarming Imp, Blackmaw Berserker, Blackmaw Thrall
-step
-  only haveq(97327)
-  talk Ekkal##235903
-  turnin Blackmaw Pouches##97327 |goto Azshara 42,38.88
-step
-  only completed(97327) level>=55
-  talk Ekkal##235903
-  accept Blackmaw Pouches##96246 |goto Azshara 42,38.88
-step
-  only haveq(96246)
-  collect Blackmaw Pouch##273050 |q 96246 |goto Azshara 35.13,24.07 |tip {dropsfrom}Swarming Imp, Blackmaw Berserker, Blackmaw Thrall
-step
-  only haveq(96246)
-  talk Ekkal##235903
-  turnin Blackmaw Pouches##96246 |goto Azshara 42,38.88
-step
   only Warlock not completed(8420) not haveq(8420)
   talk Impsy##14470
   turnin An Imp's Request##8419 |goto Felwood 41.36,45.02 |tip {turninat}Felwood
+step
+  note Speak with Nazeer Bloodspike in Brackenwall Village.
+  talk Nazeer Bloodpike##4791
+  turnin The Missing Kor'kron##95283 |goto Dustwallow Marsh 35.21,30.66 |tip {turninat}Dustwallow Marsh
+step
+  note Find the missing Kor'kron Elites.
+  talk Sergeant Ulka##260383
+  turnin The Elite of the Elite##95284 |goto Dustwallow Marsh 70.3,18.85 |tip {turninat}Dustwallow Marsh
+step
+  talk Sergeant Ulka##260383
+  accept Right Place, Wrong Time##95285 |goto Dustwallow Marsh 70.3,18.85
+step
+  note Speak with Sergeant Ulka to learn more about the situation on Alcaz Isle.
+  talk Sergeant Ulka##260383 |q 95285 |goto Dustwallow Marsh 70.3,18.85
+step
+  talk Sergeant Ulka##260383
+  turnin Right Place, Wrong Time##95285 |goto Dustwallow Marsh 70.3,18.85 |tip {turninat}Dustwallow Marsh
 step
   only not completed(92345) not haveq(92345)
   note Speak to Nara Wildmane at Elder Rise in Thunder Bluff.
@@ -560,6 +560,6 @@ step
   talk Jediga##8587
   turnin Jes'rimon's Payment to Jediga##3563 |goto Azshara 22.56,51.42
 step
-  note {travel}Thunder Bluff
-  goto Thunder Bluff 78.62,28.56
+  note {travel}The Barrens
+  goto The Barrens 62.45,38.73
 ]])

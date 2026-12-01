@@ -223,10 +223,11 @@ local function bossRow(parent)
 	return r
 end
 
--- a masmorra do detalhe (o clique na lista; o teste de fumaça abre a sem chefes, #146)
+-- escolhe a masmorra do detalhe (o teste de fumaça abre a sem chefes, #146; o clique da lista muda `selected` direto)
 function D:Select(d) selected = d end
 
 PAGE.refresh = function(page, H)
+	D._page = page                 -- o teste de fumaça lê o detalhe
 	local C, L = UI.COL, ns.L
 	local list = {}
 	for _, d in ipairs(D:List()) do list[#list + 1] = d end
@@ -326,13 +327,14 @@ PAGE.refresh = function(page, H)
 		r:Show()
 		y = y + h
 	end
-	if d.nobosses then
+	if d.nobosses then          -- o título curto no nome (não quebra linha); a frase no texto, que quebra
 		local r = page.brows[1] or bossRow(page.blist); page.brows[1] = r
 		r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.blist, "TOPLEFT", 0, 0); r:SetPoint("RIGHT", page.blist, "RIGHT")
-		r.name:SetText(L.V3_NO_BOSS_DATA)
-		r.items:SetText("")
-		r:SetHeight(46); r:Show()
-		y = 46
+		r.name:SetText(L.V3_NO_BOSS_DATA_T)
+		r.items:SetText(("|cff%s%s|r"):format(UI.Hex("dim"), L.V3_NO_BOSS_DATA))
+		local h = math.max(46, 9 + 17 + 4 + math.ceil(r.items:GetStringHeight()) + 10)
+		r:SetHeight(h); r:Show()
+		y = h
 	end
 	page.blist:SetHeight(y); page.bscroll.Sync()
 end

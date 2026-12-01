@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/City of Dalaran", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "a919ec08",
+	rev = "de4feb17",
 }, [[
 step
   talk Emissary Jacques##247264
@@ -52,4 +52,11 @@ step
   only not completed(96984) not haveq(96984)
   talk Image of Archmage Modera##269127
   turnin Heart of Disruption##92458 |goto Silverpine Forest 68.62,45.13
+step
+  talk Image of Archmage Modera##269127
+  accept Friend of the Kirin Tor##92459 |goto Silverpine Forest 68.62,45.13
+step
+  note Speak to Archmage Celindra in the City of Dalaran.
+  talk Archmage Celindra##252085
+  turnin Friend of the Kirin Tor##92459 |goto Alterac Mountains 14.15,60.05
 ]])

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/The Drowned City", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "f4107ddb",
+	rev = "321c7fb1",
 }, [[
 step
   talk Kin'weelay##2519
@@ -87,4 +87,11 @@ step
 step
   talk Kin'weelay##2519
   turnin The Drowned City##95775 |goto Stranglethorn Vale 32.27,27.71
+step
+  talk Kin'weelay##2519
+  accept A Tale Spun Around the Fire##96078 |goto Stranglethorn Vale 32.27,27.71
+step
+  note Take the tablet etchings to Master Gadrin in Sen'jin Village in Durotar.
+  talk Master Gadrin##3188
+  turnin A Tale Spun Around the Fire##96078 |goto Durotar 55.95,74.72
 ]])

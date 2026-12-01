@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Scholomance", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "630b65c6",
+	rev = "c71a2b68",
 }, [[
 step
   talk Tinkee Steamboil##10267
@@ -86,8 +86,14 @@ step
   talk Eva Sarkhoff##11216
   accept Krastinov's Bag of Horrors##5515 |goto Western Plaguelands 70.22,73.71
 step
+  talk Weldon Barov##11023
+  accept The Last Barov##5344 |goto Western Plaguelands 43.45,83.73
+step
   note Locate Jandice Barov in the Scholomance and destroy her. From her corpse recover Krastinov's Bag of Horrors. Return the bag to Eva Sarkhoff.
   collect Krastinov's Bag of Horrors##13725 |q 5515 |goto Scholomance - Dungeon -1,-1 |elite |tip {dropsfrom}Jandice Barov
+step
+  note Travel to the Bulwark - Horde territory - and assassinate Alexi Barov. Take his head and return to Weldon Barov.
+  collect Head of Alexi Barov##13470 |q 5344 |goto Western Plaguelands 43.45,83.73 |elite |tip {dropsfrom}Alexi Barov
 step
   note Give Tinkee's Letter to Felnok Steelspring.
   talk Felnok Steelspring##10468
@@ -95,6 +101,9 @@ step
 step
   talk Eva Sarkhoff##11216
   turnin Krastinov's Bag of Horrors##5515 |goto Western Plaguelands 70.22,73.71
+step
+  talk Weldon Barov##11023
+  turnin The Last Barov##5344 |goto Western Plaguelands 43.45,83.73
 step
   talk Felnok Steelspring##10468
   accept Chillwind Horns##4809 |goto Winterspring 61.63,38.61

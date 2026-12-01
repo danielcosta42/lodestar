@@ -5,6 +5,7 @@ Escreve Guides/{Dungeons,Attunements,Events}/** e Guides/Special.xml.
 Uso: python gen_special.py
 """
 import os
+import re
 from collections import defaultdict
 
 from router import BIBLIOTECARIOS, FORA_QUESTS, Router, load_data, is_placeholder
@@ -152,6 +153,43 @@ def out_path(category, faction, title):
     return os.path.join(d, fname(title)), rel
 
 
+def leveling_ids():
+    """Os ids que os guias de leveling (já gerados) aceitam ou entregam."""
+    out = set()
+    for raiz, _, nomes in os.walk(os.path.join(GUIDE_ROOT, "Leveling")):
+        for nome in nomes:
+            if nome.endswith(".lua"):
+                with open(os.path.join(raiz, nome), encoding="utf-8") as fh:
+                    out |= {int(m) for m in re.findall(r"^\s*(?:accept|turnin) .*?##(\d+)", fh.read(), re.M)}
+    return out
+
+
+def continuacoes(Q, qids, fora):
+    """As quests que continuam as do guia da masmorra (#146): o pré-requisito (um dos `preSingle`, todos os
+    `preGroup`) está no guia e ela em guia nenhum. O leveling tira quem depende de quest de masmorra, e elas
+    sumiam (The Web of Magic, Findings for the Explorer's League, Return of the Ring, The Last Barov). De
+    classe e as de `fora` (leveling, outra masmorra, sintonia, repetível) ficam de fora."""
+    dentro, out = set(qids), []
+    while True:
+        novas = []
+        for k, v in Q.items():
+            q = int(k)
+            if q in dentro or q in fora or not (v["preSingle"] or v["preGroup"]):
+                continue
+            if v["classes"] and not v["classes"] & (v["classes"] - 1):
+                continue
+            if v["preSingle"] and not any(p in dentro for p in v["preSingle"]):
+                continue
+            if v["preGroup"] and not all(p in dentro for p in v["preGroup"]):
+                continue
+            novas.append(q)
+        if not novas:
+            return out
+        novas.sort()
+        dentro |= set(novas)
+        out += novas
+
+
 def main():
     for cat in CATEGORIAS:
         for raiz, _, nomes in os.walk(os.path.join(GUIDE_ROOT, cat)):
@@ -188,8 +226,11 @@ def main():
         dq.setdefault(name, [])
     sintonia = {q for _, _, seeds, _ in ATTUNEMENTS for q in walk_chain(Q, seeds)}
     repetivel = {int(k) for k, v in Q.items() if (v.get("specialFlags") or 0) & 1}
+    no_leveling = leveling_ids()
+    de_masmorra = {q for qs in dq.values() for q in qs}
     for name, qids in sorted(dq.items(), key=lambda kv: -len(kv[1])):
         qids = qids + [q for q in bolsa.get(name, []) if q not in qids]
+        qids = qids + continuacoes(Q, qids, no_leveling | de_masmorra | sintonia | repetivel)
         qids = [q for q in qids if q not in sintonia and not troca_de_raide(Q, name, q)]
         # repetível que abre uma cadeia (What Is Going On?, a escolta da princesa; The
         # Medallion of Faith, o Aurius) fica: a quest seguinte a pede

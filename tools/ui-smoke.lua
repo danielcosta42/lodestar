@@ -662,6 +662,12 @@ step("Dungeons:sem chefes", function()
 	for _, d in ipairs(ns.dungeonData) do if d.nobosses then nova = d end end
 	assert(nova, "nenhuma masmorra sem chefes no DungeonData")
 	ns.Dungeons:Select(nova); ns.Hub:Show("dungeons"); ns.Hub:Show("dungeons")
+	local page = ns.Dungeons._page
+	assert(page and page.sub:GetText():find(ns.LocalizedZone(nova.zone), 1, true)
+		and not page.sub:GetText():find("%d+ " .. "chefes") and not page.sub:GetText():find("%d+ bosses"),
+		"o subtítulo da sem chefes conta chefes: " .. tostring(page and page.sub:GetText()))
+	assert(page.brows[1]:IsShown() and page.brows[1].name:GetText() == ns.L.V3_NO_BOSS_DATA_T
+		and page.brows[1].items:GetText():find(ns.L.V3_NO_BOSS_DATA, 1, true), "o aviso de sem chefes")
 	ns.Dungeons:Select(nil)
 end)
 step("Collections:GuideTo", function() ns.Collections:GuideTo(ns.Collections:Mounts()[2]) end)

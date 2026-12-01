@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Uldaman", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "5ff5e968",
+	rev = "78b03190",
 }, [[
 step
   only Mage completed(1955)
@@ -98,4 +98,18 @@ step
 step
   talk Jarkal Mossmeld##6868
   turnin Find the Gems and Power Source##2339 |goto Badlands 2.42,46.06
+step
+  talk Jarkal Mossmeld##6868
+  accept Deliver the Gems##2340 |goto Badlands 2.42,46.06
+step
+  note Deliver the Necklace and Gem Salvage to Dran Droffers in Orgrimmar.
+  talk Dran Droffers##6986
+  turnin Deliver the Gems##2340 |goto Orgrimmar 59.49,36.57
+step
+  talk Dran Droffers##6986
+  accept Necklace Recovery, Take 3##2341 |goto Orgrimmar 59.49,36.57
+step
+  note Visit Jarkal Mossmeld in Kargath to see if he was successful.
+  talk Jarkal Mossmeld##6868
+  turnin Necklace Recovery, Take 3##2341 |goto Badlands 2.42,46.06
 ]])

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Molten Core", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "fe807141",
+	rev = "2c79fbe4",
 }, [[
 step
   talk Duke Hydraxis##13278
@@ -66,11 +66,18 @@ step
   talk Duke Hydraxis##13278
   accept The Molten Core##6822 |goto Azshara 79.28,73.7
 step
+  use Dormant Wind Kissed Blade##19018 |tip The previous quest gave you this item — it starts the quest.
+  accept Rise, Thunderfury!##7787 |goto Silithus 21.71,8.57
+step
   note Kill 1 Fire Lord, 1 Molten Giant, 1 Ancient Core Hound and 1 Lava Surger, then return to Duke Hydraxis in Azshara.
   kill Molten Giant##11658 |q 6822 |goto Molten Core - Dungeon -1,-1 |elite
 step
   talk Duke Hydraxis##13278
   turnin The Molten Core##6822 |goto Azshara 79.28,73.7
+step
+  note Present the Dormant Wind Kissed Blade to Highlord Demitrian.
+  talk Highlord Demitrian##14347
+  turnin Rise, Thunderfury!##7787 |goto Silithus 21.71,8.57
 step
   talk Duke Hydraxis##13278
   accept Agent of Hydraxis##6823 |goto Azshara 79.28,73.7
@@ -87,4 +94,10 @@ step
 step
   talk Duke Hydraxis##13278
   turnin Hands of the Enemy##6824 |goto Azshara 79.28,73.7
+step
+  talk Duke Hydraxis##13278
+  accept A Hero's Reward##7486 |goto Azshara 79.28,73.7
+step
+  note Claim your reward from Hydraxis' Coffer.
+  turnin A Hero's Reward##7486 |goto Azshara 79.24,74.87
 ]])
