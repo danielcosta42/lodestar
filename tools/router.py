@@ -77,6 +77,13 @@ PREREQ_OVERRIDES = {
     11091: 11009,   # A Special Thank You (Chu'a'lor)    -> Ogre Heaven
 }
 
+# Classe que o banco não codifica (classes 0) mas o jogo exige (#142). The Knight of Mourning abre a série da The
+# Reliquary of Tyr (99187, paladino) no mesmo NPC, e um xamã da Horda nível 52 não a recebe: no guia de Tirisfal ela
+# ia para toda a Horda e o passo travava (o NPC não lista quest nenhuma).
+CLASSE_OVERRIDES = {
+    93030: 2,       # The Knight of Mourning -> Paladin
+}
+
 RACE_BIT = {1: "Human", 2: "Orc", 4: "Dwarf", 8: "NightElf", 16: "Undead",
             32: "Tauren", 64: "Gnome", 128: "Troll", 512: "BloodElf", 1024: "Draenei"}
 # Forever: Skyborne são duas raças, uma por facção (bits 32 e 33). Máscara só com
@@ -485,6 +492,9 @@ class Router:
                     and any(str(z) in t[1] and any(dist2(p, c) < 1 for p in t[1][str(z)] for c in pts)
                          for e in q["endNpcs"] for z, pts in ((self.npc(e) or {}).get("spawns") or {}).items()):
                 self.quests[k] = dict(q, trigger=None)
+        for k, c in CLASSE_OVERRIDES.items():
+            if str(k) in self.quests and not self.quests[str(k)]["classes"]:
+                self.quests[str(k)] = dict(self.quests[str(k)], classes=c)
         for k, q in self.quests.items():
             if int(k) in FORA_QUESTS or FORA_NOME.match(q["name"] or "") or set(q["startNpcs"]) & BIBLIOTECARIOS                     or (q["startObjects"] and q["startNpcs"] and set(q["startNpcs"]) <= TREINADORES_DE_LIVRO)                     or (int(k) in SEASON_OF_DISCOVERY and not q["classes"] & SOD_CLASSE_FICA):
                 # `sod`: fora de todo guia, também dos especiais (generate_linear), que levam de volta

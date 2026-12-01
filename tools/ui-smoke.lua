@@ -803,6 +803,65 @@ step("AutoAcceptAhead", function()
 	assert(accepted == nil, "aceitou quest fora do guia")
 	_G.GetQuestID, _G.AcceptQuest, _G.IsShiftKeyDown = saved[1], saved[2], saved[3]
 end)
+-- NPC do passo que não dá a quest (#142): sem quest nenhuma e sem opção de conversa, o passo pula e a quest vai para
+-- o relatório; com opção de conversa, não decide; na saudação de várias quests, sem a do passo, pula
+step("SkipUnavailable", function()
+	local back = ns.currentGuide and ns.currentGuide.key
+	ns:RegisterGuide("Leveling/Horde/Teste Indisponivel (50-60)", { faction = "Horde" }, table.concat({
+		"step", "  talk Knight of Mourning##276110", "  accept The Knight of Mourning##93030",
+		"step", "  talk Outro##276111", "  accept Outra##93031",
+		"step", "  talk Terceiro##276112", "  accept Terceira##93032",
+		"step", "  ding 60",
+	}, "\n"))
+	ns:LoadGuide("Leveling/Horde/Teste Indisponivel (50-60)", true)
+	ns.char.currentStep, ns.char.hold = 1, nil
+	local GI = _G.C_GossipInfo
+	local saved = { _G.UnitGUID, GI.GetAvailableQuests, GI.GetActiveQuests, GI.GetOptions, _G.IsShiftKeyDown,
+		_G.GetNumAvailableQuests, _G.GetAvailableQuestInfo, _G.GetNumActiveQuests, ns.db.autoSkip }
+	local npc = 276110
+	_G.UnitGUID = function(u) return (u == "npc" or u == "target") and ("Creature-0-1-0-1-" .. npc .. "-0000") or nil end
+	_G.IsShiftKeyDown = function() return false end
+	GI.GetAvailableQuests = function() return {} end
+	GI.GetActiveQuests = function() return {} end
+	local opcoes = { { gossipOptionID = 1, name = "Conte mais" } }
+	GI.GetOptions = function() return opcoes end
+	ns.db.autoSkip, ns.db.unavailable, ns.char.dropped = true, nil, nil
+	ns.fire("GOSSIP_SHOW")
+	assert(ns.char.currentStep == 1, "pulou com opção de conversa (a quest pode abrir nela)")
+	opcoes = {}
+	ns.fire("GOSSIP_SHOW")
+	assert(ns.char.currentStep == 2 and ns.char.dropped[93030], "NPC sem quest nenhuma: o passo não pulou")
+	local u = ns.db.unavailable and ns.db.unavailable[93030]
+	assert(u and u.npc == 276110 and u.level, "a quest pulada não ficou registrada")
+	local rel = ns.Report.ReportText(ns.Report.Context(), "x")
+	assert(rel:find("Quests the NPC did not offer", 1, true) and rel:find("93030 npc 276110", 1, true),
+		"o relatório não lista a quest pulada")
+	-- outro NPC (não o do passo): não decide
+	npc = 999
+	ns.fire("GOSSIP_SHOW")
+	assert(ns.char.currentStep == 2, "pulou falando com outro NPC")
+	-- a saudação lista outra quest, não a do passo: pula; lista a do passo: não
+	npc = 276111
+	_G.GetNumAvailableQuests = function() return 1 end
+	local oferta = 93031
+	_G.GetAvailableQuestInfo = function() return false, 0, false, false, oferta end
+	_G.GetNumActiveQuests = function() return 0 end
+	ns.fire("QUEST_GREETING")
+	assert(ns.char.currentStep == 2, "pulou com a quest do passo na saudação")
+	oferta = 4
+	ns.fire("QUEST_GREETING")
+	assert(ns.char.currentStep == 3 and ns.char.dropped[93031], "saudação sem a quest do passo: não pulou")
+	-- desligado: não pula
+	npc, ns.db.autoSkip = 276112, false
+	ns.fire("GOSSIP_SHOW")
+	assert(ns.char.currentStep == 3, "pulou com o pular automático desligado")
+	_G.UnitGUID, GI.GetAvailableQuests, GI.GetActiveQuests, GI.GetOptions, _G.IsShiftKeyDown = saved[1], saved[2],
+		saved[3], saved[4], saved[5]
+	_G.GetNumAvailableQuests, _G.GetAvailableQuestInfo, _G.GetNumActiveQuests, ns.db.autoSkip = saved[6], saved[7],
+		saved[8], saved[9]
+	ns.char.dropped, ns.db.unavailable = nil, nil
+	if back then ns:LoadGuide(back, true) end
+end)
 -- diário de mascotes vazio (a interface de Coleções do jogo ainda não carregou): pede a carga e mostra os
 -- companheiros que o personagem tem, em vez de "0 de 0" (issue #100)
 step("PetsEmptyJournal", function()

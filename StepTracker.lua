@@ -177,31 +177,71 @@ local function gossipOffered()
 	return t, any
 end
 
-local function skipIfUnavailable()
+-- as quests da janela de saudação (NPC de várias quests)
+local function greetingOffered()
+	local t, any = {}, false
+	for i = 1, GetNumAvailableQuests and GetNumAvailableQuests() or 0 do
+		local qid = GetAvailableQuestInfo and select(5, GetAvailableQuestInfo(i))
+		if qid then t[qid] = true end
+		any = true
+	end
+	for i = 1, GetNumActiveQuests and GetNumActiveQuests() or 0 do
+		local qid = GetActiveQuestID and GetActiveQuestID(i)
+		if qid then t[qid] = true end
+		any = true
+	end
+	return t, any
+end
+
+-- O passo está quebrado neste NPC: ele não oferece nenhuma das quests a aceitar (nem estão no diário ou entregues).
+-- NPC que lista quests, nenhuma delas: decide. NPC sem quest nenhuma (#142: o Knight of Mourning, que só dá a série
+-- dele ao paladino): decide também, a não ser que tenha opção de conversa — a quest pode abrir numa delas.
+-- `aceites` = ids pendentes; `offered` = { [id] = true } -> bool
+function ns.StepBlocked(aceites, offered, anyQuest, anyOption, inLogOrDoneFn)
+	if #aceites == 0 or (not anyQuest and anyOption) then return false end
+	for _, id in ipairs(aceites) do
+		if offered[id] or inLogOrDoneFn(id) then return false end
+	end
+	return true
+end
+
+-- A quest que o NPC não deu, na conta: o /ls report a lista, para o dado da rota se corrigir (#142)
+local function anotar(qid, npc)
+	ns.db.unavailable = ns.db.unavailable or {}
+	ns.db.unavailable[qid] = { npc = npc, class = select(2, UnitClass("player")), race = select(2, UnitRace("player")),
+		level = UnitLevel("player") }
+end
+
+local function skipIfUnavailable(offered, anyQuest, anyOption)
 	if not (ns.db and ns.db.autoSkip and ativo()) then return end
 	local step = ns:GetStep(); if not step then return end
 	local npc = npcID(); if not (npc and stepTalksTo(step, npc)) then return end
-	local offered, any = gossipOffered()
-	if not any then return end                    -- NPC sem quests listadas: não decide
-	local pending, blocked = false, true
+	local aceites = {}
 	for _, g in ipairs(step.goals) do
 		if g.verb == "accept" and g.id and ns:IsGoalActive(g) and not ns:IsGoalComplete(g) then
-			pending = true
-			if offered[g.id] or inLogOrDone(g.id) then blocked = false end
+			aceites[#aceites + 1] = g.id
 		end
 	end
-	if pending and blocked then                    -- NPC tem quests, mas nenhuma do passo
+	if ns.StepBlocked(aceites, offered, anyQuest, anyOption, inLogOrDone) then
 		-- a missão sai do guia: os passos seguintes dela (objetivo, entrega) deixam de valer,
 		-- senão o travamento só mudava de lugar
 		ns.char.dropped = ns.char.dropped or {}
-		for _, g in ipairs(step.goals) do
-			if g.verb == "accept" and g.id and not inLogOrDone(g.id) then ns.char.dropped[g.id] = true end
+		for _, id in ipairs(aceites) do
+			if not inLogOrDone(id) then ns.char.dropped[id] = true; anotar(id, npc) end
 		end
 		ns:Print(ns.L.SKIP_UNAVAILABLE)
 		ns:AdvanceStep(1)
 	end
 end
-ns:On("GOSSIP_SHOW", skipIfUnavailable)
+ns:On("GOSSIP_SHOW", function()
+	local offered, any = gossipOffered()
+	local opts = GI and GI.GetOptions and GI.GetOptions()
+	skipIfUnavailable(offered, any, opts ~= nil and #opts > 0)
+end)
+ns:On("QUEST_GREETING", function()
+	local offered, any = greetingOffered()
+	skipIfUnavailable(offered, any, false)
+end)
 
 -- NPCs multi-quest usam a janela "greeting": roteia a próxima disponível p/ o
 -- fluxo normal de accept (QUEST_DETAIL auto-aceita se casar com o passo).

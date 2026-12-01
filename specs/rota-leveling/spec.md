@@ -28,6 +28,11 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
   de nível 60 (Rakh'likh).
   - **De onde sai o conjunto (`Router.bolsas`):** os itens da classe Container com `questRewards` no banco corrigido.
     O `questiedb.py` põe essas bolsas no items.json, sem lista fixa.
+- **R7 Classe que o banco não traz (#142).** `CLASSE_OVERRIDES` no router dá a classe a quest nova do Forever que o
+  banco deixa para todos e o jogo não oferece: The Knight of Mourning (93030) abre a série da The Reliquary of Tyr
+  (99187, paladino) no mesmo NPC e não é oferecida a um xamã da Horda; sai do Tirisfal Glades 53-60 de quem não é
+  paladino e entra no guia de classe. Novas entradas vêm das quests que o relatório lista como não oferecidas
+  (revamp-polestar R15).
   - **Filtros:** o `longe` (objetivo ou entrega noutro continente) e a passada final não tiram a quest de bolsa nem
     os pré-requisitos dela fora de classe. A dependente de um pré-requisito tirado vira `completed()`.
   - **Onde cai (`bolsa_na_cadeia`):**
