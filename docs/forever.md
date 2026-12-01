@@ -481,15 +481,15 @@ ingerimos o RestedXP: é CC BY-NC-SA, e o share-alike contaminaria tudo que deri
 | | |
 |---|---|
 | Guias de leveling | 90 (50 da Aliança, 40 da Horda; eram 91 na 1.1.6) |
-| Quests novas do Forever (id ≥ 86000) nos guias de leveling | **963 de 1.552** (1.049 em algum guia) |
+| Quests novas do Forever nos guias | **1.092 de 1.827** (`gen_forever.py`) |
 | — fora: entrega de Craftsman's Writ | 150 |
 | — fora: exigem profissão | 91 |
-| — fora: começam por item ou giver sem posição | 59 |
-| — fora: evento/repetível/campo de batalha | 53 |
-| — fora: outro (entrega sem spawn, zona 10+ níveis acima, item só de profissão, cinza na entrada, nível 60...) | 150 |
+| — fora: começam por item ou giver sem posição | 71 |
+| — fora: evento/repetível/campo de batalha | 108 |
+| — fora: outro (entrega sem spawn, zona 10+ níveis acima, item só de profissão, cinza na entrada, nível 60...) | 315 |
 | `validate_guides.py` — ocorrências | **0** em 208 guias (leveling e especiais, regerados com o 1.1.7) |
 | `check_special.py` | **0** problemas em 76 guias, e nenhuma quest do Season of Discovery fora do xamã em guia nenhum |
-| `QuestLevels.lua` | 4.232 de 4.232 quests citadas, do `questLevel` do banco (antes, do pfQuest: 976 sem nível) |
+| `QuestLevels.lua` | 4.281 de 4.281 quests citadas, do `questLevel` do banco (antes, do pfQuest: 976 sem nível) |
 
 Na 1.0.10 eram 513 de 995 quests novas em guia (leveling e especiais).
 | Cadeia `next` de cada zona inicial — accept que trava | **0** nos 8 caminhos, toda raça×classe |
@@ -547,9 +547,9 @@ vez de cair em outro. `generate_all.py` e `gen_special.py` refazem os diretório
   (`gen_special.py`: a cadeia de uma classe só que leva a uma quest de masmorra vira `completed()` no
   guia da masmorra — Elemental Aid, em Razorfen Kraul, pede um dos Call of Air), o `QuestLevels.lua`
   (`gen_questlevels.py`, agora do `questLevel` do banco; o pfQuest só se a pasta vier no argumento)
-  e o `ForeverData.lua` (1.099 ids que nenhum banco conhece, eram ~2.106). Com a 1.1.7 saíram também
-  `gen_subzones` (Dalaran de fora em Alterac) e `gen_zonedata` (sem mudança). Falta `gen_trainers`/
-  `gen_travel` (pedem o cache do cliente).
+  e o `ForeverData.lua` (1.090 ids que nenhum banco conhece na 1.1.7, eram ~2.106). Com a 1.1.7 saíram também
+  `gen_subzones` (Dalaran de fora em Alterac) e `gen_zonedata` (sem mudança). Falta `gen_trainers` (pede o
+  cache do cliente) e `gen_travel` (pede tabelas do wago.tools que não estão no cache local).
 - **Horda em Riverglades entra por Undercity.** O Badlands 37-42 termina lá pelas quests dele
   (Yagyin's Digest, Forbidden Knowledge, Reclaimed Treasures) e Riverglades pega Armory of Sunnyglade
   na mesma visita; adiar as entregas de Undercity pede um guia que vá lá até 5 níveis depois, e não

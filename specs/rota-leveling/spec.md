@@ -66,20 +66,23 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
   - **Texto que manda entrar** (`Router._texto_entra`): "Enter Blackmaw Hold", "In the heart of Blackrock
     Spire", "Venture to Maraudon"... faz a quest ser de masmorra mesmo com objetivo no banco (uma fonte do item
     fora, comum e de um ponto só, a deixava no leveling). A gêmea da outra facção sem texto vai junto pelo nome.
-    Saem do leveling Blackmaw Pouches, Mother's Milk, Rot and Regret e A Taste of Flame.
+    Saem do leveling Blackmaw Pouches (as duas), Mother's Milk e Rot and Regret.
   - **Continuações de masmorra** (`gen_special.continuacoes`): a quest cujo pré-requisito está no guia da
     masmorra e que não está em guia nenhum entra nele (The Web of Magic, Return of the Ring, The Last Barov,
-    The Lord of Blackrock...: 36). Antes o leveling as tirava e elas sumiam.
+    The Lord of Blackrock...). Antes o leveling as tirava e elas sumiam. Ficam de fora as de profissão (The
+    Journey Has Just Begun) e as da zona de outra masmorra (The God Hakkar é do Sunken Temple, não de Zul'Farrak).
   - **Ordem das trilhas.** Cada continente ordena os guias pela mediana inteira e, no empate, pela entrada e pelo
     topo. Sem as quests de Blackmaw Hold, a mediana de Azshara 52-56 caiu um pouco abaixo da de Un'Goro 51-55 e
     Azshara passou à frente (entrada no 49,9 com `ding 51`).
   - **Faixas dos guias.** 14 guias de leveling mudaram de faixa; a chave velha migra pelo `RenamedGuideKey`, menos
-    `Alliance/Alterac Mountains (45-53)` e `Horde/Mulgore (29-30)`, que eram só quests de masmorra e saem (a aba
-    fecha e o autopilot escolhe outro guia).
+    `Alliance/Alterac Mountains (45-53)` e `Horde/Mulgore (29-30)`, sem guia de faixa que cruze: as quests de
+    masmorra deles saíram e as outras foram para outros guias (Alterac 34-40, Hinterlands, Blasted Lands; Thousand
+    Needles 28-33). A aba fecha e o autopilot escolhe outro guia.
   - **Grind na auditoria** (simulação de cada raça pela cadeia `next`, XP do banco): Aliança cai em toda raça
-    (humano 128k → 107k XP, elfo noturno 259k → 199k); a Horda sobe (orc 162k → 205k), mas contra a rota antiga
-    sem as quests de masmorra (que o jogador solo não faz) é 182k → 205k: o mesmo grind de Felwood (~105k) e
-    18k na entrada de Un'Goro.
+    (humano 128k → 107k XP, elfo noturno 259k → 199k); a Horda sobe (orc 162k → 205k, morto-vivo 2k → 49k). Contra
+    a rota antiga sem as quests que saíram do leveling (que o jogador solo não faz), a Horda fica 18-26k acima (orc
+    187k → 205k): 18-26k na entrada de Un'Goro e, no morto-vivo, Felwood de 17k a 49k. Cinza igual ou menos em toda
+    raça.
   - **Na página Masmorras** entram as quatro, com a entrada do QuestieDB (`support/Forever/Zones/dungeons.lua`), o
     mapa da instância do Map.db2 e a faixa pelo nível das quests (35-41, 38-46, 50-55, 52-60). O pfQuest não as
     tem: ficam sem chefes nem loot (`nobosses`), e o detalhe diz isso.

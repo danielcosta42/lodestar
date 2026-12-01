@@ -2,7 +2,7 @@
 Fase 4 — Gera guias de Masmorras, Attunements, Classe, Reputação e Eventos a partir do JSON.
 Escreve Guides/{Dungeons,Attunements,Events}/** e Guides/Special.xml.
 
-Uso: python gen_special.py
+Uso: python gen_special.py   (depois do generate_all.py: as continuações de masmorra olham os guias de leveling)
 """
 import os
 import re
@@ -164,17 +164,21 @@ def leveling_ids():
     return out
 
 
-def continuacoes(Q, qids, fora):
+def continuacoes(Q, qids, fora, zonas_fora=()):
     """As quests que continuam as do guia da masmorra (#146): o pré-requisito (um dos `preSingle`, todos os
     `preGroup`) está no guia e ela em guia nenhum. O leveling tira quem depende de quest de masmorra, e elas
-    sumiam (The Web of Magic, Findings for the Explorer's League, Return of the Ring, The Last Barov). De
-    classe e as de `fora` (leveling, outra masmorra, sintonia, repetível) ficam de fora."""
+    sumiam (The Web of Magic, Findings for the Explorer's League, Return of the Ring, The Last Barov). Ficam de
+    fora: de classe, de profissão (The Journey Has Just Begun pede Leatherworking 300), as da zona de outra
+    masmorra (`zonas_fora`: The God Hakkar é do Sunken Temple, não de Zul'Farrak) e as de `fora` (leveling,
+    outra masmorra, sintonia, repetível)."""
     dentro, out = set(qids), []
     while True:
         novas = []
         for k, v in Q.items():
             q = int(k)
             if q in dentro or q in fora or not (v["preSingle"] or v["preGroup"]):
+                continue
+            if v.get("reqSkill") or v["zoneOrSort"] in zonas_fora:
                 continue
             if v["classes"] and not v["classes"] & (v["classes"] - 1):
                 continue
@@ -228,9 +232,16 @@ def main():
     repetivel = {int(k) for k, v in Q.items() if (v.get("specialFlags") or 0) & 1}
     no_leveling = leveling_ids()
     de_masmorra = {q for qs in dq.values() for q in qs}
+    zona_de = {n: {Q[str(q)]["zoneOrSort"] for q in qs if str(q) in Q} for n, qs in dq.items()}
     for name, qids in sorted(dq.items(), key=lambda kv: -len(kv[1])):
         qids = qids + [q for q in bolsa.get(name, []) if q not in qids]
-        qids = qids + continuacoes(Q, qids, no_leveling | de_masmorra | sintonia | repetivel)
+        # a zona de instância das quests de outra masmorra (Sunken Temple, 1417 — o id de quest dela, que o zones.json
+        # não tem; ou a área "- Dungeon"/"- Raid"): a continuação de lá é do guia de lá. Zona de fora não conta
+        def instancia(z):
+            nome = (Z.get(str(z)) or {}).get("name")
+            return z and z > 0 and (nome is None or nome.endswith((" - Dungeon", " - Raid")))
+        outras = {z for n, zs in zona_de.items() if n != name for z in zs if instancia(z)} - zona_de.get(name, set())
+        qids = qids + continuacoes(Q, qids, no_leveling | de_masmorra | sintonia | repetivel, outras)
         qids = [q for q in qids if q not in sintonia and not troca_de_raide(Q, name, q)]
         # repetível que abre uma cadeia (What Is Going On?, a escolta da princesa; The
         # Medallion of Faith, o Aurius) fica: a quest seguinte a pede

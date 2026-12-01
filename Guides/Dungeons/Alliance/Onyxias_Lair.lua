@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Onyxia's Lair", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "fdc0a091",
+	rev = "fc1f9b02",
 }, [[
 step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
@@ -59,10 +59,6 @@ step
   talk Lorekeeper Lydros##14368
   accept The Forging of Quel'Serrar##7509 |goto Dire Maul - Dungeon -1,-1
 step
-  only completed(6502)
-  talk Major Mattingly##14394
-  accept The Journey Has Just Begun##7497 |goto Stormwind City 67.16,85.51
-step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
   note You must get Onyxia to breathe fire on the Unfired Ancient Blade. Once this is done, pick up the now Heated Ancient Blade. Be warned, a Heated Ancient Blade will not remain heated forever - time is of the essence.
   collect Treated Ancient Blade##18492 |q 7509 |goto Dire Maul - Dungeon -1,-1
@@ -70,8 +66,4 @@ step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
   talk Lorekeeper Lydros##14368
   turnin The Forging of Quel'Serrar##7509 |goto Dire Maul - Dungeon -1,-1
-step
-  only completed(6502)
-  talk Major Mattingly##14394
-  turnin The Journey Has Just Begun##7497 |goto Stormwind City 67.16,85.51
 ]])

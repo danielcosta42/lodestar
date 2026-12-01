@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Zul'Farrak", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "262022df",
+	rev = "049f3df4",
 }, [[
 step
   talk Yeh'kinya##8579
@@ -87,23 +87,4 @@ step
 step
   talk Yeh'kinya##8579
   turnin The Ancient Egg##4787 |goto Tanaris 66.99,22.36
-step
-  talk Yeh'kinya##8579
-  accept The God Hakkar##3528 |goto Tanaris 66.99,22.36
-step
-  note Bring the Filled Egg of Hakkar to Yeh'kinya in Tanaris.
-  collect Filled Egg of Hakkar##10662 |q 3528 |goto Tanaris 66.99,22.36
-step
-  talk Yeh'kinya##8579
-  turnin The God Hakkar##3528 |goto Tanaris 66.99,22.36
-step
-  talk Prospector Ironboot##10460
-  accept The Lost Tablets of Mosh'aru##5065 |goto Tanaris 66.89,24.03
-step
-  note Bring the Third and Fourth Mosh'aru Tablets to Prospector Ironboot in Tanaris.
-  collect Third Mosh'aru Tablet##12411 |q 5065/1 |goto Eastern Plaguelands 63.43,7.84
-  collect Fourth Mosh'aru Tablet##12412 |q 5065 |goto Eastern Plaguelands 63.76,10.22
-step
-  talk Prospector Ironboot##10460
-  turnin The Lost Tablets of Mosh'aru##5065 |goto Tanaris 66.89,24.03
 ]])
