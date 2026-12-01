@@ -12,18 +12,24 @@ R.ISSUES = "https://github.com/danielcosta42/lodestar/issues"
 
 local function yn(v) return v and "on" or "off" end
 
--- As quests puladas por o NPC não as dar (StepTracker, #142), em texto: "93030 npc 276110 SHAMAN TAUREN 52", por id;
--- as `max` (30) primeiras
+-- As quests puladas por o NPC não as dar (StepTracker, #142), em texto: "93030 npc 276110 SHAMAN TAUREN 52"; as `max`
+-- (30) mais recentes, e "(+N more)" se passar
 function R.Unavailable(list, max)
 	local ids = {}
 	for id in pairs(list or {}) do ids[#ids + 1] = id end
-	table.sort(ids)
+	table.sort(ids, function(a, b)
+		local ta, tb = list[a].t or 0, list[b].t or 0
+		if ta ~= tb then return ta > tb end
+		return a > b
+	end)
+	max = max or 30
 	local out = {}
-	for i = 1, math.min(#ids, max or 30) do
+	for i = 1, math.min(#ids, max) do
 		local u = list[ids[i]]
 		out[i] = ("%d npc %s %s %s %s"):format(ids[i], tostring(u.npc or "?"), u.class or "?", u.race or "?",
 			tostring(u.level or "?"))
 	end
+	if #ids > max then out[#out + 1] = ("(+%d more)"):format(#ids - max) end
 	return out
 end
 

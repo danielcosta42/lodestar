@@ -49,8 +49,10 @@ do Polestar é copiado.
   das quests a aceitar (e elas não estão no diário nem entregues), a quest sai do guia para o personagem (os passos
   de objetivo e entrega dela também) e o passo anda, com aviso no chat. Vale com o NPC listando outras quests (na
   conversa ou na saudação de várias quests) e com o NPC sem quest nenhuma (#142: o Knight of Mourning só dá a série
-  dele ao paladino) — menos quando há opção de conversa, onde a quest pode abrir. Aceitar a quest à mão a devolve.
-  A quest pulada fica anotada na conta para o relatório (R12).
+  dele ao paladino); neste último caso, se o NPC tem opção de conversa, não pula (a quest pode abrir nela). Quest de
+  nível acima do jogador (`ns.questReq`) não pula: o NPC a esconde por isso; o chat diz o nível em que ela abre e o
+  passo fica. Aceitar a quest à mão a devolve ao guia e tira a anotação. A quest pulada fica anotada na conta para o
+  relatório (R12), as 30 mais recentes primeiro.
 - **R13 Avisar o grupo** (ligado desde #127; desliga nas Configurações — a linha "Lodestar - …" também divulga o addon).
   Em grupo (não raide, não instância de campo), uma linha no chat do grupo quando uma quest do diário fica pronta para
   entregar e quando um objetivo dela fecha. Formato (#131, `PartyTell.Line`): a estrela (`{rt1}`, a marca amarela),

@@ -221,6 +221,7 @@ L.ANT_TRAIL      = "caminho de formiga:"
 L.QUEST_ITEM     = "botão de item de missão:"
 L.CHOOSE_REWARD  = "Escolha a recompensa (múltiplas opções)."
 L.SKIP_UNAVAILABLE = "quest indisponível aqui — pulando este passo."
+L.SKIP_LEVEL = "a quest deste NPC abre no nível %d — volte nele (o passo fica)."
 -- Boletim de leveling / ghost racing
 L.CARD_DEATHS    = "Mortes"
 L.CARD_QUESTS    = "Quests"

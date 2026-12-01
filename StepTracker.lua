@@ -177,31 +177,36 @@ local function gossipOffered()
 	return t, any
 end
 
--- as quests da janela de saudação (NPC de várias quests)
+-- as quests da janela de saudação (NPC de várias quests); uma sem id: nil (não dá para decidir)
 local function greetingOffered()
 	local t, any = {}, false
 	for i = 1, GetNumAvailableQuests and GetNumAvailableQuests() or 0 do
 		local qid = GetAvailableQuestInfo and select(5, GetAvailableQuestInfo(i))
-		if qid then t[qid] = true end
-		any = true
+		if not qid then return nil end
+		t[qid], any = true, true
 	end
 	for i = 1, GetNumActiveQuests and GetNumActiveQuests() or 0 do
 		local qid = GetActiveQuestID and GetActiveQuestID(i)
-		if qid then t[qid] = true end
-		any = true
+		if not qid then return nil end
+		t[qid], any = true, true
 	end
 	return t, any
 end
 
 -- O passo está quebrado neste NPC: ele não oferece nenhuma das quests a aceitar (nem estão no diário ou entregues).
 -- NPC que lista quests, nenhuma delas: decide. NPC sem quest nenhuma (#142: o Knight of Mourning, que só dá a série
--- dele ao paladino): decide também, a não ser que tenha opção de conversa — a quest pode abrir numa delas.
--- `aceites` = ids pendentes; `offered` = { [id] = true } -> bool
-function ns.StepBlocked(aceites, offered, anyQuest, anyOption, inLogOrDoneFn)
+-- dele ao paladino): decide também, a não ser que tenha opção de conversa — a quest pode abrir numa delas. Quest de
+-- nível acima do jogador (`reqOf(id)` > `level`): o NPC a esconde por isso, e ela volta; não decide.
+-- `aceites` = ids pendentes; `offered` = { [id] = true } -> bool, o nível que falta (ou nil)
+function ns.StepBlocked(aceites, offered, anyQuest, anyOption, inLogOrDoneFn, level, reqOf)
 	if #aceites == 0 or (not anyQuest and anyOption) then return false end
+	local falta
 	for _, id in ipairs(aceites) do
 		if offered[id] or inLogOrDoneFn(id) then return false end
+		local r = reqOf and reqOf(id)
+		if r and level and level < r then falta = math.min(falta or r, r) end
 	end
+	if falta then return false, falta end
 	return true
 end
 
@@ -209,8 +214,14 @@ end
 local function anotar(qid, npc)
 	ns.db.unavailable = ns.db.unavailable or {}
 	ns.db.unavailable[qid] = { npc = npc, class = select(2, UnitClass("player")), race = select(2, UnitRace("player")),
-		level = UnitLevel("player") }
+		level = UnitLevel("player"), t = time and time() or 0 }
 end
+
+local function reqLevel(id)
+	local r = ns.questReq and ns.questReq[id]
+	return r and r.r
+end
+local avisado                                   -- o aviso de nível vai uma vez por NPC e nível
 
 local function skipIfUnavailable(offered, anyQuest, anyOption)
 	if not (ns.db and ns.db.autoSkip and ativo()) then return end
@@ -222,7 +233,14 @@ local function skipIfUnavailable(offered, anyQuest, anyOption)
 			aceites[#aceites + 1] = g.id
 		end
 	end
-	if ns.StepBlocked(aceites, offered, anyQuest, anyOption, inLogOrDone) then
+	if not offered then return end                 -- a saudação trouxe quest sem id: não decide
+	local blocked, falta = ns.StepBlocked(aceites, offered, anyQuest, anyOption, inLogOrDone, UnitLevel("player"),
+		reqLevel)
+	if falta then
+		if avisado ~= npc .. ":" .. falta then ns:Print(ns.L.SKIP_LEVEL:format(falta)) end
+		avisado = npc .. ":" .. falta
+	end
+	if blocked then
 		-- a missão sai do guia: os passos seguintes dela (objetivo, entrega) deixam de valer,
 		-- senão o travamento só mudava de lugar
 		ns.char.dropped = ns.char.dropped or {}

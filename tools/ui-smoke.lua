@@ -808,9 +808,9 @@ end)
 step("SkipUnavailable", function()
 	local back = ns.currentGuide and ns.currentGuide.key
 	ns:RegisterGuide("Leveling/Horde/Teste Indisponivel (50-60)", { faction = "Horde" }, table.concat({
-		"step", "  talk Knight of Mourning##276110", "  accept The Knight of Mourning##93030",
-		"step", "  talk Outro##276111", "  accept Outra##93031",
-		"step", "  talk Terceiro##276112", "  accept Terceira##93032",
+		"step", "  talk Knight of Mourning##276110", "  accept The Knight of Mourning##990030",
+		"step", "  talk Outro##276111", "  accept Outra##990031",
+		"step", "  talk Terceiro##276112", "  accept Terceira##990032",
 		"step", "  ding 60",
 	}, "\n"))
 	ns:LoadGuide("Leveling/Horde/Teste Indisponivel (50-60)", true)
@@ -830,11 +830,11 @@ step("SkipUnavailable", function()
 	assert(ns.char.currentStep == 1, "pulou com opção de conversa (a quest pode abrir nela)")
 	opcoes = {}
 	ns.fire("GOSSIP_SHOW")
-	assert(ns.char.currentStep == 2 and ns.char.dropped[93030], "NPC sem quest nenhuma: o passo não pulou")
-	local u = ns.db.unavailable and ns.db.unavailable[93030]
+	assert(ns.char.currentStep == 2 and ns.char.dropped[990030], "NPC sem quest nenhuma: o passo não pulou")
+	local u = ns.db.unavailable and ns.db.unavailable[990030]
 	assert(u and u.npc == 276110 and u.level, "a quest pulada não ficou registrada")
 	local rel = ns.Report.ReportText(ns.Report.Context(), "x")
-	assert(rel:find("Quests the NPC did not offer", 1, true) and rel:find("93030 npc 276110", 1, true),
+	assert(rel:find("Quests the NPC did not offer", 1, true) and rel:find("990030 npc 276110", 1, true),
 		"o relatório não lista a quest pulada")
 	-- outro NPC (não o do passo): não decide
 	npc = 999
@@ -843,24 +843,51 @@ step("SkipUnavailable", function()
 	-- a saudação lista outra quest, não a do passo: pula; lista a do passo: não
 	npc = 276111
 	_G.GetNumAvailableQuests = function() return 1 end
-	local oferta = 93031
+	local oferta = 990031
 	_G.GetAvailableQuestInfo = function() return false, 0, false, false, oferta end
 	_G.GetNumActiveQuests = function() return 0 end
 	ns.fire("QUEST_GREETING")
 	assert(ns.char.currentStep == 2, "pulou com a quest do passo na saudação")
 	oferta = 4
 	ns.fire("QUEST_GREETING")
-	assert(ns.char.currentStep == 3 and ns.char.dropped[93031], "saudação sem a quest do passo: não pulou")
+	assert(ns.char.currentStep == 3 and ns.char.dropped[990031], "saudação sem a quest do passo: não pulou")
 	-- desligado: não pula
 	npc, ns.db.autoSkip = 276112, false
 	ns.fire("GOSSIP_SHOW")
 	assert(ns.char.currentStep == 3, "pulou com o pular automático desligado")
+	-- quest de nível acima do jogador: o NPC a esconde por isso; o passo fica (e o chat diz o nível)
+	ns.db.autoSkip = true
+	local req0 = ns.questReq[990032]
+	ns.questReq[990032] = { r = (UnitLevel("player") or 1) + 3 }
+	ns.fire("GOSSIP_SHOW")
+	assert(ns.char.currentStep == 3 and not (ns.char.dropped and ns.char.dropped[990032]),
+		"pulou a quest de nível acima do jogador")
+	ns.questReq[990032] = req0
+	ns.fire("GOSSIP_SHOW")
+	assert(ns.char.currentStep == 4, "no nível: o NPC sem quest pula")
+	-- aceitar à mão devolve a quest e tira a anotação
+	ns.fire("QUEST_ACCEPTED", 990030)
+	assert(not ns.char.dropped[990030] and not ns.db.unavailable[990030], "aceitar à mão não tirou a anotação")
 	_G.UnitGUID, GI.GetAvailableQuests, GI.GetActiveQuests, GI.GetOptions, _G.IsShiftKeyDown = saved[1], saved[2],
 		saved[3], saved[4], saved[5]
 	_G.GetNumAvailableQuests, _G.GetAvailableQuestInfo, _G.GetNumActiveQuests, ns.db.autoSkip = saved[6], saved[7],
 		saved[8], saved[9]
 	ns.char.dropped, ns.db.unavailable = nil, nil
 	if back then ns:LoadGuide(back, true) end
+	ns.guides["Leveling/Horde/Teste Indisponivel (50-60)"] = nil
+	-- o núcleo: com a lista, sem quest, com opção; o nível que falta
+	local SB, nada = ns.StepBlocked, function() return false end
+	assert(SB({ 1 }, { [2] = true }, true, false, nada) and not SB({ 1 }, { [1] = true }, true, false, nada)
+		and SB({ 1 }, {}, false, false, nada) and not SB({ 1 }, {}, false, true, nada)
+		and not SB({}, {}, false, false, nada) and not SB({ 1 }, {}, false, false, function() return true end),
+		"StepBlocked: casos básicos")
+	local b, falta = SB({ 1, 2 }, {}, false, false, nada, 50, function(id) return id == 2 and 53 or nil end)
+	assert(b == false and falta == 53, "StepBlocked: o nível que falta")
+	-- o relatório: as mais recentes primeiro, e quantas ficaram de fora
+	local lista = {}
+	for i = 1, 32 do lista[90000 + i] = { npc = 1, class = "SHAMAN", race = "Tauren", level = 52, t = i } end
+	local txt = ns.Report.Unavailable(lista)
+	assert(#txt == 31 and txt[1]:find("^90032 ") and txt[31] == "(+2 more)", "relatório: ordem ou corte")
 end)
 -- diário de mascotes vazio (a interface de Coleções do jogo ainda não carregou): pede a carga e mostra os
 -- companheiros que o personagem tem, em vez de "0 de 0" (issue #100)
