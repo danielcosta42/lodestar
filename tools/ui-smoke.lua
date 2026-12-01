@@ -943,6 +943,13 @@ step("LogRoute", function()
 	ns.db.logAdvice, ns.char.logAdviceSig = false, nil
 	LR.Advise()
 	assert(toasts == 1, "o aviso saiu desligado")
+	-- sem posição (masmorra): a lista é outra (sem o "não compensa"), o aviso não sai
+	local pw = T.PlayerWorld
+	T.PlayerWorld = function() return nil end
+	ns.db.logAdvice, ns.char.logAdviceSig = true, nil
+	LR.Advise()
+	assert(toasts == 1, "o aviso saiu sem a posição do jogador")
+	T.PlayerWorld = pw
 	-- fazer a rota: a aba nova, com os passos; no fim, o guia de antes no passo dele
 	f.go:Click()
 	assert(ns.currentGuide and ns.currentGuide.key == LR.KEY and not f:IsShown(), "a aba da rota não abriu")

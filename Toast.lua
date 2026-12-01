@@ -165,5 +165,6 @@ end)
 ns:On("_GUIDE_LOADED", function(_, guide, silent)
 	if not guide or silent then return end
 	local name = guide.key:match("[^/]+$") or guide.key
+	if ns.LogRoute and guide.key == ns.LogRoute.KEY then name = ns.L.LOGR_GUIDE end      -- a rota do diário (#144)
 	T:Show({ title = ns.L.GUIDE_LOADED, text = name, color = UI.COL.tip, glyph = "livro" })
 end)

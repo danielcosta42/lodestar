@@ -140,7 +140,8 @@ function LB:Detail(key)
 	local nextKey = ns.NextGuideKey and ns:NextGuideKey(guide)
 	local prev
 	for _, g in pairs(ns.guides) do
-		if g.meta and g.meta.next == key and (not g.meta.faction or g.meta.faction == UnitFactionGroup("player")) then
+		if g.meta and g.meta.next == key and not g.meta.dynamic
+			and (not g.meta.faction or g.meta.faction == UnitFactionGroup("player")) then
 			local pm = meta(g)
 			if not prev or ordem(pm, prev) then prev = pm end
 		end

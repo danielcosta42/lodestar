@@ -398,6 +398,7 @@ function LR:Start()
 		if type(k) == "string" and k:sub(1, #pre) == pre then ns.char.completedGoals[k] = nil end
 	end
 	ns:LoadGuide(LR.KEY, false, true)
+	if not (ns.currentGuide and ns.currentGuide.key == LR.KEY) then return false end    -- o guia não abriu
 	ns:Print(L.LOGR_STARTED:format(#plan.keep, math.max(1, math.floor(plan.extra / 60 + 0.5))))
 	return true
 end
@@ -411,7 +412,7 @@ end)
 local function avisar()
 	if not (ns.db and ns.db.logAdvice ~= false and ns.char) then return end
 	local plan = LR:Analyze()
-	if not plan or #plan.drop == 0 then return end
+	if not plan or plan.noPos or #plan.drop == 0 then return end      -- sem posição, a lista não tem o "não compensa"
 	local ids = {}
 	for _, d in ipairs(plan.drop) do ids[#ids + 1] = d.q.id end
 	table.sort(ids)
