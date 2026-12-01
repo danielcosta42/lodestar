@@ -112,6 +112,7 @@ local DB_DEFAULTS = {
 	autoGossip = true,    -- seleciona a opção/quest certa no diálogo (gossip)
 	autoSkip = true,      -- pula passo cujo NPC não oferece a quest (nunca trava)
 	skipGrey = true,      -- quest cinza fora do diário sai do guia (issue #93)
+	logAdvice = true,     -- aviso das quests do diário para abandonar (issue #144)
 	repairGuild = true,   -- o reparo automático usa o dinheiro da guilda primeiro (issue #93)
 	autoRepair = true,    -- repara tudo ao abrir o vendedor
 	autoSell = true,      -- vende itens cinza (lixo) ao abrir o vendedor

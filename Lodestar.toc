@@ -128,6 +128,8 @@ Characters.lua
 Nearby.lua
 # Nesta área (issue #122): os objetivos do diário que dá para fazer onde o jogador está.
 AreaGoals.lua
+# Rota do diário (issue #144): as quests fora da rota que valem, as para abandonar, e o guia dinâmico.
+LogRoute.lua
 TargetButton.lua
 PartySync.lua
 Updates.lua

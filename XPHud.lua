@@ -73,6 +73,13 @@ end
 -- a XP/hora total só entra na previsão com uma hora de sessão: antes, uma entrega só viraria ritmo
 local TOTAL_HRS = 1
 
+-- a XP/hora total da sessão, com uma hora dela (a rota do diário a usa de referência, #144); antes, nil
+function H.SessionRate()
+	local total, _, hrs = xpPerHour()
+	if hrs >= TOTAL_HRS and total > 0 then return total end
+	return nil
+end
+
 --------------------------------------------------------------------------------
 -- formatação
 --------------------------------------------------------------------------------

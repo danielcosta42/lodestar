@@ -900,6 +900,64 @@ step("SkipUnavailable", function()
 	local txt = ns.Report.Unavailable(lista)
 	assert(#txt == 31 and txt[1]:find("^90032 ") and txt[31] == "(+2 more)", "relatório: ordem ou corte")
 end)
+-- rota do diário (#144): fora da rota, a que vale vira a aba "Quests do diário" (objetivo e entrega), a cinza vai para
+-- Abandonar, a janela mostra as três seções, o aviso sai uma vez, e no fim da aba o guia de antes volta no passo dele
+step("LogRoute", function()
+	local LR, QLT, QS, T = ns.LogRoute, ns.QuestLogTidy, ns.QuestState, ns.Travel
+	local back, backStep = ns.currentGuide and ns.currentGuide.key, ns.char.currentStep
+	assert(back, "sem guia aberto para voltar")
+	local saved = { QLT.Lists, QS.Objectives, QS.IsGreyQuest, QS.IsFailed, T.PlayerWorld, ns.Toast.Show, ns.db.logAdvice,
+		T.World }
+	T.World = function(_, x, y) return { c = 0, x = (x or 0) * 10, y = (y or 0) * 10 } end
+	QLT.Lists = function()
+		return { { id = 9, title = "The Killing Fields", level = 14 }, { id = 99, title = "Velha", level = 2 } }, {}
+	end
+	QS.Objectives = function(q)
+		if q == 9 then
+			return { { type = "monster", text = "Harvest Watcher slain: 3/20", numRequired = 20, numFulfilled = 3,
+				finished = false } }
+		end
+		return {}
+	end
+	QS.IsGreyQuest = function(q) return q == 99 end
+	QS.IsFailed = function() return false end
+	local here = T.World("Westfall", 56, 40)
+	T.PlayerWorld = function() return { c = here.c, x = here.x, y = here.y } end
+	local plan = LR:Analyze()
+	assert(plan and #plan.keep == 1 and plan.keep[1].id == 9, "a quest perto não ficou em vale fazer")
+	assert(#plan.drop == 1 and plan.drop[1].why == "grey", "a cinza não foi para abandonar")
+	assert(plan.order[1].o and plan.order[#plan.order].ender, "a rota não é objetivo e depois entrega")
+	-- a janela: três seções, a cinza com o motivo
+	QLT:Show()
+	local f = _G.LodestarQuestLogTidy
+	assert(f and f:IsShown() and f.go:IsShown(), "a janela não abriu com Fazer a rota")
+	local worth, drop, nodata = QLT.Sections(plan, ns.L)
+	assert(#worth == 1 and worth[1].note:find("XP", 1, true) and #drop == 1 and drop[1].note == ns.L.LOGR_WHY_GREY
+		and #nodata == 0, "as seções da janela (a cinza com o motivo)")
+	-- o aviso: uma vez por lista
+	local toasts = 0
+	ns.Toast.Show = function() toasts = toasts + 1 end
+	ns.db.logAdvice, ns.char.logAdviceSig = true, nil
+	LR.Advise(); LR.Advise()
+	assert(toasts == 1, "o aviso não saiu uma vez só (" .. toasts .. ")")
+	ns.db.logAdvice, ns.char.logAdviceSig = false, nil
+	LR.Advise()
+	assert(toasts == 1, "o aviso saiu desligado")
+	-- fazer a rota: a aba nova, com os passos; no fim, o guia de antes no passo dele
+	f.go:Click()
+	assert(ns.currentGuide and ns.currentGuide.key == LR.KEY and not f:IsShown(), "a aba da rota não abriu")
+	local st = ns.currentGuide.steps
+	assert(#st == 2 and st[1].goals[1].verb == "kill" and st[1].goals[1].q.id == 9 and st[1].goals[1].q.obj == 1
+		and st[2].goals[1].verb == "turnin", "os passos da rota")
+	assert(ns.char.logRoute and ns.char.logRoute.next == back, "a rota não guardou o guia de antes")
+	ns.char.currentStep = #st
+	ns:AdvanceStep(1)
+	assert(ns.currentGuide.key == back and ns.char.currentStep == backStep, "no fim, não voltou ao guia de antes")
+	assert(not ns:IsGuideOpen(LR.KEY), "a aba da rota ficou aberta")
+	QLT.Lists, QS.Objectives, QS.IsGreyQuest, QS.IsFailed, T.PlayerWorld, ns.Toast.Show, ns.db.logAdvice, T.World =
+		saved[1], saved[2], saved[3], saved[4], saved[5], saved[6], saved[7], saved[8]
+	f:Hide()
+end)
 -- diário de mascotes vazio (a interface de Coleções do jogo ainda não carregou): pede a carga e mostra os
 -- companheiros que o personagem tem, em vez de "0 de 0" (issue #100)
 step("PetsEmptyJournal", function()
