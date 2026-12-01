@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Winterspring (54-59)",
-	rev = "31496206",
+	next = "Leveling/Alliance/Mount Hyjal (56-59)",
+	rev = "fb93bada",
 }, [[
 step
   ding 55
@@ -321,6 +321,6 @@ step
   note Bring Joseph's Key to Joseph's Chest.
   turnin Hidden Treasures##5942 |goto Eastern Plaguelands 30.92,77.78
 step
-  note {travel}Winterspring
-  goto Winterspring 60.88,37.62
+  note {travel}Mount Hyjal
+  goto Mount Hyjal 54.05,84.39
 ]])

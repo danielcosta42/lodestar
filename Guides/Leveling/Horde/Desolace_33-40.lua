@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Desolace (33-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Dustwallow Marsh (35-44)",
-	rev = "8303ad81",
+	rev = "a086c49d",
 }, [[
 step
   ding 32
@@ -345,10 +345,6 @@ step
   kill Lord Azrethoc##5760 |q 1488/1 |goto Desolace 56.95,75.74 |elite
   kill Jugkar Grim'rod##5771 |q 1488 |goto Desolace 55.91,77.76
 step
-  only completed(93464)
-  note Take Gimashi's notes on Draenethyst, and bring them back to Azore Aldamort.
-  collect Gimashi's Findings##258774 |q 93465 |goto Desolace 80.14,76.36 |tip {dropsfrom}Gimashi
-step
   only haveq(1488)
   talk Takata Steelblade##5641
   turnin The Corrupter##1488 |goto Desolace 52.57,54.39
@@ -357,22 +353,29 @@ step
   talk Gurda Wildmane##5412
   turnin Carved Centaur Totems##93225 |goto Desolace 56.29,59.68
 step
+  only completed(92847) level>=35
+  talk Orgrul##253136
+  accept Proof of Concept##92873 |goto Desolace 65.4,84.23
+step
+  only completed(92847) haveq(92873)
+  note Maintain your reputation with the Magram Clan, then bring 426 Well Cursed Bones from a successful ritual back to Orgrul.
+  collect 426 Well Cursed Bone##254842 |q 92873 |goto Desolace 68.08,83.74 |tip {dropsfrom}Nascent Undead Ravager
+step
+  only completed(92847) haveq(92873)
+  talk Orgrul##253136
+  turnin Proof of Concept##92873 |goto Desolace 65.4,84.23
+step
+  only completed(93464)
+  note Take Gimashi's notes on Draenethyst, and bring them back to Azore Aldamort.
+  collect Gimashi's Findings##258774 |q 93465 |goto Desolace 80.14,76.36 |tip {dropsfrom}Gimashi
+step
   only completed(93464)
   talk Azore Aldamort##11863
   turnin Notes on Draenethyst##93465 |goto Desolace 38.88,27.16
 step
-  only completed(92873) level>=35
+  only completed(92847) completed(92873) level>=35
   talk Orgrul##253136
   accept No Mercy for the Weak##92893 |goto Desolace 65.4,84.23
-step
-  only completed(93188) level>=35
-  talk Orgrul##253136
-  accept Khan Jehn##93196 |goto Desolace 65.4,84.23
-step
-  only completed(93188) haveq(93196)
-  note Maintain your reputation with the Magram and perform a necromancy ritual to resurrect Khan Jehn. The ritual site can be found in a tent at the central lake of Magram Village.
-  talk Khan Jehn##254357
-  turnin Khan Jehn##93196 |goto Desolace 73.83,73.89
 step
   only completed(1431)
   note Speak to Keldran in Orgrimmar.
@@ -408,7 +411,7 @@ step
   talk Menara Voidrender##6266
   turnin Shard of a Felhound##4962 |goto The Barrens 62.51,35.45 |tip {turninat}The Barrens
 step
-  only completed(92873) haveq(92893)
+  only completed(92847) haveq(92893)
   note Maintain your reputation with the Magram Clan, and slay 5 Gelkis Captives scattered around the Valley of Bones. Return to Orgrul after the task is complete.
   kill Gelkis Captive##253431 |q 92893 |goto Shen'dralas 50.55,27.15
 step
@@ -428,7 +431,7 @@ step
   talk Vindael##254717
   turnin Tempered Expectations##96060 |goto Shen'dralas 42,79.02 |tip {turninat}Shen'dralas
 step
-  only completed(92873) haveq(92893)
+  only completed(92847) haveq(92893)
   talk Orgrul##253136
   turnin No Mercy for the Weak##92893 |goto Desolace 65.4,84.23
 step
@@ -444,22 +447,25 @@ step
   talk Harb Clawhoof##3685
   accept Your First Riding Kodo##96982 |goto Mulgore 46.65,62.08
 step
-  only Tauren not completed(97018) not completed(97074) not completed(97170) not completed(97188) not completed(97194) not completed(97200) not completed(97203) not completed(97205) not haveq(97018) not haveq(97074) not haveq(97170) not haveq(97188) not haveq(97194) not haveq(97200) not haveq(97203) not haveq(97205) level>=40
+  only not completed(97018) not completed(97074) not completed(97170) not completed(97188) not completed(97194) not completed(97200) not completed(97203) not completed(97205) not haveq(97018) not haveq(97074) not haveq(97170) not haveq(97188) not haveq(97194) not haveq(97200) not haveq(97203) not haveq(97205) level>=40
   talk Kar Stormsinger##3690
   accept Learning to Ride##97204 |goto Mulgore 46.79,61.97
 step
+  only not completed(97018) not completed(97074) not completed(97170) not completed(97188) not completed(97194) not completed(97200) not completed(97203) not completed(97205) not haveq(97018) not haveq(97074) not haveq(97170) not haveq(97188) not haveq(97194) not haveq(97200) not haveq(97203) not haveq(97205) haveq(97204)
+  note Learn the Apprentice Riding skill from Kar Stormsinger.
+  talk Kar Stormsinger##3690 |q 97204 |goto Mulgore 46.79,61.97
+step
   only Tauren not completed(95511) not completed(96989) not completed(96994) not completed(96996) not completed(96997) not completed(97017) not completed(97045) not completed(97046) not completed(97171) not completed(97446) not completed(98166) not completed(99326) not haveq(95511) not haveq(96989) not haveq(96994) not haveq(96996) not haveq(96997) not haveq(97017) not haveq(97045) not haveq(97046) not haveq(97171) not haveq(97446) not haveq(98166) not haveq(99326) haveq(96982)
   note Inspect the riding kodos to choose your first mount.
-  kill Grey Riding Kodo##267226 |q 96982/1 |goto Mulgore 46.86,61.99
-  kill White Riding Kodo##267216 |q 96982/3 |goto Mulgore 46.9,61.98
-  talk Brown Riding Kodo##267227 |q 96982 |goto Mulgore 46.81,62
+  talk Grey Riding Kodo##267226 |q 96982/1 |goto Mulgore 46.86,61.99
+  talk Brown Riding Kodo##267227 |q 96982/2 |goto Mulgore 46.81,62
+  talk White Riding Kodo##267216 |q 96982 |goto Mulgore 46.9,61.98
 step
   only Tauren not completed(95511) not completed(96989) not completed(96994) not completed(96996) not completed(96997) not completed(97017) not completed(97045) not completed(97046) not completed(97171) not completed(97446) not completed(98166) not completed(99326) not haveq(95511) not haveq(96989) not haveq(96994) not haveq(96996) not haveq(96997) not haveq(97017) not haveq(97045) not haveq(97046) not haveq(97171) not haveq(97446) not haveq(98166) not haveq(99326) haveq(96982)
   talk Harb Clawhoof##3685
   turnin Your First Riding Kodo##96982 |goto Mulgore 46.65,62.08 |tip {turninat}Mulgore
 step
-  only Tauren not completed(97018) not completed(97074) not completed(97170) not completed(97188) not completed(97194) not completed(97200) not completed(97203) not completed(97205) not haveq(97018) not haveq(97074) not haveq(97170) not haveq(97188) not haveq(97194) not haveq(97200) not haveq(97203) not haveq(97205) haveq(97204)
-  note Learn the Apprentice Riding skill from Kar Stormsinger.
+  only not completed(97018) not completed(97074) not completed(97170) not completed(97188) not completed(97194) not completed(97200) not completed(97203) not completed(97205) not haveq(97018) not haveq(97074) not haveq(97170) not haveq(97188) not haveq(97194) not haveq(97200) not haveq(97203) not haveq(97205) haveq(97204)
   talk Harb Clawhoof##3685
   turnin Learning to Ride##97204 |goto Mulgore 46.65,62.08 |tip {turninat}Mulgore
 step

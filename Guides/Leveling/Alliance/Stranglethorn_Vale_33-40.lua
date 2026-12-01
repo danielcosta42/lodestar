@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Dustwallow Marsh (35-38)",
-	rev = "7072a1a4",
+	next = "Leveling/Alliance/Loch Modan (37-39)",
+	rev = "72bdca67",
 }, [[
 step
   ding 32
@@ -104,7 +104,7 @@ step
   kill Stranglethorn Raptor##685 |q 194 |goto Stranglethorn Vale 25.72,15.81
 step
   note Recover 8 Stolen Shipments from the Ruins of Zul'Kunda in Stranglethorn Vale and return your haul to someone in Booty Bay.
-  collect 8 Stolen Shipment##277953 |q 97328 |goto Stranglethorn Vale 24.24,10.17
+  collect 8 Stolen Shipment##277953 |q 97328 |goto Stranglethorn Vale 24.24,10.16
 step
   note Bring the Primitive Key obtained from the trolls at the Ruins of Zul'kunda in Stranglethorn Vale to Zimmix Sputterspark.
   collect Primitive Key##277957 |q 97329 |goto Stranglethorn Vale 24.8,12.32 |tip {dropsfrom}Bloodscalp Scout, Bloodscalp Hunter, Bloodscalp Beastmaster
@@ -117,6 +117,18 @@ step
 step
   note Escort Zimmix Sputterspark away from the Ruins of Zul'Kunda then tell Wharfmaster Lozgil in Booty Bay of your successful rescue.
   goto Stranglethorn Vale 26.85,11.42 |tip Escort Zimmix Sputterspark to safety
+step
+  talk Ajeck Rouack##717
+  turnin Tiger Mastery##187 |goto Stranglethorn Vale 35.62,10.62
+step
+  talk Hemet Nesingwary##715
+  turnin Raptor Mastery##194 |goto Stranglethorn Vale 35.66,10.81
+step
+  talk Hemet Nesingwary##715
+  accept Raptor Mastery##195 |goto Stranglethorn Vale 35.66,10.81
+step
+  talk Gnaz Blunderflame##2687
+  accept Reduce, Reuse, Reconcile##97420 |goto Stranglethorn Vale 50.98,35.21
 step
   note {fp}Gyll
   goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
@@ -153,24 +165,17 @@ step
   talk Krazek##773
   accept Dream Dust in the Swamp##1116 |goto Stranglethorn Vale 26.95,77.21
 step
-  talk Gnaz Blunderflame##2687
-  accept Reduce, Reuse, Reconcile##97420 |goto Stranglethorn Vale 50.98,35.21
+  note Acquire 15 Bloodscalp Ears and return them to Kebok in Booty Bay.
+  collect 15 Bloodscalp Ear##1519 |q 189 |goto Stranglethorn Vale 34.04,16.78 |tip {dropsfrom}Bloodscalp Warrior, Bloodscalp Scout, Bloodscalp Hunter
 step
-  note Retrieve 8 Tumbled Crystals and return them to Kebok in Booty Bay.
-  collect 8 Tumbled Crystal##4106 |q 213 |goto Stranglethorn Vale 44.23,20.09 |tip {dropsfrom}Venture Co. Geologist
+  note Hemet Nesingwary wants you to kill 10 Lashtail Raptors.
+  kill Lashtail Raptor##686 |q 195 |goto Stranglethorn Vale 33.4,24.55
 step
-  note Deliver the Miscellaneous Goblin Supplies to Private Thorsen.
-  talk Private Thorsen##738
-  turnin Supplies to Private Thorsen##198 |goto Stranglethorn Vale 40.34,8.44
-step
-  talk Ajeck Rouack##717
-  turnin Tiger Mastery##187 |goto Stranglethorn Vale 35.62,10.62
+  note Acquire 4 Drums of Crude Oil from the Venture Co. operations at Lake Nazferiti, then return to Knaz Blunderflame in Stranglethorn Vale.
+  collect 4 Drum of Crude Oil##277986 |q 97420 |goto Stranglethorn Vale 42.37,18.46
 step
   talk Hemet Nesingwary##715
-  turnin Raptor Mastery##194 |goto Stranglethorn Vale 35.66,10.81
-step
-  talk Hemet Nesingwary##715
-  accept Raptor Mastery##195 |goto Stranglethorn Vale 35.66,10.81
+  turnin Raptor Mastery##195 |goto Stranglethorn Vale 35.66,10.81
 step
   note Find the hunters' camp and report its location to Krazek in Booty Bay.
   goto Stranglethorn Vale 35.65,10.59 |tip Locate the hunters' camp
@@ -180,6 +185,19 @@ step
 step
   note Bring 10 Singing Crystal Shards to Crank Fizzlebub.
   collect 10 Singing Crystal Shard##3918 |q 605 |goto Stranglethorn Vale 34.68,6.74 |tip {dropsfrom}Stone Maw Basilisk, Crystal Spine Basilisk, Cold Eye Basilisk
+step
+  note Deliver the Miscellaneous Goblin Supplies to Private Thorsen.
+  talk Private Thorsen##738
+  turnin Supplies to Private Thorsen##198 |goto Stranglethorn Vale 40.34,8.44
+step
+  note Retrieve 8 Tumbled Crystals and return them to Kebok in Booty Bay.
+  collect 8 Tumbled Crystal##4106 |q 213 |goto Stranglethorn Vale 44.23,20.09 |tip {dropsfrom}Venture Co. Geologist
+step
+  talk Gnaz Blunderflame##2687
+  turnin Reduce, Reuse, Reconcile##97420 |goto Stranglethorn Vale 50.98,35.21
+step
+  talk Kebok##737
+  turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
 step
   talk Krazek##773
   turnin Investigate the Camp##201 |goto Stranglethorn Vale 26.95,77.21
@@ -237,21 +255,6 @@ step
   talk Corporal Kaleb##770
   accept Krazek's Cookery##210 |goto Stranglethorn Vale 37.74,3.3
 step
-  note Ajeck Rouack of Nesingwary's Expedition wants you to kill Sin'Dall and return with her paw.
-  collect Paw of Sin'Dall##3879 |q 188 |goto Stranglethorn Vale 32.21,17.39 |tip {dropsfrom}Sin'Dall
-step
-  note Acquire 15 Bloodscalp Ears and return them to Kebok in Booty Bay.
-  collect 15 Bloodscalp Ear##1519 |q 189 |goto Stranglethorn Vale 34.04,16.78 |tip {dropsfrom}Bloodscalp Warrior, Bloodscalp Scout, Bloodscalp Hunter
-step
-  note Hemet Nesingwary wants you to kill 10 Lashtail Raptors.
-  kill Lashtail Raptor##686 |q 195 |goto Stranglethorn Vale 33.4,24.55
-step
-  note Bring 5 Snapjaw Crocolisks Skins to Drizzlik in Booty Bay.
-  collect 5 Snapjaw Crocolisk Skin##4104 |q 577 |goto Stranglethorn Vale 40.74,22.18 |tip {dropsfrom}Snapjaw Crocolisk
-step
-  note Acquire 4 Drums of Crude Oil from the Venture Co. operations at Lake Nazferiti, then return to Knaz Blunderflame in Stranglethorn Vale.
-  collect 4 Drum of Crude Oil##277986 |q 97420 |goto Stranglethorn Vale 42.39,18.47
-step
   click Bookie Herod's Records##287
   accept The Hidden Key##328 |goto Stranglethorn Vale 43.67,9.37
 step
@@ -261,29 +264,12 @@ step
   click Bookie Herod's Strongbox##288
   accept The Spy Revealed!##329 |goto Stranglethorn Vale 49.62,7.56
 step
-  talk Ajeck Rouack##717
-  turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
-step
-  talk Hemet Nesingwary##715
-  turnin Raptor Mastery##195 |goto Stranglethorn Vale 35.66,10.81
-step
   note Take the Muddy Note to Lieutenant Doren at the Rebel Camp.
   talk Lieutenant Doren##469
   turnin The Spy Revealed!##329 |goto Stranglethorn Vale 38.04,3.01
 step
   talk Lieutenant Doren##469
   accept Patrol Schedules##330 |goto Stranglethorn Vale 38.04,3.01
-step
-  note Speak with Corporal Sethman.
-  talk Corporal Sethman##1422
-  turnin Patrol Schedules##330 |goto Stranglethorn Vale 37.66,3.39
-step
-  talk Corporal Sethman##1422
-  accept Report to Doren##331 |goto Stranglethorn Vale 37.66,3.39
-step
-  note Speak with Lieutenant Doren.
-  talk Lieutenant Doren##469
-  turnin Report to Doren##331 |goto Stranglethorn Vale 38.04,3.01
 step
   talk Sir S. J. Erlgadin##718
   accept Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
@@ -298,11 +284,28 @@ step
   click Lost Shipping Crate##658116
   accept Lost Shipping Crate##93443 |goto Stranglethorn Vale 38,3
 step
+  note Speak with Corporal Sethman.
+  talk Corporal Sethman##1422
+  turnin Patrol Schedules##330 |goto Stranglethorn Vale 37.66,3.39
+step
+  talk Corporal Sethman##1422
+  accept Report to Doren##331 |goto Stranglethorn Vale 37.66,3.39
+step
+  note Speak with Lieutenant Doren.
+  talk Lieutenant Doren##469
+  turnin Report to Doren##331 |goto Stranglethorn Vale 38.04,3.01
+step
+  note Ajeck Rouack of Nesingwary's Expedition wants you to kill Sin'Dall and return with her paw.
+  collect Paw of Sin'Dall##3879 |q 188 |goto Stranglethorn Vale 32.21,17.39 |tip {dropsfrom}Sin'Dall
+step
   note Find the 4 tablets and bring their legends back to Brother Nimetz.
-  collect The Fourth Troll Legend##2008 |q 207/4 |goto Stranglethorn Vale 24.7,8.93 |tip {dropsfrom}The Emperor's Tomb
-  collect The Third Troll Legend##2007 |q 207/3 |goto Stranglethorn Vale 22.95,12.02 |tip {dropsfrom}Fall of Gurubashi
   collect The First Troll Legend##2005 |q 207/1 |goto Stranglethorn Vale 29.48,19.14 |tip {dropsfrom}Moon Over the Vale
-  collect The Second Troll Legend##2006 |q 207 |goto Stranglethorn Vale 24.82,23.03 |tip {dropsfrom}Gri'lek the Wanderer
+  collect The Second Troll Legend##2006 |q 207/2 |goto Stranglethorn Vale 24.82,23.03 |tip {dropsfrom}Gri'lek the Wanderer
+  collect The Third Troll Legend##2007 |q 207/3 |goto Stranglethorn Vale 22.95,12.02 |tip {dropsfrom}Fall of Gurubashi
+  collect The Fourth Troll Legend##2008 |q 207 |goto Stranglethorn Vale 24.7,8.93 |tip {dropsfrom}The Emperor's Tomb
+step
+  note Bring 5 Snapjaw Crocolisks Skins to Drizzlik in Booty Bay.
+  collect 5 Snapjaw Crocolisk Skin##4104 |q 577 |goto Stranglethorn Vale 40.74,22.18 |tip {dropsfrom}Snapjaw Crocolisk
 step
   talk Wendel Mathers##218230
   accept The Cook in the Cage##97047 |goto Stranglethorn Vale 44.27,7.9
@@ -325,14 +328,8 @@ step
   note Bring the Fuel Regulator Blueprints to Baron Revilgaz in Booty Bay.
   collect Fuel Regulator Blueprints##5852 |q 1182 |goto Stranglethorn Vale 43.33,20.33 |tip {dropsfrom}Cozzle's Footlocker
 step
-  talk Gnaz Blunderflame##2687
-  turnin Reduce, Reuse, Reconcile##97420 |goto Stranglethorn Vale 50.98,35.21
-step
   note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Shadowmaw Panthers.
   kill Shadowmaw Panther##684 |q 192 |goto Stranglethorn Vale 41.3,34.76
-step
-  talk Kebok##737
-  turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
 step
   note Bring Krazek's Crock Pot to Krazek the goblin.
   talk Krazek##773
@@ -367,6 +364,9 @@ step
   kill Elder Saltwater Crocolisk##2635 |q 628 |goto Stranglethorn Vale 29.83,25.48 |elite
   collect Elder Crocolisk Skin##4105 |q 628 |goto Stranglethorn Vale 29.83,25.48
 step
+  talk Ajeck Rouack##717
+  turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
+step
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
 step
@@ -385,30 +385,6 @@ step
 step
   talk Baron Revilgaz##2496
   accept Magical Analysis##602 |goto Stranglethorn Vale 27.23,76.87
-step
-  only level>=40
-  talk Krazek##773
-  accept Shady Saltseers##95789 |goto Stranglethorn Vale 26.95,77.21
-step
-  only haveq(95789)
-  note Collect 10 Voodoo Infused Artifacts from Saltseer pirates in the Drowned City.
-  collect 10 Voodoo-Infused Artifact##270333 |q 95789 |goto Stranglethorn Vale 26.95,77.21 |elite |tip {dropsfrom}Saltseer Manhunter, Saltseer Murderer, Saltseer Cultist
-step
-  only level>=40
-  talk Krazek##773
-  accept The Saltseer Captain##95791 |goto Stranglethorn Vale 26.95,77.21
-step
-  only haveq(95791)
-  note Slay 3 Saltseer Coroners and Captain Dreadrise in the Drowned City.
-  kill Captain Dreadrise##260042 |q 95791 |elite
-step
-  only haveq(95789)
-  talk Krazek##773
-  turnin Shady Saltseers##95789 |goto Stranglethorn Vale 26.95,77.21
-step
-  only haveq(95791)
-  talk Krazek##773
-  turnin The Saltseer Captain##95791 |goto Stranglethorn Vale 26.95,77.21
 step
   only level>=40
   talk Sir S. J. Erlgadin##718
@@ -461,6 +437,15 @@ step
   note Kill 6 Kurzen Elite, 4 Kurzen Subchiefs, and bring Kurzen's Head to Lieutenant Doren at the Rebel Camp.
   kill Kurzen Elite##939 |q 202 |goto Stranglethorn Vale 47.88,6.86
 step
+  only haveq(193)
+  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to bring him the Fang of Bhag'thera.
+  kill Bhag'thera##728 |q 193 |goto Stranglethorn Vale 49.4,24 |elite
+  collect Fang of Bhag'thera##3876 |q 193 |goto Stranglethorn Vale 49.4,24
+step
+  only haveq(193)
+  talk Sir S. J. Erlgadin##718
+  turnin Panther Mastery##193 |goto Stranglethorn Vale 35.55,10.55
+step
   only haveq(202)
   talk Lieutenant Doren##469
   turnin Colonel Kurzen##202 |goto Stranglethorn Vale 38.04,3.01
@@ -479,11 +464,6 @@ step
 step
   talk Hemet Nesingwary##715
   accept Raptor Mastery##196 |goto Stranglethorn Vale 35.66,10.81
-step
-  only haveq(193)
-  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to bring him the Fang of Bhag'thera.
-  kill Bhag'thera##728 |q 193 |goto Stranglethorn Vale 49.4,24 |elite
-  collect Fang of Bhag'thera##3876 |q 193 |goto Stranglethorn Vale 49.4,24
 step
   note Bring 4 Skullsplitter Fetishes to Brother Nimetz at the Rebel Camp.
   collect 4 Skullsplitter Fetish##2466 |q 205 |goto Stranglethorn Vale 45.92,38 |tip {dropsfrom}Skullsplitter Mystic, Skullsplitter Witch Doctor
@@ -518,10 +498,6 @@ step
 step
   note Bring 10 Singing Blue Crystals to Crank Fizzlebub in Booty Bay.
   collect 10 Singing Blue Crystal##3917 |q 600 |goto Stranglethorn Vale 41.55,43.48 |tip {dropsfrom}Venture Co. Strip Miner, Venture Co. Surveyor, Venture Co. Tinkerer
-step
-  only haveq(193)
-  talk Sir S. J. Erlgadin##718
-  turnin Panther Mastery##193 |goto Stranglethorn Vale 35.55,10.55
 step
   talk Hemet Nesingwary##715
   turnin Raptor Mastery##196 |goto Stranglethorn Vale 35.66,10.81
@@ -617,6 +593,14 @@ step
   talk Krazek##773
   turnin Dream Dust in the Swamp##1116 |goto Stranglethorn Vale 26.95,77.21
 step
+  only completed(1222)
+  talk Angus Stern##1141
+  accept Feast at the Blue Recluse##1271 |goto Stormwind City 51.79,93.64
+step
+  only completed(1222)
+  talk Angus Stern##1141
+  turnin Feast at the Blue Recluse##1271 |goto Stormwind City 51.79,93.64 |tip {turninat}Stormwind City
+step
   only level>=35
   talk Angus Stern##1141
   accept A Meal Served Cold##212 |goto Stormwind City 51.79,93.64
@@ -628,15 +612,6 @@ step
   only haveq(212)
   talk Angus Stern##1141
   turnin A Meal Served Cold##212 |goto Stormwind City 51.79,93.64 |tip {turninat}Stormwind City
-step
-  only Paladin level>=35
-  talk Harold Riggs##3179
-  accept Aeonas's Secret Refuge##96449 |goto Wetlands 8.08,58.59
-step
-  only Paladin haveq(96449)
-  note Use the Old Dingy at Menethil Harbor to search for Aeonas.
-  talk Slain Scarlet Crusader##217957
-  turnin Aeonas's Secret Refuge##96449 |goto Dun Morogh 11.45,75.71 |tip {turninat}Dun Morogh
 step
   note Bring the water elemental bracers to Archmage Ansirem Runeweaver in Dalaran.
   talk Archmage Ansirem Runeweaver##2543
@@ -672,6 +647,6 @@ step
   talk Thyn'tel Bladeweaver##8026
   turnin Answered Questions##1044 |goto Darnassus 61.77,39.18 |tip {turninat}Darnassus
 step
-  note {travel}Dustwallow Marsh
-  goto Dustwallow Marsh 66.46,45.15
+  note {travel}Ironforge
+  goto Ironforge 74.64,11.74
 ]])

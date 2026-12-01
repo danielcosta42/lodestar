@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "a724cf05",
+	rev = "23206638",
 }, [[
 step
   ding 31
@@ -45,7 +45,7 @@ step
 step
   only Rogue completed(6681)
   note Find Lord Tomas inside Durnholde Keep, in Hillsbrad Foothills, and kill him. Then, return to Myrokos Silentform.
-  kill Lord Tomas##266216 |q 96779 |goto Hillsbrad Foothills 80,45.79
+  kill Lord Tomas##266216 |q 96779 |goto Hillsbrad Foothills 79.99,45.79
 step
   only completed(539)
   note Travel to Dun Garok and kill 8 Mountaineers, 4 Riflemen, 2 Priests and Captain Ironhill and report back to Darthalia in Tarren Mill.
@@ -133,7 +133,7 @@ step
 step
   only Rogue completed(6681)
   note Steal Barton's Scouting Report by pickpocketing it from him. Then, bring the report to Myrokos Silentform at Ravenholdt Manor.
-  collect Barton's Scouting Report##275482 |q 96781 |goto Alterac Mountains 61.95,45.44 |tip {dropsfrom}Barton
+  collect Barton's Scouting Report##275482 |q 96781 |goto Alterac Mountains 61.95,45.41 |tip {dropsfrom}Barton
 step
   only hasitem(213421)
   use Singed Note##213421 |tip It starts the quest.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Barrens (14-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "3f20a416",
+	rev = "bbc356bf",
 }, [[
 step
   ding 13
@@ -135,6 +135,19 @@ step
   only level>=15
   talk Mebok Mizzyrix##3446
   accept Deepmoss Spider Eggs##1069 |goto The Barrens 62.37,37.62
+step
+  only level>=20
+  click WANTED##3972
+  accept WANTED: Bruuz##92706 |goto The Barrens 62.59,37.47
+step
+  only haveq(92706)
+  note Bring Bruuz's Dorsal Fin to Gazlowe in Ratchet.
+  kill Bruuz##209797 |q 92706 |goto The Barrens 65.32,39.24 |elite
+  collect Bruuz's Dorsal Fin##253710 |q 92706 |goto The Barrens 65.32,39.24
+step
+  only haveq(92706)
+  talk Gazlowe##3391
+  turnin WANTED: Bruuz##92706 |goto The Barrens 62.68,36.23
 step
   only level>=16
   talk Sputtervalve##3442

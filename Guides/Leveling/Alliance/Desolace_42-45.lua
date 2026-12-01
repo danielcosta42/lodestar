@@ -4,14 +4,14 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Desolace (42-45)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Dustwallow Marsh (44-53)",
-	rev = "8617ad75",
+	next = "Leveling/Alliance/Dustwallow Marsh (42-53)",
+	rev = "260923eb",
 }, [[
 step
   ding 36
 step
   click Shen'dralar Pylon##577959
-  accept Strange Pylons##92914 |goto Shen'dralas 43.65,34.32
+  accept Strange Pylons##92914 |goto Shen'dralas 43.71,34.42
 step
   only completed(1375) level>=42
   talk Warug##5398
@@ -63,6 +63,15 @@ step
   talk Mordent Evenshade##253471
   turnin Tattered Journal##93644 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
 step
+  note Explore Shen'dralas in an effort to find other pylons like the one you found.
+  goto Shen'dralas 47.46,76.58 |tip Temple pylon found
+step
+  talk Mordent Evenshade##253471
+  turnin Strange Pylons##92914 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
+step
+  talk Mordent Evenshade##253471
+  accept Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61
+step
   only completed(93604)
   talk Kog'thug the Brave##253527
   accept Not on Squealing Terms##93606 |goto Shen'dralas 72.73,31.17
@@ -71,22 +80,13 @@ step
   note Quell the quilboar's quarrel by bringing Quolga a Benevolent Bouquet and the Virulent Blood of Agamaggan. The flowers to make the bouquet can be acquired at the Forlorn Gardens, near Shen'dralas in the Desolace.
   collect Benevolent Bouquet##260244 |q 93606 |goto Shen'dralas 72.73,31.17
 step
-  note Explore Shen'dralas in an effort to find other pylons like the one you found.
-  goto Shen'dralas 72.76,23.11 |tip Eastern pylon found
-step
   only completed(93604)
   talk Quolga the Wise##255678
   turnin Not on Squealing Terms##93606 |goto Shen'dralas 58.15,14.78 |tip {turninat}Shen'dralas
 step
-  talk Mordent Evenshade##253471
-  turnin Strange Pylons##92914 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
-step
-  talk Mordent Evenshade##253471
-  accept Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61
-step
   note Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade.
   collect Pylon Fragment##255656 |q 96010/1 |goto Desolace 68.06,78.91 |tip {dropsfrom}Pylon Shard
-  collect Pylon Shard##255657 |q 96010 |goto Desolace 36.18,85.64
+  collect Pylon Shard##255657 |q 96010 |goto Desolace 36.19,85.64
 step
   talk Mordent Evenshade##253471
   turnin Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
@@ -102,6 +102,8 @@ step
   accept A Brief History Lesson##93016 |goto Shen'dralas 35.17,46.61
 step
   note Speak with Mordent Evenshade in Shen'dralas for information about the crystals you repaired.
+  talk Mordent Evenshade##253471 |q 93016 |goto Shen'dralas 35.17,46.61
+step
   talk Mordent Evenshade##253471
   turnin A Brief History Lesson##93016 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
 step
@@ -128,7 +130,7 @@ step
   accept Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02
 step
   note Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple.
-  goto Shen'dralas 70.29,79.74 |tip Pedestal examined
+  goto Shen'dralas 70.33,79.76 |tip Pedestal examined
 step
   talk Mithera##254578
   turnin Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02 |tip {turninat}Shen'dralas
@@ -141,8 +143,8 @@ step
 step
   note Cull plants in the Forlorn Garden and then return to Mithera at Shen'dralas.
   kill Rowdy Rose##254566 |q 93362/1 |goto Shen'dralas 66.35,75.33
-  kill Terrible Tulip##254567 |q 93362/2 |goto Shen'dralas 67.7,75.32
-  kill Malevolent Marigold##254572 |q 93362 |goto Shen'dralas 66.4,66.83
+  kill Terrible Tulip##254567 |q 93362/2 |goto Shen'dralas 67.72,75.43
+  kill Malevolent Marigold##254572 |q 93362 |goto Shen'dralas 66.4,67.07
 step
   note Find Woodwyrd in the Forlorn Gardens at Shen'dralas in the Desolace.
   talk Woodwyrd##254674
@@ -164,7 +166,7 @@ step
   turnin What They've Done to My Peonies##93362 |goto Shen'dralas 53.32,76.02 |tip {turninat}Shen'dralas
 step
   note Slay a Decrepit Pylon Protector for their Depleted Crystal Heart and bring it to Historian Biraxas within the temple of Shen'dralas.
-  collect Depleted Crystal Heart##286647 |q 99257 |goto Shen'dralas 47.54,30.77 |tip {dropsfrom}Decrepit Pylon Protector
+  collect Depleted Crystal Heart##286647 |q 99257 |goto Shen'dralas 46.5,32.06 |tip {dropsfrom}Decrepit Pylon Protector
 step
   note Seek out a quilboar of significance at the Bristleback Retreat.
   talk Kog'thug the Brave##253527
@@ -179,12 +181,12 @@ step
 step
   only haveq(99258)
   note Throw the Depleted Crystal Heart into an Unstable Mana Rift. Return to Historian Biraxas within the temple of Shen'dralas with proof of success or failure.
-  kill Nascent Pylon Protector##276401 |q 99258 |goto Shen'dralas 46.35,56.77 |elite
+  kill Nascent Pylon Protector##276401 |q 99258 |goto Shen'dralas 46.32,56.67 |elite
 step
   only haveq(99258)
   talk Historian Biraxas##255486
   turnin Mana Mania##99258 |goto Shen'dralas 46,78.22 |tip {turninat}Shen'dralas
 step
   note {travel}Dustwallow Marsh
-  goto Dustwallow Marsh 41.01,75.73
+  goto Dustwallow Marsh 65.5,45.39
 ]])

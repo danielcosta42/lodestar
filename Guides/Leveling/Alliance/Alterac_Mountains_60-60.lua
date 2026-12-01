@@ -4,10 +4,14 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Alterac Mountains (60-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "59b7366d",
+	rev = "eab5865d",
 }, [[
 step
   ding 57
+step
+  only Rogue
+  talk Osborne the Night Man##918
+  accept A Simple Request##8233 |goto Stormwind City 77.43,65.31
 step
   talk Highlord Bolvar Fordragon##1748
   accept The First and the Last##6182 |goto Stormwind City 80.21,38.35
@@ -26,17 +30,19 @@ step
   talk Curator Thorius##8256
   accept Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74
 step
-  only level>=59
-  talk Archmage Timear##31439
-  accept Blackmaw Magic##97173 |goto Alterac Mountains 15.37,74.09
+  only Rogue
+  note Speak with Lord Jorach Ravenholdt in Ravenholdt Manor.
+  talk Lord Jorach Ravenholdt##6768
+  turnin A Simple Request##8233 |goto Alterac Mountains 86.02,78.88
 step
-  only haveq(97173)
-  note Recover a Blackmaw Ritual Totem from Blackmaw Hold.
-  collect Blackmaw Ritual Totem##276893 |q 97173 |goto Alterac Mountains 15.37,74.09 |elite |tip {dropsfrom}Elder Shaman Bloodmane
+  talk Fahrad##6707
+  accept Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
 step
-  only haveq(97173)
-  talk Archmage Timear##31439
-  turnin Blackmaw Magic##97173 |goto Alterac Mountains 15.37,74.09
+  talk Fahrad##6707
+  turnin Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
+step
+  talk Orphan Matron Aria##34365
+  accept The Orphan##96797 |goto Alterac Mountains 21.62,73.18
 step
   talk Archmage Celindra##252085
   accept Unstable Magic##96603 |goto Alterac Mountains 14.15,60.05
@@ -47,11 +53,9 @@ step
   talk Archmage Celindra##252085
   turnin Unstable Magic##96603 |goto Alterac Mountains 14.15,60.05
 step
-  talk Fahrad##6707
-  accept Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
-step
-  talk Fahrad##6707
-  turnin Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
+  note Travel to Nethergarde Keep in the Blasted Lands and locate Sergeant Danneth.
+  talk Lieutenant Connar##266524
+  turnin The Orphan##96797 |goto Blasted Lands 66.07,19.4 |tip {turninat}Blasted Lands
 step
   note Speak with Mathias Shaw in Old Town Stormwind. He resides in the Barracks.
   talk Master Mathias Shaw##332

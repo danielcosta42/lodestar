@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Blasted Lands (50-55)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Tanaris (50-54)",
-	rev = "881bb022",
+	next = "Leveling/Horde/Swamp of Sorrows (50-57)",
+	rev = "09a61bc9",
 }, [[
 step
   ding 46
@@ -69,11 +69,17 @@ step
   talk Kum'isha the Collector##7363
   accept Everything Counts In Large Amounts##3501 |goto Blasted Lands 51.98,35.65
 step
+  talk Kum'isha the Collector##7363
+  accept Kum'isha's Endeavors##93686 |goto Blasted Lands 51.98,35.65
+step
   note In your journeys throughout the Blasted Lands, should you ever come across a Flawless Draenethyst Sphere, take the item back to Kum'isha the Collector.
   collect Flawless Draenethyst Sphere##8244 |q 2521 |goto Blasted Lands 41.7,14.64 |tip {dropsfrom}Dreadmaul Ogre, Dreadmaul Ogre Mage, Dreadmaul Brute
 step
   note Bring Kum'isha Imperfect Draenethyst Fragments and be rewarded for each one you turn in.
   collect Imperfect Draenethyst Fragment##10593 |q 3501 |goto Blasted Lands 41.7,14.64 |tip {dropsfrom}Dreadmaul Ogre, Dreadmaul Ogre Mage, Dreadmaul Brute
+step
+  note Find and return a Flawless Draenethyst Sphere to Kum'isha the Collector.
+  collect Flawless Draenethyst Sphere##8244 |q 93686 |goto Blasted Lands 41.7,14.64 |tip {dropsfrom}Dreadmaul Ogre, Dreadmaul Ogre Mage, Dreadmaul Brute
 step
   talk Kum'isha the Collector##7363
   turnin To Serve Kum'isha##2521 |goto Blasted Lands 51.98,35.65
@@ -81,6 +87,9 @@ step
   talk Kum'isha the Collector##7363
   turnin Everything Counts In Large Amounts##3501 |goto Blasted Lands 51.98,35.65
 step
-  note {travel}Tanaris
-  goto Tanaris 51.57,26.76
+  talk Kum'isha the Collector##7363
+  turnin Kum'isha's Endeavors##93686 |goto Blasted Lands 51.98,35.65
+step
+  note {travel}Swamp of Sorrows
+  goto Swamp of Sorrows 34.29,66.14
 ]])

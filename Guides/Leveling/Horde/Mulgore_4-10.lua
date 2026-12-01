@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "7465edf8",
+	rev = "052efdce",
 }, [[
 step
   only level>=1
@@ -98,11 +98,11 @@ step
   note Grull Hawkwind in Camp Narache wants you to bring him 10 Mountain Cougar Pelts.
   collect 10 Mountain Cougar Pelt##4742 |q 750 |goto Mulgore 47.51,88.11 |tip {dropsfrom}Mountain Cougar
 step
-  only not Orc not Troll not Skyborne completed(755)
+  only completed(755)
   talk Seer Graytongue##2982
   accept Grace of An'she and Mu'sha##95805 |goto Mulgore 42.54,90.13
 step
-  only not Orc not Troll not Skyborne haveq(95805)
+  only haveq(95805)
   note Carry the Smoldering Incense to the shrine of An'she and Mu'sha in the southeastern hills before the incense burns to ash in ten minutes!
   turnin Grace of An'she and Mu'sha##95805 |goto Mulgore 56.61,88.7
 step
@@ -546,7 +546,7 @@ step
   talk Mull Thunderhorn##2948
   turnin Wildmane Cleansing##760 |goto Mulgore 47.52,63.58
 step
-  only Tauren
+  only not Orc not Skyborne not Troll not Undead
   talk Mull Thunderhorn##2948
   accept Thunderhorn's Report##98435 |goto Mulgore 47.52,63.58
 step
@@ -615,7 +615,7 @@ step
   talk Turak Runetotem##3033
   accept Moonglade##5922 |goto Thunder Bluff 76.48,27.22
 step
-  only Tauren
+  only not Orc not Skyborne not Troll not Undead
   note Bring Thunderhorn's Report to Arch Druid Hamuul Runetotem in Thunder Bluff.
   talk Arch Druid Hamuul Runetotem##5769
   turnin Thunderhorn's Report##98435 |goto Thunder Bluff 78.62,28.56 |tip {turninat}Thunder Bluff

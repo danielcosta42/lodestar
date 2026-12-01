@@ -4,18 +4,14 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Loch Modan (37-39)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Hillsbrad Foothills (33-40)",
-	rev = "020769f6",
+	next = "Leveling/Alliance/Swamp of Sorrows (35-42)",
+	rev = "1726f092",
 }, [[
 step
   ding 31
 step
   talk Prospector Stormpike##1356
   accept Ironband Wants You!##707 |goto Ironforge 74.64,11.74
-step
-  only completed(1222)
-  talk Angus Stern##1141
-  accept Feast at the Blue Recluse##1271 |goto Stormwind City 51.79,93.64
 step
   only Shaman completed(94494)
   talk Norric Lochthane##258043
@@ -80,10 +76,6 @@ step
   talk Hervdana Saegrund##258203
   accept Call of Water##94501 |goto Wetlands 65.76,76.52
 step
-  only completed(1222)
-  talk Angus Stern##1141
-  turnin Feast at the Blue Recluse##1271 |goto Stormwind City 51.79,93.64 |tip {turninat}Stormwind City
-step
   only haveq(2500)
   note Acquire the reagents Ghak Healtouch needs from the Badlands, then return to him in Thelsamar.
   collect Buzzard Gizzard##7847 |q 2500/1 |goto Badlands 57.46,28.59 |tip {dropsfrom}Starving Buzzard, Buzzard, Giant Buzzard
@@ -140,6 +132,6 @@ step
   talk Norric Lochthane##258043
   turnin Call of Water##94505 |goto Loch Modan 41.77,19.05
 step
-  note {travel}Hillsbrad Foothills
-  goto Hillsbrad Foothills 48.14,59.11
+  note {travel}Swamp of Sorrows
+  goto Swamp of Sorrows 25.98,31.4
 ]])

@@ -656,6 +656,14 @@ for _, id in ipairs({ "home", "leveling", "dungeons", "gear", "collections", "le
 end
 step("GuideMenu = Hub", function() assert(ns.GuideMenu == ns.Hub, "ns.GuideMenu aponta a Central") end)
 step("Dungeons:GoToDoor", function() ns.Dungeons:GoToDoor(ns.dungeonData[3]) end)
+-- masmorra nova do Forever, sem chefes no banco (#146): o detalhe abre sem erro
+step("Dungeons:sem chefes", function()
+	local nova
+	for _, d in ipairs(ns.dungeonData) do if d.nobosses then nova = d end end
+	assert(nova, "nenhuma masmorra sem chefes no DungeonData")
+	ns.Dungeons:Select(nova); ns.Hub:Show("dungeons"); ns.Hub:Show("dungeons")
+	ns.Dungeons:Select(nil)
+end)
 step("Collections:GuideTo", function() ns.Collections:GuideTo(ns.Collections:Mounts()[2]) end)
 -- issue #109: origens pelo texto (o tipo do jogo não vem), "Todas" uma vez cada, e a aba de brinquedos
 step("Collections:sources+toys", function()

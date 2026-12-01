@@ -125,6 +125,14 @@ ns.dungeonData = {
 		{ name = "Rotgrip", npc = 13596, loot = { { 17684, 80 }, { 770, 56 } } },
 		{ name = "Princess Theradras", npc = 12201, loot = { { 17684, 80 }, { 7912, 18 }, { 8150, 13 }, { 4552, 7 } } },
 	} },
+	{ key = "The Drowned City", instance = 2970, zone = "Stranglethorn Vale", x = 21.2, y = 27.8, lo = 35, hi = 41, raid = false, nobosses = true, bosses = {
+	} },
+	{ key = "Krol'dok Stronghold", instance = 3039, zone = "Riverglades", x = 37.5, y = 37.3, lo = 38, hi = 46, raid = false, nobosses = true, bosses = {
+	} },
+	{ key = "Alcaz Prison", instance = 2994, zone = "Dustwallow Marsh", x = 75.3, y = 14.1, lo = 50, hi = 55, raid = false, nobosses = true, bosses = {
+	} },
+	{ key = "Blackmaw Hold", instance = 2974, zone = "Azshara", x = 38.6, y = 33.2, lo = 52, hi = 60, raid = false, nobosses = true, bosses = {
+	} },
 	{ key = "The Temple of Atal'Hakkar", instance = 109, zone = "Swamp of Sorrows", x = 69.6, y = 53.7, lo = 50, hi = 60, raid = false, bosses = {
 		{ name = "Atal'alarion", npc = 8580, loot = { { 22444, 100 }, { 6181, 80 }, { 1520, 23 }, { 4338, 21 }, { 8152, 7 } } },
 		{ name = "Dreamscythe", npc = 5721, loot = { { 4460, 11 } } },

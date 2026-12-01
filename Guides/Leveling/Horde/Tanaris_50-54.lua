@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Tanaris (50-54)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Un'Goro Crater (51-55)",
-	rev = "b7c7fea4",
+	next = "Leveling/Horde/Azshara (52-56)",
+	rev = "12cfa677",
 }, [[
 step
   ding 49
@@ -82,6 +82,10 @@ step
   talk Zilzibin Drumlore##7010
   accept March of the Silithid##4494 |goto Orgrimmar 56.26,46.68
 step
+  only not completed(1000) not completed(1004) not haveq(1000) not haveq(1004) level>=54
+  talk Warcaller Gorlach##10880
+  accept The New Frontier##1018 |goto Orgrimmar 37.68,75.16
+step
   only completed(32,7732) haveq(4494)
   note Speak to Alchemist Pestlezugg in Gadgetzan.
   talk Alchemist Pestlezugg##5594
@@ -110,17 +114,10 @@ step
   talk Alchemist Pestlezugg##5594
   accept Pawn Captures Queen##4507 |goto Tanaris 50.89,26.96
 step
-  collect Hippogryph Egg##8564 |q 2741 |goto Feralas 56.65,75.89
-step
-  turnin The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97
-step
-  only completed(3380,3445)
-  note Retrieve the Stone Circle from Marvon Rivetseeker's workshop in Ratchet.
-  collect Stone Circle##10556 |q 3444 |goto The Barrens 62.5,38.54 |tip {dropsfrom}Marvon's Chest
-step
-  only completed(3380,3445)
-  talk Marvon Rivetseeker##7771
-  turnin The Stone Circle##3444 |goto Tanaris 52.71,45.92
+  only not completed(1000) not completed(1004) not haveq(1000) not haveq(1004) haveq(1018)
+  note Speak with Arch Druid Hamuul Runetotem on the Elder Rise of Thunder Bluff about the Cenarion Circle's call to explore the frontiers of Kalimdor.
+  talk Arch Druid Hamuul Runetotem##5769
+  turnin The New Frontier##1018 |goto Thunder Bluff 78.62,28.56 |tip {turninat}Thunder Bluff
 step
   only completed(2946,2966)
   note Speak with Nara Wildmane in Thunder Bluff.
@@ -135,6 +132,18 @@ step
   note Speak with Sage Truthseeker in Thunder Bluff.
   talk Sage Truthseeker##3978
   turnin A Future Task##2968 |goto Thunder Bluff 34.4,46.87 |tip {turninat}Thunder Bluff
+step
+  collect Hippogryph Egg##8564 |q 2741 |goto Feralas 56.65,75.89
+step
+  turnin The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97
+step
+  only completed(3380,3445)
+  note Retrieve the Stone Circle from Marvon Rivetseeker's workshop in Ratchet.
+  collect Stone Circle##10556 |q 3444 |goto The Barrens 62.5,38.54 |tip {dropsfrom}Marvon's Chest
+step
+  only completed(3380,3445)
+  talk Marvon Rivetseeker##7771
+  turnin The Stone Circle##3444 |goto Tanaris 52.71,45.92
 step
   only completed(32,7732) haveq(4507)
   note Defeat the Gorishi Hive Queen once she is summoned.
@@ -153,6 +162,15 @@ step
   talk Zilzibin Drumlore##7010
   turnin Calm Before the Storm##4509 |goto Orgrimmar 56.26,46.68 |tip {turninat}Orgrimmar
 step
-  note {travel}Thunder Bluff
-  goto Thunder Bluff 78.62,28.56
+  only completed(32,7732) completed(4509) level>=50
+  talk Zilzibin Drumlore##7010
+  accept Calm Before the Storm##4511 |goto Orgrimmar 56.26,46.68
+step
+  only completed(32,7732) haveq(4511)
+  note Bring the Bank Voucher to Karus in the bank of Orgrimmar.
+  talk Karus##3309
+  turnin Calm Before the Storm##4511 |goto Orgrimmar 49.58,69.12 |tip {turninat}Orgrimmar
+step
+  note {travel}Orgrimmar
+  goto Orgrimmar 75.23,34.24
 ]])

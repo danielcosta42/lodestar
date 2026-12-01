@@ -19,6 +19,10 @@
     <Script file="Dungeons/Horde/The_Temple_of_AtalHakkar.lua"/>
     <Script file="Dungeons/Alliance/Gnomeregan.lua"/>
     <Script file="Dungeons/Horde/Gnomeregan.lua"/>
+    <Script file="Dungeons/Alliance/Kroldok_Stronghold.lua"/>
+    <Script file="Dungeons/Horde/Kroldok_Stronghold.lua"/>
+    <Script file="Dungeons/Alliance/Alcaz_Prison.lua"/>
+    <Script file="Dungeons/Horde/Alcaz_Prison.lua"/>
     <Script file="Dungeons/Alliance/Blackfathom_Deeps.lua"/>
     <Script file="Dungeons/Horde/Blackfathom_Deeps.lua"/>
     <Script file="Dungeons/Alliance/Maraudon.lua"/>
@@ -29,6 +33,8 @@
     <Script file="Dungeons/Horde/Uldaman.lua"/>
     <Script file="Dungeons/Alliance/Ruins_of_Lordaeron.lua"/>
     <Script file="Dungeons/Horde/Ruins_of_Lordaeron.lua"/>
+    <Script file="Dungeons/Alliance/Blackmaw_Hold.lua"/>
+    <Script file="Dungeons/Horde/Blackmaw_Hold.lua"/>
     <Script file="Dungeons/Alliance/Razorfen_Kraul.lua"/>
     <Script file="Dungeons/Horde/Razorfen_Kraul.lua"/>
     <Script file="Dungeons/Alliance/ZulFarrak.lua"/>
@@ -45,6 +51,8 @@
     <Script file="Dungeons/Horde/The_Deadmines.lua"/>
     <Script file="Dungeons/Alliance/City_of_Dalaran.lua"/>
     <Script file="Dungeons/Horde/City_of_Dalaran.lua"/>
+    <Script file="Dungeons/Alliance/The_Drowned_City.lua"/>
+    <Script file="Dungeons/Horde/The_Drowned_City.lua"/>
     <Script file="Dungeons/Alliance/The_Stockade.lua"/>
     <Script file="Dungeons/Horde/Ragefire_Chasm.lua"/>
     <Script file="Dungeons/Alliance/Shadowfang_Keep.lua"/>

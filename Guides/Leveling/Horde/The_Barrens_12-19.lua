@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "99c4b3b2",
+	rev = "1db8336b",
 }, [[
 step
   ding 11
@@ -677,7 +677,7 @@ step
   collect Blood Shard##5075 |q 5052 |goto The Barrens 44.47,52.32 |tip {dropsfrom}Bristleback Hunter, Bristleback Water Seeker, Bristleback Thornweaver
 step
   note Slay quilboars and collect 4 of Olgra's Adornments for Mankrik's memorial.
-  collect 4 Olgra's Adornments##277277 |q 95774 |goto The Barrens 49.6,51.28 |tip {dropsfrom}Razormane Raider
+  collect 4 Olgra's Adornments##277277 |q 95774 |goto The Barrens 48.52,52.14 |tip {dropsfrom}Razormane Raider
 step
   talk Mangletooth##3430
   turnin Blood Shards of Agamaggan##5052 |goto The Barrens 44.55,59.26

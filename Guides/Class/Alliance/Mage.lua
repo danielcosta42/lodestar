@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Class/Alliance/Mage", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "94fdcf28",
+	rev = "4b90456e",
 }, [[
 step
   talk Sten Stoutarm##658
@@ -61,7 +61,7 @@ step
   accept Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
 step
   note Slay 8 Vuldren Juveniles in Thendal Grove.
-  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.23,25.98
+  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.21,26
 step
   talk Rorian the Dayseeker##251361
   turnin Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49

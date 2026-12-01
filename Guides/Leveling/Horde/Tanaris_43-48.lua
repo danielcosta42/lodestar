@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (43-48)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Feralas (43-50)",
-	rev = "30e6a118",
+	rev = "7d7970ed",
 }, [[
 step
   ding 41
@@ -28,11 +28,6 @@ step
 step
   note {fp}Bulkrek Ragefist
   goto Tanaris 51.6,25.44 |tip {vendor}
-step
-  only haveq(1188)
-  note Bring the Seaforium Booster to Shreev in Gadgetzan.
-  talk Shreev##4708
-  turnin Safety First##1188 |goto Tanaris 50.96,27.24
 step
   only completed(95296)
   note Speak with Fizbuz Mithril in Gadgetzan.
@@ -57,20 +52,9 @@ step
   talk Quinn##11756
   accept Gritty Business##97534 |goto Tanaris 51.12,27.88
 step
-  only not completed(97536) not haveq(97536)
-  note Quinn wants you to recover 7  pieces of Desert Debris and return to her in Gadgetzan.
-  collect Desert Debris##278191 |q 97534 |goto Tanaris 54.44,33.02 |tip {dropsfrom}Gnomish Garbage
-step
-  only not completed(97536) not haveq(97536)
-  talk Quinn##11756
-  turnin Gritty Business##97534 |goto Tanaris 51.12,27.88
-step
-  note Bring 5 Wastewander Water Pouches to Spigot Operator Luglunket in Gadgetzan.
-  collect 5 Wastewander Water Pouch##8483 |q 1707 |goto Tanaris 61.71,38.21 |tip {dropsfrom}Wastewander Rogue, Wastewander Thief, Wastewander Shadow Mage
-step
   note Take down 10 Wastewander Bandits and Thieves east of Gadgetzan, then report back to Chief Engineer Bilgewhizzle.
-  kill Wastewander Thief##5616 |q 1690/2 |goto Tanaris 63.56,31.07
-  kill Wastewander Bandit##5618 |q 1690 |goto Tanaris 63.79,29.78
+  kill Wastewander Bandit##5618 |q 1690/1 |goto Tanaris 63.79,29.78
+  kill Wastewander Thief##5616 |q 1690 |goto Tanaris 63.56,31.07
 step
   talk Stoley##7881
   accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
@@ -92,26 +76,22 @@ step
   talk Tazzik##260857
   turnin Tazzik's Dues##95321 |goto Tanaris 67.35,23.98
 step
-  note Bring Stoley's Shipment to Stoley in Steamwheedle Port.
-  collect Stoley's Shipment##9244 |q 2873 |goto Tanaris 72.17,46.76 |tip {dropsfrom}Stolen Cargo
+  note Bring 5 Wastewander Water Pouches to Spigot Operator Luglunket in Gadgetzan.
+  collect 5 Wastewander Water Pouch##8483 |q 1707 |goto Tanaris 61.71,38.21 |tip {dropsfrom}Wastewander Rogue, Wastewander Thief, Wastewander Shadow Mage
 step
-  note Bring Andre's Head to Security Chief Bilgewhizzle in Steamwheedle Port.
-  collect Firebeard's Head##9246 |q 2875 |goto Tanaris 73.37,47.14 |tip {dropsfrom}Andre Firebeard
-step
-  note Haughty Modiste wants you to collect 20 Southsea Pirate Hats and return them to her at Steamwheedle Port in Tanaris.
-  collect 20 Southsea Pirate Hat##20519 |q 8365 |goto Tanaris 72.95,46.18 |tip {dropsfrom}Southsea Pirate, Southsea Freebooter, Southsea Dock Worker
-step
-  note Security Chief Bilgewhizzle of Steamwheedle Port in Tanaris wants you to kill 10 Southsea Pirates, 10 Southsea Freebooters, 10 Southsea Dock Workers and 10 Southsea Swashbucklers.
-  kill Southsea Pirate##7855 |q 8366/1 |goto Tanaris 72.95,46.18
-  kill Southsea Freebooter##7856 |q 8366/2 |goto Tanaris 72.79,45.34
-  kill Southsea Swashbuckler##7858 |q 8366/4 |goto Tanaris 75.28,45.69
-  kill Southsea Dock Worker##7857 |q 8366 |goto Tanaris 74.42,47.71
+  only not completed(97536) not haveq(97536)
+  note Quinn wants you to recover 7  pieces of Desert Debris and return to her in Gadgetzan.
+  collect Desert Debris##278191 |q 97534 |goto Tanaris 54.49,33.17 |tip {dropsfrom}Gnomish Garbage
 step
   talk Chief Engineer Bilgewhizzle##7407
   turnin Wastewander Justice##1690 |goto Tanaris 52.46,28.51
 step
   talk Spigot Operator Luglunket##7408
   turnin Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
+step
+  only not completed(97536) not haveq(97536)
+  talk Quinn##11756
+  turnin Gritty Business##97534 |goto Tanaris 51.12,27.88
 step
   talk Chief Engineer Bilgewhizzle##7407
   accept More Wastewander Justice##1691 |goto Tanaris 52.46,28.51
@@ -133,23 +113,23 @@ step
   talk Senior Surveyor Fizzledowser##7724
   turnin Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
 step
-  talk Stoley##7881
-  turnin Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
-step
-  talk Security Chief Bilgewhizzle##7882
-  turnin WANTED: Andre Firebeard##2875 |goto Tanaris 67.06,23.89
-step
-  talk Haughty Modiste##15165
-  turnin Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
-step
-  talk Security Chief Bilgewhizzle##7882
-  turnin Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
-step
   click Wanted Poster##142122
   accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
 step
-  talk Security Chief Bilgewhizzle##7882
-  accept Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
+  note Bring Stoley's Shipment to Stoley in Steamwheedle Port.
+  collect Stoley's Shipment##9244 |q 2873 |goto Tanaris 72.17,46.76 |tip {dropsfrom}Stolen Cargo
+step
+  note Bring Andre's Head to Security Chief Bilgewhizzle in Steamwheedle Port.
+  collect Firebeard's Head##9246 |q 2875 |goto Tanaris 73.37,47.14 |tip {dropsfrom}Andre Firebeard
+step
+  note Haughty Modiste wants you to collect 20 Southsea Pirate Hats and return them to her at Steamwheedle Port in Tanaris.
+  collect 20 Southsea Pirate Hat##20519 |q 8365 |goto Tanaris 72.95,46.18 |tip {dropsfrom}Southsea Pirate, Southsea Freebooter, Southsea Dock Worker
+step
+  note Security Chief Bilgewhizzle of Steamwheedle Port in Tanaris wants you to kill 10 Southsea Pirates, 10 Southsea Freebooters, 10 Southsea Dock Workers and 10 Southsea Swashbucklers.
+  kill Southsea Pirate##7855 |q 8366/1 |goto Tanaris 72.95,46.18
+  kill Southsea Freebooter##7856 |q 8366/2 |goto Tanaris 72.79,45.34
+  kill Southsea Swashbuckler##7858 |q 8366/4 |goto Tanaris 75.28,45.69
+  kill Southsea Dock Worker##7857 |q 8366 |goto Tanaris 74.42,47.71
 step
   only completed(243)
   note Bring 5 Wastewander Water Pouches to Chief Engineer Bilgewhizzle in Gadgetzan.
@@ -162,6 +142,21 @@ step
 step
   note Bring the head of Caliph Scorpidsting to Chief Engineer Bilgewhizzle in Gadgetzan.
   collect Caliph Scorpidsting's Head##8723 |q 2781 |goto Tanaris 61.77,38.17 |tip {dropsfrom}Caliph Scorpidsting
+step
+  talk Stoley##7881
+  turnin Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
+step
+  talk Security Chief Bilgewhizzle##7882
+  turnin WANTED: Andre Firebeard##2875 |goto Tanaris 67.06,23.89
+step
+  talk Haughty Modiste##15165
+  turnin Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
+step
+  talk Security Chief Bilgewhizzle##7882
+  turnin Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
+step
+  talk Security Chief Bilgewhizzle##7882
+  accept Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
 step
   only completed(243)
   talk Chief Engineer Bilgewhizzle##7407
@@ -185,14 +180,12 @@ step
   talk Odd Totem##222857
   turnin Challenge of the Desert Wolf##95753 |goto Tanaris 45.74,37.74
 step
-  note Security Chief Bilgewhizzle of Steamwheedle Port in Tanaris wants you to recover a particularly shiny bangle bracelet lost near the Dunemaul ogre compound.
-  collect Brilliantly Polished Bangle##278186 |q 97530 |goto Tanaris 41.99,72.66 |tip {dropsfrom}Dunemaul Ogre, Dunemaul Enforcer, Dunemaul Ogre Mage
-step
   note Bring five Centipaar insect parts from the Noxious Lair to Alchemist Pestlezugg in Gadgetzan.
   collect Centipaar Insect Parts##8587 |q 82 |goto Tanaris 33.28,44.39 |tip {dropsfrom}Centipaar Wasp, Centipaar Tunneler, Centipaar Stinger
 step
-  talk Security Chief Bilgewhizzle##7882
-  turnin Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
+  only level>=43 hasitem(8623)
+  use OOX-17/TN Distress Beacon##8623 |tip It starts the quest.
+  accept Find OOX-17/TN!##351
 step
   talk Alchemist Pestlezugg##5594
   turnin Noxious Lair Investigation##82 |goto Tanaris 50.89,26.96
@@ -200,9 +193,9 @@ step
   talk Senior Surveyor Fizzledowser##7724
   accept The Scrimshank Redemption##10 |goto Tanaris 50.21,27.48
 step
-  only level>=43 hasitem(8623)
-  use OOX-17/TN Distress Beacon##8623 |tip It starts the quest.
-  accept Find OOX-17/TN!##351
+  only level>=43
+  talk Marvon Rivetseeker##7771
+  accept Gahz'ridian##3161 |goto Tanaris 52.71,45.92
 step
   only haveq(351)
   note Bring the distress beacon to Oglethorpe's homing robot.
@@ -211,10 +204,6 @@ step
 step
   note Discover the fate of Junior Surveyor Scrimshank, and bring either him or his surveying equipment to Senior Surveyor Fizzledowser in Gadgetzan.
   collect Scrimshank's Surveying Gear##8593 |q 10 |goto Tanaris 55.96,71.17
-step
-  only level>=43
-  talk Marvon Rivetseeker##7771
-  accept Gahz'ridian##3161 |goto Tanaris 52.71,45.92
 step
   only haveq(3161)
   note Marvon Rivetseeker in Tanaris wants you to collect 30 Gahz'ridian Ornaments.
@@ -262,6 +251,9 @@ step
   note Collect a Laden Dew Gland and bring it to Marin Noggenfogger in Gadgetzan.
   collect Laden Dew Gland##8428 |q 2605 |goto Tanaris 29.36,66.28 |tip {dropsfrom}Thistleshrub Dew Collector
 step
+  note Security Chief Bilgewhizzle of Steamwheedle Port in Tanaris wants you to recover a particularly shiny bangle bracelet lost near the Dunemaul ogre compound.
+  collect Brilliantly Polished Bangle##278186 |q 97530 |goto Tanaris 41.99,72.66 |tip {dropsfrom}Dunemaul Ogre, Dunemaul Enforcer, Dunemaul Ogre Mage
+step
   only haveq(2605)
   talk Marin Noggenfogger##7564
   turnin The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
@@ -279,6 +271,14 @@ step
   talk Sprinkle##7583
   turnin In Good Taste##2606 |goto Tanaris 51.06,26.87
 step
+  talk Security Chief Bilgewhizzle##7882
+  turnin Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
+step
+  only completed(1188)
+  note Return the Modified Seaforium Booster to Razzeric on the Shimmering Flats.
+  talk Razzeric##4706
+  turnin Safety First##1189 |goto Thousand Needles 80.33,76.09 |tip {turninat}Thousand Needles
+step
   note Capture the spirits of 3 screechers in Feralas, then return to Yeh'kinya in Steamwheedle Port.
   use Screecher Spirit##8612 |q 3520 |goto Feralas 46.82,48.47 |tip {useit}
 step
@@ -294,14 +294,27 @@ step
   talk Bena Winterhoof##3009
   turnin The Platinum Discs##2440 |goto Thunder Bluff 46.62,33.17 |tip {turninat}Thunder Bluff
 step
-  only completed(1188)
-  note Return the Modified Seaforium Booster to Razzeric on the Shimmering Flats.
-  talk Razzeric##4706
-  turnin Safety First##1189 |goto Thousand Needles 80.33,76.09 |tip {turninat}Thousand Needles
-step
   note Take the report to Zilzibin Drumlore in Orgrimmar.
   talk Zilzibin Drumlore##7010
   turnin Rise of the Silithid##32 |goto Orgrimmar 56.26,46.68 |tip {turninat}Orgrimmar
+step
+  only not completed(3762) not completed(3784) not haveq(3762) not haveq(3784) level>=47
+  talk Innkeeper Gryshka##6929
+  accept Assisting Arch Druid Runetotem##936 |goto Orgrimmar 54.1,68.41
+step
+  only completed(4001) level>=48
+  talk Thrall##4949
+  accept The Eastern Kingdom##4002 |goto Orgrimmar 31.73,37.82
+step
+  only completed(4001) haveq(4002)
+  note Speak with Thrall if you are prepared to take on the mission he has planned.
+  talk Thrall##4949
+  turnin The Eastern Kingdom##4002 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
+step
+  only not completed(3762) not completed(3784) not haveq(3762) not haveq(3784) haveq(936)
+  note Speak with Arch Druid Hamuul Runetotem in Thunder Bluff.
+  talk Arch Druid Hamuul Runetotem##5769
+  turnin Assisting Arch Druid Runetotem##936 |goto Thunder Bluff 78.62,28.56 |tip {turninat}Thunder Bluff
 step
   note {travel}Orgrimmar
   goto Orgrimmar 75.23,34.24

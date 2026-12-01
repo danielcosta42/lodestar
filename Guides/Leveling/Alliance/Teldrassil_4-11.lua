@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Teldrassil (4-11)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Darkshore (13-20)",
-	rev = "82dbe14a",
+	rev = "9c23d507",
 }, [[
 step
   only level>=1
@@ -467,7 +467,7 @@ step
 step
   only not Human not Dwarf not Gnome
   note Collect 6 Dewy Lasher Fronds, an Empty Vial, and a Refreshing Spring Water for Byancie in Dolanaar.
-  collect 6 Dewy Lasher Frond##286017 |q 99050/1 |goto Teldrassil 57.11,68.98 |tip {dropsfrom}Lasher Sproutling, Blooming Lasher, Wrathvine
+  collect 6 Dewy Lasher Frond##286017 |q 99050/1 |goto Teldrassil 57.1,68.98 |tip {dropsfrom}Lasher Sproutling, Blooming Lasher, Wrathvine
   talk Narret Shadowgrove##3614
   buy Empty Vial##3371 |q 99050/2 |goto Teldrassil 55.27,57.15
   talk Lyrai##3587

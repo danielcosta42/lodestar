@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (29-32)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Wetlands (30-34)",
-	rev = "c1397a06",
+	next = "Leveling/Alliance/Wetlands (30-33)",
+	rev = "ccf98276",
 }, [[
 step
   ding 28
@@ -25,6 +25,8 @@ step
   accept Hillsbrad's Hoard##98059 |goto Hillsbrad Foothills 46.43,50.2
 step
   note Place the Sealed Company Request you were given on the bookkeeping table within Hillsbrad's town hall.
+  goto Hillsbrad Foothills 29.76,41.65 |tip Sealed Company Request delivered to Hillsbrad council
+step
   talk Captain McManus##251493
   turnin Hillsbrad's Hoard##98059 |goto Hillsbrad Foothills 46.43,50.2
 step
@@ -39,16 +41,18 @@ step
   talk Lieutenant Farren Orinelle##2228
   accept Down the Coast##536 |goto Hillsbrad Foothills 51.46,58.39
 step
-  note Deliver the bottles of Fallrook Varietal to Dun Garok in southeast Hillsbrad Foothills, and bring back a sack of their Homebrew Hops.
-  talk Brewmeister Bilger##2705
-  turnin Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
-step
   note Kill 10 Torn Fin Tidehunters and 10 Torn Fin Oracles for Lieutenant Farren Orinelle in Southshore.
   kill Torn Fin Oracle##2376 |q 536/2 |goto Hillsbrad Foothills 43.95,68.65
   kill Torn Fin Tidehunter##2377 |q 536 |goto Hillsbrad Foothills 43.36,68.2
 step
+  note Deliver the bottles of Fallrook Varietal to Dun Garok in southeast Hillsbrad Foothills, and bring back a sack of their Homebrew Hops.
+  collect Sack of Homebrew Hops##279389 |q 98071 |goto Hillsbrad Foothills 72.94,80.31 |tip {dropsfrom}Homebrew Hops
+step
   talk Lieutenant Farren Orinelle##2228
   turnin Down the Coast##536 |goto Hillsbrad Foothills 51.46,58.39
+step
+  talk Brewmeister Bilger##2705
+  turnin Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
 step
   only not completed(7321) not haveq(7321) level>=28
   talk Chef Jessen##2430

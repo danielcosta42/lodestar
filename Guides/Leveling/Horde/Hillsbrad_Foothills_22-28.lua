@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (22-28)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Thousand Needles (27-33)",
-	rev = "14c77287",
+	next = "Leveling/Horde/Thousand Needles (28-33)",
+	rev = "2b8c2969",
 }, [[
 step
   ding 21
@@ -332,7 +332,7 @@ step
 step
   only Undead Paladin completed(95036) haveq(95140)
   note Use the Moonsilver Blade to destroy Old Fire-Eye in Silverpine Forest.
-  kill Old Fire-Eye##259897 |q 95140 |goto Silverpine Forest 49.55,85.89 |elite
+  kill Old Fire-Eye##259897 |q 95140 |goto Silverpine Forest 49.56,85.92 |elite
 step
   only Undead Paladin completed(95036) haveq(95140)
   talk Lumina Windsinger##259620
@@ -363,6 +363,6 @@ step
   talk Bath'rah the Windwatcher##6176
   turnin Silvia's Sword##79363 |goto Alterac Mountains 80.5,66.92 |tip {turninat}Alterac Mountains
 step
-  note {travel}Thousand Needles
-  goto Thousand Needles 53.95,41.49
+  note {travel}Mulgore
+  goto Mulgore 32.5,20.66
 ]])

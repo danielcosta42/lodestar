@@ -223,6 +223,9 @@ local function bossRow(parent)
 	return r
 end
 
+-- a masmorra do detalhe (o clique na lista; o teste de fumaça abre a sem chefes, #146)
+function D:Select(d) selected = d end
+
 PAGE.refresh = function(page, H)
 	local C, L = UI.COL, ns.L
 	local list = {}
@@ -256,8 +259,13 @@ PAGE.refresh = function(page, H)
 	elseif level < d.lo then page.fit:Set(L.V3_OPENS_AT:format(d.lo), "plain"); page.fit:Show()
 	else page.fit:Hide() end
 	local door = D:Door(d)
-	page.sub:SetText(L.V3_DUNGEON_SUB:format(d.raid and L.V3_RAID or ("%d–%d"):format(d.lo, d.hi),
-		ns.LocalizedZone(d.zone), #d.bosses, door.learned and L.V3_DOOR_LEARNED or L.V3_DOOR_APPROX))
+	local faixa, porta = d.raid and L.V3_RAID or ("%d–%d"):format(d.lo, d.hi), door.learned and L.V3_DOOR_LEARNED
+		or L.V3_DOOR_APPROX
+	if d.nobosses then          -- masmorra nova do Forever, sem chefes no banco (#146)
+		page.sub:SetText(L.V3_DUNGEON_SUB_NB:format(faixa, ns.LocalizedZone(d.zone), porta))
+	else
+		page.sub:SetText(L.V3_DUNGEON_SUB:format(faixa, ns.LocalizedZone(d.zone), #d.bosses, porta))
+	end
 	page.door:SetScript("OnClick", function() D:GoToDoor(d) end)
 	local g = D:Guide(d)
 	page.qguide:SetShown(g ~= nil)
@@ -317,6 +325,14 @@ PAGE.refresh = function(page, H)
 		r:SetHeight(h)
 		r:Show()
 		y = y + h
+	end
+	if d.nobosses then
+		local r = page.brows[1] or bossRow(page.blist); page.brows[1] = r
+		r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.blist, "TOPLEFT", 0, 0); r:SetPoint("RIGHT", page.blist, "RIGHT")
+		r.name:SetText(L.V3_NO_BOSS_DATA)
+		r.items:SetText("")
+		r:SetHeight(46); r:Show()
+		y = 46
 	end
 	page.blist:SetHeight(y); page.bscroll.Sync()
 end

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Class/Horde/Warlock", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "48eb87a1",
+	rev = "1c71f668",
 }, [[
 step
   talk Gornek##3143
@@ -1110,7 +1110,7 @@ step
 step
   only Warlock not completed(1507) not haveq(1507)
   note Bring the hearts of Avelina Lilly and Isaac Pearson to Carendin Halgar in the Temple of the Damned.
-  collect Avelina's Heart##190179 |q 65593/1 |goto Silverpine Forest 62.89,65.2 |tip {dropsfrom}Avelina Lilly
+  collect Avelina's Heart##190179 |q 65593/1 |goto Silverpine Forest 62.89,65.18 |tip {dropsfrom}Avelina Lilly
   collect Isaac's Heart##190180 |q 65593 |goto The Barrens 62.29,38.36 |tip {dropsfrom}Isaac Pearson
 step
   only Warlock not completed(1507) not haveq(1507)

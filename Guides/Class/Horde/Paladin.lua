@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Class/Horde/Paladin", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "29a71d73",
+	rev = "66706ae2",
 }, [[
 step
   talk Shadow Priest Sarvis##1569
@@ -68,8 +68,8 @@ step
 step
   only Undead Paladin
   note Slay 8 Vile Fin Attackers and 8 Vile Fin Seers and report back to Breton Samuels when it is done.
-  kill Vile Fin Attacker##250283 |q 91285/1 |goto Tirisfal Glades 17.3,55.65
-  kill Vile Fin Seer##250282 |q 91285 |goto Tirisfal Glades 17.42,55.2
+  kill Vile Fin Attacker##250283 |q 91285/1 |goto Tirisfal Glades 17.32,55.7
+  kill Vile Fin Seer##250282 |q 91285 |goto Tirisfal Glades 17.42,55.21
 step
   only Undead Paladin
   talk Breton Samuels##246349
@@ -326,7 +326,7 @@ step
 step
   only Undead Paladin not Orc not Skyborne not Tauren not Troll
   note Use the Moonsilver Blade to destroy Old Fire-Eye in Silverpine Forest.
-  kill Old Fire-Eye##259897 |q 95140 |goto Silverpine Forest 49.55,85.89 |elite
+  kill Old Fire-Eye##259897 |q 95140 |goto Silverpine Forest 49.56,85.92 |elite
 step
   only Undead Paladin not Orc not Skyborne not Tauren not Troll
   talk Lumina Windsinger##259620
@@ -377,7 +377,7 @@ step
 step
   only Undead Paladin
   note Travel to Blackmaw Hold in Kalimdor, and recover the Reliquary of Tyr.
-  collect Reliquary of Tyr##286415 |q 99187 |goto Tirisfal Glades 17.58,67.6 |elite |tip {dropsfrom}Elder Shaman Bloodmane
+  collect Reliquary of Tyr##286415 |q 99187 |goto Blackmaw Hold - Dungeon -1,-1 |elite |tip {dropsfrom}Elder Shaman Bloodmane
 step
   only Undead Paladin
   talk Knight of Mourning##276110

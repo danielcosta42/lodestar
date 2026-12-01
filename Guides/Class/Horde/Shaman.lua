@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Class/Horde/Shaman", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "734e204f",
+	rev = "eb9f174a",
 }, [[
 step
   talk Gornek##3143
@@ -63,7 +63,7 @@ step
   accept Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
 step
   note Slay 8 Vuldren Juveniles in Thendal Grove.
-  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.23,25.98
+  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.21,26
 step
   talk Rorian the Dayseeker##251361
   turnin Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
@@ -175,8 +175,8 @@ step
   turnin Earth Sapta##1462 |goto Mulgore 44.35,76.77
 step
   only Skyborne Shaman
-  talk Kardris Dreamseeker##3344
-  accept Call of Fire##98517 |goto Orgrimmar 38.8,36.37
+  talk Swart##3173
+  accept Call of Fire##98517 |goto Durotar 54.42,42.59
 step
   only Skyborne Shaman
   note Report to Sessaria Skystride or Aarnor Galestrike on Zephras Isle to continue your training as a Shaman.
@@ -374,8 +374,8 @@ step
   turnin Call of Water##96 |goto The Barrens 65.83,43.78
 step
   only not Undead not Skyborne Shaman
-  kill Lost Knight##272291 |goto Duskwood 23.87,39.35 |tip Loot the quest item here — it starts the quest.
-  accept Grant's Shield##79362 |goto Duskwood 23.87,39.35
+  kill Lost Knight##272291 |goto Duskwood 23.88,39.32 |tip Loot the quest item here — it starts the quest.
+  accept Grant's Shield##79362 |goto Duskwood 23.88,39.32
 step
   only not Undead not Skyborne Shaman
   note Find Grant's Mace on one of the skeletons in Raven Hill Cemetery then return to Sirra Von'Indie in Darkshire for more information.

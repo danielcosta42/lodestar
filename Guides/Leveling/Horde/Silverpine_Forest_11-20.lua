@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "803e4ae0",
+	rev = "ddd51362",
 }, [[
 step
   ding 10
@@ -456,6 +456,8 @@ step
   accept Prompt Potion Runner##97891 |goto Undercity 58.61,54.68
 step
   note Bring the Unstable Potion to Doctor Martin Felben in the Apothecarium within the time limit.
+  talk Doctor Martin Felben##11044 |q 97891 |goto Undercity 46.61,74.09
+step
   talk Doctor Martin Felben##11044
   turnin Prompt Potion Runner##97891 |goto Undercity 46.61,74.09 |tip {turninat}Undercity
 step

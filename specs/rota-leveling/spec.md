@@ -57,6 +57,18 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
   paladino e entra no guia de classe. Novas entradas vêm das quests que o relatório lista como não oferecidas
   (revamp-polestar R15).
 
+- **R8 QuestieDB 1.1.7 (#146).** O banco passa de 1.1.6 (661d7ff) a 1.1.7 (3d6ad7a): 9 quests novas (sets e
+  montaria) e ~200 correções (objetivos, gatilhos, NPCs, XP). O que mais muda as rotas:
+  - **Masmorras novas do Forever rotuladas.** 53 quests que o banco dava sem zona são de The Drowned City, Krol'dok
+    Stronghold, Alcaz Prison e Blackmaw Hold. Antes a rota as punha no leveling (Azshara, Felwood, Alterac, Un'Goro,
+    Dustwallow, Stranglethorn, Riverglades) e mandava fazer masmorra sozinho; agora saem do leveling e viram os guias
+    de masmorra delas (Aliança e Horda). Os guias que perderam esses passos mudam de faixa (14 arquivos; a chave
+    velha migra pelo `RenamedGuideKey`).
+  - **Na página Masmorras** entram as quatro, com a entrada do QuestieDB (`support/Forever/Zones/dungeons.lua`), o
+    mapa da instância do Map.db2 e a faixa pelo nível das quests (35-41, 38-46, 50-55, 52-60). O pfQuest não as
+    tem: ficam sem chefes nem loot (`nobosses`), e o detalhe diz isso.
+  - Derivados regerados: QuestLevels, SpawnAreas, QuestEnders, ForeverData, Caves e DungeonData.
+
 ## Critérios de aceite
 
 - validate_guides.py APROVADO (0 ocorrências), check_special.py 0 problemas, self-test do router ok (com as 29

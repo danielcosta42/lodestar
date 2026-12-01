@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "0340bb2d",
+	rev = "d32b63f1",
 }, [[
 step
   ding 53
@@ -16,19 +16,6 @@ step
 step
   talk Liv Rizzlefix##8496
   accept Volcanic Activity##4502 |goto The Barrens 62.45,38.73
-step
-  only completed(92345,92346)
-  talk Nara Wildmane##5770
-  accept Get to the Roots of It##92343 |goto Thunder Bluff 75.65,31.61
-step
-  only completed(92345,92346)
-  note Gather 10 Nordrassil Root Caps inside Blackmaw Hold for Nara Wildmane in Thunder Bluff.
-  collect 10 Nordrassil Root Cap##250773 |q 92343 |goto Thunder Bluff 75.65,31.61
-step
-  only haveq(4147)
-  note Travel to Marvon Rivetseeker's workshop in Ratchet.
-  talk Liv Rizzlefix##8496
-  turnin Marvon's Workshop##4147 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
 step
   talk Grazle##11554
   accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
@@ -80,7 +67,7 @@ step
 step
   only not completed(86611) not haveq(86611)
   click Statue of Malorne##661778
-  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.31
+  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
 step
   note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
   kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
@@ -105,9 +92,6 @@ step
 step
   talk Winna Hazzard##9996
   accept Well of Corruption##4505 |goto Felwood 34.21,52.34
-step
-  talk Trull Failbane##10306
-  accept Wild Guardians##4521 |goto Felwood 34.73,52.79
 step
   only completed(5202)
   talk Captured Arko'narin##11016
@@ -135,6 +119,9 @@ step
 step
   talk Winna Hazzard##9996
   accept Corrupted Sabers##4506 |goto Felwood 34.21,52.34
+step
+  talk Trull Failbane##10306
+  accept Wild Guardians##4521 |goto Felwood 34.73,52.79
 step
   note Take Winna's kitten to the corrupted moonwell, release it, then bring it back to Winna.
   talk Winna Hazzard##9996
@@ -316,15 +303,11 @@ step
 step
   only haveq(86814)
   note Plant the Timbermaw War Banner at the Legashi Stronghold in Azshara. Kill Prince Halanox, report your victory to Gatekeeper Rageroar at Ursolan.
-  kill Prince Halanox##235892 |q 86814 |goto Azshara 67.2,18.67 |elite
+  kill Prince Halanox##235892 |q 86814 |goto Azshara 67.16,18.61 |elite
 step
   only haveq(86814)
   talk Gatekeeper Rageroar##236573
   turnin Blackmaw Counter-Offensive##86814 |goto Azshara 42.28,20.13 |tip {turninat}Azshara
-step
-  only completed(92345,92346)
-  talk Nara Wildmane##5770
-  turnin Get to the Roots of It##92343 |goto Thunder Bluff 75.65,31.61 |tip {turninat}Thunder Bluff
 step
   only not completed(1004) not completed(1018) not haveq(1004) not haveq(1018) level>=54
   talk Bluff Runner Windstrider##10881

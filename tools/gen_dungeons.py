@@ -58,6 +58,12 @@ DUNGEONS = [
     ("Maraudon", 349, "Desolace", (29.1, 62.5), (46, 55), False,
      ["Noxxion", "Razorlash", "Lord Vyletongue", "Celebras the Cursed", "Landslide", "Tinkerer Gizlock",
       "Rotgrip", "Princess Theradras"]),
+    # as masmorras novas do Forever (#146): a entrada do QuestieDB (support/Forever/Zones/dungeons.lua), o mapa da
+    # instância do Map.db2 e a faixa pelo nível das quests delas; o pfQuest não as tem, então sem chefes nem loot
+    ("The Drowned City", 2970, "Stranglethorn Vale", (21.2, 27.8), (35, 41), False, []),
+    ("Krol'dok Stronghold", 3039, "Riverglades", (37.5, 37.3), (38, 46), False, []),
+    ("Alcaz Prison", 2994, "Dustwallow Marsh", (75.3, 14.1), (50, 55), False, []),
+    ("Blackmaw Hold", 2974, "Azshara", (38.6, 33.2), (52, 60), False, []),
     ("The Temple of Atal'Hakkar", 109, "Swamp of Sorrows", (69.6, 53.7), (50, 60), False,
      ["Atal'alarion", "Dreamscythe", "Weaver", "Jammal'an the Prophet", "Ogom the Wretched", "Morphaz",
       "Hazzas", "Shade of Eranikus", "Avatar of Hakkar"]),
@@ -172,8 +178,9 @@ def main():
              "local ADDON, ns = ...", "if not ns then return end", "ns.dungeonData = {"]
     missing = []
     for key, inst, zone, door, (lo, hi), raid, bosses in DUNGEONS:
-        lines.append("\t{ key = %s, instance = %d, zone = %s, x = %.1f, y = %.1f, lo = %d, hi = %d, raid = %s, bosses = {"
-                     % (lua_str(key), inst, lua_str(zone), door[0], door[1], lo, hi, "true" if raid else "false"))
+        lines.append("\t{ key = %s, instance = %d, zone = %s, x = %.1f, y = %.1f, lo = %d, hi = %d, raid = %s,%s bosses = {"
+                     % (lua_str(key), inst, lua_str(zone), door[0], door[1], lo, hi, "true" if raid else "false",
+                        "" if bosses else " nobosses = true,"))
         for b in bosses:
             ids = names.get(b, [])
             # o mesmo nome em mais de um id (versões do mesmo chefe): fica o que mais deixa cair

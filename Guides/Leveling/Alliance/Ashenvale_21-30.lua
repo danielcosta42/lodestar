@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "14f068af",
+	rev = "8d1a8469",
 }, [[
 step
   ding 20
@@ -172,7 +172,7 @@ step
 step
   only level>=22
   click Gleaming Crescent Pendant##669176
-  accept Gleaming Crescent Necklace##98027 |goto Ashenvale 62.99,71.57
+  accept Gleaming Crescent Necklace##98027 |goto Ashenvale 62.98,71.57
 step
   only haveq(98027)
   note Deliver the Crescent Necklace to Maliynn in Astranaar.

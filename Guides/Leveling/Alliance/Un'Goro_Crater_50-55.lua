@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Un'Goro Crater (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Felwood (54-56)",
-	rev = "ed5f34ce",
+	next = "Leveling/Alliance/Blasted Lands (50-55)",
+	rev = "5988a55a",
 }, [[
 step
   ding 49
@@ -236,7 +236,7 @@ step
 step
   only haveq(87492)
   note Bring 1 Damaged Blue Crystal back to Torwa Pathfinder.
-  collect 1 Damaged Blue Crystal##280417 |q 87492 |goto Un'Goro Crater 66.2,75.12
+  collect 1 Damaged Blue Crystal##280417 |q 87492 |goto Un'Goro Crater 66.19,75.12
 step
   note Take the Crystal Infused Scale to Torwa Pathfinder.
   collect Crystal Infused Scale##280459 |q 87494 |goto Un'Goro Crater 64.16,74.25 |tip {dropsfrom}Ravasaur, Ravasaur Runner, Ravasaur Hunter
@@ -351,6 +351,6 @@ step
   talk Quintis Jonespyre##7879
   turnin Jonespyre's Request##3788 |goto Feralas 32.45,43.79 |tip {turninat}Feralas
 step
-  note {travel}Felwood
-  goto Felwood 50.93,85.01
+  note {travel}Blasted Lands
+  goto Blasted Lands 50.55,14.2
 ]])

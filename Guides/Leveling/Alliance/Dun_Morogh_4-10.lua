@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (4-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "9f9f6b2e",
+	rev = "f5b07bd3",
 }, [[
 step
   only level>=1
@@ -511,7 +511,7 @@ step
   accept Treacherous Cold##99162 |goto Dun Morogh 57.73,44.88
 step
   note Destroy 10 minor ice elementals.
-  kill Minor Ice Elemental##276003 |q 99160 |goto Dun Morogh 55.4,44.62
+  kill Minor Ice Elemental##276003 |q 99160 |goto Dun Morogh 55.29,45.25
 step
   talk Father Gavin##1253
   turnin Rime's Wrath##99160 |goto Dun Morogh 57.73,44.88
@@ -559,15 +559,15 @@ step
   note Kill 10 Rockjaw Bonesnappers for Senator Mehr Stonehallow at the Gol'Bolar quarry.
   kill Rockjaw Bonesnapper##1117 |q 433 |goto Dun Morogh 72.41,52.9
 step
+  talk Senator Mehr Stonehallow##1977
+  turnin The Public Servant##433 |goto Dun Morogh 68.67,55.97
+step
   note Collect 6 Pristine Leopard Pelts and deliver them to Amberstill Ranch.
-  collect 6 Pristine Leopard Pelt##267414 |q 95212 |goto Dun Morogh 75.3,56.41 |tip {dropsfrom}Elder Snow Leopard
+  collect 6 Pristine Leopard Pelt##267414 |q 95212 |goto Dun Morogh 76.04,56.22 |tip {dropsfrom}Elder Snow Leopard
 step
   only haveq(95214)
   note Recover 16 Stolen Blasting Powder from the troggs east of Gol'Bolar Quarry, then return to Quarrymaster Thesten.
   collect 16 Stolen Blasting Powder##267415 |q 95214 |goto Dun Morogh 73.41,55.08 |tip {dropsfrom}Rockjaw Ambusher, Rockjaw Backbreaker
-step
-  talk Senator Mehr Stonehallow##1977
-  turnin The Public Servant##433 |goto Dun Morogh 68.67,55.97
 step
   only haveq(95214)
   talk Quarrymaster Thesten##1256
@@ -726,7 +726,7 @@ step
   turnin Training the Beast##6086 |goto Ironforge 70.86,85.83 |tip {turninat}Ironforge
 step
   click Misplaced Packages##660964
-  accept Your Package Has Arrived##97263 |goto Ironforge 72.29,48.62
+  accept Your Package Has Arrived##97263 |goto Ironforge 72.29,48.63
 step
   talk Jemma Quikswitch##11028
   accept Data Hoarders##95041 |goto Ironforge 67.66,44.21

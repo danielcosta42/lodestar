@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "335e6d45",
+	rev = "039652d5",
 }, [[
 step
   ding 20
@@ -21,14 +21,14 @@ step
 step
   only Paladin
   talk Ada Gelhardt##205153
-  accept A Taste of Darkness##95771 |goto Duskwood 4.39,28.4
+  accept A Taste of Darkness##95771 |goto Duskwood 4.4,28.39
 step
   talk Lars##893
   accept Wolves at Our Heels##226 |goto Duskwood 7.71,33.2
 step
   only Paladin
   talk Ada Gelhardt##205153
-  turnin A Taste of Darkness##95771 |goto Duskwood 4.39,28.4
+  turnin A Taste of Darkness##95771 |goto Duskwood 4.4,28.39
 step
   note Kill 12 Starving Dire Wolves and 8 Rabid Dire Wolves, then return to Lars at Sven's Camp on the western border of Duskwood.
   kill Rabid Dire Wolf##565 |q 226/2 |goto Duskwood 20.39,28.09

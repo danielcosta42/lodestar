@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Maraudon", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "495b72f7",
+	rev = "a2bea2ee",
 }, [[
 step
   only not completed(7068) not haveq(7068)
@@ -12,7 +12,7 @@ step
   accept Shadowshard Fragments##7070 |goto Dustwallow Marsh 66.42,49.26
 step
   click Shen'dralar Pylon##577959
-  accept Strange Pylons##92914 |goto Shen'dralas 43.65,34.32
+  accept Strange Pylons##92914 |goto Shen'dralas 43.71,34.42
 step
   only not completed(7029) not haveq(7029)
   talk Talendria##11715
@@ -37,7 +37,7 @@ step
   collect 10 Shadowshard Fragment##17756 |q 7070 |goto Desolace 27.23,57.68
 step
   note Explore Shen'dralas in an effort to find other pylons like the one you found.
-  goto Shen'dralas 72.76,23.11 |tip Eastern pylon found
+  goto Shen'dralas 47.46,76.58 |tip Temple pylon found
 step
   only not completed(7029) not haveq(7029)
   note Fill the Coated Cerulean Vial at the orange crystal pool in Maraudon.
@@ -83,7 +83,7 @@ step
 step
   note Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade.
   collect Pylon Fragment##255656 |q 96010/1 |goto Desolace 68.06,78.91 |tip {dropsfrom}Pylon Shard
-  collect Pylon Shard##255657 |q 96010 |goto Desolace 36.18,85.64
+  collect Pylon Shard##255657 |q 96010 |goto Desolace 36.19,85.64
 step
   talk Mordent Evenshade##253471
   turnin Fragments of the Pylons##96010 |goto Shen'dralas 35.17,46.61
@@ -99,6 +99,8 @@ step
   accept A Brief History Lesson##93016 |goto Shen'dralas 35.17,46.61
 step
   note Speak with Mordent Evenshade in Shen'dralas for information about the crystals you repaired.
+  talk Mordent Evenshade##253471 |q 93016 |goto Shen'dralas 35.17,46.61
+step
   talk Mordent Evenshade##253471
   turnin A Brief History Lesson##93016 |goto Shen'dralas 35.17,46.61
 step
@@ -113,7 +115,7 @@ step
   accept Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02
 step
   note Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple.
-  goto Shen'dralas 70.29,79.74 |tip Pedestal examined
+  goto Shen'dralas 70.33,79.76 |tip Pedestal examined
 step
   talk Mithera##254578
   turnin Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02

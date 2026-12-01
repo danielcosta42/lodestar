@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Reputation/Alliance/Cenarion Circle", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "73a7ba9d",
+	rev = "a1cd7d08",
 }, [[
 step
   only NightElf Druid not completed(5924) not completed(5925) not haveq(5924) not haveq(5925)
@@ -104,7 +104,7 @@ step
   only not Human not Dwarf not Gnome Druid
   note Bring 5 Earthroot and 12 Lunar Funguses to Alanndarian Nightsong in Auberdine so she may make a curative salve.
   collect 12 Lunar Fungus##15851 |q 6123/2 |goto Darkshore 43.8,50.23 |tip {dropsfrom}Lunar Fungal Bloom
-  collect 5 Earthroot##2449 |q 6123 |goto Teldrassil 57.11,68.98 |tip {dropsfrom}Lasher Sproutling, Wrathvine
+  collect 5 Earthroot##2449 |q 6123 |goto Teldrassil 57.1,68.98 |tip {dropsfrom}Lasher Sproutling, Wrathvine
 step
   only not Human not Dwarf not Gnome Druid
   talk Alanndarian Nightsong##3702
@@ -198,8 +198,8 @@ step
   only Skyborne Druid not Hunter not Mage not Paladin not Priest not Rogue not Shaman not Warlock not Warrior not completed(98342) not completed(98394) not completed(98396) not completed(98405) not haveq(98342) not haveq(98394) not haveq(98396) not haveq(98405)
   note Recover the Relic of the Fang, Relic of the Claw, and Relic of the Silent Shadow from the Stormrage Barrow Den, and return them to the Avatar of Saeyleenan.
   collect Relic of the Fang##280502 |q 98404/1 |goto Moonglade 72.41,65.9
-  collect Relic of the Silent Shadow##280680 |q 98404/3 |goto Moonglade 74.42,65.27
-  collect Relic of the Claw##280679 |q 98404 |goto Moonglade 75.24,67.33
+  collect Relic of the Silent Shadow##280680 |q 98404/3 |goto Moonglade 74.43,65.27
+  collect Relic of the Claw##280679 |q 98404 |goto Moonglade 75.24,67.34
 step
   only Skyborne Druid not Hunter not Mage not Paladin not Priest not Rogue not Shaman not Warlock not Warrior not completed(98342) not completed(98394) not completed(98396) not completed(98405) not haveq(98342) not haveq(98394) not haveq(98396) not haveq(98405)
   talk Avatar of Saeyleenan##272054
@@ -230,8 +230,8 @@ step
   only NightElf Druid not completed(98341) not completed(98342) not completed(98404) not completed(98405) not haveq(98341) not haveq(98342) not haveq(98404) not haveq(98405)
   note Recover the Relic of the Fang, Relic of the Claw, and Relic of the Silent Shadow from the Stormrage Barrow Den, and return them to the Great Cat Spirit.
   collect Relic of the Fang##280502 |q 98396/1 |goto Moonglade 72.41,65.9
-  collect Relic of the Silent Shadow##280680 |q 98396/3 |goto Moonglade 74.42,65.27
-  collect Relic of the Claw##280679 |q 98396 |goto Moonglade 75.24,67.33
+  collect Relic of the Silent Shadow##280680 |q 98396/3 |goto Moonglade 74.43,65.27
+  collect Relic of the Claw##280679 |q 98396 |goto Moonglade 75.24,67.34
 step
   only NightElf Druid not completed(98341) not completed(98342) not completed(98404) not completed(98405) not haveq(98341) not haveq(98342) not haveq(98404) not haveq(98405)
   talk Great Cat Spirit##11957
@@ -461,6 +461,8 @@ step
   accept Stolen Power##95006 |goto Moonglade 41.45,43.63
 step
   note Speak with Orokai when you are ready to see what he learned from the Faintly Glowing Branch.
+  goto Moonglade 40.58,43.45 |tip Events Observed
+step
   talk Dendrite Starblaze##11802
   turnin Stolen Power##95006 |goto Moonglade 56.21,30.64
 step
@@ -482,7 +484,7 @@ step
   accept A Bit of the Sky##92500 |goto Mount Hyjal 54.31,63.95
 step
   note Find the Jewel of the Horizon in the Wormwing harpy nests on Mount Hyjal and bring it to Ketharas.
-  collect The Jewel of the Horizon##272974 |q 92500 |goto Mount Hyjal 47.75,59.45
+  collect The Jewel of the Horizon##272974 |q 92500 |goto Mount Hyjal 47.75,59.46
 step
   talk Ketharas##256222
   turnin A Bit of the Sky##92500 |goto Mount Hyjal 73.34,81.88
@@ -512,7 +514,7 @@ step
   accept Stolen Life##92317 |goto Mount Hyjal 27.1,49.99
 step
   note Acquire a Drop of Stolen Life from the Scourge in the ruins on Mount Hyjal, then return to Ketharas.
-  collect Drop of Stolen Life##272973 |q 92317 |goto Mount Hyjal 24.01,55.26 |tip {dropsfrom}Fleshflay Ravener, Forgotten Soldier, Fleshflayer Ravener
+  collect Drop of Stolen Life##272973 |q 92317 |goto Mount Hyjal 23.86,55.19 |tip {dropsfrom}Fleshflay Ravener, Forgotten Soldier, Fleshflayer Ravener
 step
   talk Ketharas##256222
   turnin Stolen Life##92317 |goto Mount Hyjal 73.34,81.88

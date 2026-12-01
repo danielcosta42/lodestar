@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Searing Gorge (48-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Blasted Lands (50-55)",
-	rev = "f33f3bf3",
+	next = "Leveling/Horde/Tanaris (50-54)",
+	rev = "a158ad94",
 }, [[
 step
   ding 46
@@ -183,6 +183,6 @@ step
   note Open the chest.
   turnin Trinkets...##3481 |goto Searing Gorge 38.85,38.99
 step
-  note {travel}Blasted Lands
-  goto Blasted Lands 50.55,14.2
+  note {travel}Tanaris
+  goto Tanaris 51.57,26.76
 ]])
