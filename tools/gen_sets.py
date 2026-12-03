@@ -42,7 +42,7 @@ TODAS = 1 + 2 + 4 + 8 + 16 + 64 + 128 + 256 + 1024     # as nove classes: o Allo
 # a raide do tier: a peça que o pfQuest dá a dois chefes sem chance (as de T1/T2 vêm assim, às vezes um de cada
 # raide) fica com o desta; o elmo do T2 (Onyxia) e as calças (Ragnaros) vêm com chance e não passam por aqui
 TIER_RAIDE = dict([(i, "Molten Core") for i in range(201, 210)] + [(i, "Blackwing Lair") for i in range(210, 219)]
-                  + [(i, "Naxxramas") for i in range(521, 531)])
+                  + [(i, "Naxxramas") for i in [521] + list(range(523, 531))])     # 522 é PvP
 # os sets de PvP (o vendedor de honra, que o banco não tem), pelo título no nome, e a facção
 PVP = {"Champion's": "H", "Warlord's": "H", "Legionnaire's": "H", "Blood Guard's": "H", "General's": "H",
        "Lieutenant Commander's": "A", "Field Marshal's": "A", "Knight-Lieutenant's": "A", "Marshal's": "A",
@@ -128,6 +128,7 @@ def sod_ids(pasta):
     (Inquisition, Fireleaf...)."""
     path = os.path.join(pasta, "src", "corrections", "Sod", "sodBaseItems.lua")
     if not os.path.exists(path):
+        print("aviso: sem %s — os sets do Season of Discovery acima de 239999 voltam" % path)
         return set()
     return {int(m) for m in re.findall(r"^\s*\[(\d+)\]\s*=", open(path, encoding="utf-8").read(), re.M)}
 
@@ -197,8 +198,8 @@ def main(argv):
                 return chefe_npc.get(u, (None, None))[1] or (npcs.get(str(u)) or {}).get("name")
             if topo > 0 and len(melhores) == 1:
                 u, ch, (m, raide) = melhores[0]
-                return ["r" if raide else "d", m, nome_de(u), round(ch, 1)]
-            return ["amb", sorted({(m, raide, nome_de(u)) for u, _, (m, raide) in melhores})]
+                return ["r" if raide else "d", m, nome_de(u), round(ch, 1) or None]
+            return ["amb", sorted({(m, raide, nome_de(u) or "") for u, _, (m, raide) in melhores}), topo]
         it = itens.get(iid) or {}
         qs = [q for q in ids(it.get(6)) if str(q) in quests]
         if qs:
@@ -262,7 +263,9 @@ def main(argv):
             aqui = [c for c in src[1] if c[0] == maioria] or src[1][:1]
             m, raide = aqui[0][0], aqui[0][1]
             quem = sorted({c[2] for c in aqui if c[2]})
-            fontes[p] = ["r" if raide else "d", m, " / ".join(quem) if quem else None, None]
+            # até três nomes (22 mobs de Scarlet Monastery viravam 410 letras); a chance do empate, se havia
+            texto = " / ".join(quem) if len(quem) <= 3 else "%s +%d" % (" / ".join(quem[:2]), len(quem) - 2)
+            fontes[p] = ["r" if raide else "d", m, texto if quem else None, round(src[2], 1) or None]
         tipos = Counter(fontes[p][0] for p in pecas)
         kind = max(tipos, key=lambda k: (tipos[k], k != "?"))
         cat = {"d": "dungeon", "r": "raid", "q": "quest", "v": "vendor", "c": "craft", "w": "world",

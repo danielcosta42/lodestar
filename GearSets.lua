@@ -198,14 +198,14 @@ local function guideWithQuest(q)
 	local f = UnitFactionGroup("player")
 	local k = q .. ":" .. tostring(f)
 	if achados[k] ~= nil then return achados[k] or nil end
-	local pat = "\n%s*accept [^\n]-##" .. q .. "%f[^%d]"
+	local pat, inicio = "\n%s*accept [^\n]-##" .. q .. "%f[^%d]", "^%s*accept [^\n]-##" .. q .. "%f[^%d]"
 	local keys = {}
 	for key in pairs(ns.guides) do keys[#keys + 1] = key end
 	table.sort(keys)
 	local best
 	for _, key in ipairs(keys) do
 		local g = ns.guides[key]
-		if g.body and ("\n" .. g.body):find(pat) and (not g.meta.faction or g.meta.faction == f) then
+		if g.body and (not g.meta.faction or g.meta.faction == f) and (g.body:find(pat) or g.body:find(inicio)) then
 			if key:match("^Attunements/") then best = g; break end
 			best = best or g
 		end

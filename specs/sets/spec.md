@@ -23,7 +23,8 @@ das masmorras.
 - **Origem de cada peça**, nesta ordem: chefe do DungeonData (com a chance) > drop do pfQuest numa instância (a
   unidade de maior chance; o QuestieDB não tem a origem de várias peças de raide, como o Stormrage Belt. A peça que o
   pfQuest dá a mais de um chefe sem chance — as de T1/T2 — fica com a raide do tier (`TIER_RAIDE`: T1 Molten Core, T2
-  Blackwing Lair, T3 Naxxramas) ou, fora dos tiers, com a da maioria das peças do set, e os chefes dela juntos) > quest >
+  Blackwing Lair, T3 Naxxramas) ou, fora dos tiers, com a da maioria das peças do set, e os chefes dela juntos (até
+  três nomes; o empate com chance a mantém) > quest >
   vendedor > NPC do QuestieDB (dentro de instância: a instância; fora: o NPC, ou o mundo com mais de 6) > profissão
   (o set pede perícia, ou a peça não tem origem no banco). A instância sai da área (support/Forever/Zones/dungeons.lua
   do QuestieDB, com as áreas alternativas).

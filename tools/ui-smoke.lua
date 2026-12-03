@@ -280,6 +280,9 @@ local function loadFirst(pattern)
 end
 loadFirst("Guides/Leveling/Alliance/Westfall*.lua")
 loadFirst("Guides/Dungeons/Alliance/The_Deadmines.lua")
+-- o 0.5 (#147): o guia da cadeia, e a sintonia de AQ (cita 9061 como id que não é de quest aceita)
+loadFirst("Guides/Attunements/Alliance/Dungeon_Set_2_Alliance.lua")
+loadFirst("Guides/Attunements/AhnQiraj_-_Scepter_of_the_Shifting_Sands.lua")
 
 local function step(what, fn)
 	local ok, err = pcall(fn)
@@ -682,13 +685,11 @@ step("GearSets", function()
 	assert(#w0 > 1 and w0[1].n >= w0[2].n, "as masmorras do 0 fora da ordem de mais peças")
 	-- o Guia só pelo aceite da quest: o `##id` de NPC/item/mob com o mesmo número não conta (9061 abria a sintonia
 	-- de AQ)
-	for q in pairs(ns.setQuests) do
-		local g = ns.GearSets.GuideWithQuest(q)
-		if g then
-			assert(("\n" .. g.body):find("\n%s*accept [^\n]-##" .. q .. "%f[^%d]"),
-				"o guia da quest " .. q .. " não a aceita: " .. g.key)
-		end
-	end
+	local g9061 = ns.GearSets.GuideWithQuest(9061)
+	assert(not (g9061 and g9061.key:find("Ahn", 1, true)), "9061 abriu a sintonia de AQ: " .. tostring(g9061 and g9061.key))
+	local g8937 = ns.GearSets.GuideWithQuest(8937)
+	assert(g8937 and g8937.key == "Attunements/Alliance/Dungeon Set 2 (Alliance)",
+		"o 0.5 do guerreiro da Aliança não abre o Dungeon Set 2: " .. tostring(g8937 and g8937.key))
 	page.mode.buttons[1]:Click()
 	assert(page.table:IsShown() and not page.sets:IsShown(), "voltar ao modo Agora")
 end)
