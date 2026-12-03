@@ -115,6 +115,9 @@ Library.lua
 # Lodestar 3 (specs/lodestar-3): a Central e as páginas que se registram nela.
 Hub.lua
 DungeonData.lua
+# Sets no Equipamento (issue #147): os dados (tools/gen_sets.py) e o modo Sets da página.
+SetData.lua
+GearSets.lua
 GearPlan.lua
 Dungeons.lua
 Collections.lua

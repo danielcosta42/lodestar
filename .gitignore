@@ -15,6 +15,8 @@ tools/*
 !tools/forever-scan.lua
 !tools/travel-tests.lua
 !tools/logroute-tests.lua
+!tools/sets-tests.lua
+!tools/gen_sets.py
 !tools/danger-tests.lua
 !tools/race-tests.lua
 !tools/splits-tests.lua

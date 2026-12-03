@@ -526,6 +526,7 @@ PAGE.build = function(page, H)
 	-- coluna da spec e dos pesos
 	local side = UI.Card(page, { color = C.card })
 	side:SetPoint("TOPLEFT", 0, -52); side:SetSize(232, 520)
+	page.side = side
 	page.specLabel = H.Label(side, L.V3_SPEC); page.specLabel:SetPoint("TOPLEFT", 16, -14)
 	page.specBtns = {}
 	for i = 1, 3 do
@@ -562,7 +563,9 @@ PAGE.build = function(page, H)
 	pawn:SetScript("OnClick", function() StaticPopup_Show("LODESTAR_PAWN") end)
 
 	-- modo e tabela
-	page.mode = UI.Segmented(page, { { L.V3_GEAR_NOW, 0 }, { L.V3_GEAR_SOON, 5 } }, function(v) ahead = v; PAGE.refresh(page, H) end)
+	-- o terceiro modo, os sets (#147, GearSets.lua): toma o lugar da coluna e da tabela
+	page.mode = UI.Segmented(page, { { L.V3_GEAR_NOW, 0 }, { L.V3_GEAR_SOON, 5 }, { L.V3_GEAR_SETS, -1 } },
+		function(v) ahead = v; PAGE.refresh(page, H) end)
 	page.mode:SetPoint("TOPRIGHT", -40, 2); page.mode:Select(0)
 	local tw = cw - 232 - 14
 	page.table = UI.Card(page, { color = C.card })
@@ -583,6 +586,7 @@ PAGE.build = function(page, H)
 	page.note = UI.Text(page, 11.5, C.dim, { wrap = true })
 	page.note:SetPoint("TOPLEFT", page.table, "BOTTOMLEFT", 0, -8); page.note:SetWidth(tw)
 	page.note:SetText(L.V3_GEAR_NOTE)
+	if ns.GearSets then ns.GearSets.Build(page, H, cw) end
 end
 
 local function gearRow(page)
@@ -611,6 +615,10 @@ PAGE.refresh = function(page, H)
 	local class = myClass()
 	local spec = G:Spec(class)
 	page.subFS:SetText(L.V3_GEAR_SUB:format(UnitLevel("player") or 1, UnitClass("player") or "", G.SpecLabel(spec)))
+	local sets = ahead == -1 and page.sets ~= nil
+	page.side:SetShown(not sets); page.table:SetShown(not sets); page.note:SetShown(not sets)
+	if page.sets then page.sets:SetShown(sets) end
+	if sets then ns.GearSets.Refresh(page, H); return end
 	for i, b in ipairs(page.specBtns) do
 		local s = G:Specs(class)[i]
 		b:SetShown(s ~= nil)
