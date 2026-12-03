@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Scarlet Monastery", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "1954390b",
+	rev = "ed27a53d",
 }, [[
 step
   talk Dorn Plainstalker##2986
@@ -135,4 +135,20 @@ step
 step
   talk Parqual Fintallas##4488
   turnin Test of Lore##1160 |goto Undercity 57.8,65.42
+step
+  talk Parqual Fintallas##4488
+  accept Test of Lore##6628 |goto Undercity 57.8,65.42
+step
+  note Answer Parqual Fintallas' question successfully and then speak to him again. He will remain in the Undercity until you are ready.
+  talk Parqual Fintallas##4488 |q 6628 |goto Undercity 57.8,65.42
+step
+  talk Parqual Fintallas##4488
+  turnin Test of Lore##6628 |goto Undercity 57.8,65.42
+step
+  talk Parqual Fintallas##4488
+  accept Final Passage##1394 |goto Undercity 57.8,65.42
+step
+  note Speak to Dorn Plainstalker in Thousand Needles.
+  talk Dorn Plainstalker##2986
+  turnin Final Passage##1394 |goto Thousand Needles 53.95,41.49
 ]])

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "fdbb563d",
+	rev = "9bebe4ec",
 }, [[
 step
   ding 12
@@ -459,7 +459,7 @@ step
   accept Holy Diver##87760 |goto Darkshore 36.62,45.59
 step
   note Find a Stormscale Beastmistress, slay her, and bring back her Rod of Deep Dominion.
-  collect Rod of Deep Dominion##280686 |q 87760 |goto Darkshore 49.16,13.38 |tip {dropsfrom}Stormscale Beastmistress
+  collect Rod of Deep Dominion##280686 |q 87760 |goto Darkshore 49.12,13.33 |tip {dropsfrom}Stormscale Beastmistress
 step
   talk Gelkak Gyromast##6667
   accept Gyromast's Retrieval##2098 |goto Darkshore 56.66,13.48

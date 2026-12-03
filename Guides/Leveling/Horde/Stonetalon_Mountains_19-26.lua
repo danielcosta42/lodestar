@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "924d1894",
+	rev = "ad574ce0",
 }, [[
 step
   ding 18
@@ -328,7 +328,7 @@ step
   turnin Kaya's Alive##6401 |goto Stonetalon Mountains 47.46,58.38
 step
   note Tah Winterhoof in Thunder Bluff wants 30 Mirkweed Pods from Mirkfallon Lake.
-  collect 30 Mirkweed Pods##278201 |q 97538 |goto Stonetalon Mountains 49.57,39.78 |tip {dropsfrom}Mirkweed, Dried Mirkweed Pile
+  collect 30 Mirkweed Pods##278201 |q 97538 |goto Stonetalon Mountains 49.57,39.77 |tip {dropsfrom}Mirkweed, Dried Mirkweed Pile
 step
   only Warrior completed(1848)
   note Bring a Galvanized Horn to Orm Stonehoof in Thunder Bluff.

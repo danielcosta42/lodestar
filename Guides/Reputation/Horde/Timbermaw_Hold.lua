@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Reputation/Horde/Timbermaw Hold", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "c6fdac8a",
+	rev = "04fa538e",
 }, [[
 step
   talk Grazle##11554
@@ -37,6 +37,8 @@ step
   accept Potential Panacea##86813 |goto Azshara 41.67,19.54
 step
   note Administer Bramblesnap's Panacea to Furze.
+  goto Azshara 45.26,22.31 |tip Panacea administered
+step
   talk Elder Bramblesnap##235906
   turnin Potential Panacea##86813 |goto Azshara 41.67,19.54
 step
@@ -59,7 +61,7 @@ step
   accept Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
 step
   note Bring 5 Satyrweed and a Fel Mote to the Legashi Cauldron in the Legashi Encampment.
-  collect 5 Satyrweed##235470 |q 86926/1 |goto Azshara 59.61,22.79 |tip {dropsfrom}Satyrweed Bramble
+  collect 5 Satyrweed##235470 |q 86926/1 |goto Azshara 59.61,22.78 |tip {dropsfrom}Satyrweed Bramble
   collect Fel Mote##235471 |q 86926 |goto Azshara 61.46,25.1
 step
   turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
@@ -75,7 +77,7 @@ step
   accept Master Feardred##86777 |goto Azshara 63.01,21.43
 step
   note Kill Master Feardred, and bring his amulet to Korsa.
-  collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.35,25.05 |tip {dropsfrom}Master Feardred
+  collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.44,24.87 |tip {dropsfrom}Master Feardred
 step
   talk Korsa##236770
   turnin Master Feardred##86777 |goto Azshara 63.01,21.43
@@ -113,7 +115,7 @@ step
   turnin Report to Rageroar##86752 |goto Azshara 42.28,20.13
 step
   talk Graal##237007
-  accept Later, Satyr##86796 |goto Azshara 66.58,14.57
+  accept Later, Satyr##86796 |goto Azshara 66.58,14.58
 step
   note Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold.
   talk Korsa##236770
@@ -123,9 +125,9 @@ step
   accept Thinning Their Forces##86792 |goto Azshara 63.01,21.43
 step
   note Kill 6 Legashi Hellraisers, 4 Legashi Soulstealers, and 2 Legashi Blackguards for Korsa outside Legashi Stronghold.
-  kill Legashi Hellraiser##236874 |q 86792/1 |goto Azshara 65.66,18.6
-  kill Legashi Soulstealer##236867 |q 86792/2 |goto Azshara 65.74,18.58
-  kill Legashi Blackguard##236876 |q 86792 |goto Azshara 65.57,18.12
+  kill Legashi Hellraiser##236874 |q 86792/1 |goto Azshara 65.75,18.65
+  kill Legashi Soulstealer##236867 |q 86792/2 |goto Azshara 65.76,18.56
+  kill Legashi Blackguard##236876 |q 86792 |goto Azshara 65.68,17.86
 step
   talk Korsa##236770
   turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
@@ -134,8 +136,7 @@ step
   accept The Twin Bears##92066 |goto Azshara 41.31,20.1
 step
   note Find the Totem of Ursoc and the Totem of Ursol inside Blackmaw Hold. Then, return them to Lorekeeper Nok at Ursolan.
-  collect Totem of Ursoc##249694 |q 92066/1
-  collect Totem of Ursol##249693 |q 92066
+  collect Totem of Ursoc##249694 |q 92066 |goto Blackmaw Hold - Dungeon -1,-1
 step
   talk Lorekeeper Nok##249853
   turnin The Twin Bears##92066 |goto Azshara 41.31,20.1
@@ -160,7 +161,7 @@ step
   accept Blackmaw Counter-Offensive##86814 |goto Felwood 65.18,2.68
 step
   note Plant the Timbermaw War Banner at the Legashi Stronghold in Azshara. Kill Prince Halanox, report your victory to Gatekeeper Rageroar at Ursolan.
-  kill Prince Halanox##235892 |q 86814 |goto Azshara 67.2,18.67 |elite
+  kill Prince Halanox##235892 |q 86814 |goto Azshara 67.16,18.61 |elite
 step
   talk Gatekeeper Rageroar##236573
   turnin Blackmaw Counter-Offensive##86814 |goto Azshara 42.28,20.13
@@ -251,8 +252,7 @@ step
   accept Claws That Rend, Tusks that Gore##92069 |goto Azshara 42.4,42.62
 step
   note Bring the Claws of the Great Bear and the Tusks of the Unbroken to Ogtinc, in Azshara.
-  collect Claws of the Great Bear##249697 |q 92069/1 |elite |tip {dropsfrom}Withermaw
-  collect Tusks of the Unbroken##249696 |q 92069 |elite |tip {dropsfrom}Bonesnout the Unbroken
+  collect Claws of the Great Bear##249697 |q 92069 |goto Blackmaw Hold - Dungeon -1,-1 |elite |tip {dropsfrom}Withermaw
 step
   talk Ogtinc##8405
   turnin Claws That Rend, Tusks that Gore##92069 |goto Azshara 42.4,42.62
@@ -280,7 +280,7 @@ step
   accept Blackmaw Reclamation##92065 |goto Azshara 42.28,20.13
 step
   note Bring Varrox Bleakhoof's Head to Gatekeeper Rageroar at Ursolan.
-  collect Head of Varrox Bleakhoof##249692 |q 92065 |goto Azshara 42.28,20.13 |elite |tip {dropsfrom}Varrox Bleakhoof
+  collect Head of Varrox Bleakhoof##249692 |q 92065 |goto Blackmaw Hold - Dungeon -1,-1 |elite |tip {dropsfrom}Varrox Bleakhoof
 step
   talk Gatekeeper Rageroar##236573
   turnin Blackmaw Reclamation##92065 |goto Azshara 42.28,20.13

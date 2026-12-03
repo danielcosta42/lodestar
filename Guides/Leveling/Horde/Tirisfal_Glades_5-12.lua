@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silverpine Forest (11-20)",
-	rev = "644122cf",
+	rev = "bfb13e25",
 }, [[
 step
   only Undead level>=1
@@ -612,11 +612,11 @@ step
   accept Remnants of War##96898 |goto Tirisfal Glades 65.93,61.13
 step
   note Kill 8 Dark Neophytes and 8 Dark Enforcers in Tirisfal Glades.
-  kill Dark Enforcer##275437 |q 96897/2 |goto Tirisfal Glades 68.05,64.22
-  kill Dark Neophyte##267006 |q 96897 |goto Tirisfal Glades 68.11,64.2
+  kill Dark Enforcer##275437 |q 96897/2 |goto Tirisfal Glades 66.65,62.43
+  kill Dark Neophyte##267006 |q 96897 |goto Tirisfal Glades 68.45,64.93
 step
   note Gather 12 Necrotic Crystal Fragments in Tirisfal Glades.
-  collect 12 Necrotic Crystal Fragment##275851 |q 96898 |goto Tirisfal Glades 68.11,64.2 |tip {dropsfrom}Dark Neophyte, Dark Enforcer, Naxxramas Crystal Fragment
+  collect 12 Necrotic Crystal Fragment##275851 |q 96898 |goto Tirisfal Glades 68.45,64.93 |tip {dropsfrom}Dark Neophyte, Dark Enforcer, Naxxramas Crystal Fragment
 step
   talk Hadric Harlson##267009
   turnin The Cult of the Damned##96897 |goto Tirisfal Glades 65.93,61.13
@@ -636,8 +636,8 @@ step
 step
   only not Tauren not Troll not Skyborne haveq(99156)
   note Bring Riptear's Heart to Deathguard Linnea.
-  kill Riptear##276020 |q 99156 |goto Tirisfal Glades 83.35,44.41 |elite
-  collect Riptear's Heart##286326 |q 99156 |goto Tirisfal Glades 83.35,44.41
+  kill Riptear##276020 |q 99156 |goto Tirisfal Glades 83.38,44.4 |elite
+  collect Riptear's Heart##286326 |q 99156 |goto Tirisfal Glades 83.38,44.4
 step
   note Executor Zygand in the town of Brill wants you to assassinate Captain Melrache and his two bodyguards.
   kill Scarlet Bodyguard##1660 |q 372/2 |goto Tirisfal Glades 79.46,25.25
@@ -738,8 +738,8 @@ step
 step
   only Undead Paladin
   note Slay 8 Vile Fin Attackers and 8 Vile Fin Seers and report back to Breton Samuels when it is done.
-  kill Vile Fin Seer##250282 |q 91285/2 |goto Tirisfal Glades 17.42,55.2
-  kill Vile Fin Attacker##250283 |q 91285 |goto Tirisfal Glades 17.3,55.65
+  kill Vile Fin Seer##250282 |q 91285/2 |goto Tirisfal Glades 17.42,55.21
+  kill Vile Fin Attacker##250283 |q 91285 |goto Tirisfal Glades 17.32,55.7
 step
   only Undead Paladin
   talk Breton Samuels##246349
@@ -790,7 +790,7 @@ step
 step
   only not Orc not Skyborne not Tauren not Troll
   note Collect 6 Faintly Glowing Bones for Hilda the Breaker.
-  collect 6 Faintly Glowing Bone##286259 |q 99152 |goto Tirisfal Glades 9.63,66.01 |tip {dropsfrom}Shadowvale Lurcher, Shadowvale Mystic
+  collect 6 Faintly Glowing Bone##286259 |q 99152 |goto Tirisfal Glades 9.63,66.02 |tip {dropsfrom}Shadowvale Lurcher, Shadowvale Mystic
 step
   only not Orc not Skyborne not Tauren not Troll
   note Find the Hidden Crystal Fragment beneath Shadowvale for Ephram Barbaro.

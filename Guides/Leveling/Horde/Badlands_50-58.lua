@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Badlands (50-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Swamp of Sorrows (50-57)",
-	rev = "f912f3e9",
+	next = "Leveling/Horde/Blasted Lands (50-55)",
+	rev = "47708b29",
 }, [[
 step
   ding 49
@@ -120,6 +120,6 @@ step
   talk Lotwil Veriatus##2921
   turnin The Rise of the Machines##4062 |goto Badlands 25.95,44.87
 step
-  note {travel}Swamp of Sorrows
-  goto Swamp of Sorrows 34.29,66.14
+  note {travel}Blasted Lands
+  goto Blasted Lands 50.55,14.2
 ]])

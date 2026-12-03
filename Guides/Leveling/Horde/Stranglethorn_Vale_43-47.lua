@@ -1,11 +1,11 @@
 -- AUTO-GERADO pelo roteador Lodestar. Fonte: QuestieDB do Forever (dados abertos).
 local ADDON, ns = ...
 if not ns then return end
-ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-50)", {
+ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-47)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "4625fd08",
+	rev = "2e7b2358",
 }, [[
 step
   ding 41
@@ -292,15 +292,6 @@ step
   talk Sprogger##2594
   accept Facing Negolash##8554 |goto Stranglethorn Vale 26.66,73.64
 step
-  only not completed(618) not haveq(618) haveq(8554)
-  note Bring 10 Barbecued Buzzard Wings and 5 bottles of Junglevine Wine to Captain Smotts' Lifeboat.
-  kill Negolash##1494 |q 8554 |goto Stranglethorn Vale 32.45,81.57 |elite
-  collect 10 Smotts' Cutlass##3935 |q 8554 |goto Stranglethorn Vale 32.45,81.57
-step
-  only not completed(618) not haveq(618) haveq(8554)
-  talk Captain Hecklebury Smotts##2500
-  turnin Facing Negolash##8554 |goto Stranglethorn Vale 26.69,73.61
-step
   only completed(594) level>=51
   talk Princess Poobah##2634
   accept Message in a Bottle##630 |goto Stranglethorn Vale 38.53,80.58
@@ -314,13 +305,14 @@ step
   talk Princess Poobah##2634
   turnin Message in a Bottle##630 |goto Stranglethorn Vale 38.53,80.58
 step
-  only not completed(96376) not completed(96377) not haveq(96376) not haveq(96377) level>=48
-  talk Rix Xizzix##214954
-  accept State Secrets##96379 |goto Stranglethorn Vale 28.51,75.77
+  only not completed(618) not haveq(618) haveq(8554)
+  note Bring 10 Barbecued Buzzard Wings and 5 bottles of Junglevine Wine to Captain Smotts' Lifeboat.
+  kill Negolash##1494 |q 8554 |goto Stranglethorn Vale 32.45,81.57 |elite
+  collect 10 Smotts' Cutlass##3935 |q 8554 |goto Stranglethorn Vale 32.45,81.57
 step
-  only not completed(96376) not completed(96377) not haveq(96376) not haveq(96377) haveq(96379)
-  talk Rix Xizzix##214954
-  turnin State Secrets##96379 |goto Stranglethorn Vale 28.51,75.77
+  only not completed(618) not haveq(618) haveq(8554)
+  talk Captain Hecklebury Smotts##2500
+  turnin Facing Negolash##8554 |goto Stranglethorn Vale 26.69,73.61
 step
   only haveq(1420)
   note Bring Neeka's Report to Helgrum the Swift in Stonard.
@@ -368,41 +360,6 @@ step
   note Bring the Field Sampling Kit to Apothecary Zinge in the Undercity.
   talk Apothecary Zinge##5204
   turnin Errand for Apothecary Zinge##238 |goto Undercity 50.14,67.97 |tip {turninat}Undercity
-step
-  only Shaman not completed(8410) not haveq(8410) level>=50
-  talk Bath'rah the Windwatcher##6176
-  accept Mastering the Elements##8411 |goto Alterac Mountains 80.5,66.92
-step
-  only level>=50
-  talk Fahrad##6707
-  accept Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
-step
-  only haveq(98529)
-  talk Fahrad##6707
-  turnin Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32 |tip {turninat}Alterac Mountains
-step
-  only Shaman not completed(8410) not haveq(8410) haveq(8411)
-  note Bring the elements earth, air, fire and water to Bath'rah the Windwatcher.
-  collect Elemental Air##7069 |q 8411/1 |goto Westfall 45.61,49.32 |tip {dropsfrom}Dust Devil
-  collect Elemental Earth##7067 |q 8411/2 |goto Badlands 40.51,78.29 |tip {dropsfrom}Rock Elemental, Lesser Rock Elemental, Greater Rock Elemental
-  collect Elemental Fire##7068 |q 8411/3 |goto Arathi Highlands 25.81,30.65 |tip {dropsfrom}Burning Exile
-  collect Elemental Water##7070 |q 8411 |goto Stranglethorn Vale 21.01,23.12 |tip {dropsfrom}Lesser Water Elemental
-step
-  only Shaman not completed(8410) not haveq(8410) haveq(8411)
-  talk Bath'rah the Windwatcher##6176
-  turnin Mastering the Elements##8411 |goto Alterac Mountains 80.5,66.92 |tip {turninat}Alterac Mountains
-step
-  only Shaman completed(8411) level>=50
-  talk Bath'rah the Windwatcher##6176
-  accept Spirit Totem##8412 |goto Alterac Mountains 80.5,66.92
-step
-  only Shaman haveq(8412)
-  note Bring the pieces for the spirit totem to Bath'rah the Windwatcher.
-  collect Bloodshot Spider Eye##20610 |q 8412 |goto Western Plaguelands 32.26,62.39 |tip {dropsfrom}Carrion Vulture, Carrion Lurker, Venom Mist Lurker
-step
-  only Shaman haveq(8412)
-  talk Bath'rah the Windwatcher##6176
-  turnin Spirit Totem##8412 |goto Alterac Mountains 80.5,66.92 |tip {turninat}Alterac Mountains
 step
   note Solve the riddle!
   turnin Cortello's Riddle##625 |goto Dustwallow Marsh 31.11,66.14 |tip {turninat}Dustwallow Marsh

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Ruins of Lordaeron", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "ae3aa2ab",
+	rev = "30c04ccc",
 }, [[
 step
   talk Deathguard Linnea##1495
@@ -71,8 +71,8 @@ step
 step
   only not Tauren not Troll not Skyborne
   note Bring Riptear's Heart to Deathguard Linnea.
-  kill Riptear##276020 |q 99156 |goto Tirisfal Glades 83.35,44.41 |elite
-  collect Riptear's Heart##286326 |q 99156 |goto Tirisfal Glades 83.35,44.41
+  kill Riptear##276020 |q 99156 |goto Tirisfal Glades 83.38,44.4 |elite
+  collect Riptear's Heart##286326 |q 99156 |goto Tirisfal Glades 83.38,44.4
 step
   note Retrieve Apothecary Berard's journal from Pyrewood Village and take it to Apothecary Renferrel at the Sepulcher.
   collect Berard's Journal##3255 |q 450 |goto Silverpine Forest 42.98,73.18 |tip {dropsfrom}Berard's Bookshelf

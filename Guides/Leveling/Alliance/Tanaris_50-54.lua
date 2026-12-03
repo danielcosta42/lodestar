@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Tanaris (50-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Alterac Mountains (45-53)",
-	rev = "5ebb32df",
+	next = "Leveling/Alliance/Azshara (48-56)",
+	rev = "0f1f0196",
 }, [[
 step
   ding 49
@@ -134,6 +134,6 @@ step
   talk Idriana##4155
   turnin Calm Before the Storm##4510 |goto Darnassus 39.39,42.44 |tip {turninat}Darnassus
 step
-  note {travel}Alterac Mountains
-  goto Alterac Mountains 39.18,14.66
+  note {travel}Azshara
+  goto Azshara 11.37,78.17
 ]])

@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Swamp of Sorrows (35-42)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Arathi Highlands (32-40)",
-	rev = "f185d2bf",
+	next = "Leveling/Alliance/Arathi Highlands (31-40)",
+	rev = "cfcccd54",
 }, [[
 step
   ding 31
@@ -29,6 +29,8 @@ step
   accept This Light of Mine##93585 |goto Swamp of Sorrows 22.31,50.41
 step
   note Escort Father Tuttle to The Harborage.
+  goto Swamp of Sorrows 26,31.5 |tip Confront Lorthuna
+step
   talk Magtoor##1776
   turnin This Light of Mine##93585 |goto Swamp of Sorrows 25.98,31.4
 step
@@ -107,6 +109,6 @@ step
   talk Brohann Caskbelly##5384
   turnin In Search of The Temple##1448 |goto Stormwind City 69.45,40.4 |tip {turninat}Stormwind City
 step
-  note {travel}Stormwind City
-  goto Stormwind City 50.5,87.47
+  note {travel}Arathi Highlands
+  goto Arathi Highlands 44.29,92.88
 ]])

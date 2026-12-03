@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Zul'Gurub", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "3827cd6f",
+	rev = "c08c2844",
 }, [[
 step
   talk Yeh'kinya##8579
@@ -107,4 +107,11 @@ step
   note Speak with Yeh'kinya.
   talk Yeh'kinya##8579
   turnin Confront Yeh'kinya##8181 |goto Tanaris 66.99,22.36
+step
+  talk Prospector Ironboot##10460
+  accept The Hand of Rastakhan##8182 |goto Tanaris 66.89,24.03
+step
+  note Speak with Molthor in Stranglethorn.
+  talk Molthor##14875
+  turnin The Hand of Rastakhan##8182 |goto Stranglethorn Vale 15.04,15.13
 ]])

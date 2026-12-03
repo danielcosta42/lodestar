@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Arathi Highlands (34-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (35-41)",
-	rev = "3c48cfb3",
+	rev = "67dbaeea",
 }, [[
 step
   ding 31
@@ -198,7 +198,7 @@ step
 step
   only Rogue completed(96783)
   note Break up the secret deal, and take the object being traded to the Syndicate. Then, return to Myrokos Silentform at Ravenholdt Manor.
-  collect Intercepted Shipment##275882 |q 96786 |goto Arathi Highlands 15.52,42.87 |tip {dropsfrom}Secret Shipment
+  collect Intercepted Shipment##275882 |q 96786 |goto Arathi Highlands 15.52,42.88 |tip {dropsfrom}Secret Shipment
 step
   only completed(639) level>=40
   talk Zengu##2703

@@ -323,6 +323,7 @@ local function slainAffix()
 	affix = affix or AG.SlainAffix(QUEST_MONSTERS_KILLED)
 	return affix
 end
+AG.NameOf, AG.Affix = nameOf, slainAffix       -- a rota do diário casa o objetivo do diário com a área (#144)
 
 -- A largura da zona em jardas (o desenho incha o contorno SA.PAD dela): a folga em volta da área.
 local widths = {}

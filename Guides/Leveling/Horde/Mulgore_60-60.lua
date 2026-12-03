@@ -1,21 +1,13 @@
 -- AUTO-GERADO pelo roteador Lodestar. Fonte: QuestieDB do Forever (dados abertos).
 local ADDON, ns = ...
 if not ns then return end
-ns:RegisterGuide("Leveling/Horde/Mulgore (59-60)", {
+ns:RegisterGuide("Leveling/Horde/Mulgore (60-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "16837519",
+	rev = "585b3776",
 }, [[
 step
   ding 56
-step
-  only level>=59
-  talk Muln Earthfury##259118
-  accept Blackmaw Magic##97198 |goto Mulgore 33.41,22.59
-step
-  only haveq(97198)
-  note Recover a Blackmaw Ritual Totem from Blackmaw Hold.
-  collect Blackmaw Ritual Totem##276893 |q 97198 |goto Mulgore 33.41,22.59 |elite |tip {dropsfrom}Elder Shaman Bloodmane
 step
   talk Mayena Earthseeker##263445
   accept Crystalline Elements##95928 |goto Mulgore 34.97,22.08
@@ -34,10 +26,6 @@ step
 step
   talk Mayena Earthseeker##263445
   turnin Crystalline Elements##95928 |goto Mulgore 34.97,22.08
-step
-  only haveq(97198)
-  talk Muln Earthfury##259118
-  turnin Blackmaw Magic##97198 |goto Mulgore 33.41,22.59
 step
   talk Nuara Tremorhoof##272633
   turnin Unstable Magic##98477 |goto Mulgore 33.54,22.66

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Reputation/Alliance/Ravenholdt", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "1fbfba33",
+	rev = "84ea65e2",
 }, [[
 step
   only Rogue
@@ -25,7 +25,7 @@ step
 step
   only Rogue
   note Find Lord Tomas inside Durnholde Keep, in Hillsbrad Foothills, and kill him. Then, return to Myrokos Silentform.
-  kill Lord Tomas##266216 |q 96779 |goto Hillsbrad Foothills 80,45.79
+  kill Lord Tomas##266216 |q 96779 |goto Hillsbrad Foothills 79.99,45.79
 step
   only Rogue
   talk Myrokos Silentform##13085
@@ -37,7 +37,7 @@ step
 step
   only Rogue
   note Steal Barton's Scouting Report by pickpocketing it from him. Then, bring the report to Myrokos Silentform at Ravenholdt Manor.
-  collect Barton's Scouting Report##275482 |q 96781 |goto Alterac Mountains 61.95,45.44 |tip {dropsfrom}Barton
+  collect Barton's Scouting Report##275482 |q 96781 |goto Alterac Mountains 61.95,45.41 |tip {dropsfrom}Barton
 step
   only Rogue
   talk Myrokos Silentform##13085
@@ -49,8 +49,8 @@ step
 step
   only Rogue
   note Find the Blade of House Perenolde and the Royal Aegis of Perenolde among the ruins of Alterac. Then, bring them to Myrokos Silentform.
-  collect Blade of House Perenolde##275635 |q 96782/1 |goto Alterac Mountains 38.52,57.94
-  collect Royal Aegis of Perenolde##275636 |q 96782 |goto Alterac Mountains 41.41,40.2
+  collect Blade of House Perenolde##275635 |q 96782/1 |goto Alterac Mountains 38.53,57.94
+  collect Royal Aegis of Perenolde##275636 |q 96782 |goto Alterac Mountains 41.41,40.19
 step
   only Rogue
   talk Myrokos Silentform##13085
@@ -91,7 +91,7 @@ step
 step
   only Rogue
   note Break up the secret deal, and take the object being traded to the Syndicate. Then, return to Myrokos Silentform at Ravenholdt Manor.
-  collect Intercepted Shipment##275882 |q 96786 |goto Arathi Highlands 15.52,42.87 |tip {dropsfrom}Secret Shipment
+  collect Intercepted Shipment##275882 |q 96786 |goto Arathi Highlands 15.52,42.88 |tip {dropsfrom}Secret Shipment
 step
   only Rogue
   talk Myrokos Silentform##13085
@@ -160,4 +160,10 @@ step
 step
   talk Fahrad##6707
   turnin Junkboxes Needed##8249 |goto Alterac Mountains 84.45,80.32
+step
+  talk Fahrad##6707
+  accept Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
+step
+  talk Fahrad##6707
+  turnin Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
 ]])

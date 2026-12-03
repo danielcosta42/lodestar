@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Stranglethorn Vale (43-50)",
-	rev = "d681a57e",
+	next = "Leveling/Alliance/The Hinterlands (43-51)",
+	rev = "4f741f5e",
 }, [[
 step
   ding 42
@@ -131,8 +131,8 @@ step
 step
   only haveq(92858)
   note Bring the Staff of Ohk'zi to Latronicus Moonspear at Feathermoon Stronghold.
-  kill Ohk'zi##222233 |q 92858 |goto Feralas 74.86,25.74 |elite
-  collect Staff of Ohk'zi##254692 |q 92858 |goto Feralas 74.86,25.74
+  kill Ohk'zi##222233 |q 92858 |goto Feralas 74.65,26.46 |elite
+  collect Staff of Ohk'zi##254692 |q 92858 |goto Feralas 74.65,26.46
 step
   only haveq(2766)
   note Take the distress beacon to Oglethorpe's homing robot in a cave near Feral Scar Vale.
@@ -257,7 +257,6 @@ step
   accept The Sunken Temple##3445 |goto Feralas 31.83,45.61
 step
   only NightElf haveq(95511)
-  note Inspect the riding sabers to choose your first mount.
   talk Lelanai##4730
   turnin Your First Feline Friend##95511 |goto Darnassus 38.28,15.36 |tip {turninat}Darnassus
 step
@@ -286,6 +285,6 @@ step
   talk Quentin##9238
   turnin An Orphan Looking For a Home##3841 |goto Thousand Needles 78.35,74.72 |tip {turninat}Thousand Needles
 step
-  note {travel}Stranglethorn Vale
-  goto Stranglethorn Vale 26.76,76.38
+  note {travel}The Hinterlands
+  goto The Hinterlands 14.83,44.57
 ]])

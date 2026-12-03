@@ -29,7 +29,8 @@ do Polestar é copiado.
 - **R6 Diário.** "Arrumar o diário" (menu ⋯, Configurações > Ferramentas, `/ls diario`) lista as quests do diário que o
   resto da rota não usa (o guia ativo do passo atual em diante, os guias seguintes da cadeia e as outras abas, do passo
   salvo em diante), cada uma com Abandonar, e à parte as concluídas que nenhum passo à frente entrega. Nada é abandonado
-  sem o clique.
+  sem o clique. Desde o #144 (specs/rota-diario) as duas listas viram três: vale fazer (com "Fazer a rota"),
+  abandonar (com o motivo) e sem dados.
 - **R7 Masmorra.** Ao entrar em masmorra, raide, campo de batalha ou arena, a janela do guia, a seta do guia e a
   automação saem; voltam ao sair ("Esconder em instâncias", ligado). Guia de masmorra ou sintonia ativo fica. `/ls`, o
   atalho ou o botão do minimapa reabrem lá dentro. Na primeira vez, um toast diz isso.

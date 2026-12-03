@@ -1,29 +1,38 @@
 --=============================================================================
--- QuestLogTidy — arrumar o diário (specs/revamp-polestar, R6): as quests do diário que o resto da rota não usa, cada
--- uma com Abandonar, e à parte as concluídas que nenhum passo à frente entrega. A rota é o guia ativo do passo atual
--- em diante, os guias seguintes da cadeia (até 4) e as outras abas, do passo salvo em diante. Nada é abandonado sem o
--- clique; a confirmação é a do próprio jogo. A conta é de QuestState.RouteQuests/Tidy (puros, testados).
+-- QuestLogTidy — arrumar o diário (specs/revamp-polestar, R6): as quests do diário que o resto da rota não usa e as
+-- concluídas que nenhum passo à frente entrega, divididas pela rota do diário (LogRoute, #144, specs/rota-diario) em
+-- vale fazer (com "Fazer a rota"), abandonar (com o motivo) e sem dados, cada uma com Abandonar. A rota é o guia ativo
+-- do passo atual em diante, os guias seguintes da cadeia (até 4) e as outras abas, do passo salvo em diante. Nada é
+-- abandonado sem o clique; a confirmação é a do próprio jogo. A conta é de QuestState.RouteQuests/Tidy (puros,
+-- testados).
 --=============================================================================
 local ADDON, ns = ...
 local T = {}
 ns.QuestLogTidy = T
 local UI = ns.UI
 
-local W, ROW_H, MAX_ROWS = 380, 24, 16
+local W, ROW_H, MAX_ROWS = 460, 24, 12
 local frame, rows = nil, {}
 
--- o que a rota ainda vai fazer
+-- o que a rota ainda vai fazer. A aba da rota do diário (#144) não é rota: as quests dela são as candidatas; com ela
+-- aberta, conta o guia de antes, do passo em que ficou
 local function routeLists()
 	local lists, seen = {}, {}
+	local dyn = ns.LogRoute and ns.LogRoute.KEY
+	if dyn then seen[dyn] = true end
 	local function add(g, from)
 		if g and not seen[g.key] then
 			seen[g.key] = true
 			lists[#lists + 1] = { steps = ns.ensureParsed(g), from = from }
 		end
 	end
-	local g = ns.currentGuide
+	local g, from = ns.currentGuide, ns.char.currentStep
+	if g and g.key == dyn then
+		local prev = g.meta and g.meta.next
+		g, from = prev and ns.guides[prev], prev and ns.char.steps[prev] or 1
+	end
 	if g then
-		add(g, ns.char.currentStep)
+		add(g, from)
 		local nxt, n = ns:NextGuideKey(g), 0
 		while nxt and n < 4 do
 			n = n + 1
@@ -35,6 +44,8 @@ local function routeLists()
 	return lists
 end
 
+T.RouteLists = routeLists
+
 local function logEntries()
 	local out, QL = {}, C_QuestLog or {}
 	if not (QL.GetNumQuestLogEntries and QL.GetInfo) then return out end
@@ -42,7 +53,8 @@ local function logEntries()
 		local info = QL.GetInfo(i)
 		if info and info.questID and not info.isHeader and not info.isHidden then
 			local complete = QL.IsComplete and QL.IsComplete(info.questID) or false
-			out[#out + 1] = { id = info.questID, title = info.title, level = info.level, complete = complete }
+			out[#out + 1] = { id = info.questID, title = info.title, level = info.level, complete = complete,
+				group = info.suggestedGroup }
 		end
 	end
 	return out
@@ -72,15 +84,38 @@ local function heading(text)
 	return fs
 end
 
+-- As três listas da rota do diário (#144): vale fazer (na ordem da rota), abandonar (com o motivo) e sem dados
+function T.Sections(plan, L)
+	local worth, drop, nodata = {}, {}, {}
+	if not plan then return worth, drop, nodata end
+	for _, q in ipairs(plan.keep) do
+		local note = q.secs and L.LOGR_WORTH:format(q.xp or 0, math.max(1, math.floor(q.secs / 60 + 0.5)))
+			or L.LOGR_WORTH_XP:format(q.xp or 0)          -- sem posição: sem o tempo
+		worth[#worth + 1] = { id = q.id, level = q.level, title = q.title, note = note }
+	end
+	for _, d in ipairs(plan.drop) do
+		local q = d.q
+		local why = { grey = L.LOGR_WHY_GREY, failed = L.LOGR_WHY_FAILED, group = L.LOGR_WHY_GROUP }
+		local note = d.why == "low" and L.LOGR_LOW:format(math.max(1, math.floor((d.secs or 0) / 60 + 0.5)), q.xp or 0)
+			or why[d.why]
+		drop[#drop + 1] = { id = q.id, level = q.level, title = q.title, note = note }
+	end
+	for _, q in ipairs(plan.nodata) do
+		nodata[#nodata + 1] = { id = q.id, level = q.level, title = q.title, note = L.LOGR_WHY_NODATA }
+	end
+	return worth, drop, nodata
+end
+
 function T:Refresh()
 	if not (frame and frame:IsShown()) then return end
 	local L, C = ns.L, UI.COL
 	for _, r in ipairs(rows) do r:Hide() end
-	local unused, finished = self:Lists()
+	local plan = ns.LogRoute and ns.LogRoute:Analyze()
+	local worth, drop, nodata = T.Sections(plan, L)
 	local y, n = 0, 0
 	local function section(head, list, empty)
 		head:ClearAllPoints(); head:SetPoint("TOPLEFT", 12, -y); head:Show()
-		y = y + 18
+		y = y + 22
 		if #list == 0 then
 			n = n + 1
 			local r = rows[n] or makeRow(frame.content); rows[n] = r
@@ -94,18 +129,28 @@ function T:Refresh()
 			n = n + 1
 			local r = rows[n] or makeRow(frame.content); rows[n] = r
 			r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, -y); r:SetPoint("TOPRIGHT", 0, -y)
-			r.name:SetText(("|cff" .. UI.Hex("dim") .. "[%s]|r %s"):format(tostring(e.level or "?"), e.title or ns.QuestState.Title(e.id)))
+			r.name:SetText(("|cff" .. UI.Hex("dim") .. "[%s]|r %s  |cff" .. UI.Hex("muted") .. "%s|r"):format(
+				tostring(e.level or "?"), e.title or ns.QuestState.Title(e.id), e.note or ""))
 			r.name:SetTextColor(UI.unpackc(C.active))
 			r.btn:SetScript("OnClick", function() ns.QuestState.Abandon(e.id) end)
 			r.btn:Show(); r:Show()
 			y = y + ROW_H
 		end
 	end
-	section(frame.headUnused, unused, L.TIDY_NONE_UNUSED)
+	local total = 0
+	for _, q in ipairs(plan and plan.keep or {}) do total = total + (q.xp or 0) end
+	local rota = #worth > 0 and plan and not plan.noPos
+	frame.headWorth:SetText(rota and L.LOGR_H_WORTH_N:format(math.max(1, math.floor((plan.extra or 0) / 60 + 0.5)),
+		total) or L.LOGR_H_WORTH)
+	frame.go:ClearAllPoints(); frame.go:SetPoint("TOPRIGHT", frame.content, "TOPRIGHT", -10, -y + 3)
+	frame.go:SetShown(rota and true or false)
+	section(frame.headWorth, worth, L.LOGR_NONE_WORTH)
 	y = y + 8
-	section(frame.headDone, finished, L.TIDY_NONE_DONE)
+	section(frame.headDrop, drop, L.LOGR_NONE_DROP)
+	y = y + 8
+	section(frame.headNoData, nodata, L.TIDY_NONE_DONE)
 	frame.content:SetHeight(y)
-	frame:SetHeight(56 + y + 34)
+	frame:SetHeight(56 + y + 20 + math.max(14, frame.foot:GetStringHeight() or 14))
 end
 
 local function build()
@@ -132,13 +177,19 @@ local function build()
 
 	frame.content = CreateFrame("Frame", nil, frame)
 	frame.content:SetPoint("TOPLEFT", 0, -56); frame.content:SetPoint("TOPRIGHT", 0, -56)
-	frame.headUnused = heading(ns.L.TIDY_UNUSED)
-	frame.headDone = heading(ns.L.TIDY_DONE)
+	frame.headWorth = heading(ns.L.LOGR_H_WORTH)
+	frame.headDrop = heading(ns.L.LOGR_H_DROP)
+	frame.headNoData = heading(ns.L.LOGR_H_NODATA)
+	frame.go = UI.Button(frame.content, ns.L.LOGR_GO, 120, 20)
+	frame.go:SetScript("OnClick", function()
+		if ns.LogRoute and ns.LogRoute:Start() then frame:Hide() end
+	end)
 
 	local foot = frame:CreateFontString(nil, "OVERLAY")
 	UI.SetFont(foot, 10, { color = C.muted })
 	foot:SetPoint("BOTTOMLEFT", 12, 10); foot:SetPoint("BOTTOMRIGHT", -12, 10)
 	foot:SetJustifyH("LEFT"); foot:SetWordWrap(true); foot:SetText(ns.L.TIDY_FOOT)
+	frame.foot = foot
 
 	frame:SetScript("OnShow", function() T:Refresh() end)
 	frame:Hide()

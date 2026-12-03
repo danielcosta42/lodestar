@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Onyxia's Lair", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "82b73bb2",
+	rev = "fc1f9b02",
 }, [[
 step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
@@ -41,10 +41,19 @@ step
   use A Dull and Flat Elven Blade##18513 |tip The previous quest gave you this item — it starts the quest.
   accept The Forging of Quel'Serrar##7508 |goto Dire Maul - Dungeon -1,-1
 step
+  only completed(6502)
+  talk Highlord Bolvar Fordragon##1748
+  accept Celebrating Good Times##7496 |goto Stormwind City 80.21,38.35
+step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
   note Give the Dull and Flat Elven Blade to Lorekeeper Lydros.
   talk Lorekeeper Lydros##14368
   turnin The Forging of Quel'Serrar##7508 |goto Dire Maul - Dungeon -1,-1
+step
+  only completed(6502)
+  note Seek out Major Mattingly in the Valley of Heroes.
+  talk Major Mattingly##14394
+  turnin Celebrating Good Times##7496 |goto Stormwind City 67.16,85.51
 step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
   talk Lorekeeper Lydros##14368

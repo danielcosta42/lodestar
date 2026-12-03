@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/The Deadmines", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "15e617bd",
+	rev = "fba09eac",
 }, [[
 step
   talk Alba Fairmoon##253092
@@ -75,6 +75,9 @@ step
   talk Wiley the Black##266
   accept The Defias Brotherhood##132 |goto Redridge Mountains 21.39,45.35
 step
+  talk Baros Alexston##1646
+  accept Bazil Thredd##389 |goto Stormwind City 57.74,47.86
+step
   note Slay 4 Kobold Diggers in the Jangolode Mine and 6 Riverpaw Miners in the Gold Coast Quarry.
   kill Kobold Digger##1236 |q 92745/1 |goto Westfall 45.32,20.46
   kill Riverpaw Miner##1426 |q 92745 |goto Westfall 30.27,49.65
@@ -85,6 +88,10 @@ step
   note Take Wiley's Note to Gryan Stoutmantle in Westfall.
   talk Gryan Stoutmantle##234
   turnin The Defias Brotherhood##132 |goto Westfall 56.33,47.52
+step
+  note Speak with Warden Thelwater in the Stockade.
+  talk Warden Thelwater##1719
+  turnin Bazil Thredd##389 |goto Stormwind City 51.49,69.38
 step
   talk Alba Fairmoon##253092
   accept Moonbrook Espionage##92747 |goto Westfall 52.48,52.97
@@ -190,4 +197,13 @@ step
 step
   talk Alba Fairmoon##253279
   turnin Destruction in Deadmines##92753 |goto Westfall 38.68,83.7
+step
+  talk Alba Fairmoon##253279
+  accept Destruction in Deadmines##92819 |goto Westfall 38.68,83.7
+step
+  note Use the detonator.
+  click Detonator##581792 |q 92819 |goto Westfall 38.72,83.6
+step
+  talk Alba Fairmoon##253279
+  turnin Destruction in Deadmines##92819 |goto Westfall 38.68,83.7
 ]])

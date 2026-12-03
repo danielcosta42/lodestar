@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/The Temple of Atal'Hakkar", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "45868ee6",
+	rev = "2faf403d",
 }, [[
 step
   talk Fel'zerul##1443
@@ -51,6 +51,9 @@ step
   kill Shade of Eranikus##5709 |goto The Temple of Atal'Hakkar - Dungeon -1,-1 |elite |tip Loot the quest item here — it starts the quest.
   accept The Essence of Eranikus##3373 |goto The Temple of Atal'Hakkar - Dungeon -1,-1
 step
+  talk Pix Xizzix##227853
+  accept In Demand - Titan Relics##96088 |goto Stranglethorn Vale 28.52,75.86
+step
   note Fel'zerul in Stonard wants you to gather 10 Atal'ai Artifacts.
   collect 10 Atal'ai Artifact##6175 |q 1424 |goto Swamp of Sorrows 72.53,53.11
 step
@@ -95,6 +98,11 @@ step
   note The Atal'ai Exile in The Hinterlands wants the Head of Jammal'an.
   collect Head of Jammal'an##6212 |q 1446 |goto The Temple of Atal'Hakkar - Dungeon -1,-1 |elite |tip {dropsfrom}Jammal'an the Prophet
 step
+  note Acquire Ysera's Tear from the Shade of Eranikus in the Sunken Temple, a Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in the Shaper's Terrace, and bring them to Pix Xizzix in Booty Bay.
+  collect Ysera's Tear##272026 |q 96088/1 |goto The Temple of Atal'Hakkar - Dungeon -1,-1 |elite |tip {dropsfrom}Shade of Eranikus
+  collect Mark of Xavius##272027 |q 96088/2 |goto Blackmaw Hold - Dungeon -1,-1 |elite |tip {dropsfrom}Varrox Bleakhoof
+  collect Freya's Sigil##272028 |q 96088 |elite |tip {dropsfrom}Nanaya
+step
   talk Fel'zerul##1443
   turnin Pool of Tears##1424 |goto Swamp of Sorrows 47.93,54.78
 step
@@ -138,6 +146,9 @@ step
 step
   note Place the Essence of Eranikus in the Essence Font located in this lair in the Sunken Temple.
   turnin The Essence of Eranikus##3373 |goto The Temple of Atal'Hakkar - Dungeon -1,-1
+step
+  talk Pix Xizzix##227853
+  turnin In Demand - Titan Relics##96088 |goto Stranglethorn Vale 28.52,75.86
 step
   talk Fel'zerul##1443
   accept The Atal'ai Exile##1429 |goto Swamp of Sorrows 47.93,54.78

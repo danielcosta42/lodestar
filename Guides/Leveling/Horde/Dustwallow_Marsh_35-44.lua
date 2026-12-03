@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Dustwallow Marsh (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (37-41)",
-	rev = "7945b3a5",
+	rev = "edca0bbc",
 }, [[
 step
   ding 34
@@ -248,7 +248,7 @@ step
 step
   only haveq(98215)
   note Bring 20 Shed Dark Dragonscales to Drazzit Dripvalve.
-  collect 20 Shed Dark Dragonscale##279934 |q 98215 |goto Dustwallow Marsh 44.26,75.39
+  collect 20 Shed Dark Dragonscale##279934 |q 98215 |goto Dustwallow Marsh 44.26,75.4
 step
   only haveq(98231)
   note Bring 10 Wyrmtail to Gizzix Grimegurgle.

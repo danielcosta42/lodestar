@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Zephras Isle (5-12)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "17d04051",
+	rev = "b8dca238",
 }, [[
 step
   only level>=1
@@ -27,7 +27,7 @@ step
 step
   only haveq(92461)
   note Slay 8 Vuldren Juveniles in Thendal Grove.
-  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.23,25.98
+  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.21,26
 step
   only haveq(92461)
   talk Rorian the Dayseeker##251361
@@ -35,7 +35,7 @@ step
 step
   only haveq(92462)
   note Slay 8 Pesky Cirrusflies in Thendal Grove.
-  kill Pesky Cirrusfly##251169 |q 92462 |goto Zephras Isle 45.79,27.56
+  kill Pesky Cirrusfly##251169 |q 92462 |goto Zephras Isle 45.65,27
 step
   only haveq(92462)
   talk Elatrell Featherlight##251368
@@ -135,8 +135,8 @@ step
   accept Agitators##92465 |goto Zephras Isle 47.25,21.98
 step
   note Slay 6 Roiling Winds and 7 Al'Aketh Converts in Thendal Grove.
-  kill Roiling Winds##251143 |q 92465/2 |goto Zephras Isle 47.01,20.24
-  kill Al'Aketh Convert##251160 |q 92465 |goto Zephras Isle 47.26,19.95
+  kill Roiling Winds##251143 |q 92465/2 |goto Zephras Isle 47.01,20.26
+  kill Al'Aketh Convert##251160 |q 92465 |goto Zephras Isle 47.23,19.98
 step
   only Skyborne haveq(92597)
   note Use your Read Leyline racial ability at the leyline in Thendal Grove.
@@ -189,10 +189,10 @@ step
   accept Aggressive Encroachment##92473 |goto Zephras Isle 42.41,25.17
 step
   note Slay 8 Ursera Scavengers and collect the head of the den mother, Urs'anah in Thendal Grove.
-  kill Ursera Scavenger##250937 |q 92470 |goto Zephras Isle 37.27,25.74
+  kill Ursera Scavenger##250937 |q 92470 |goto Zephras Isle 37.27,25.73
 step
   note Collect 6 Scrawny Ursera Claws from Scrawny Ursera in Thendal Grove.
-  collect 6 Scrawny Ursera Claw##251918 |q 92473 |goto Zephras Isle 39.86,27.78 |tip {dropsfrom}Scrawny Ursera
+  collect 6 Scrawny Ursera Claw##251918 |q 92473 |goto Zephras Isle 39.39,27.69 |tip {dropsfrom}Scrawny Ursera
 step
   talk Aetheen of the Gales##251366
   turnin Foul Matriarch##92470 |goto Zephras Isle 42.76,23.66
@@ -273,7 +273,7 @@ step
   accept A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
 step
   note Collect 10 Prideclaw Pelts from the Prideclaws in Shen'dar Highlands.
-  collect 10 Prideclaw Pelt##252670 |q 92515 |goto Zephras Isle 42.77,48.01 |tip {dropsfrom}Prideclaw
+  collect 10 Prideclaw Pelt##252670 |q 92515 |goto Zephras Isle 42.8,47.26 |tip {dropsfrom}Prideclaw
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96655) not haveq(96658) not haveq(96661)
   note Speak with Zerril Softbreeze in Shen'dar Village to learn to become a cook.
@@ -293,11 +293,11 @@ step
   turnin A Magical Affront##94413 |goto Zephras Isle 44.98,46.36
 step
   note Kill 10 Highlands Bandits and their leader, "Badwind" Bennic in the Shen'dar Highlands.
-  kill Highlands Bandit##251918 |q 92517/1 |goto Zephras Isle 48.81,37.32
+  kill Highlands Bandit##251918 |q 92517/1 |goto Zephras Isle 48.82,37.33
   kill "Badwind" Bennic##255534 |q 92517 |goto Zephras Isle 50.62,34.27
 step
   note Collect 10 Pilfered Windstones from the Highlands Bandits in the Shen'dar Highlands.
-  collect 10 Pilfered Windstone##257945 |q 93319 |goto Zephras Isle 48.81,37.32 |tip {dropsfrom}Highlands Bandit, "Badwind" Bennic
+  collect 10 Pilfered Windstone##257945 |q 93319 |goto Zephras Isle 48.82,37.33 |tip {dropsfrom}Highlands Bandit, "Badwind" Bennic
 step
   talk Constable Aonda##251523
   turnin The Criminal Element##92517 |goto Zephras Isle 45.67,45.5
@@ -371,13 +371,13 @@ step
   talk Skypriest Aanders##256966 |q 93927 |goto Zephras Isle 41.04,64.11
 step
   note Slay 8 Hippogryph Youths, 6 Hippogryph Protectors and a Hippogryph Matriarch in the Shen'dar Highlands.
-  kill Hippogryph Youth##251291 |q 92516/1 |goto Zephras Isle 38.2,55
+  kill Hippogryph Youth##251291 |q 92516/1 |goto Zephras Isle 37.74,54.55
   kill Hippogryph Protector##251284 |q 92516/2 |goto Zephras Isle 35.62,53.65
   kill Hippogryph Matriarch##251261 |q 92516 |goto Zephras Isle 35.23,54.08
 step
   note Collect 3 Small Eggs and 8 Strider Meat from creatures found throughout the Shen'dar Highlands.
   collect 3 Small Egg##6889 |q 92553/1 |goto Zephras Isle 35.62,53.65 |tip {dropsfrom}Hippogryph Protector, Hippogryph Youth, Galestrider
-  collect 8 Strider Meat##5469 |q 92553 |goto Zephras Isle 42.47,45.74 |tip {dropsfrom}Galestrider
+  collect 8 Strider Meat##5469 |q 92553 |goto Zephras Isle 42.47,45.75 |tip {dropsfrom}Galestrider
 step
   note Collect 8 Hippogryph Down feathers in the Shen'dar Highlands.
   collect 8 Hippogryph Down##263493 |q 93951 |goto Zephras Isle 36.02,54.29
@@ -439,7 +439,7 @@ step
   accept The Fate of a Loved One##94897 |goto Zephras Isle 65.96,74.31
 step
   note Kill Skyhoppers in Valanaar until you've eliminated 8 Enchanted Skyhoppers.
-  kill Skyhopper##251727 |q 93949 |goto Zephras Isle 61.99,75.86
+  kill Skyhopper##251727 |q 93949 |goto Zephras Isle 61.99,75.85
 step
   note Find Elaadrin Evengale in Valanaar.
   talk Elaadrin Evengale##252475
@@ -472,7 +472,7 @@ step
 step
   only Skyborne
   note Slay the Shriekling Matriarch in the Shriekling Den then return its head to Fillion Flamebreeze in Valanaar.
-  collect Shriekling Matriarch's Head##257107 |q 92850 |goto Zephras Isle 52.23,65.89 |tip {dropsfrom}Shriekling Matriarch
+  collect Shriekling Matriarch's Head##257107 |q 92850 |goto Zephras Isle 52.22,65.87 |tip {dropsfrom}Shriekling Matriarch
 step
   note Listen to what Alvarion Windfield has to say and find Aamelia Windfield at the Windfield Orchard.
   talk Aamelia Windfield##252800 |q 92679 |goto Zephras Isle 46.7,81.95
@@ -493,7 +493,7 @@ step
   accept What Is My Purpose?##92698 |goto Zephras Isle 48.87,78.25
 step
   note Gather 10 Ripe Stormapples and slay 5 Hungry Bandits at the Windfield Orchard.
-  kill Hungry Bandit##252802 |q 92682 |goto Zephras Isle 47.55,80.76
+  kill Hungry Bandit##252802 |q 92682 |goto Zephras Isle 47.68,80.96
 step
   note Gather 5 Flutterfly Dust from the Flutterflies around the Gustberry Lowlands.
   collect 5 Flutterfly Dust##253595 |q 92683 |goto Zephras Isle 50.5,79.6
@@ -509,7 +509,7 @@ step
   turnin What Is My Purpose?##92698 |goto Zephras Isle 46.7,81.95
 step
   note Gather 7 Lowlands Galestrider Tenderloins from the Ornery Galestriders found throughout the Gustberry Lowlands.
-  collect 7 Lowlands Galestrider Tenderloin##253597 |q 92684 |goto Zephras Isle 54.67,73.27 |tip {dropsfrom}Ornery Galestrider
+  collect 7 Lowlands Galestrider Tenderloin##253597 |q 92684 |goto Zephras Isle 55.13,72.6 |tip {dropsfrom}Ornery Galestrider
 step
   talk Aamelia Windfield##252800
   turnin Ornery Ornery Galestriders##92684 |goto Zephras Isle 46.7,81.95
@@ -571,13 +571,38 @@ step
   talk Elaadrin Evengale##252475
   turnin Fillion's Mission##99260 |goto Zephras Isle 66.63,79.94
 step
+  only Mage
+  talk Belann Windwood##256507
+  accept Boughs in the Wind##93797 |goto Zephras Isle 62.89,77.44
+step
   only not Dwarf not Gnome not Human not NightElf
   talk Elaadrin Evengale##252475
   accept Catching Wind##92840 |goto Zephras Isle 66.63,79.94
 step
-  only Mage
-  talk Belann Windwood##256507
-  accept Boughs in the Wind##93797 |goto Zephras Isle 62.89,77.44
+  only not Dwarf not Gnome not Human not NightElf
+  note Take the Index Esoteria to the Overlook Standing Stones in Shen'dar Highlands and use it on the Windstone Formations in the area to gather data.
+  click Windstone Formation##697118 |q 92840 |goto Zephras Isle 47.5,68.6
+step
+  only not Dwarf not Gnome not Human not NightElf
+  talk Elaadrin Evengale##252475
+  turnin Catching Wind##92840 |goto Zephras Isle 66.63,79.94
+step
+  only not Dwarf not Gnome not Human not NightElf
+  talk Elaadrin Evengale##252475
+  accept Avenged Tenfold##92834 |goto Zephras Isle 66.63,79.94
+step
+  only not Dwarf not Gnome not Human not NightElf
+  talk Elaadrin Evengale##252475
+  accept In Service of Zephras##92860 |goto Zephras Isle 66.63,79.94
+step
+  only not Dwarf not Gnome not Human not NightElf
+  note Report to Valennia Stormfist and let her know that the High Order is with them in their fight against the Al'Aketh.
+  talk Valennia Stormfist##252383
+  turnin In Service of Zephras##92860 |goto Zephras Isle 66.14,76.67
+step
+  only not Dwarf not Gnome not Human not NightElf
+  talk Valennia Stormfist##252383
+  accept Tower Defense##93320 |goto Zephras Isle 66.14,76.67
 step
   note Speak with Alvarion Windfield in Valanaar.
   talk Alvarion Windfield##252448
@@ -591,10 +616,6 @@ step
   talk Quel'ana Quickgale##252389
   accept Taming the Beast##94978 |goto Zephras Isle 59.56,72.63
 step
-  only not Dwarf not Gnome not Human not NightElf
-  note Take the Index Esoteria to the Overlook Standing Stones in Shen'dar Highlands and use it on the Windstone Formations in the area to gather data.
-  click Windstone Formation##697118 |q 92840 |goto Zephras Isle 47.5,68.6
-step
   only Mage
   note Bring a Wind-Infused Bough to Belann Windwood in Valanaar.
   collect Wind-Infused Bough##262668 |q 93797 |goto Zephras Isle 48.57,67.63
@@ -603,11 +624,11 @@ step
   accept Al'Aketh Assassins##98512 |goto Zephras Isle 56.81,61.11
 step
   note Collect 6 pieces of Windsong Crawler Meat.
-  collect 6 Windsong Crawler Meat##257941 |q 93317 |goto Zephras Isle 52.45,60.55 |tip {dropsfrom}Windsong Crawler
+  collect 6 Windsong Crawler Meat##257941 |q 93317 |goto Zephras Isle 52.47,60.55 |tip {dropsfrom}Windsong Crawler
 step
   only Skyborne Hunter
   note Use the Taming Rod to tame a Windsong Crawler found near bodies of water.
-  use Windsong Crawler##254588 |q 94978 |goto Zephras Isle 52.45,60.55 |tip {useit}
+  use Windsong Crawler##254588 |q 94978 |goto Zephras Isle 52.47,60.55 |tip {useit}
 step
   note Kill 10 Al'Aketh Assassins in the Shen'dar Highlands.
   kill Al'Aketh Assassin##254626 |q 98512 |goto Zephras Isle 55.31,60.94
@@ -626,33 +647,12 @@ step
   talk Quel'ana Quickgale##252389
   accept Taming the Beast##94979 |goto Zephras Isle 59.56,72.63
 step
-  only not Dwarf not Gnome not Human not NightElf
-  talk Elaadrin Evengale##252475
-  turnin Catching Wind##92840 |goto Zephras Isle 66.63,79.94
-step
   only Mage
   talk Belann Windwood##256507
   turnin Boughs in the Wind##93797 |goto Zephras Isle 62.89,77.44
 step
-  only not Dwarf not Gnome not Human not NightElf
-  talk Elaadrin Evengale##252475
-  accept Avenged Tenfold##92834 |goto Zephras Isle 66.63,79.94
-step
-  only not Dwarf not Gnome not Human not NightElf
-  talk Elaadrin Evengale##252475
-  accept In Service of Zephras##92860 |goto Zephras Isle 66.63,79.94
-step
   talk Iaadaria Bitterwind##253004
   accept Unwelcome Visitors##92741 |goto Zephras Isle 66.34,79.5
-step
-  only not Dwarf not Gnome not Human not NightElf
-  note Report to Valennia Stormfist and let her know that the High Order is with them in their fight against the Al'Aketh.
-  talk Valennia Stormfist##252383
-  turnin In Service of Zephras##92860 |goto Zephras Isle 66.14,76.67
-step
-  only not Dwarf not Gnome not Human not NightElf
-  talk Valennia Stormfist##252383
-  accept Tower Defense##93320 |goto Zephras Isle 66.14,76.67
 step
   only not Dwarf not Gnome not Human not NightElf
   note Report to Yorana Windyreed at the eastern watchtower in the Gustberry Lowlands.
@@ -679,7 +679,7 @@ step
   only not Dwarf not Gnome not Human not NightElf
   note Slay 4 Al'Aketh Healers and 8 Al'Aketh Brawlers in the Gustberry Lowlands.
   kill Al'Aketh Brawler##270201 |q 92642/2 |goto Zephras Isle 65.51,67.33
-  kill Al'Aketh Healer##254596 |q 92642 |goto Zephras Isle 65.73,66.94
+  kill Al'Aketh Healer##254596 |q 92642 |goto Zephras Isle 65.75,66.94
 step
   only not Dwarf not Gnome not Human not NightElf
   note Slay Commander Belguilos in the Gustberry Lowlands.
@@ -717,7 +717,7 @@ step
 step
   only Skyborne Hunter
   note Use the Taming Rod to tame an Ornery Galestrider in the Gustberry Lowlands.
-  use Ornery Galestrider##251707 |q 94979 |goto Zephras Isle 54.67,73.27 |tip {useit}
+  use Ornery Galestrider##251707 |q 94979 |goto Zephras Isle 55.13,72.6 |tip {useit}
 step
   only Skyborne Hunter
   talk Quel'ana Quickgale##252389
@@ -733,7 +733,7 @@ step
 step
   only Skyborne Druid
   note Find and kill Ur'endra in the Shen'dar Highlands.
-  kill Ur'endra##258443 |q 94638 |goto Zephras Isle 54.01,64.58
+  kill Ur'endra##258443 |q 94638 |goto Zephras Isle 53.98,64.58
 step
   only not Dwarf not Gnome not Human not NightElf
   talk Dead Cultist##253372
@@ -789,26 +789,26 @@ step
   accept Mercy Falls on Deaf Ears##93165 |goto Zephras Isle 63.81,36.01
 step
   note Travel to Shadowgale Forest and collect 8 Shriekling Talons for Iaadaria Bitterwind in Valanaar.
-  collect 8 Shriekling Talons##254378 |q 92741 |goto Zephras Isle 57.99,39.12 |tip {dropsfrom}Shadowgale Shriekling
+  collect 8 Shriekling Talons##254378 |q 92741 |goto Zephras Isle 57.98,39.13 |tip {dropsfrom}Shadowgale Shriekling
 step
   only not Dwarf not Gnome not Human not NightElf
   note Collect 10 Al'Aketh Windstone Charms from Al'Aketh cultists found north of Valanaar at the Gustberry Fields or Shrine of Akir.
-  collect 10 Al'Aketh Windstone Charm##255658 |q 92834 |goto Zephras Isle 63.76,37.66 |tip {dropsfrom}Al'Aketh Stormchaser, Al'Aketh Footsoldier, Al'Aketh Guardian
+  collect 10 Al'Aketh Windstone Charm##255658 |q 92834 |goto Zephras Isle 63.53,37.6 |tip {dropsfrom}Al'Aketh Stormchaser, Al'Aketh Footsoldier, Al'Aketh Guardian
 step
   note Gather 8 Shadowgale Acorns in Shadowgale Forest.
   collect 8 Zephyrseed##257128 |q 93160 |goto Zephras Isle 59.31,38.39 |tip {dropsfrom}Zephyrseed Cone
 step
   note Collect 5 Al'Aketh Cultist's Ears from the Al'Aketh cultists in Shadowgale Forest, the Shrine of Akir, or Gustberry Lowlands.
-  collect 5 Al'Aketh Cultist's Ear##258771 |q 93165 |goto Zephras Isle 63.76,37.66 |tip {dropsfrom}Al'Aketh Stormchaser, Al'Aketh Footsoldier, Al'Aketh Guardian
+  collect 5 Al'Aketh Cultist's Ear##258771 |q 93165 |goto Zephras Isle 63.53,37.6 |tip {dropsfrom}Al'Aketh Stormchaser, Al'Aketh Footsoldier, Al'Aketh Guardian
 step
   note Collect 8 Lady's Tear Moss.
   collect 8 Lady's Tear Moss##265105 |q 94485 |goto Zephras Isle 60.89,38.84
 step
   note Collect 20 feathers from the Shadowgale Shrieklings in Shadowgale Forest.
-  collect 20 Pristine Shriekling Feather##265140 |q 94486 |goto Zephras Isle 57.99,39.12 |tip {dropsfrom}Shadowgale Shriekling
+  collect 20 Pristine Shriekling Feather##265140 |q 94486 |goto Zephras Isle 57.98,39.13 |tip {dropsfrom}Shadowgale Shriekling
 step
   note Collect 10 Bloodied Heirlooms from Al'Aketh Footsoldiers and Al'Aketh Stormchasers in the Shadowgale Forest.
-  collect 10 Bloody Heirloom##265141 |q 94487 |goto Zephras Isle 63.76,37.66 |tip {dropsfrom}Al'Aketh Stormchaser, Al'Aketh Footsoldier
+  collect 10 Bloody Heirloom##265141 |q 94487 |goto Zephras Isle 63.53,37.6 |tip {dropsfrom}Al'Aketh Stormchaser, Al'Aketh Footsoldier
 step
   talk Vayn Moongaze##254151
   turnin Mercy Falls on Deaf Ears##93165 |goto Zephras Isle 63.81,36.01
@@ -862,7 +862,7 @@ step
 step
   only Skyborne Hunter not completed(6063) not haveq(6063)
   note Use the Taming Rod to tame a Vuldren Alpha in the Gustberry Lowlands. Practice your skills, then return the Taming Rod to Quel'ana Quickgale in Valanaar.
-  use Vuldren Alpha##250874 |q 94013 |goto Zephras Isle 53.95,75.77 |tip {useit}
+  use Vuldren Alpha##250874 |q 94013 |goto Zephras Isle 53.94,75.77 |tip {useit}
 step
   only not Dwarf not Gnome not Human not NightElf
   note Deliver the glowing crystal to Talanaanis Shadowsong in Valanaar.
@@ -951,9 +951,9 @@ step
 step
   only not Dwarf not Gnome not Human not NightElf
   note Slay 7 Al'Aketh Guardians, 7 Al'Aketh Spiritcallers, and 7 Al'Aketh Blademasters, then report to Hyusaa Quickbreeze at the Shrine of Akir.
-  kill Al'Aketh Blademaster##252765 |q 92947/3 |goto Zephras Isle 62.28,51.11
-  kill Al'Aketh Guardian##252762 |q 92947/1 |goto Zephras Isle 62.26,51.09
-  kill Al'Aketh Spiritcaller##252763 |q 92947/2 |goto Zephras Isle 61.73,50.6
+  kill Al'Aketh Blademaster##252765 |q 92947/3 |goto Zephras Isle 62.28,51.12
+  kill Al'Aketh Spiritcaller##252763 |q 92947/2 |goto Zephras Isle 62.4,50.29
+  kill Al'Aketh Guardian##252762 |q 92947/1 |goto Zephras Isle 62.38,50.27
   talk Hyusaa Quickbreeze##253576 |q 92947 |goto Zephras Isle 63.79,50.54
 step
   only not Dwarf not Gnome not Human not NightElf

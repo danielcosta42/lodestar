@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Durotar (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "fec28c50",
+	rev = "b80e3e9b",
 }, [[
 step
   only level>=1
@@ -298,7 +298,7 @@ step
   accept Legging It##96821 |goto Durotar 55.96,73.93
 step
   note Kill 6 Ridgeshade Creepers and 6 Ridgeshade Lurkers in southern Durotar, then report to Gar'thok in Razor Hill.
-  kill Ridgeshade Creeper##266850 |q 96821/1 |goto Durotar 51.87,57.84
+  kill Ridgeshade Creeper##266850 |q 96821/1 |goto Durotar 52.17,57.06
   kill Ridgeshade Lurker##266849 |q 96821 |goto Durotar 51.32,49.48
 step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96638) not completed(96656) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96638) not haveq(96656) not haveq(96659)
@@ -378,8 +378,8 @@ step
   accept From The Wreckage....##825 |goto Durotar 51.95,43.5
 step
   only level>=8
-  kill Ukorsbane##266851 |goto Durotar 51.09,56.31 |elite |tip Loot the quest item here — it starts the quest.
-  accept Ukor's Lost Pack##96876 |goto Durotar 51.09,56.31
+  kill Ukorsbane##266851 |goto Durotar 51.51,56.42 |elite |tip Loot the quest item here — it starts the quest.
+  accept Ukor's Lost Pack##96876 |goto Durotar 51.51,56.42
 step
   note Cook Torka in Razor Hill wants you to collect 8 Prickly Pear Fruit from the Razormane Grounds west of town.
   collect 8 Prickly Pear Fruit##275718 |q 96825 |goto Durotar 47.05,49.84
@@ -603,9 +603,6 @@ step
   kill Halikor##266852 |goto Durotar 40.68,30.13 |elite |tip Loot the quest item here — it starts the quest.
   accept Halikor's Hoof##96877 |goto Durotar 40.68,30.13
 step
-  note Bring a sign of Kron's fate to Misha Tor'kren at the farmstead northwest of Razor Hill.
-  collect Kron's Amulet##4891 |q 816 |goto Durotar 34.14,46.04 |tip {dropsfrom}Dreadmaw Crocolisk, Corrupted Dreadmaw Crocolisk
-step
   talk Orgnil Soulscar##3142
   turnin Threat from Below##99051 |goto Durotar 52.24,43.15
 step
@@ -639,6 +636,13 @@ step
   talk Thotar##3171
   accept The Hunter's Path##6067 |goto Durotar 51.85,43.49
 step
+  only Skyborne Shaman
+  talk Swart##3173
+  accept Call of Fire##98517 |goto Durotar 54.42,42.59
+step
+  note Bring a sign of Kron's fate to Misha Tor'kren at the farmstead northwest of Razor Hill.
+  collect Kron's Amulet##4891 |q 816 |goto Durotar 34.14,46.04 |tip {dropsfrom}Dreadmaw Crocolisk, Corrupted Dreadmaw Crocolisk
+step
   talk Misha Tor'kren##3193
   turnin Lost But Not Forgotten##816 |goto Durotar 43.1,30.24
 step
@@ -650,13 +654,6 @@ step
 step
   talk Orgnil Soulscar##3142
   accept Margoz##828 |goto Durotar 52.24,43.15
-step
-  talk Master Gadrin##3188
-  turnin Zalazane##826 |goto Durotar 55.95,74.72
-step
-  only not Undead not Tauren not Skyborne Hunter not completed(6068) not completed(6070) not haveq(6068) not haveq(6070)
-  talk Kali Remik##11814
-  accept The Hunter's Path##6069 |goto Durotar 56.13,74.24
 step
   note Speak with Margoz.
   talk Margoz##3208
@@ -681,6 +678,13 @@ step
 step
   talk Margoz##3208
   accept Neeru Fireblade##829 |goto Durotar 56.41,20.04
+step
+  talk Master Gadrin##3188
+  turnin Zalazane##826 |goto Durotar 55.95,74.72
+step
+  only not Undead not Tauren not Skyborne Hunter not completed(6068) not completed(6070) not haveq(6068) not haveq(6070)
+  talk Kali Remik##11814
+  accept The Hunter's Path##6069 |goto Durotar 56.13,74.24
 step
   only not Undead not Tauren not Skyborne Hunter not completed(6068) not completed(6070) not haveq(6068) not haveq(6070)
   note Speak with Thotar at Razor Hill.
@@ -756,17 +760,6 @@ step
   talk Gan'rul Bloodeye##5875
   accept Creature of the Void##1501 |goto Orgrimmar 48.25,45.28
 step
-  only Skyborne Shaman
-  talk Kardris Dreamseeker##3344
-  accept Call of Fire##98517 |goto Orgrimmar 38.8,36.37
-step
-  note Deliver Admiral Proudmoore's Orders to Nazgrel in Thrall's chamber in Orgrimmar.
-  talk Nazgrel##3230
-  turnin The Admiral's Orders##831 |goto Orgrimmar 32.3,35.75 |tip {turninat}Orgrimmar
-step
-  talk Thrall##4949
-  accept Hidden Enemies##5726 |goto Orgrimmar 31.73,37.82
-step
   only haveq(96877)
   note Deliver Halikor's Hoof to Orgrimmar.
   talk Kamari##5811
@@ -784,6 +777,13 @@ step
   note Speak to Ur'kyo in Orgrimmar.
   talk Ur'kyo##6018
   turnin Hex of Weakness##5654 |goto Orgrimmar 35.59,87.82 |tip {turninat}Orgrimmar
+step
+  talk Thrall##4949
+  accept Hidden Enemies##5726 |goto Orgrimmar 31.73,37.82
+step
+  note Deliver Admiral Proudmoore's Orders to Nazgrel in Thrall's chamber in Orgrimmar.
+  talk Nazgrel##3230
+  turnin The Admiral's Orders##831 |goto Orgrimmar 32.3,35.75 |tip {turninat}Orgrimmar
 step
   only not Tauren not Skyborne Hunter not Undead
   note Speak with Ormak Grimshot in Orgrimmar.

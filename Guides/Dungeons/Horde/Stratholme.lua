@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Stratholme", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "2ccb4009",
+	rev = "64f1bc14",
 }, [[
 step
   talk Tirion Fordring##1855
@@ -285,6 +285,9 @@ step
   talk Tirion Fordring##1855
   accept Of Lost Honor##5845 |goto Eastern Plaguelands 5.16,35.57
 step
+  talk Duke Nicholas Zverenhoff##11039
+  accept Lord Maxwell Tyrosus##5264 |goto Eastern Plaguelands 71.63,50.09
+step
   talk Magistrate Marduke##11286
   accept The Human, Ras Frostwhisper##5461 |goto Western Plaguelands 70.57,74.11
 step
@@ -297,11 +300,18 @@ step
   talk Tirion Fordring##1855
   turnin Of Lost Honor##5845 |goto Eastern Plaguelands 5.16,35.57
 step
+  note Speak with Lord Maxwell Tyrosus. He is inside the church.
+  talk Lord Maxwell Tyrosus##11034
+  turnin Lord Maxwell Tyrosus##5264 |goto Eastern Plaguelands 71.9,48.41
+step
   talk Magistrate Marduke##11286
   turnin The Human, Ras Frostwhisper##5461 |goto Western Plaguelands 70.57,74.11
 step
   talk Tirion Fordring##1855
   accept Of Love and Family##5846 |goto Eastern Plaguelands 5.16,35.57
+step
+  talk Lord Maxwell Tyrosus##11034
+  accept The Argent Hold##5265 |goto Eastern Plaguelands 71.9,48.41
 step
   talk Magistrate Marduke##11286
   accept The Dying, Ras Frostwhisper##5462 |goto Western Plaguelands 70.57,74.11
@@ -309,6 +319,9 @@ step
   note Travel to island of Caer Darrow, in the south-central region of the Plaguelands, and look for any clues as to the whereabouts of the painting.
   talk Artist Renfray##11936
   turnin Of Love and Family##5846 |goto Western Plaguelands 65.77,75.37
+step
+  note Open the Argent Hold and claim your reward.
+  turnin The Argent Hold##5265 |goto Eastern Plaguelands 71.96,48.41
 step
   note Travel to Light's Hope in Eastern Plaguelands and seek out Leonid Barthalomew the Revered. Show him the Keepsake of Remembrance and tell him all that you have discovered.
   talk Leonid Barthalomew the Revered##11036
@@ -328,4 +341,11 @@ step
 step
   talk Tirion Fordring##1855
   turnin Of Love and Family##5848 |goto Eastern Plaguelands 5.16,35.57
+step
+  click Menethil's Gift##176631
+  accept Menethil's Gift##5464 |goto Stratholme - Dungeon -1,-1
+step
+  note Take the Soulbound Keepsake to Leonid Barthalomew in Eastern Plaguelands.
+  talk Leonid Barthalomew the Revered##11036
+  turnin Menethil's Gift##5464 |goto Eastern Plaguelands 71.89,48.29
 ]])

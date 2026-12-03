@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Blackrock Spire", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "672afa02",
+	rev = "816ebfb9",
 }, [[
 step
   talk Yeh'kinya##8579
@@ -350,4 +350,11 @@ step
 step
   talk Tinkee Steamboil##10267
   turnin Egg Collection##4735 |goto Burning Steppes 65.24,24
+step
+  talk Tinkee Steamboil##10267
+  accept Leonid Barthalomew##5522 |goto Burning Steppes 65.24,24
+step
+  note Bring the Frozen Eggs to Leonid Barthalomew in the Eastern Plaguelands.
+  talk Leonid Barthalomew the Revered##11036
+  turnin Leonid Barthalomew##5522 |goto Eastern Plaguelands 71.89,48.29
 ]])

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Class/Alliance/Druid", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "caa8b4ee",
+	rev = "193692bf",
 }, [[
 step
   talk Conservator Ilthalaine##2079
@@ -37,7 +37,7 @@ step
   accept Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
 step
   note Slay 8 Vuldren Juveniles in Thendal Grove.
-  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.23,25.98
+  kill Juvenile Vuldren##250873 |q 92461 |goto Zephras Isle 45.21,26
 step
   talk Rorian the Dayseeker##251361
   turnin Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
@@ -135,7 +135,7 @@ step
 step
   only Skyborne Druid
   note Find and kill Ur'endra in the Shen'dar Highlands.
-  kill Ur'endra##258443 |q 94638 |goto Zephras Isle 54.01,64.58
+  kill Ur'endra##258443 |q 94638 |goto Zephras Isle 53.98,64.58
 step
   only Skyborne Druid
   talk Urs'endris##255853
@@ -168,7 +168,7 @@ step
 step
   only not Human not Dwarf not Gnome Druid
   note Bring 5 Earthroot and 12 Lunar Funguses to Alanndarian Nightsong in Auberdine so she may make a curative salve.
-  collect 5 Earthroot##2449 |q 6123/1 |goto Teldrassil 57.11,68.98 |tip {dropsfrom}Lasher Sproutling, Wrathvine
+  collect 5 Earthroot##2449 |q 6123/1 |goto Teldrassil 57.1,68.98 |tip {dropsfrom}Lasher Sproutling, Wrathvine
   collect 12 Lunar Fungus##15851 |q 6123 |goto Darkshore 43.8,50.23 |tip {dropsfrom}Lunar Fungal Bloom
 step
   only not Human not Dwarf not Gnome Druid
@@ -263,8 +263,8 @@ step
   only Skyborne Druid not Hunter not Mage not Paladin not Priest not Rogue not Shaman not Warlock not Warrior not completed(98342) not completed(98394) not completed(98396) not completed(98405) not haveq(98342) not haveq(98394) not haveq(98396) not haveq(98405)
   note Recover the Relic of the Fang, Relic of the Claw, and Relic of the Silent Shadow from the Stormrage Barrow Den, and return them to the Avatar of Saeyleenan.
   collect Relic of the Fang##280502 |q 98404/1 |goto Moonglade 72.41,65.9
-  collect Relic of the Silent Shadow##280680 |q 98404/3 |goto Moonglade 74.42,65.27
-  collect Relic of the Claw##280679 |q 98404 |goto Moonglade 75.24,67.33
+  collect Relic of the Silent Shadow##280680 |q 98404/3 |goto Moonglade 74.43,65.27
+  collect Relic of the Claw##280679 |q 98404 |goto Moonglade 75.24,67.34
 step
   only Skyborne Druid not Hunter not Mage not Paladin not Priest not Rogue not Shaman not Warlock not Warrior not completed(98342) not completed(98394) not completed(98396) not completed(98405) not haveq(98342) not haveq(98394) not haveq(98396) not haveq(98405)
   talk Avatar of Saeyleenan##272054
@@ -286,8 +286,8 @@ step
   only NightElf Druid not completed(98341) not completed(98342) not completed(98404) not completed(98405) not haveq(98341) not haveq(98342) not haveq(98404) not haveq(98405)
   note Recover the Relic of the Fang, Relic of the Claw, and Relic of the Silent Shadow from the Stormrage Barrow Den, and return them to the Great Cat Spirit.
   collect Relic of the Fang##280502 |q 98396/1 |goto Moonglade 72.41,65.9
-  collect Relic of the Silent Shadow##280680 |q 98396/3 |goto Moonglade 74.42,65.27
-  collect Relic of the Claw##280679 |q 98396 |goto Moonglade 75.24,67.33
+  collect Relic of the Silent Shadow##280680 |q 98396/3 |goto Moonglade 74.43,65.27
+  collect Relic of the Claw##280679 |q 98396 |goto Moonglade 75.24,67.34
 step
   only NightElf Druid not completed(98341) not completed(98342) not completed(98404) not completed(98405) not haveq(98341) not haveq(98342) not haveq(98404) not haveq(98405)
   talk Great Cat Spirit##11957

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Reputation/Horde/Argent Dawn", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "d1b3ced1",
+	rev = "d306eb7f",
 }, [[
 step
   talk Deathguard Terrence##1738
@@ -18,8 +18,8 @@ step
   accept The Cult of the Damned##96897 |goto Tirisfal Glades 65.93,61.13
 step
   note Kill 8 Dark Neophytes and 8 Dark Enforcers in Tirisfal Glades.
-  kill Dark Enforcer##275437 |q 96897/2 |goto Tirisfal Glades 68.05,64.22
-  kill Dark Neophyte##267006 |q 96897 |goto Tirisfal Glades 68.11,64.2
+  kill Dark Neophyte##267006 |q 96897/1 |goto Undercity 66.39,9.23
+  kill Dark Enforcer##275437 |q 96897 |goto Undercity 66.23,5.8
 step
   talk Hadric Harlson##267009
   turnin The Cult of the Damned##96897 |goto Tirisfal Glades 65.93,61.13
@@ -28,7 +28,7 @@ step
   accept Remnants of War##96898 |goto Tirisfal Glades 65.93,61.13
 step
   note Gather 12 Necrotic Crystal Fragments in Tirisfal Glades.
-  collect 12 Necrotic Crystal Fragment##275851 |q 96898 |goto Tirisfal Glades 68.11,64.2 |tip {dropsfrom}Dark Neophyte, Dark Enforcer, Naxxramas Crystal Fragment
+  collect 12 Necrotic Crystal Fragment##275851 |q 96898 |goto Undercity 66.39,9.23 |tip {dropsfrom}Dark Neophyte, Dark Enforcer
 step
   talk Hadric Harlson##267009
   turnin Remnants of War##96898 |goto Tirisfal Glades 65.93,61.13

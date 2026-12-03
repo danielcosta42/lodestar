@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Razorfen Downs", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "95e0bc39",
+	rev = "2fd95e95",
 }, [[
 step
   talk Myriam Moonsinger##12866
@@ -23,7 +23,7 @@ step
   accept Bring the End##3341 |goto Undercity 74.05,33.31
 step
   click Shen'dralar Pylon##577959
-  accept Strange Pylons##92914 |goto Shen'dralas 43.65,34.32
+  accept Strange Pylons##92914 |goto Shen'dralas 43.71,34.42
 step
   note Kill 8 Razorfen Battleguard, 8 Razorfen Thornweavers, and 8 Death's Head Cultists and return to Myriam Moonsinger near the entrance to Razorfen Downs.
   kill Razorfen Battleguard##7873 |q 6626/1 |goto The Barrens 47.3,89.89 |elite
@@ -37,7 +37,7 @@ step
   collect Skull of the Coldbringer##10420 |q 3341 |goto Razorfen Downs - Dungeon -1,-1 |elite |tip {dropsfrom}Amnennar the Coldbringer
 step
   note Explore Shen'dralas in an effort to find other pylons like the one you found.
-  goto Shen'dralas 72.76,23.11 |tip Eastern pylon found
+  goto Shen'dralas 47.46,76.58 |tip Temple pylon found
 step
   talk Myriam Moonsinger##12866
   turnin A Host of Evil##6626 |goto The Barrens 49.01,94.94
@@ -77,7 +77,7 @@ step
 step
   note Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade.
   collect Pylon Fragment##255656 |q 96010/1 |goto Desolace 68.06,78.91 |tip {dropsfrom}Pylon Shard
-  collect Pylon Shard##255657 |q 96010 |goto Desolace 36.18,85.64
+  collect Pylon Shard##255657 |q 96010 |goto Desolace 36.19,85.64
 step
   talk Varimathras##2425
   turnin An Unholy Alliance##6521 |goto Undercity 56.25,92.2
@@ -98,6 +98,8 @@ step
   accept A Brief History Lesson##93016 |goto Shen'dralas 35.17,46.61
 step
   note Speak with Mordent Evenshade in Shen'dralas for information about the crystals you repaired.
+  talk Mordent Evenshade##253471 |q 93016 |goto Shen'dralas 35.17,46.61
+step
   talk Mordent Evenshade##253471
   turnin A Brief History Lesson##93016 |goto Shen'dralas 35.17,46.61
 step
@@ -112,7 +114,7 @@ step
   accept Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02
 step
   note Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple.
-  goto Shen'dralas 70.29,79.74 |tip Pedestal examined
+  goto Shen'dralas 70.33,79.76 |tip Pedestal examined
 step
   talk Mithera##254578
   turnin Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02
@@ -144,8 +146,8 @@ step
   accept Agamaggan's Blood##93604 |goto Shen'dralas 72.73,31.17
 step
   note Venture to Razorfen Downs and acquire Virulent Blood of Agamaggan, then return it to Kog'thug the Brave at Bristleback Retreat in the Desolace. Kog'thug felt it worth reminding that the Blood of Agamaggan inside Razorfen Kraul would not be sufficient.
-  kill Virulent Blood of Agamaggan##255669 |q 93604 |goto The Barrens 49.34,93.64 |elite
-  collect Virulent Blood of Agamaggan##260237 |q 93604 |goto The Barrens 49.34,93.64
+  kill Virulent Blood of Agamaggan##255669 |q 93604 |goto The Barrens 49.03,93.6 |elite
+  collect Virulent Blood of Agamaggan##260237 |q 93604 |goto The Barrens 49.03,93.6
 step
   talk Kog'thug the Brave##253527
   turnin Agamaggan's Blood##93604 |goto Shen'dralas 72.73,31.17

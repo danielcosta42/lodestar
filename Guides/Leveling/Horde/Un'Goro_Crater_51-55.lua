@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Un'Goro Crater (51-55)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Azshara (52-57)",
-	rev = "c3059903",
+	next = "Leveling/Horde/Azshara (52-56)",
+	rev = "4fef0745",
 }, [[
 step
   ding 50
@@ -235,7 +235,7 @@ step
   accept Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
 step
   note Bring 1 Damaged Blue Crystal back to Torwa Pathfinder.
-  collect 1 Damaged Blue Crystal##280417 |q 87492 |goto Un'Goro Crater 66.2,75.12
+  collect 1 Damaged Blue Crystal##280417 |q 87492 |goto Un'Goro Crater 66.19,75.12
 step
   note Take the Crystal Infused Scale to Torwa Pathfinder.
   collect Crystal Infused Scale##280459 |q 87494 |goto Un'Goro Crater 64.16,74.25 |tip {dropsfrom}Ravasaur, Ravasaur Runner, Ravasaur Hunter
@@ -322,17 +322,6 @@ step
 step
   talk Jes'rimon##8659
   turnin Bone-Bladed Weapons##4300 |goto Orgrimmar 55.52,34.08 |tip {turninat}Orgrimmar
-step
-  only not completed(96377) not completed(96379) not haveq(96377) not haveq(96379)
-  talk Nazgrel##3230
-  accept State Secrets##96376 |goto Orgrimmar 32.3,35.75
-step
-  only not completed(96377) not completed(96379) not haveq(96377) not haveq(96379)
-  collect Document Box##274041 |q 96376 |goto Orgrimmar 32.3,35.75
-step
-  only not completed(96377) not completed(96379) not haveq(96377) not haveq(96379)
-  talk Nazgrel##3230
-  turnin State Secrets##96376 |goto Orgrimmar 32.3,35.75 |tip {turninat}Orgrimmar
 step
   note {travel}Orgrimmar
   goto Orgrimmar 75.23,34.24

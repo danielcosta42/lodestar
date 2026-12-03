@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/The Temple of Atal'Hakkar", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "2344f47c",
+	rev = "c6fc09d9",
 }, [[
 step
   only Rogue completed(8235)
@@ -48,6 +48,9 @@ step
   kill Shade of Eranikus##5709 |goto The Temple of Atal'Hakkar - Dungeon -1,-1 |elite |tip Loot the quest item here — it starts the quest.
   accept The Essence of Eranikus##3373 |goto The Temple of Atal'Hakkar - Dungeon -1,-1
 step
+  talk Pix Xizzix##227853
+  accept In Demand - Titan Relics##96088 |goto Stranglethorn Vale 28.52,75.86
+step
   only Rogue completed(8235)
   note Return the Azure Key to Lord Jorach Ravenholdt.
   collect Azure Key##20022 |q 8236 |goto The Temple of Atal'Hakkar - Dungeon -1,-1 |elite |tip {dropsfrom}Morphaz
@@ -85,6 +88,11 @@ step
 step
   note The Atal'ai Exile in The Hinterlands wants the Head of Jammal'an.
   collect Head of Jammal'an##6212 |q 1446 |goto The Temple of Atal'Hakkar - Dungeon -1,-1 |elite |tip {dropsfrom}Jammal'an the Prophet
+step
+  note Acquire Ysera's Tear from the Shade of Eranikus in the Sunken Temple, a Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in the Shaper's Terrace, and bring them to Pix Xizzix in Booty Bay.
+  collect Ysera's Tear##272026 |q 96088/1 |goto The Temple of Atal'Hakkar - Dungeon -1,-1 |elite |tip {dropsfrom}Shade of Eranikus
+  collect Mark of Xavius##272027 |q 96088/2 |goto Blackmaw Hold - Dungeon -1,-1 |elite |tip {dropsfrom}Varrox Bleakhoof
+  collect Freya's Sigil##272028 |q 96088 |elite |tip {dropsfrom}Nanaya
 step
   only Rogue completed(8235)
   talk Lord Jorach Ravenholdt##6768
@@ -126,6 +134,9 @@ step
 step
   note Place the Essence of Eranikus in the Essence Font located in this lair in the Sunken Temple.
   turnin The Essence of Eranikus##3373 |goto The Temple of Atal'Hakkar - Dungeon -1,-1
+step
+  talk Pix Xizzix##227853
+  turnin In Demand - Titan Relics##96088 |goto Stranglethorn Vale 28.52,75.86
 step
   talk Muigin##9119
   accept A Visit to Gregan##4142 |goto Un'Goro Crater 42.94,9.64

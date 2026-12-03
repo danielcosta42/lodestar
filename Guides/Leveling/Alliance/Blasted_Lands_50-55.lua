@@ -4,11 +4,11 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Blasted Lands (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Azshara (51-58)",
-	rev = "5d86de27",
+	next = "Leveling/Alliance/Burning Steppes (52-54)",
+	rev = "742c8769",
 }, [[
 step
-  ding 49
+  ding 48
 step
   talk Bloodmage Drazial##7505
   accept Snickerfang Jowls##2581 |goto Blasted Lands 50.55,14.2
@@ -116,11 +116,17 @@ step
   talk Kum'isha the Collector##7363
   accept Everything Counts In Large Amounts##3501 |goto Blasted Lands 51.98,35.65
 step
+  talk Kum'isha the Collector##7363
+  accept Kum'isha's Endeavors##93686 |goto Blasted Lands 51.98,35.65
+step
   note In your journeys throughout the Blasted Lands, should you ever come across a Flawless Draenethyst Sphere, take the item back to Kum'isha the Collector.
   collect Flawless Draenethyst Sphere##8244 |q 2521 |goto Blasted Lands 41.7,14.64 |tip {dropsfrom}Dreadmaul Ogre, Dreadmaul Ogre Mage, Dreadmaul Brute
 step
   note Bring Kum'isha Imperfect Draenethyst Fragments and be rewarded for each one you turn in.
   collect Imperfect Draenethyst Fragment##10593 |q 3501 |goto Blasted Lands 41.7,14.64 |tip {dropsfrom}Dreadmaul Ogre, Dreadmaul Ogre Mage, Dreadmaul Brute
+step
+  note Find and return a Flawless Draenethyst Sphere to Kum'isha the Collector.
+  collect Flawless Draenethyst Sphere##8244 |q 93686 |goto Blasted Lands 41.7,14.64 |tip {dropsfrom}Dreadmaul Ogre, Dreadmaul Ogre Mage, Dreadmaul Brute
 step
   talk Kum'isha the Collector##7363
   turnin To Serve Kum'isha##2521 |goto Blasted Lands 51.98,35.65
@@ -128,9 +134,31 @@ step
   talk Kum'isha the Collector##7363
   turnin Everything Counts In Large Amounts##3501 |goto Blasted Lands 51.98,35.65
 step
+  talk Kum'isha the Collector##7363
+  turnin Kum'isha's Endeavors##93686 |goto Blasted Lands 51.98,35.65
+step
   only level>=50
   talk Ambassador Ardalan##7826
   accept Petty Squabbles##2783 |goto Blasted Lands 67.57,19.29
+step
+  only haveq(2977)
+  note Speak with Historian Karnik in Ironforge.
+  talk Historian Karnik##2916
+  turnin Return to Ironforge##2977 |goto Ironforge 77.54,11.82 |tip {turninat}Ironforge
+step
+  only completed(2977)
+  talk Historian Karnik##2916
+  accept A Future Task##2964 |goto Ironforge 77.54,11.82
+step
+  only completed(2977)
+  note Speak with High Explorer Magellas in Ironforge.
+  talk High Explorer Magellas##5387
+  turnin A Future Task##2964 |goto Ironforge 69.93,18.55 |tip {turninat}Ironforge
+step
+  only haveq(3461)
+  note Return Tymor's Drawing Kit to him in Ironforge.
+  talk Tymor##8507
+  turnin Return to Tymor##3461 |goto Ironforge 30.96,4.83 |tip {turninat}Ironforge
 step
   only level>=50
   talk Royal Historian Archesonus##8879
@@ -170,6 +198,6 @@ step
   talk Orphan Matron Aria##34365
   turnin Thicker Than Water##96812 |goto Alterac Mountains 21.62,73.18 |tip {turninat}Alterac Mountains
 step
-  note {travel}Azshara
-  goto Azshara 11.37,78.17
+  note {travel}Burning Steppes
+  goto Burning Steppes 28.96,28.93
 ]])

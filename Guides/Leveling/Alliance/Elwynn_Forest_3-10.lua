@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (3-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "f4bc7bce",
+	rev = "065ce668",
 }, [[
 step
   only level>=1
@@ -425,7 +425,7 @@ step
   talk Guard Roberts##12423 |q 5624 |goto Elwynn Forest 48.15,68.05
 step
   note Check the fishing traps in Crystal Lake.
-  collect Half-Eaten Fish##286205 |q 99127 |goto Elwynn Forest 48.87,64.85 |tip {dropsfrom}Fishing Trap
+  collect Half-Eaten Fish##286205 |q 99127 |goto Elwynn Forest 48.87,64.86 |tip {dropsfrom}Fishing Trap
 step
   talk Jason Mathers##383
   turnin A Net Disaster##99127 |goto Elwynn Forest 47.46,62.18
@@ -589,8 +589,8 @@ step
   collect Huge Gnoll Claw##1931 |q 176 |goto Elwynn Forest 25.02,92.9
 step
   only level>=11
-  kill Croaky##248278 |goto Elwynn Forest 76.41,84.78 |elite |tip Loot the quest item here — it starts the quest.
-  accept Croaky's Head##91740 |goto Elwynn Forest 76.41,84.78
+  kill Croaky##248278 |goto Elwynn Forest 76.41,84.79 |elite |tip Loot the quest item here — it starts the quest.
+  accept Croaky's Head##91740 |goto Elwynn Forest 76.41,84.79
 step
   note Kill Princess, grab her collar, then bring it back to Ma Stonefield at the Stonefield Farm.
   collect Brass Collar##1006 |q 88 |goto Elwynn Forest 69.66,79.25 |tip {dropsfrom}Princess

@@ -52,6 +52,7 @@ end
 local function guideTitle(key)
 	local name = shortName(key)
 	if key and key:match("^Leveling/") then name = localizedZone(name) end
+	if ns.LogRoute and key == ns.LogRoute.KEY then name = ns.L.LOGR_GUIDE end      -- a aba da rota do diário (#144)
 	return name
 end
 

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Hinterlands (47-51)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Searing Gorge (48-50)",
-	rev = "0c31105e",
+	rev = "58d710d8",
 }, [[
 step
   ding 46
@@ -179,7 +179,7 @@ step
   collect 10 Long Elegant Feather##4589 |q 7842 |goto The Hinterlands 31.13,58.54 |tip {dropsfrom}Witherbark Hideskinner, Trained Razorbeak, Razorbeak Gryphon
 step
   note Kill the Witherbark witch doctor known as Ti'ik in a cave west of Hiri'watha and return with his head.
-  collect Ti'ik's Head##279913 |q 98203 |goto The Hinterlands 26.05,65.34 |tip {dropsfrom}Witch Doctor Ti'ik
+  collect Ti'ik's Head##279913 |q 98203 |goto The Hinterlands 26.07,66.3 |tip {dropsfrom}Witch Doctor Ti'ik
 step
   only completed(1429)
   talk Atal'ai Exile##5598
@@ -320,6 +320,33 @@ step
   talk Lord Jorach Ravenholdt##6768
   turnin A Simple Request##8233 |goto Alterac Mountains 86.02,78.88 |tip {turninat}Alterac Mountains
 step
+  only level>=50
+  talk Fahrad##6707
+  accept Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
+step
+  only haveq(98529)
+  talk Fahrad##6707
+  turnin Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32 |tip {turninat}Alterac Mountains
+step
+  only Shaman not completed(8410) not haveq(8410) level>=50
+  talk Bath'rah the Windwatcher##6176
+  accept Mastering the Elements##8411 |goto Alterac Mountains 80.5,66.92
+step
+  only Shaman not completed(8410) not haveq(8410) haveq(8411)
+  note Bring the elements earth, air, fire and water to Bath'rah the Windwatcher.
+  collect Elemental Air##7069 |q 8411/1 |goto Westfall 45.61,49.32 |tip {dropsfrom}Dust Devil
+  collect Elemental Earth##7067 |q 8411/2 |goto Badlands 40.51,78.29 |tip {dropsfrom}Rock Elemental, Lesser Rock Elemental, Greater Rock Elemental
+  collect Elemental Fire##7068 |q 8411/3 |goto Arathi Highlands 25.81,30.65 |tip {dropsfrom}Burning Exile
+  collect Elemental Water##7070 |q 8411 |goto Stranglethorn Vale 21.01,23.12 |tip {dropsfrom}Lesser Water Elemental
+step
+  only Shaman not completed(8410) not haveq(8410) haveq(8411)
+  talk Bath'rah the Windwatcher##6176
+  turnin Mastering the Elements##8411 |goto Alterac Mountains 80.5,66.92 |tip {turninat}Alterac Mountains
+step
+  only Shaman completed(8411) level>=50
+  talk Bath'rah the Windwatcher##6176
+  accept Spirit Totem##8412 |goto Alterac Mountains 80.5,66.92
+step
   note Bring an Undamaged Venom Sac to Apothecary Lydon in Tarren Mill.
   collect Undamaged Venom Sac##9322 |q 2934 |goto The Hinterlands 35.35,71.35 |tip {dropsfrom}Witherbark Broodguard
 step
@@ -329,6 +356,14 @@ step
   only haveq(836)
   talk Oglethorpe Obnoticus##7406
   turnin Rescue OOX-09/HL!##836 |goto Stranglethorn Vale 28.36,76.35 |tip {turninat}Stranglethorn Vale
+step
+  only Shaman haveq(8412)
+  note Bring the pieces for the spirit totem to Bath'rah the Windwatcher.
+  collect Bloodshot Spider Eye##20610 |q 8412 |goto Western Plaguelands 32.26,62.39 |tip {dropsfrom}Carrion Vulture, Carrion Lurker, Venom Mist Lurker
+step
+  only Shaman haveq(8412)
+  talk Bath'rah the Windwatcher##6176
+  turnin Spirit Totem##8412 |goto Alterac Mountains 80.5,66.92 |tip {turninat}Alterac Mountains
 step
   note {travel}Searing Gorge
   goto Searing Gorge 39.06,38.99

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "efd0200f",
+	rev = "f48eae05",
 }, [[
 step
   ding 34
@@ -57,7 +57,7 @@ step
   kill Stranglethorn Raptor##685 |q 194 |goto Stranglethorn Vale 25.72,15.81
 step
   note Recover 8 Stolen Shipments from the Ruins of Zul'Kunda in Stranglethorn Vale and return your haul to someone in Booty Bay.
-  collect 8 Stolen Shipment##277953 |q 97328 |goto Stranglethorn Vale 24.24,10.17
+  collect 8 Stolen Shipment##277953 |q 97328 |goto Stranglethorn Vale 24.24,10.16
 step
   note Bring the Primitive Key obtained from the trolls at the Ruins of Zul'kunda in Stranglethorn Vale to Zimmix Sputterspark.
   collect Primitive Key##277957 |q 97329 |goto Stranglethorn Vale 24.8,12.32 |tip {dropsfrom}Bloodscalp Scout, Bloodscalp Hunter, Bloodscalp Beastmaster
@@ -257,7 +257,7 @@ step
   accept Weed Whacked##97453 |goto Stranglethorn Vale 32.77,28.45
 step
   note Slay 6 Carnivorous Weeds south of Grom'gol and then inform Gemmil's mother.
-  kill Carnivorous Weed##269175 |q 97453 |goto Stranglethorn Vale 33.99,28.45
+  kill Carnivorous Weed##269175 |q 97453 |goto Stranglethorn Vale 34.34,28.7
 step
   talk Nerrist##1148
   turnin Weed Whacked##97453 |goto Stranglethorn Vale 32.7,29.23
@@ -310,30 +310,6 @@ step
   only completed(669)
   talk Fleet Master Seahorn##2487
   accept Sunken Treasure##670 |goto Stranglethorn Vale 27.17,77.01
-step
-  only level>=40
-  talk Krazek##773
-  accept Shady Saltseers##95789 |goto Stranglethorn Vale 26.95,77.21
-step
-  only haveq(95789)
-  note Collect 10 Voodoo Infused Artifacts from Saltseer pirates in the Drowned City.
-  collect 10 Voodoo-Infused Artifact##270333 |q 95789 |goto Stranglethorn Vale 26.95,77.21 |elite |tip {dropsfrom}Saltseer Manhunter, Saltseer Murderer, Saltseer Cultist
-step
-  only level>=40
-  talk Krazek##773
-  accept The Saltseer Captain##95791 |goto Stranglethorn Vale 26.95,77.21
-step
-  only haveq(95791)
-  note Slay 3 Saltseer Coroners and Captain Dreadrise in the Drowned City.
-  kill Captain Dreadrise##260042 |q 95791 |elite
-step
-  only haveq(95789)
-  talk Krazek##773
-  turnin Shady Saltseers##95789 |goto Stranglethorn Vale 26.95,77.21
-step
-  only haveq(95791)
-  talk Krazek##773
-  turnin The Saltseer Captain##95791 |goto Stranglethorn Vale 26.95,77.21
 step
   talk Nimboya##2497
   turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
@@ -401,42 +377,6 @@ step
   talk Kin'weelay##2519
   accept Locating the Lost City##95770 |goto Stranglethorn Vale 32.27,27.71
 step
-  note Explore the Vile Reef and find the cavern entrance.
-  goto Stranglethorn Vale 22.41,27.18 |tip Find the Drowned City Entrance
-step
-  note Gather 10 Brinescale Tridents from Brinescale Skirmishers.
-  collect 10 Brinescale Trident##270305 |q 95773 |goto Stranglethorn Vale 23.73,26.94 |tip {dropsfrom}Brinescale Skirmisher
-step
-  talk Kin'weelay##2519
-  turnin Locating the Lost City##95770 |goto Stranglethorn Vale 32.27,27.71
-step
-  talk Commander Aggro'gosh##2464
-  turnin Enemies in the Water##95773 |goto Stranglethorn Vale 32.17,28.9
-step
-  only level>=38
-  talk Commander Aggro'gosh##2464
-  accept The Only Good Brinescale...##95776 |goto Stranglethorn Vale 32.17,28.9
-step
-  only haveq(95776)
-  note Slay Var'Taka in the Drowned City.
-  kill Var'Taka##258924 |q 95776 |elite
-step
-  talk Kin'weelay##2519
-  accept The Drowned City##95775 |goto Stranglethorn Vale 32.27,27.71
-step
-  note Use the hide and charcoal to create rubbings of the tablets found in the Drowned City.
-  collect The First Tablet of I'lalai##270308 |q 95775/1
-  collect The Second Tablet of I'lalai##270309 |q 95775/2
-  collect The Third Tablet of I'lalai##270310 |q 95775/3
-  collect The Fourth Tablet of I'lalai##270311 |q 95775
-step
-  talk Kin'weelay##2519
-  turnin The Drowned City##95775 |goto Stranglethorn Vale 32.27,27.71
-step
-  only haveq(95776)
-  talk Commander Aggro'gosh##2464
-  turnin The Only Good Brinescale...##95776 |goto Stranglethorn Vale 32.17,28.9
-step
   only haveq(193)
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##193 |goto Stranglethorn Vale 35.55,10.55
@@ -455,6 +395,18 @@ step
 step
   talk Hemet Nesingwary##715
   accept Raptor Mastery##196 |goto Stranglethorn Vale 35.66,10.81
+step
+  note Explore the Vile Reef and find the cavern entrance.
+  goto Stranglethorn Vale 22.4,27.17 |tip Find the Drowned City Entrance
+step
+  note Gather 10 Brinescale Tridents from Brinescale Skirmishers.
+  collect 10 Brinescale Trident##270305 |q 95773 |goto Stranglethorn Vale 23.41,26.55 |tip {dropsfrom}Brinescale Skirmisher
+step
+  talk Kin'weelay##2519
+  turnin Locating the Lost City##95770 |goto Stranglethorn Vale 32.27,27.71
+step
+  talk Commander Aggro'gosh##2464
+  turnin Enemies in the Water##95773 |goto Stranglethorn Vale 32.17,28.9
 step
   talk Far Seer Mok'thardin##2465
   accept Mok'thardin's Enchantment##572 |goto Stranglethorn Vale 32.12,29.24
@@ -506,6 +458,7 @@ step
   talk "Sea Wolf" MacKinley##2501
   accept Scaring Shaky##606 |goto Stranglethorn Vale 27.78,77.07
 step
+  only level>=36
   talk Wharfmaster Lozgil##4631
   accept Twice Misplaced Trust##97332 |goto Stranglethorn Vale 26.35,73.56
 step

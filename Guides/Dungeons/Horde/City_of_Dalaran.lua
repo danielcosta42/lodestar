@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/City of Dalaran", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "aaed8279",
+	rev = "4316ae6d",
 }, [[
 step
   talk Rexxie Copperclutch##268743
@@ -38,7 +38,7 @@ step
   collect Grimy Key##279469 |q 93680 |goto Alterac Mountains 16.3,89.31 |tip {dropsfrom}Warden's Footlocker
 step
   note Collect 6 Cracked Sentry Cores in the City of Dalaran for Doctor Martin Felben in Undercity.
-  collect 6 Cracked Sentry Core##275997 |q 96988 |goto City of Dalaran - Dungeon -1,-1 |elite |tip {dropsfrom}Unstable Sentinel
+  collect 6 Cracked Sentry Core##275997 |q 96988 |goto City of Dalaran - Dungeon -1,-1 |elite |tip {dropsfrom}Fragmented Sentry, Unstable Sentinel
 step
   talk Rexxie Copperclutch##268743
   turnin Opportunistic Education##96987 |goto City of Dalaran - Dungeon -1,-1

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Class/Alliance/Paladin", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "aed26263",
+	rev = "34b823d0",
 }, [[
 step
   talk Sten Stoutarm##658
@@ -52,11 +52,11 @@ step
 step
   only Paladin
   talk Ada Gelhardt##205153
-  accept A Taste of Darkness##95771 |goto Duskwood 4.39,28.4
+  accept A Taste of Darkness##95771 |goto Duskwood 4.4,28.39
 step
   only Paladin
   talk Ada Gelhardt##205153
-  turnin A Taste of Darkness##95771 |goto Duskwood 4.39,28.4
+  turnin A Taste of Darkness##95771 |goto Duskwood 4.4,28.39
 step
   only Dwarf Paladin not completed(2999) not completed(3000) not haveq(2999) not haveq(3000)
   talk Azar Stronghammer##1232
@@ -397,6 +397,9 @@ step
 step
   only Paladin
   note Use the Old Dingy at Menethil Harbor to search for Aeonas.
+  goto Wetlands 9.6,62.11 |tip Ride the Old Dinghy
+step
+  only Paladin
   talk Slain Scarlet Crusader##217957
   turnin Aeonas's Secret Refuge##96449 |goto Dun Morogh 11.45,75.71
 step
@@ -466,7 +469,7 @@ step
 step
   only Paladin
   note Search for signs of Aeonas the Vindicated at the Emerald Sanctuary in Felwood.
-  goto Felwood 43.02,57.07 |tip Follow Aeonas's trail in Felwood
+  goto Felwood 43.03,57.07 |tip Follow Aeonas's trail in Felwood
 step
   only Paladin
   talk Aeonas the Vindicated##221587

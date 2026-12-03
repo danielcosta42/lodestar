@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Onyxia's Lair", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "50db588a",
+	rev = "545e1921",
 }, [[
 step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
@@ -41,10 +41,19 @@ step
   use A Dull and Flat Elven Blade##18513 |tip The previous quest gave you this item — it starts the quest.
   accept The Forging of Quel'Serrar##7508 |goto Dire Maul - Dungeon -1,-1
 step
+  only completed(6602)
+  talk Thrall##4949
+  accept For All To See##7491 |goto Orgrimmar 31.73,37.82
+step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
   note Give the Dull and Flat Elven Blade to Lorekeeper Lydros.
   talk Lorekeeper Lydros##14368
   turnin The Forging of Quel'Serrar##7508 |goto Dire Maul - Dungeon -1,-1
+step
+  only completed(6602)
+  note Seek out Overlord Runthak in the Valley of Strength.
+  talk Overlord Runthak##14392
+  turnin For All To See##7491 |goto Orgrimmar 51.71,75.46
 step
   only not Hunter not Rogue not Priest not Shaman not Mage not Warlock not Druid
   talk Lorekeeper Lydros##14368

@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Thousand Needles (30-41)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Desolace (33-40)",
-	rev = "71467e5c",
+	next = "Leveling/Alliance/Alterac Mountains (34-40)",
+	rev = "f2f91af8",
 }, [[
 step
   ding 29
@@ -186,6 +186,6 @@ step
   talk Razzeric##4706
   accept Safety First##1188 |goto Thousand Needles 80.33,76.09
 step
-  note {travel}Desolace
-  goto Desolace 38.88,27.16
+  note {travel}Alterac Mountains
+  goto Alterac Mountains 58.32,67.92
 ]])

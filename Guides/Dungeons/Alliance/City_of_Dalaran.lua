@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/City of Dalaran", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "8f6663fa",
+	rev = "de4feb17",
 }, [[
 step
   talk Emissary Jacques##247264
@@ -20,7 +20,7 @@ step
   collect Fel Infused Blossom##251983 |q 92456 |goto City of Dalaran - Dungeon -1,-1 |tip {dropsfrom}Fel Plant
 step
   note Slay the Mana Elemental in the City of Dalaran for High Sorcerer Andromath in Stormwind City.
-  kill Arcanic Enigma##246016 |q 92489 |goto Alterac Mountains 21.2,63 |elite
+  kill Arcanic Enigma##246016 |q 92489 |goto City of Dalaran - Dungeon -1,-1 |elite
 step
   note Report to the Image of Archmage Modera near the City of Dalaran.
   talk Image of Archmage Modera##269127
@@ -40,7 +40,7 @@ step
   accept Heart of Disruption##92458 |goto Silverpine Forest 68.62,45.13
 step
   note Defeat 8 Seeking Remnants, 8 Saturated Remnants, and 8 Mana Echoes inside the City of Dalaran for Archmage Modera outside of Dalaran.
-  kill Saturated Remnant##247001 |q 92457 |goto Alterac Mountains 14.7,67.7 |elite
+  kill Seeking Remnant##247003 |q 92457 |goto City of Dalaran - Dungeon -1,-1 |elite
 step
   only not completed(96984) not haveq(96984)
   note Collect the Arcane Mote for the Image of Archmage Modera near the City of Dalaran.
@@ -52,4 +52,11 @@ step
   only not completed(96984) not haveq(96984)
   talk Image of Archmage Modera##269127
   turnin Heart of Disruption##92458 |goto Silverpine Forest 68.62,45.13
+step
+  talk Image of Archmage Modera##269127
+  accept Friend of the Kirin Tor##92459 |goto Silverpine Forest 68.62,45.13
+step
+  note Speak to Archmage Celindra in the City of Dalaran.
+  talk Archmage Celindra##252085
+  turnin Friend of the Kirin Tor##92459 |goto Alterac Mountains 14.15,60.05
 ]])

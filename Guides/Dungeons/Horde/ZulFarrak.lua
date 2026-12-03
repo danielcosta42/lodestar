@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Zul'Farrak", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "203bbe12",
+	rev = "049f3df4",
 }, [[
 step
   talk Yeh'kinya##8579
@@ -78,4 +78,13 @@ step
 step
   talk Yeh'kinya##8579
   turnin The Prophecy of Mosh'aru##3527 |goto Tanaris 66.99,22.36
+step
+  talk Yeh'kinya##8579
+  accept The Ancient Egg##4787 |goto Tanaris 66.99,22.36
+step
+  note Bring the Ancient Egg to Yeh'kinya in Tanaris.
+  collect Ancient Egg##12402 |q 4787 |goto The Hinterlands 57.58,86.79
+step
+  talk Yeh'kinya##8579
+  turnin The Ancient Egg##4787 |goto Tanaris 66.99,22.36
 ]])

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Horde/Gnomeregan", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "78f7693f",
+	rev = "6bb82fd7",
 }, [[
 step
   only not completed(4601) not completed(4602) not haveq(4601) not haveq(4602)
@@ -32,4 +32,28 @@ step
 step
   talk Nogg##3412
   turnin Rig Wars##2841 |goto Orgrimmar 75.99,25.41
+step
+  only not completed(4605) not completed(4606) not haveq(4605) not haveq(4606)
+  click The Sparklematic 5200##142487
+  accept The Sparklematic 5200!##2952 |goto Gnomeregan - Dungeon -1,-1
+step
+  click The Sparklematic 5200##142487
+  accept Return of the Ring##2949 |goto Gnomeregan - Dungeon -1,-1
+step
+  only not completed(4605) not completed(4606) not haveq(4605) not haveq(4606)
+  turnin The Sparklematic 5200!##2952 |goto Gnomeregan - Dungeon -1,-1
+step
+  note You may either keep the ring, or you may find the person responsible for the imprint and engravings on the inside of the band.
+  talk Nogg##3412
+  turnin Return of the Ring##2949 |goto Orgrimmar 75.99,25.41
+step
+  talk Nogg##3412
+  accept Nogg's Ring Redo##2950 |goto Orgrimmar 75.99,25.41
+step
+  note Bring the Brilliant Gold Ring, a Silver Bar, a Moss Agate, and 30 silver coins to Nogg in Orgrimmar.
+  collect Silver Bar##2842 |q 2950/1 |goto Redridge Mountains 15.87,36.18 |tip {dropsfrom}Battered Chest
+  collect Moss Agate##1206 |q 2950 |goto Arathi Highlands 48.32,64.36 |tip {dropsfrom}Tin Vein, Silver Vein
+step
+  talk Nogg##3412
+  turnin Nogg's Ring Redo##2950 |goto Orgrimmar 75.99,25.41
 ]])

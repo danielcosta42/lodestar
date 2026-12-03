@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "485fb73c",
+	rev = "3b811655",
 }, [[
 step
   ding 11
@@ -137,7 +137,7 @@ step
   turnin A Hunter's Boast##257 |goto Loch Modan 83.47,65.46
 step
   note Find and defeat the crocolisk Daggerfang and bring back Marek's knife.
-  collect Marek's Croc-Hunting Knife##279591 |q 86758 |goto Loch Modan 61.93,44.37 |tip {dropsfrom}Daggerfang
+  collect Marek's Croc-Hunting Knife##279591 |q 86758 |goto Loch Modan 61.93,44.38 |tip {dropsfrom}Daggerfang
 step
   note Get 5 pieces of Crocolisk Meat and 6 Crocolisk Skins for Marek Ironheart at the Farstrider Lodge.
   collect Crocolisk Meat##2924 |q 385 |goto Loch Modan 56.87,39.12 |tip {dropsfrom}Loch Crocolisk, Daggerfang, Large Loch Crocolisk
@@ -187,7 +187,7 @@ step
   accept In Defense of the King's Lands##217 |goto Loch Modan 23.23,73.68
 step
   talk Mountaineer Ylva##269153
-  accept Banner of the Fallen##86585 |goto Loch Modan 31.77,86.27
+  accept Banner of the Fallen##86585 |goto Loch Modan 31.77,86.26
 step
   note Raise the standard of Ironforge, call out the trogg Headsplitter and kill it, then report to Captain Rugelfuss.
   kill Headsplitter##269185 |q 86585 |goto Loch Modan 31.81,86.49

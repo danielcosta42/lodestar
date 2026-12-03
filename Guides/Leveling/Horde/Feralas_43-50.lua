@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Feralas (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	next = "Leveling/Horde/Stranglethorn Vale (43-50)",
-	rev = "99d81a79",
+	next = "Leveling/Horde/Stranglethorn Vale (43-47)",
+	rev = "84b1f2b6",
 }, [[
 step
   ding 41
@@ -38,8 +38,8 @@ step
 step
   only haveq(92878)
   note Bring proof of Namida Grimtotem's demise to Blaise Montgomery at Camp Mojache.
-  kill Namida Grimtotem##222286 |q 92878 |goto Feralas 67.09,38.91 |elite
-  collect Namida's Hoof##254877 |q 92878 |goto Feralas 67.09,38.91
+  kill Namida Grimtotem##222286 |q 92878 |goto Feralas 67.08,38.89 |elite
+  collect Namida's Hoof##254877 |q 92878 |goto Feralas 67.08,38.89
 step
   talk Hadoken Swiftstrider##7875
   turnin War on the Woodpaw##2862 |goto Feralas 74.91,42.46
@@ -257,33 +257,21 @@ step
   talk Zilzibin Drumlore##7010
   turnin Zukk'ash Report##7732 |goto Orgrimmar 56.26,46.68 |tip {turninat}Orgrimmar
 step
-  talk Dran Droffers##6986
-  accept Ripple Recovery##649 |goto Orgrimmar 59.49,36.57
-step
-  note Talk to Malton Droffers in Orgrimmar.
-  talk Malton Droffers##6987
-  turnin Ripple Recovery##649 |goto Orgrimmar 59.65,36.94 |tip {turninat}Orgrimmar
-step
   note Bring the Crate of Grimtotem Horns to Belgrom Rockmaul in Orgrimmar.
   talk Belgrom Rockmaul##4485
   turnin A Grim Discovery##2976 |goto Orgrimmar 75.23,34.24 |tip {turninat}Orgrimmar
-step
-  only not completed(3762) not completed(3784) not haveq(3762) not haveq(3784) level>=47
-  talk Innkeeper Gryshka##6929
-  accept Assisting Arch Druid Runetotem##936 |goto Orgrimmar 54.1,68.41
 step
   note Bring the Gordunni Orb to Uthel'nay in the Darkbriar Lodge in Orgrimmar.
   talk Uthel'nay##7311
   turnin The Gordunni Orb##3002 |goto Orgrimmar 39.16,86.27 |tip {turninat}Orgrimmar
 step
-  only not completed(3762) not completed(3784) not haveq(3762) not haveq(3784) haveq(936)
-  note Speak with Arch Druid Hamuul Runetotem in Thunder Bluff.
-  talk Arch Druid Hamuul Runetotem##5769
-  turnin Assisting Arch Druid Runetotem##936 |goto Thunder Bluff 78.62,28.56 |tip {turninat}Thunder Bluff
-step
   only completed(2440) level>=45
   talk Sage Truthseeker##3978
   accept Portents of Uldum##2965 |goto Thunder Bluff 34.4,46.87
+step
+  only not completed(3784) not completed(936) not haveq(3784) not haveq(936) level>=47
+  talk Innkeeper Pala##6746
+  accept Assisting Arch Druid Runetotem##3762 |goto Thunder Bluff 45.81,64.71
 step
   only completed(1205) level>=45
   talk Melor Stonehoof##3441
@@ -297,6 +285,11 @@ step
   only completed(2440) completed(2965) level>=45
   talk Nara Wildmane##5770
   accept Seeing What Happens##2966 |goto Thunder Bluff 75.65,31.61
+step
+  only not completed(3784) not completed(936) not haveq(3784) not haveq(936) haveq(3762)
+  note Speak with Arch Druid Hamuul Runetotem in Thunder Bluff.
+  talk Arch Druid Hamuul Runetotem##5769
+  turnin Assisting Arch Druid Runetotem##3762 |goto Thunder Bluff 78.62,28.56 |tip {turninat}Thunder Bluff
 step
   note Deliver Neeru's Herb Pouch to Witch Doctor Uzer'i in Feralas.
   talk Witch Doctor Uzer'i##8115
@@ -313,7 +306,7 @@ step
 step
   only completed(1205) haveq(97378)
   note Bring Mirrorscale's Wing to Melor Stonehoof in Thunder Bluff.
-  collect Mirrorscale's Wing##277972 |q 97378 |goto Feralas 48.22,46.69 |tip {dropsfrom}Mirrorscale
+  collect Mirrorscale's Wing##277972 |q 97378 |goto Feralas 48.08,46.17 |tip {dropsfrom}Mirrorscale
 step
   talk Witch Doctor Uzer'i##8115
   turnin Natural Materials##3128 |goto Feralas 74.42,43.36

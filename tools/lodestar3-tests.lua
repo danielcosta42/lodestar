@@ -183,7 +183,8 @@ for _, d in ipairs(dns.dungeonData) do
 	check(d.lo <= d.hi and d.lo >= 10 and d.hi <= 60, d.key .. ": faixa válida")
 	check(dns.zoneUiMap[d.zone], d.key .. ": a zona da entrada existe (" .. d.zone .. ")")
 	check(d.x > 0 and d.x < 100 and d.y > 0 and d.y < 100, d.key .. ": entrada dentro do mapa")
-	check(#d.bosses > 0, d.key .. ": tem chefes")
+	-- as masmorras novas do Forever (#146) vêm sem chefes (o pfQuest não as tem), marcadas
+	check(#d.bosses > 0 or (d.nobosses and #d.bosses == 0), d.key .. ": tem chefes (ou é marcada sem)")
 	check(not seenInst[d.instance], d.key .. ": instância única")
 	seenInst[d.instance] = true
 	for _, b in ipairs(d.bosses) do

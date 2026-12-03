@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/Burning Steppes (52-54)",
-	rev = "88a230a9",
+	next = "Leveling/Alliance/Western Plaguelands (53-60)",
+	rev = "eeb16441",
 }, [[
 step
   ding 53
@@ -81,7 +81,7 @@ step
 step
   only not completed(86612) not haveq(86612)
   click Statue of Malorne##661778
-  accept Stag Lord's Bauble##86611 |goto Felwood 42.06,47.31
+  accept Stag Lord's Bauble##86611 |goto Felwood 42.06,47.3
 step
   note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
   kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
@@ -299,7 +299,7 @@ step
 step
   only haveq(86814)
   note Plant the Timbermaw War Banner at the Legashi Stronghold in Azshara. Kill Prince Halanox, report your victory to Gatekeeper Rageroar at Ursolan.
-  kill Prince Halanox##235892 |q 86814 |goto Azshara 67.2,18.67 |elite
+  kill Prince Halanox##235892 |q 86814 |goto Azshara 67.16,18.61 |elite
 step
   only haveq(86814)
   talk Gatekeeper Rageroar##236573
@@ -368,6 +368,6 @@ step
   talk Kayneth Stillwind##3848
   turnin Ancient Spirit##4261 |goto Ashenvale 85.24,44.71 |tip {turninat}Ashenvale
 step
-  note {travel}Burning Steppes
-  goto Burning Steppes 84.56,68.68
+  note {travel}Western Plaguelands
+  goto Western Plaguelands 38.4,54.05
 ]])

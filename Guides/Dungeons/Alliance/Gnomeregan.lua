@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Dungeons/Alliance/Gnomeregan", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "b402c4d3",
+	rev = "243e3824",
 }, [[
 step
   talk Ozzie Togglevolt##1268
@@ -73,9 +73,33 @@ step
   talk Ozzie Togglevolt##1268
   accept The Only Cure is More Green Glow##2962 |goto Dun Morogh 45.89,49.39
 step
+  only not completed(4605) not completed(4606) not haveq(4605) not haveq(4606)
+  click The Sparklematic 5200##142487
+  accept The Sparklematic 5200!##2952 |goto Gnomeregan - Dungeon -1,-1
+step
+  click The Sparklematic 5200##142487
+  accept Return of the Ring##2947 |goto Gnomeregan - Dungeon -1,-1
+step
   note Travel to Gnomeregan and bring back High Potency Radioactive Fallout. Be warned, the fallout is unstable and will collapse rather quickly.
   collect High Potency Radioactive Fallout##9365 |q 2962 |goto Gnomeregan - Dungeon -1,-1 |elite |tip {dropsfrom}Irradiated Slime, Corrosive Lurker, Irradiated Horror
 step
   talk Ozzie Togglevolt##1268
   turnin The Only Cure is More Green Glow##2962 |goto Dun Morogh 45.89,49.39
+step
+  only not completed(4605) not completed(4606) not haveq(4605) not haveq(4606)
+  turnin The Sparklematic 5200!##2952 |goto Gnomeregan - Dungeon -1,-1
+step
+  note You may either keep the ring, or you may find the person responsible for the imprint and engravings on the inside of the band.
+  talk Talvash del Kissel##6826
+  turnin Return of the Ring##2947 |goto Ironforge 36.38,3.61
+step
+  talk Talvash del Kissel##6826
+  accept Gnome Improvement##2948 |goto Ironforge 36.38,3.61
+step
+  note Bring the Brilliant Gold Ring, a Silver Bar, a Moss Agate, and 30 silver coins to Talvash del Kissel in Ironforge.
+  collect Silver Bar##2842 |q 2948/1 |goto Redridge Mountains 15.87,36.18 |tip {dropsfrom}Battered Chest
+  collect Moss Agate##1206 |q 2948 |goto Arathi Highlands 48.32,64.36 |tip {dropsfrom}Tin Vein, Silver Vein
+step
+  talk Talvash del Kissel##6826
+  turnin Gnome Improvement##2948 |goto Ironforge 36.38,3.61
 ]])

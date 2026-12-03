@@ -4,8 +4,8 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (43-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	next = "Leveling/Alliance/The Hinterlands (43-48)",
-	rev = "89f6d9bc",
+	next = "Leveling/Alliance/Desolace (42-45)",
+	rev = "ab0aa6db",
 }, [[
 step
   ding 41
@@ -247,14 +247,6 @@ step
   talk Princess Poobah##2634
   turnin Message in a Bottle##630 |goto Stranglethorn Vale 38.53,80.58
 step
-  only not completed(96376) not completed(96377) not haveq(96376) not haveq(96377) level>=48
-  talk Rix Xizzix##214954
-  accept State Secrets##96379 |goto Stranglethorn Vale 28.51,75.77
-step
-  only not completed(96376) not completed(96377) not haveq(96376) not haveq(96377) haveq(96379)
-  talk Rix Xizzix##214954
-  turnin State Secrets##96379 |goto Stranglethorn Vale 28.51,75.77
-step
   note Solve the riddle!
   turnin Cortello's Riddle##624 |goto Swamp of Sorrows 22.87,48.19 |tip {turninat}Swamp of Sorrows
 step
@@ -279,18 +271,13 @@ step
   talk Highlord Bolvar Fordragon##1748
   turnin The Twilight Threat##94894 |goto Stormwind City 80.21,38.35 |tip {turninat}Stormwind City
 step
-  only haveq(95264)
-  note Bring the news to Matthias Shaw in Stormwind.
-  talk Master Mathias Shaw##332
-  turnin Shaw Needs To Know##95264 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
-step
-  talk High Sorcerer Andromath##5694
-  accept Vital Supplies##1477 |goto Stormwind City 48.71,87.62
-step
   only haveq(94893)
   note Deliver Marshal Ryan's Crest to Abigail Lawson in the Cathedral Square of Stormwind City.
   talk Abigail Lawson##278088
   turnin Delivering Closure##94893 |goto Stormwind City 50.12,51.55 |tip {turninat}Stormwind City
+step
+  talk High Sorcerer Andromath##5694
+  accept Vital Supplies##1477 |goto Stormwind City 48.71,87.62
 step
   note Speak with Watchmaster Sorigal.
   talk Watchmaster Sorigal##5464
@@ -308,6 +295,6 @@ step
   click Musty Scroll##2555
   accept Cortello's Riddle##626 |goto Dustwallow Marsh 31.11,66.14
 step
-  note {travel}The Hinterlands
-  goto The Hinterlands 14.83,44.57
+  note {travel}Shen'dralas
+  goto Shen'dralas 43.71,34.42
 ]])

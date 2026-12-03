@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Redridge Mountains (15-24)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "012bac38",
+	rev = "e7e16d9f",
 }, [[
 step
   ding 14
@@ -404,7 +404,7 @@ step
 step
   only Warlock completed(65602) haveq(65603)
   note Using the Wooden Figurine, summon and subdue an incubus, then return the Wooden Figurine to Gakin the Darkbinder in the Slaughtered Lamb.
-  use Summoned Incubus##185335 |q 65603 |goto Stormwind City 39.23,84.43 |tip {useit}
+  use Summoned Incubus##185335 |q 65603 |goto Stormwind City 39.23,84.44 |tip {useit}
 step
   only Warlock completed(65602) haveq(65603)
   talk Gakin the Darkbinder##6122

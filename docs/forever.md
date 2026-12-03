@@ -70,6 +70,17 @@ Parado num objeto, o guia não sai sozinho: o `skipIfUnavailable` só age no gos
 banco trouxer campo novo, confira as quests que **entram**, não só as que saem: `validate_guides`
 aprova objeto como quem dá a quest.
 
+## O que o QuestieDB 1.1.7 trouxe (2026-12-01, #146)
+
+Fonte 3d6ad7a: 6.094 quests (9 novas: sets e montaria) e ~200 correções. O que mais mudou as rotas: 49 quests
+que vinham sem zona são das masmorras novas do Forever — The Drowned City (16550), Krol'dok Stronghold
+(16842), Alcaz Prison (16620) e Blackmaw Hold (16554). Saíram do leveling (a rota mandava fazer masmorra
+sozinho em Azshara, Felwood, Alterac, Un'Goro, Dustwallow, Stranglethorn, Riverglades) e viraram guias de
+masmorra; a página Masmorras as lista sem chefes (o pfQuest não as tem). Junto: o texto que manda entrar
+na masmorra ("Enter Blackmaw Hold", "In the heart of Blackrock Spire") vale mesmo com objetivo no banco;
+as continuações de quest de masmorra entram no guia dela (antes não estavam em guia nenhum); e a trilha de
+cada continente desempata a mediana pela entrada e pelo topo (Un'Goro antes de Azshara na Horda).
+
 ## O que o QuestieDB 1.1.6 trouxe (2026-11-26)
 
 A biblioteca sai do **repositório-fonte** do QuestieDB (1.1.6, `preview` 661d7ff), não mais do
@@ -465,20 +476,20 @@ ingerimos o RestedXP: é CC BY-NC-SA, e o share-alike contaminaria tudo que deri
   ainda não é público: o `Guide.lua` reconhece a raça pelo id, e o guia inicial dela é Zephras Isle.
   Zona inicial com duas faixas começa pela mais baixa.
 
-## Números (QuestieDB 1.1.6 fonte, `QuestV2` do 71139)
+## Números (QuestieDB 1.1.7 fonte, `QuestV2` do 71139)
 
 | | |
 |---|---|
-| Guias de leveling | 91 (50 da Aliança, 41 da Horda; eram 85) |
-| Quests novas do Forever (id ≥ 86000) nos guias de leveling | **963 de 1.552** (1.049 em algum guia) |
+| Guias de leveling | 90 (50 da Aliança, 40 da Horda; eram 91 na 1.1.6) |
+| Quests novas do Forever nos guias | **1.092 de 1.827** (`gen_forever.py`) |
 | — fora: entrega de Craftsman's Writ | 150 |
 | — fora: exigem profissão | 91 |
-| — fora: começam por item ou giver sem posição | 59 |
-| — fora: evento/repetível/campo de batalha | 53 |
-| — fora: outro (entrega sem spawn, zona 10+ níveis acima, item só de profissão, cinza na entrada, nível 60...) | 150 |
-| `validate_guides.py` — ocorrências | **0** em 201 guias (leveling e especiais, regerados com o 1.1.6) |
-| `check_special.py` | **0** problemas em 68 guias, e nenhuma quest do Season of Discovery fora do xamã em guia nenhum |
-| `QuestLevels.lua` | 4.232 de 4.232 quests citadas, do `questLevel` do banco (antes, do pfQuest: 976 sem nível) |
+| — fora: começam por item ou giver sem posição | 71 |
+| — fora: evento/repetível/campo de batalha | 108 |
+| — fora: outro (entrega sem spawn, zona 10+ níveis acima, item só de profissão, cinza na entrada, nível 60...) | 315 |
+| `validate_guides.py` — ocorrências | **0** em 208 guias (leveling e especiais, regerados com o 1.1.7) |
+| `check_special.py` | **0** problemas em 76 guias, e nenhuma quest do Season of Discovery fora do xamã em guia nenhum |
+| `QuestLevels.lua` | 4.281 de 4.281 quests citadas, do `questLevel` do banco (antes, do pfQuest: 976 sem nível) |
 
 Na 1.0.10 eram 513 de 995 quests novas em guia (leveling e especiais).
 | Cadeia `next` de cada zona inicial — accept que trava | **0** nos 8 caminhos, toda raça×classe |
@@ -536,8 +547,9 @@ vez de cair em outro. `generate_all.py` e `gen_special.py` refazem os diretório
   (`gen_special.py`: a cadeia de uma classe só que leva a uma quest de masmorra vira `completed()` no
   guia da masmorra — Elemental Aid, em Razorfen Kraul, pede um dos Call of Air), o `QuestLevels.lua`
   (`gen_questlevels.py`, agora do `questLevel` do banco; o pfQuest só se a pasta vier no argumento)
-  e o `ForeverData.lua` (1.099 ids que nenhum banco conhece, eram ~2.106). Falta
-  `gen_zonedata`/`gen_trainers`/`gen_travel`/`gen_subzones`.
+  e o `ForeverData.lua` (1.090 ids que nenhum banco conhece na 1.1.7, eram ~2.106). Com a 1.1.7 saíram também
+  `gen_subzones` (Dalaran de fora em Alterac) e `gen_zonedata` (sem mudança). Falta `gen_trainers` (pede o
+  cache do cliente) e `gen_travel` (pede tabelas do wago.tools que não estão no cache local).
 - **Horda em Riverglades entra por Undercity.** O Badlands 37-42 termina lá pelas quests dele
   (Yagyin's Digest, Forbidden Knowledge, Reclaimed Treasures) e Riverglades pega Armory of Sunnyglade
   na mesma visita; adiar as entregas de Undercity pede um guia que vá lá até 5 níveis depois, e não

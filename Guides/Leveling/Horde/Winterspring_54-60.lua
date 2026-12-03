@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "d5638d82",
+	rev = "bc1765f3",
 }, [[
 step
   ding 53
@@ -163,8 +163,8 @@ step
 step
   only haveq(97404)
   note Kill the old shardtooth matriarchs, Kuroma and Kamuro, and return their heads to Sarna Brownhorn.
-  collect Kuroma's Head##278097 |q 97404/1 |goto Winterspring 59.53,11.85 |tip {dropsfrom}Kuroma
-  collect Kamuro's Head##278098 |q 97404 |goto Winterspring 59.58,11.76 |tip {dropsfrom}Kamuro
+  collect Kuroma's Head##278097 |q 97404/1 |goto Winterspring 59.22,11.67 |tip {dropsfrom}Kuroma
+  collect Kamuro's Head##278098 |q 97404 |goto Winterspring 59.33,11.72 |tip {dropsfrom}Kamuro
 step
   only haveq(97404)
   talk Sar Browneye##11718
@@ -205,8 +205,8 @@ step
 step
   only haveq(97490)
   note Search the southern hills of Winterspring for the giant known as Hailspite and recover the frost moss that grows upon him.
-  kill Hailspite##269213 |q 97490 |goto Winterspring 65.93,56.88 |elite
-  collect Hailspite Frostmoss##278091 |q 97490 |goto Winterspring 65.93,56.88
+  kill Hailspite##269213 |q 97490 |goto Winterspring 65.63,56.21 |elite
+  collect Hailspite Frostmoss##278091 |q 97490 |goto Winterspring 65.63,56.21
 step
   only haveq(969)
   note Collect 4 Frostmaul Shards for Witch Doctor Mau'ari in Everlook.
