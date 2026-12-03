@@ -1,7 +1,7 @@
-## [2.27.2](https://github.com/danielcosta42/lodestar/compare/v2.27.1...v2.27.2) (2026-12-01)
+## [2.28.0](https://github.com/danielcosta42/lodestar/compare/v2.27.2...v2.28.0) (2026-12-03)
 
 
-### Bug Fixes
+### Features
 
-* **guide:** NPC que não dá a quest não trava mais o guia ([#142](https://github.com/danielcosta42/lodestar/issues/142)) ([#143](https://github.com/danielcosta42/lodestar/issues/143)) ([62c0574](https://github.com/danielcosta42/lodestar/commit/62c0574df37f40e28c326645efdf58b89aae608a))
+* rota do diário ([#144](https://github.com/danielcosta42/lodestar/issues/144)) e QuestieDB 1.1.7 nas rotas 50+ ([#146](https://github.com/danielcosta42/lodestar/issues/146)) ([#145](https://github.com/danielcosta42/lodestar/issues/145)) ([1ae2dbf](https://github.com/danielcosta42/lodestar/commit/1ae2dbf3957814ab356feb26d2010495684cb7b1))
 
