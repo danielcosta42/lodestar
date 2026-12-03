@@ -7,11 +7,11 @@
 -- No topo, o núcleo puro (testado fora do jogo, tools/sets-tests.lua); abaixo, a tela (o modo "Sets" da página
 -- Equipamento, GearPlan.lua).
 --
---   GS.ForPlayer(sets, classe, facção)        -> os sets do jogador, na ordem das categorias e do id
+--   GS.ForPlayer(sets, classe, facção, nível)  -> os sets do jogador, na ordem das categorias e do id
 --   GS.Progress(set, tem)                      -> tem, total, { faltam }
 --   GS.Plan(faltam, fontes, fit)               -> os grupos de onde fazer: instância (mais peças primeiro, depois a
 --                                                que cabe no nível), quest, vendedor, NPC, mundo, PvP, profissão
---   GS.QuestOf(fonte, quests, facção)          -> a quest da fonte "q" da facção do jogador
+--   GS.QuestOf(qids, quests, facção)           -> a quest da facção do jogador (ou a outra, e false)
 --=============================================================================
 local ADDON, ns = ...
 local GS = {}
@@ -19,8 +19,10 @@ ns.GearSets = GS
 
 GS.CLASS_BIT = { WARRIOR = 1, PALADIN = 2, HUNTER = 4, ROGUE = 8, PRIEST = 16, SHAMAN = 64, MAGE = 128,
 	WARLOCK = 256, DRUID = 1024 }
--- a armadura mais pesada de cada classe no 60: o set sem classe aparece para quem a usa
+-- a armadura mais pesada de cada classe no 60, e a de antes do 40 (caçador e xamã de couro, guerreiro e paladino de
+-- malha): o set sem classe aparece para quem a usa agora ou vai usar
 GS.ARMOR = { WARRIOR = 4, PALADIN = 4, HUNTER = 3, SHAMAN = 3, ROGUE = 2, DRUID = 2, PRIEST = 1, MAGE = 1, WARLOCK = 1 }
+GS.ARMOR_40 = { WARRIOR = 3, PALADIN = 3, HUNTER = 2, SHAMAN = 2 }
 GS.CAT_ORDER = { "dungeon", "quest", "raid", "pvp", "vendor", "craft", "world" }
 local CAT_RANK = {}
 for i, c in ipairs(GS.CAT_ORDER) do CAT_RANK[c] = i end
@@ -29,12 +31,13 @@ function GS.Has(mask, b)
 	return math.floor((mask or 0) / b) % 2 == 1
 end
 
--- `classe` = o token (WARRIOR...), `fac` = "A" | "H"
-function GS.ForPlayer(sets, classe, fac)
+-- `classe` = o token (WARRIOR...), `fac` = "A" | "H", `nivel` (até o 40, também a armadura de antes)
+function GS.ForPlayer(sets, classe, fac, nivel)
 	local out, b, armor = {}, GS.CLASS_BIT[classe], GS.ARMOR[classe]
+	local antes = (nivel or 60) < 40 and GS.ARMOR_40[classe] or nil
 	for _, s in ipairs(sets or {}) do
 		local da = (s.c or 0) > 0 and b and GS.Has(s.c, b)
-			or (s.c or 0) == 0 and ((s.a or 0) == 0 or s.a == armor)
+			or (s.c or 0) == 0 and ((s.a or 0) == 0 or s.a == armor or s.a == antes)
 		if da and (not s.f or s.f == "" or s.f == fac) then out[#out + 1] = s end
 	end
 	table.sort(out, function(x, y)
@@ -108,16 +111,17 @@ function GS.Plan(faltam, fontes, fit, pvp)
 	return out
 end
 
--- a quest da fonte "q" que é da facção do jogador (o 0.5 tem uma por facção)
+-- a quest da fonte "q" que é da facção do jogador (o 0.5 tem uma por facção) -> q, true; só a da outra facção (o
+-- paladino da Horda do Forever não tem a dele no banco) -> q, false
 function GS.QuestOf(qids, quests, fac)
 	local outra
 	for _, q in ipairs(qids or {}) do
 		local info = quests and quests[q]
 		local f = info and info[2] or ""
-		if f == "" or f == "AH" or f:find(fac or "", 1, true) then return q end
+		if f == "" or f == "AH" or f:find(fac or "", 1, true) then return q, true end
 		outra = outra or q
 	end
-	return outra
+	return outra, false
 end
 
 --------------------------------------------------------------------------------
@@ -160,15 +164,16 @@ function GS.SourceText(src)
 		if src[4] then parts[#parts + 1] = ("%s%%"):format(src[4]) end
 		return table.concat(parts, " · ")
 	elseif t == "q" then
-		local q = GS.QuestOf({ select(2, unpack(src)) }, ns.setQuests, fac())
+		local q, daqui = GS.QuestOf({ select(2, unpack(src)) }, ns.setQuests, fac())
 		local info = q and ns.setQuests[q]
-		return L.SETS_SRC_QUEST:format(info and info[1] or "?")
+		local texto = L.SETS_SRC_QUEST:format(info and info[1] or "?")
+		return daqui and texto or ("%s · %s"):format(texto, L.SETS_OTHER_FACTION)
 	elseif t == "v" or t == "n" then
 		local info = ns.setNpcs and ns.setNpcs[src[2]]
 		return (t == "v" and L.SETS_SRC_VENDOR or L.SETS_SRC_NPC):format(info and info[1] or "?",
 			info and ns.LocalizedZone(info[2]) or "?")
 	elseif t == "w" then
-		return L.SETS_SRC_WORLD:format(ns.LocalizedZone(src[2]))
+		return L.SETS_SRC_WORLD:format(L.SETS_WORLD_EX:format(ns.LocalizedZone(src[2])))
 	elseif t == "c" then
 		return L.SETS_SRC_CRAFT
 	end
@@ -185,21 +190,33 @@ local function fit(key)
 	return ns.Dungeons.Fit(UnitLevel("player") or 1, d.lo, d.hi, d.raid)
 end
 
--- o guia que tem a quest (o 0.5 está na sintonia "Dungeon Set 2"); de preferência o da facção
+-- o guia que aceita a quest (o 0.5 está na sintonia "Dungeon Set 2"), da facção; a sintonia primeiro, depois pela
+-- chave. Só a linha de `accept` conta (o `##id` de NPC, item ou mob com o mesmo número não). Guardado: os guias
+-- não mudam depois de carregar.
+local achados = {}
 local function guideWithQuest(q)
-	local pat, best = "##" .. q .. "[^%d]"
 	local f = UnitFactionGroup("player")
-	for key, g in pairs(ns.guides) do
-		if g.body and g.body:find(pat) and (not g.meta.faction or g.meta.faction == f) then
-			if key:match("^Attunements/") then return g end
+	local k = q .. ":" .. tostring(f)
+	if achados[k] ~= nil then return achados[k] or nil end
+	local pat = "\n%s*accept [^\n]-##" .. q .. "%f[^%d]"
+	local keys = {}
+	for key in pairs(ns.guides) do keys[#keys + 1] = key end
+	table.sort(keys)
+	local best
+	for _, key in ipairs(keys) do
+		local g = ns.guides[key]
+		if g.body and ("\n" .. g.body):find(pat) and (not g.meta.faction or g.meta.faction == f) then
+			if key:match("^Attunements/") then best = g; break end
 			best = best or g
 		end
 	end
+	achados[k] = best or false
 	return best
 end
+GS.GuideWithQuest = guideWithQuest
 
 function GS:Sets()
-	return GS.ForPlayer(ns.itemSets, select(2, UnitClass("player")), fac())
+	return GS.ForPlayer(ns.itemSets, select(2, UnitClass("player")), fac(), UnitLevel("player"))
 end
 
 function GS:Select(id) selected = id end
@@ -230,12 +247,14 @@ function GS:Where(set)
 				row.onAction = function() ns.Dungeons:GoToDoor(d) end
 			end
 		elseif g.kind == "quest" then
-			local q = GS.QuestOf(g.quests, ns.setQuests, fac())
+			local q, daqui = GS.QuestOf(g.quests, ns.setQuests, fac())
 			local info = q and ns.setQuests[q]
 			row.title = info and info[1] or "?"
 			row.sub = info and info[3] and ("%s · %s"):format(pecas, ns.LocalizedZone(info[3])) or pecas
-			local guia = q and guideWithQuest(q)
-			if guia then
+			local guia = daqui and q and guideWithQuest(q)
+			if not daqui then
+				row.sub = ("%s · %s"):format(pecas, L.SETS_OTHER_FACTION)
+			elseif guia then
 				row.action = L.SETS_GUIDE
 				row.onAction = function()
 					ns.char.manualPick = guia.key; ns:LoadGuide(guia.key, true)
@@ -255,7 +274,7 @@ function GS:Where(set)
 			end
 		elseif g.kind == "world" then
 			row.title = L.SETS_WORLD_T
-			row.sub = ("%s · %s"):format(pecas, ns.LocalizedZone(g.key))
+			row.sub = ("%s · %s"):format(pecas, L.SETS_WORLD_EX:format(ns.LocalizedZone(g.key)))
 		elseif g.kind == "pvp" then
 			row.title, row.sub = L.SETS_PVP_T, ("%s · %s"):format(pecas, L.SETS_PVP_D)
 		else
@@ -360,14 +379,16 @@ function GS.Refresh(page, H)
 		r:ClearAllPoints(); r:SetPoint("TOPLEFT", box.detail, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", box.detail, "RIGHT")
 		local ok = tem(p)
 		local texto, link = nome(p)
-		r:Set({ glyph = ok and "check" or "escudo", tone = ok and "ok" or "gold", title = texto,
+		local simples = ns.ItemInfo(p)            -- a que já tem: o nome sem a cor do link, apagado
+		r:Set({ glyph = ok and "check" or "escudo", tone = ok and "ok" or "gold", title = ok and simples or texto,
 			titleColor = ok and C.faded or C.active, sub = ok and L.SETS_HAVE or GS.SourceText(ns.setSources[p]) })
-		r._link = link
-		r:SetScript("OnEnter", function(self)
-			self.hl:Show()
-			if self._link then GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:SetHyperlink(self._link); GameTooltip:Show() end
+		r._link, r._item = link, p
+		r:SetScript("OnEnter", function(self)        -- a peça não se clica: sem o realce, só o tooltip
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			if self._link then GameTooltip:SetHyperlink(self._link) else GameTooltip:SetItemByID(self._item) end
+			GameTooltip:Show()
 		end)
-		r:SetScript("OnLeave", function(self) self.hl:Hide(); GameTooltip:Hide() end)
+		r:SetScript("OnLeave", function() GameTooltip:Hide() end)
 		r:Show()
 		y = y + 44
 	end
@@ -376,11 +397,11 @@ function GS.Refresh(page, H)
 	y = y + 22
 	local where = GS:Where(sel)
 	if #where == 0 then
-		local r = box.wrows[1] or UI.ListRow(box.detail, 44); box.wrows[1] = r
+		local r = box.wrows[1] or UI.ListRow(box.detail, 48); box.wrows[1] = r
 		r:ClearAllPoints(); r:SetPoint("TOPLEFT", box.detail, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", box.detail, "RIGHT")
 		r:Set({ glyph = "check", tone = "ok", title = L.SETS_DONE })
 		r:Show()
-		y = y + 44
+		y = y + 48
 	end
 	for i, w in ipairs(where) do
 		local r = box.wrows[i] or UI.ListRow(box.detail, 48); box.wrows[i] = r

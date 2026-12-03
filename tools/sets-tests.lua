@@ -41,6 +41,10 @@ check(ids(GS.ForPlayer(sets, "WARRIOR", "A")) == "4,6,7,2",
 check(ids(GS.ForPlayer(sets, "WARRIOR", "H")) == "4,6,7,2,3", "guerreiro da Horda: com o PvP da Horda")
 check(ids(GS.ForPlayer(sets, "MAGE", "A")) == "1,6", "mago: o de mago e o de armas (sem as armaduras de outro peso)")
 check(ids(GS.ForPlayer(sets, "ROGUE", "A")) == "6,5", "ladino: o de couro sem classe")
+-- caçador: antes do 40 usa couro (o de couro sem classe aparece); depois, só malha
+check(ids(GS.ForPlayer(sets, "HUNTER", "A", 30)) == "6,5" and ids(GS.ForPlayer(sets, "HUNTER", "A", 45)) == "6",
+	"caçador: couro só antes do 40")
+check(ids(GS.ForPlayer(sets, "WARRIOR", "A", 30)) == "4,6,7,2", "guerreiro no 30: a placa ainda aparece (vai usar)")
 check(GS.Has(1024, 1024) and not GS.Has(1024, 1) and GS.Has(3, 2) and not GS.Has(0, 1), "o bit da classe")
 
 -- ── progresso e onde fazer ──────────────────────────────────────────────────
@@ -74,7 +78,11 @@ check(#GS.Plan({}, fontes) == 0, "nada falta: nenhum grupo")
 local qs = { [8926] = { "Just Compensation", "A" }, [8927] = { "Just Compensation", "H" }, [9] = { "X", "AH" } }
 check(GS.QuestOf({ 8926, 8927 }, qs, "H") == 8927 and GS.QuestOf({ 8926, 8927 }, qs, "A") == 8926,
 	"a quest da facção do jogador")
-check(GS.QuestOf({ 9 }, qs, "H") == 9 and GS.QuestOf({ 8926 }, qs, "H") == 8926, "das duas; só a outra, ela mesma")
+check(GS.QuestOf({ 9 }, qs, "H") == 9, "a das duas facções")
+local q1, daqui = GS.QuestOf({ 8926 }, qs, "H")
+local q2, daqui2 = GS.QuestOf({ 8927 }, qs, "H")
+check(q1 == 8926 and daqui == false and q2 == 8927 and daqui2 == true,
+	"só a da outra facção: ela, marcada como de lá (o paladino da Horda sem o 0.5 dele no banco)")
 
 -- ── os dados ────────────────────────────────────────────────────────────────
 check(#ns.itemSets >= 100, "sets no SetData (" .. #ns.itemSets .. ")")
@@ -86,7 +94,8 @@ for _, s in ipairs(ns.itemSets) do
 	for _, p in ipairs(s.items) do check(ns.setSources[p], s.n .. ": a peça " .. p .. " tem origem") end
 	check(s.c >= 0 and s.c < 2048 and s.a >= 0 and s.a <= 4, s.n .. ": classe e armadura válidas")
 	if s.cat == "pvp" then check(s.f == "A" or s.f == "H", s.n .. ": PvP com facção") end
-	check(not s.items[1] or s.items[1] < 200000 or s.items[1] >= 240000, s.n .. ": sem Season of Discovery")
+	for _, p in ipairs(s.items) do check(p < 200000 or p >= 240000, s.n .. ": sem peça do Season of Discovery") end
+	check(not s.n:find("^Inquisition ") and not s.n:find("^Fireleaf "), s.n .. ": Season of Discovery (acima de 239999)")
 end
 for _, c in ipairs(GS.CAT_ORDER) do check(cats[c], "a categoria " .. c .. " tem sets") end
 -- o 0 e o 0.5 de toda classe, com a classe certa
@@ -98,6 +107,21 @@ end
 for id, c in pairs(T05) do
 	check(porId[id] and porId[id].c == c and porId[id].cat == "quest", "o set 0.5 " .. id .. " (quest, da classe)")
 end
+-- os tiers de raide na raide certa: T1 todo em Molten Core; T2 com 6 em Blackwing Lair, as calças em Molten Core
+-- (Ragnaros) e o elmo em Onyxia (a peça de dois chefes sem chance fica com a raide do tier)
+for id = 201, 218 do
+	local s = porId[id]
+	local conta = {}
+	for _, g in ipairs(GS.Plan(s.items, ns.setSources)) do conta[g.key] = g.n end
+	if id <= 209 then
+		check(conta["Molten Core"] == #s.items, s.n .. ": T1 todo em Molten Core")
+	else
+		check(conta["Blackwing Lair"] == 6 and conta["Molten Core"] == 1 and conta["Onyxia's Lair"] == 1,
+			s.n .. ": T2 em BWL (6), MC (1) e Onyxia (1)")
+	end
+end
+-- o AllowableClass com as nove classes é sem classe (Battlegear of Undead Slaying é de placa: não vai ao mago)
+check(porId[533] and porId[533].c == 0, "Battlegear of Undead Slaying sem classe")
 -- toda quest e todo NPC citados têm o lugar
 for p, src in pairs(ns.setSources) do
 	if src[1] == "q" then

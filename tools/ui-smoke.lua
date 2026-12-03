@@ -680,6 +680,15 @@ step("GearSets", function()
 	ns.GearSets:Select(189)
 	local w0 = ns.GearSets:Where(valor)
 	assert(#w0 > 1 and w0[1].n >= w0[2].n, "as masmorras do 0 fora da ordem de mais peças")
+	-- o Guia só pelo aceite da quest: o `##id` de NPC/item/mob com o mesmo número não conta (9061 abria a sintonia
+	-- de AQ)
+	for q in pairs(ns.setQuests) do
+		local g = ns.GearSets.GuideWithQuest(q)
+		if g then
+			assert(("\n" .. g.body):find("\n%s*accept [^\n]-##" .. q .. "%f[^%d]"),
+				"o guia da quest " .. q .. " não a aceita: " .. g.key)
+		end
+	end
 	page.mode.buttons[1]:Click()
 	assert(page.table:IsShown() and not page.sets:IsShown(), "voltar ao modo Agora")
 end)

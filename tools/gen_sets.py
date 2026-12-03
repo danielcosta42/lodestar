@@ -29,7 +29,7 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from questiedb import PADRAO, entidades_fonte  # noqa: E402
+from questiedb import entidades_fonte  # noqa: E402
 
 BUILD = os.path.join(HERE, "build")
 FOREVER = os.path.join(BUILD, "forever")
@@ -38,6 +38,11 @@ OUT = os.path.join(HERE, "..", "SetData.lua")
 DUNGEON_DATA = os.path.join(HERE, "..", "DungeonData.lua")
 MUNDO_NPCS = 6          # mais NPCs que isto, fora de instância: drop do mundo, não de um NPC
 SOD = range(200000, 240000)
+TODAS = 1 + 2 + 4 + 8 + 16 + 64 + 128 + 256 + 1024     # as nove classes: o AllowableClass com todas é sem classe
+# a raide do tier: a peça que o pfQuest dá a dois chefes sem chance (as de T1/T2 vêm assim, às vezes um de cada
+# raide) fica com o desta; o elmo do T2 (Onyxia) e as calças (Ragnaros) vêm com chance e não passam por aqui
+TIER_RAIDE = dict([(i, "Molten Core") for i in range(201, 210)] + [(i, "Blackwing Lair") for i in range(210, 219)]
+                  + [(i, "Naxxramas") for i in range(521, 531)])
 # os sets de PvP (o vendedor de honra, que o banco não tem), pelo título no nome, e a facção
 PVP = {"Champion's": "H", "Warlord's": "H", "Legionnaire's": "H", "Blood Guard's": "H", "General's": "H",
        "Lieutenant Commander's": "A", "Field Marshal's": "A", "Knight-Lieutenant's": "A", "Marshal's": "A",
@@ -118,6 +123,15 @@ def drops_pfquest(pfquest):
     return out
 
 
+def sod_ids(pasta):
+    """Os itens do Season of Discovery (src/corrections/Sod/sodBaseItems.lua do QuestieDB): passam de 239999
+    (Inquisition, Fireleaf...)."""
+    path = os.path.join(pasta, "src", "corrections", "Sod", "sodBaseItems.lua")
+    if not os.path.exists(path):
+        return set()
+    return {int(m) for m in re.findall(r"^\s*\[(\d+)\]\s*=", open(path, encoding="utf-8").read(), re.M)}
+
+
 def lua_str(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -137,6 +151,7 @@ def main(argv):
     area_inst = instancias(pasta)
     raides = set(re.findall(r'key = "((?:[^"\\]|\\.)*)", instance = \d+[^\n]*raid = true', open(DUNGEON_DATA, encoding="utf-8").read()))
     pf = drops_pfquest(pfquest)
+    sod = sod_ids(pasta)
 
     def zona(z):
         return (zonas.get(str(z)) or {}).get("name")
@@ -171,17 +186,19 @@ def main(argv):
         if iid in loot_chefe:
             m, raide, chefe, ch = loot_chefe[iid]
             return ["r" if raide else "d", m, chefe, round(ch, 1)]
-        # o pfQuest: a unidade de maior chance que está numa instância
-        melhor = None
-        for u, ch in sorted(pf.get(iid, []), key=lambda x: (-x[1], x[0])):
-            i = inst_npc(u)
-            if i:
-                melhor = (u, ch, i)
-                break
-        if melhor:
-            u, ch, (m, raide) = melhor
-            chefe = chefe_npc.get(u, (None, None))[1] or (npcs.get(str(u)) or {}).get("name")
-            return ["r" if raide else "d", m, chefe, round(ch, 1) if ch > 0 else None]
+        # o pfQuest: a unidade de maior chance que está numa instância. Sem chance (0) e mais de uma — as peças de
+        # tier T1/T2 vêm assim, de dois chefes, às vezes de duas raides —, o set decide (`resolve`)
+        cand = [(u, ch, inst_npc(u)) for u, ch in pf.get(iid, [])]
+        cand = [c for c in cand if c[2]]
+        if cand:
+            topo = max(ch for _, ch, _ in cand)
+            melhores = [c for c in cand if c[1] == topo]
+            def nome_de(u):
+                return chefe_npc.get(u, (None, None))[1] or (npcs.get(str(u)) or {}).get("name")
+            if topo > 0 and len(melhores) == 1:
+                u, ch, (m, raide) = melhores[0]
+                return ["r" if raide else "d", m, nome_de(u), round(ch, 1)]
+            return ["amb", sorted({(m, raide, nome_de(u)) for u, _, (m, raide) in melhores})]
         it = itens.get(iid) or {}
         qs = [q for q in ids(it.get(6)) if str(q) in quests]
         if qs:
@@ -195,8 +212,6 @@ def main(argv):
                 i = instancia(z)
                 if i:
                     por[i] += 1
-        for o in ids(it.get(3)):
-            por[("?", False)] += 0
         if por:
             (m, raide), _ = por.most_common(1)[0]
             nomes = [(npcs.get(str(n)) or {}).get("name") for n in ids(it.get(2))]
@@ -215,14 +230,14 @@ def main(argv):
     por_nome = {r["Name_lang"]: CLASSE[int(r["ID"])] for r in sets if int(r["ID"]) in CLASSE}
     for r in sets:
         pecas = [int(r["ItemID_%d" % i]) for i in range(17) if int(r["ItemID_%d" % i] or 0)]
-        if not pecas or any(p not in itens for p in pecas) or any(p in SOD for p in pecas):
+        if not pecas or any(p not in itens for p in pecas) or any(p in SOD or p in sod for p in pecas):
             continue
         pericia = int(r["RequiredSkill"] or 0)
         mascara = CLASSE.get(int(r["ID"])) or por_nome.get(r["Name_lang"])
         armadura = 0
         for p in pecas:
             c = int((sparse.get(p) or {}).get("AllowableClass") or -1)
-            if c > 0 and c != 0x7FFF and int(r["ID"]) not in CLASSE and r["Name_lang"] not in por_nome:
+            if c > 0 and c & TODAS != TODAS and int(r["ID"]) not in CLASSE and r["Name_lang"] not in por_nome:
                 mascara = c if mascara is None else (mascara & c)
             it = itens[p]
             if it.get(12) == 4 and it.get(13) in (1, 2, 3, 4):
@@ -230,6 +245,24 @@ def main(argv):
         for p in pecas:
             if p not in fontes:
                 fontes[p] = origem(p, pericia)
+        # a peça de dois chefes sem chance: a instância da maioria das peças do set; os chefes dela juntos
+        votos = Counter()
+        for p in pecas:
+            src = fontes[p]
+            if src[0] in ("d", "r"):
+                votos[src[1]] += 1
+            elif src[0] == "amb":
+                for m in {c[0] for c in src[1]}:
+                    votos[m] += 1
+        for p in pecas:
+            src = fontes[p]
+            if src[0] != "amb":
+                continue
+            maioria = TIER_RAIDE.get(int(r["ID"])) or (max(votos, key=lambda m: (votos[m], m)) if votos else None)
+            aqui = [c for c in src[1] if c[0] == maioria] or src[1][:1]
+            m, raide = aqui[0][0], aqui[0][1]
+            quem = sorted({c[2] for c in aqui if c[2]})
+            fontes[p] = ["r" if raide else "d", m, " / ".join(quem) if quem else None, None]
         tipos = Counter(fontes[p][0] for p in pecas)
         kind = max(tipos, key=lambda k: (tipos[k], k != "?"))
         cat = {"d": "dungeon", "r": "raid", "q": "quest", "v": "vendor", "c": "craft", "w": "world",
