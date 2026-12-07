@@ -280,6 +280,9 @@ local function loadFirst(pattern)
 end
 loadFirst("Guides/Leveling/Alliance/Westfall*.lua")
 loadFirst("Guides/Dungeons/Alliance/The_Deadmines.lua")
+-- o 0.5 (#147): o guia da cadeia, e a sintonia de AQ (cita 9061 como id que não é de quest aceita)
+loadFirst("Guides/Attunements/Alliance/Dungeon_Set_2_Alliance.lua")
+loadFirst("Guides/Attunements/AhnQiraj_-_Scepter_of_the_Shifting_Sands.lua")
 
 local function step(what, fn)
 	local ok, err = pcall(fn)
@@ -654,6 +657,42 @@ for _, id in ipairs({ "home", "leveling", "dungeons", "gear", "collections", "le
 	"attunements", "events" }) do
 	step("Hub:" .. id, function() ns.Hub:Show(id); ns.Hub:Show(id) end)
 end
+-- o modo Sets do Equipamento (#147): a lista da classe (guerreiro, Aliança), o detalhe com as peças e onde fazer
+step("GearSets", function()
+	ns.Hub:Show("gear")
+	local page = ns.GearSets._page
+	assert(page and page.mode, "a página Equipamento sem o seletor")
+	local b3 = page.mode.buttons[3]
+	assert(b3 and b3.value == -1, "o seletor sem o modo Sets")
+	b3:Click()
+	assert(page.sets:IsShown() and not page.table:IsShown() and not page.side:IsShown(), "o modo Sets não trocou a tela")
+	local sets = ns.GearSets:Sets()
+	local valor, heroismo
+	for _, s in ipairs(sets) do
+		if s.id == 189 then valor = s end
+		if s.id == 511 then heroismo = s end
+		assert(s.c == 0 or ns.GearSets.Has(s.c, 1), "set de outra classe na lista: " .. s.n)
+		assert(not s.f or s.f == "" or s.f == "A", "set de PvP da Horda para a Aliança: " .. s.n)
+	end
+	assert(valor and heroismo, "o guerreiro sem Battlegear of Valor (0) ou de Heroism (0.5)")
+	ns.GearSets:Select(511); ns.Hub:Show("gear")
+	local box = page.sets
+	assert(box.title:GetText() == heroismo.n and box.prows[1]:IsShown(), "o detalhe do 0.5")
+	local where = ns.GearSets:Where(heroismo)
+	assert(where[1] and where[1].title and where[1].action, "onde fazer do 0.5 sem a quest e o guia")
+	ns.GearSets:Select(189)
+	local w0 = ns.GearSets:Where(valor)
+	assert(#w0 > 1 and w0[1].n >= w0[2].n, "as masmorras do 0 fora da ordem de mais peças")
+	-- o Guia só pelo aceite da quest: o `##id` de NPC/item/mob com o mesmo número não conta (9061 abria a sintonia
+	-- de AQ)
+	local g9061 = ns.GearSets.GuideWithQuest(9061)
+	assert(not (g9061 and g9061.key:find("Ahn", 1, true)), "9061 abriu a sintonia de AQ: " .. tostring(g9061 and g9061.key))
+	local g8937 = ns.GearSets.GuideWithQuest(8937)
+	assert(g8937 and g8937.key == "Attunements/Alliance/Dungeon Set 2 (Alliance)",
+		"o 0.5 do guerreiro da Aliança não abre o Dungeon Set 2: " .. tostring(g8937 and g8937.key))
+	page.mode.buttons[1]:Click()
+	assert(page.table:IsShown() and not page.sets:IsShown(), "voltar ao modo Agora")
+end)
 step("GuideMenu = Hub", function() assert(ns.GuideMenu == ns.Hub, "ns.GuideMenu aponta a Central") end)
 step("Dungeons:GoToDoor", function() ns.Dungeons:GoToDoor(ns.dungeonData[3]) end)
 -- masmorra nova do Forever, sem chefes no banco (#146): o detalhe abre sem erro
