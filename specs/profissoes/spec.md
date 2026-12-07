@@ -147,13 +147,13 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   na visita ao treinador que ensina as receitas da faixa (se ele a ensina e o skill deixa) — também a da primeira
   receita da visita: a ferramenta (material e criar) vem depois de aprender e comprar as receitas —, não numa volta
   depois.
-  Na coleta, antes do primeiro circuito (a vara: "equipe para pescar"); sem circuito (faixa sem lugar para o nível),
-  sem a ferramenta. O material de minerar ou esfolar da parceira
+  Na coleta, antes do primeiro circuito e do treino da faixa (a vara: "equipe para pescar"; o Artesão da Pesca é a
+  quest de pescar do Nat Pagle); sem circuito (faixa sem lugar para o nível), sem a ferramenta. O material de minerar ou esfolar da parceira
   (o minério, a barra, o couro), a picareta ou a faca antes do primeiro `collect`. A página mostra cada uma. A ferramenta feita como receita de
   skill (a chave, o bastão) avisa no "limpar a bolsa" para guardar uma.
 - **No 300** (nada a subir): sem rota e sem passo de ferramenta (a página diz "já no 300").
-- **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali e a página diz
-  "suba de nível e reabra a rota".
+- **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali, sem o treino
+  dessa faixa (que pode pedir um nível que o jogador não tem), e a página diz "suba de nível e reabra a rota".
 - **Página Profissões** (Central): à esquerda as 12, com skill/máximo; à direita a profissão, as combinações
   (`P.COMBOS`, com o porquê; dourada se o jogador não tem a outra) e o plano (treinos, faixas com zona e nós/feras,
   receitas a comprar, criações com vezes e materiais); "Fazer a rota" → `P:Start`. Atualiza no
@@ -189,7 +189,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha e o plano não gasta depois — o Fine Leather
-  Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca), o `need` só no meio da
+  Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca) e 225/225 sem o treino de
+  Artesão, a vara antes da quest de Artesão da Pesca, o `need` só no meio da
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da

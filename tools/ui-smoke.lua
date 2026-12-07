@@ -1024,16 +1024,30 @@ step("Professions", function()
 	skills[1] = s1b
 	-- sem lugar para o nível (Esfolamento 255 no 18): nada a colher, nem a faca
 	assert(#sk255.itens == 0 and #sk255.linhas == 1, "Esfolamento 255 no 18: só o aviso de sem lugar (" .. #sk255.itens .. ")")
-	-- a coleta: a ferramenta logo depois de aprender (a pesca: equipar a vara)
-	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do
-		local pl = P:Build(c[1])
+	-- nem o treino da faixa sem lugar (o de Artesão pede o nível 35): Esfolamento 225/225 no 18, a rota vazia
+	skills[1] = { name = "Skinning", rank = 225, maxRank = 225 }
+	local sk225 = P:Build(393)
+	skills[1] = s1b
+	assert(#sk225.itens == 0, "Esfolamento 225/225 no 18: sem o treino que o nível não deixa (" .. #sk225.itens .. ")")
+	-- a coleta: a ferramenta logo depois de aprender e antes do treino da faixa (a pesca: equipar a vara)
+	local function ferrPrimeiro(c, pl)
 		comFerramentas(c[1], pl.itens)
 		local k = 1
-		while pl.itens[k] and (pl.itens[k].kind == "learn" or pl.itens[k].kind == "train") do k = k + 1 end
+		while pl.itens[k] and pl.itens[k].kind == "learn" do k = k + 1 end
 		local it = pl.itens[k]
 		assert(it and it.kind == "buy" and it.item == c[2] and it.zone, c[1] .. ": a ferramenta depois de aprender")
 		assert((c[1] == 356) == (it.note == ns.L.PROF_TOOL_POLE), c[1] .. ": a nota da vara")
 	end
+	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do ferrPrimeiro(c, P:Build(c[1])) end
+	-- o Artesão da Pesca é a quest de pescar (Nat Pagle): a vara antes dela (Pesca 225/225 no 60)
+	local lvlF = _G.UnitLevel
+	_G.UnitLevel = function() return 60 end
+	skills[1] = { name = "Fishing", rank = 225, maxRank = 225 }
+	local pesca = P:Build(356)
+	skills[1] = s1b
+	_G.UnitLevel = lvlF
+	ferrPrimeiro({ 356, 6256 }, pesca)
+	assert(pesca.itens[2] and pesca.itens[2].kind == "train", "Pesca 225: a quest de Artesão depois da vara")
 	assert(not ns:EvalCondition("knows(2661)"), "knows(): a receita que o jogador não sabe")
 	-- a receita à venda se compra uma vez, mesmo usada em duas faixas (Primeiros Socorros: Mageweave)
 	skills[3] = { name = "First Aid", rank = 210, maxRank = 225 }

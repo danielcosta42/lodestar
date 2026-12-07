@@ -902,9 +902,8 @@ function P:Build(id)
 		table.sort(mats)
 		linhas[#linhas + 1] = { title = L.PROF_TOOL_T:format(t.n), sub = table.concat(mats, ", "), glyph = "martelo" }
 	end
-	-- a coleta: a ferramenta logo depois de aprender
-	-- a coleta: a ferramenta antes do primeiro circuito (no 300 ou sem lugar para o nível, nada a colher: sem rota só
-	-- para comprar a ferramenta)
+	-- a coleta: a ferramenta antes do primeiro circuito e do treino da faixa (no 300 ou sem lugar para o nível, nada a
+	-- colher: sem rota só para comprar a ferramenta)
 	local ferrLinha = ns.profLineTools and ns.profLineTools[id]
 	local function antesDeColher()
 		if ferrLinha then ferramenta(ferrLinha, s); ferrLinha = nil end
@@ -923,10 +922,17 @@ function P:Build(id)
 	for _, f in ipairs(faixas) do
 		if parado then break end
 		local precisa = cur and m < f.rank.cap or (not cur and f.rank.key ~= "APPRENTICE")
-		if precisa then treino(f.rank) end
 		local opts = { fac = fac(), sameCont = sameCont(), level = lvl }
+		-- a coleta: o plano da faixa antes do treino — sem lugar logo no começo, nem o treino (que pode pedir um nível
+		-- que o jogador não tem); com lugar, a ferramenta antes do treino (o de Artesão da Pesca é a quest de pescar)
+		local plano = line.kind == "gather" and P.GatherPlan(ns.profNodes[id], f.from, f.to, opts)
+			or line.kind == "skin" and P.SkinPlan(ns.profSkin, f.from, f.to, opts)
+			or line.kind == "fish" and P.FishPlan(ns.profFish, f.from, f.to, opts)
+		if plano and plano[1] and not plano[1].zone then semLugar(plano[1].from); break end
+		if plano and plano[1] then antesDeColher() end
+		if precisa then treino(f.rank) end
 		if line.kind == "gather" then
-			for _, b in ipairs(P.GatherPlan(ns.profNodes[id], f.from, f.to, opts)) do
+			for _, b in ipairs(plano) do
 				if b.zone then
 					local pts = {}
 					for _, q in ipairs(b.fontes) do
@@ -935,7 +941,6 @@ function P:Build(id)
 					local nomesF = {}
 					for j = 1, min(3, #b.fontes) do nomesF[j] = b.fontes[j].f.n end
 					local txt = table.concat(nomesF, ", ")
-					antesDeColher()
 					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = P.Loop(pts),
 						note = L.PROF_GATHER_NOTE:format(txt, b.to) }
 					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
@@ -945,7 +950,7 @@ function P:Build(id)
 				end
 			end
 		elseif line.kind == "skin" then
-			for _, b in ipairs(P.SkinPlan(ns.profSkin, f.from, f.to, opts)) do
+			for _, b in ipairs(plano) do
 				if b.zone then
 					local pts, nomesF = {}, {}
 					for j, q in ipairs(b.fontes) do
@@ -953,7 +958,6 @@ function P:Build(id)
 						if j <= 3 then nomesF[j] = ("%s (%d-%d)"):format(q.f.n, q.f.lo, q.f.hi) end
 					end
 					local txt = table.concat(nomesF, ", ")
-					antesDeColher()
 					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = P.Loop(pts),
 						note = L.PROF_SKIN_NOTE:format(txt, b.to) }
 					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
@@ -963,10 +967,9 @@ function P:Build(id)
 				end
 			end
 		elseif line.kind == "fish" then
-			for _, b in ipairs(P.FishPlan(ns.profFish, f.from, f.to, opts)) do
+			for _, b in ipairs(plano) do
 				if b.zone then
 					local p = P.Loop(P.Decode(ns.profFish[b.zone].p), 3)
-					antesDeColher()
 					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = p,
 						note = L.PROF_FISH_NOTE:format(b.to) }
 					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
