@@ -1169,12 +1169,16 @@ step("Professions", function()
 	ns.char.currentStep = idx
 	local f2 = fila()
 	assert(#f2 > 0 and f2[1] ~= topo and f2[1] ~= B and f2[2] ~= B, "a seguir no criar: " .. table.concat(f2, " | "))
-	-- no meio da receita (o criar de novo com hasitem, um reagente), o criar do lote seguinte aparece
+	-- no meio da receita (o criar de novo com hasitem, um reagente), o criar do lote seguinte aparece (os três
+	-- criar da mesma receita: não o fim de uma e o começo da outra)
 	local meio
+	local function receitaDoCriar(t) return t and t:match("× (.+)$") end
 	for i = 1, #g.steps - 4 do
 		local a, b2, a2 = texto(g.steps[i]), g.steps[i + 2], g.steps[i + 4]
 		if meio == nil and a and a:find(ns.L.VERB_craft or "craft", 1, true) and (b2.only or ""):find("hasitem(", 1, true)
-			and texto(b2):find(ns.L.VERB_craft or "craft", 1, true) and texto(a2):find(ns.L.VERB_craft or "craft", 1, true) then
+			and texto(b2):find(ns.L.VERB_craft or "craft", 1, true) and texto(a2):find(ns.L.VERB_craft or "craft", 1, true)
+			and receitaDoCriar(a) and receitaDoCriar(a) == receitaDoCriar(texto(b2))
+			and receitaDoCriar(a) == receitaDoCriar(texto(a2)) then
 			meio = i
 		end
 	end
@@ -1249,7 +1253,7 @@ step("Professions", function()
 	-- cada treino com quem ensina o rank (o Drakk Stonehand só o de Artesão de Couraria; o Simon Tanner só o de
 	-- Artífice): as 12, as duas facções, do aprender ao 225, de três lugares (um mapa falso: o ponto na zona é o
 	-- lugar, para o mais perto mudar com o jogador); o nível do livro, não o do rank
-	local salvaSk, fgT, lvlT, treinos = {}, G.UnitFactionGroup, _G.UnitLevel, 0
+	local salvaSk, fgT, lvlT, treinos, naVisita = {}, G.UnitFactionGroup, _G.UnitLevel, 0, 0
 	local pwT, wT = ns.Travel.PlayerWorld, ns.Travel.World
 	ns.Travel.World = function(_, x, y) return { c = 1, x = x, y = y } end
 	_G.UnitLevel = function() return 60 end
@@ -1263,19 +1267,55 @@ step("Professions", function()
 				for _, sk in ipairs({ 0, 75, 150, 225 }) do
 					for i = #skills, 1, -1 do skills[i] = nil end
 					if sk > 0 then skills[1] = { name = l.en, rank = sk, maxRank = sk } end
+					-- (e a receita: com quem a ensina de fora da instância, se há — a Annora, dentro de Uldaman, por
+					-- último —; a que o treinador do treino ensina e o skill do começo da faixa deixa, na visita do treino)
+					local function teachers(pede)
+						local fora, dentro = false, {}
+						for _, e in ipairs(ns.profTeachers[l.id] or {}) do
+							if e.f:find(fl, 1, true) and pede(e) then
+								if e.inst then dentro[e.id] = true else fora = true end
+							end
+						end
+						return fora, dentro
+					end
+					local function daRank(cap) return function(e)
+						for _, c in ipairs(e.rk or {}) do if c == cap then return true end end
+					end end
+					local rcPor = {}
+					for _, r in ipairs(ns.profRecipes[l.id] or {}) do rcPor[r.id] = r end
+					local function ensinaRc(r) return function(e)
+						for _, x in ipairs(r.t or {}) do if x == e.id then return true end end
+					end end
+					local visita, colado                    -- o treino de agora: o treinador e o skill da faixa
 					for _, it in ipairs(P:Build(l.id).itens) do
+						colado = colado and (it.kind == "learnrc")    -- (ainda no treinador do treino)
 						if it.kind == "train" or it.kind == "learn" then
 							local key
 							for _, r in ipairs(P.RANKS) do if r.cap == it.cap then key = r.key end end
 							local esp = ns.profSpecial[l.id] and ns.profSpecial[l.id][key]
-							local ok = esp and esp[fl] and esp[fl].id == it.npc
+							local especial = esp and esp[fl] and esp[fl].id == it.npc
+							local ok = especial
 							for _, e in ipairs(ns.profTeachers[l.id] or {}) do
 								if e.id == it.npc then
 									for _, c in ipairs(e.rk or {}) do if c == it.cap then ok = true end end
 								end
 							end
 							assert(ok, fa .. " " .. l.en .. " " .. sk .. ": " .. it.n .. " não ensina o " .. it.cap)
+							local fora, dentro = teachers(daRank(it.cap))
+							assert(not (dentro[it.npc] and fora), l.en .. " " .. it.cap .. ": " .. it.n .. ", dentro de instância")
+							visita = not especial and { npc = it.npc, n = it.n, de = math.max(sk, it.cap - 75, 1) } or nil
+							colado = true
 							treinos = treinos + 1
+						elseif it.kind == "learnrc" and rcPor[it.spell] then
+							local r = rcPor[it.spell]
+							local fora, dentro = teachers(ensinaRc(r))
+							assert(not (dentro[it.npc] and fora) or (colado and visita and visita.npc == it.npc),
+								l.en .. ": " .. r.n .. " com " .. it.n .. ", dentro de instância (fora da visita do treino)")
+							if visita and r.min <= visita.de and ensinaRc(r)({ id = visita.npc }) then
+								assert(it.npc == visita.npc, fa .. " " .. l.en .. " " .. sk .. ": " .. r.n .. " com " .. it.n
+									.. ", não na visita do treino a " .. visita.n)
+								naVisita = naVisita + 1
+							end
 						end
 					end
 				end
@@ -1283,7 +1323,7 @@ step("Professions", function()
 		end
 	end
 	ns.Travel.PlayerWorld, ns.Travel.World = pwT, wT
-	assert(treinos > 100, "os treinos conferidos (" .. treinos .. ")")
+	assert(treinos > 100 and naVisita > 100, "os treinos conferidos (" .. treinos .. ", " .. naVisita .. ")")
 	_G.UnitLevel = function() return 14 end
 	for i = #skills, 1, -1 do skills[i] = nil end
 	local function notaDoLivro(id)

@@ -123,7 +123,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (`IsPlayerSpell`). O `SKILL_LINES_CHANGED` atualiza a página e confere o guia (`ns.scheduleCheck`).
 - **Verbo** `craft` no Parser (texto + `|complete`).
 - **Treino**: o treinador mais perto (mesmo continente) da facção que ensina o rank (`rk` do `ns.profTeachers`); o
-  livro ("compre e leia X") ou a quest ("faça a quest X") do `ns.profSpecial`; dentro de instância, "dentro de X";
+  livro ("compre e leia X") ou a quest ("faça a quest X") do `ns.profSpecial`; dentro de instância, "dentro de X" —
+  e só se ninguém de fora no continente ensina (a Annora, em Uldaman, nível 37–47: o Artesão de Encantamento);
   nível abaixo do pedido (o do rank no treinador; o do livro ou da quest no especial), "(pede o nível N)". Sem ninguém nos dados: a linha da página diz (para aprender, cai na lista de
   serviços, `Trainers.lua`).
 - **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
@@ -139,8 +140,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó — a zona com mais pontos dele no continente do jogador
   (o outro só sem nenhuma aqui: o Leste tem muito mais pontos e ganharia sempre).
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
-  — logo depois de um treino de rank, o do treino, se a ensina (o jogador está ali) — (dentro de instância, "dentro
-  de X"), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
+  — logo depois de um treino de rank, o do treino, se a ensina (o jogador está ali); e, logo depois do treino, mesmo
+  com a primeira da faixa já sabida (ou à venda, ou que vem com a profissão), as que ele ensina e o skill deixa —
+  (dentro de instância, "dentro de X", e por último, como no treino), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
   venda: "comprar X" no vendedor mais perto da facção. O que a rota manda aprender ou comprar vale como sabido nas
   faixas seguintes (não compra de novo).
 - **Ferramentas**: o cliente pede a ferramenta na bolsa para criar e para colher (a vara, equipada). Antes da
@@ -196,7 +198,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca) e 225/225 sem o treino de
   Artesão, a vara antes da quest de Artesão da Pesca, a receita logo depois do treino com o treinador dele (75, 150
   e 225 das criações), cada treino com quem ensina o rank (as 12, as duas facções, do aprender ao 225, de três
-  lugares num mapa falso), o nível do livro (o de Pesca pede 20; os outros, não), o `need` só no meio da
+  lugares num mapa falso; ninguém de dentro de instância se alguém de fora ensina, salvo na visita do treino; a receita
+  que o do treino ensina e o skill da faixa deixa, na visita do treino), o nível do livro (o de Pesca pede 20; os outros, não), o `need` só no meio da
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da

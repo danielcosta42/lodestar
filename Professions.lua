@@ -473,13 +473,15 @@ end
 ns.ProfSkill = P.Skill          -- as condições do guia: skill(id), skillmax(id)
 
 local function lugarDe(lista)
-	-- o NPC mais perto do jogador (no mesmo continente; senão, o primeiro)
+	-- o NPC mais perto do jogador (no mesmo continente; senão, o primeiro; o de dentro de instância por último)
 	local T = ns.Travel
 	local from = T and T.PlayerWorld()
 	local best, bd
 	for _, e in ipairs(lista or {}) do
 		local w = T and T.World(e.zone, e.x, e.y)
 		local d = (w and from and w.c == from.c) and ((w.x - from.x) ^ 2 + (w.y - from.y) ^ 2) or 1e12
+		-- dentro de instância (Annora, em Uldaman, nível 37–47): só se ninguém de fora no continente serve
+		if e.inst then d = d + 1e11 end
 		if not best or d < bd then best, bd = e, d end
 	end
 	return best
@@ -994,28 +996,33 @@ function P:Build(id)
 				local mats = {}
 				-- a receita do treinador que o jogador ainda não sabe: aprender no treinador mais perto que a ensina
 				-- (logo depois do treino, o do treino, se a ensina), e junto as próximas da faixa que ele ensina e o
-				-- skill já deixa
-				if st.rc.src == 0 and not st.rc.a and not sabeAqui(st.rc.id) then
-					local aqui = treinouCom and itens[#itens] == treinouCom.it and ensina(treinouCom.t, st.rc)
-					local t = aqui and treinouCom.t or lugarDe(ensinam(id, st.rc))
-					if t then
-						for j = i, #steps do
-							local r = steps[j].rc
-							if r.src == 0 and not r.a and not sabeAqui(r.id) and r.min <= st.from
-								and (j == i or ensina(t, r)) then
-								aprendeu[r.id] = true
-								local nota, sub = L.PROF_LEARN_RECIPE:format(r.n), ("%s · %s"):format(t.n,
-									ns.LocalizedZone(t.zone))
-								if t.inst then nota, sub = nota .. " " .. L.PROF_INSIDE:format(t.inst), sub .. " · " .. t.inst end
-								itens[#itens + 1] = { kind = "learnrc", spell = r.id, n = t.n, npc = t.id, zone = t.zone,
-									x = t.x, y = t.y, to = steps[j].to, note = nota }
-								linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(r.n), sub = sub, glyph = "treinador" }
-							end
-							-- a receita da ferramenta que as próximas pedem, se ele a ensina: na mesma visita
-							for _, c in ipairs(r.tl or {}) do
-								local tr, ft = receitaFerr(c, t, st.from)
-								if tr then aprenderFerr(tr, ft, t) end
-							end
+				-- skill já deixa. Logo depois do treino, mesmo a primeira já sabida (ou à venda, ou que vem com a
+				-- profissão): as próximas que o do treino ensina, ali mesmo
+				local aprender = st.rc.src == 0 and not st.rc.a and not sabeAqui(st.rc.id)
+				local aposTreino = treinouCom and itens[#itens] == treinouCom.it
+				local t
+				if aprender then
+					t = aposTreino and ensina(treinouCom.t, st.rc) and treinouCom.t or lugarDe(ensinam(id, st.rc))
+				elseif aposTreino then
+					t = treinouCom.t
+				end
+				if t then
+					for j = i, #steps do
+						local r = steps[j].rc
+						if r.src == 0 and not r.a and not sabeAqui(r.id) and r.min <= st.from
+							and (j == i or ensina(t, r)) then
+							aprendeu[r.id] = true
+							local nota, sub = L.PROF_LEARN_RECIPE:format(r.n), ("%s · %s"):format(t.n,
+								ns.LocalizedZone(t.zone))
+							if t.inst then nota, sub = nota .. " " .. L.PROF_INSIDE:format(t.inst), sub .. " · " .. t.inst end
+							itens[#itens + 1] = { kind = "learnrc", spell = r.id, n = t.n, npc = t.id, zone = t.zone,
+								x = t.x, y = t.y, to = steps[j].to, note = nota }
+							linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(r.n), sub = sub, glyph = "treinador" }
+						end
+						-- a receita da ferramenta que as próximas pedem, se ele a ensina: na mesma visita
+						for _, c in ipairs(r.tl or {}) do
+							local tr, ft = receitaFerr(c, t, st.from)
+							if tr then aprenderFerr(tr, ft, t) end
 						end
 					end
 				end
@@ -1038,8 +1045,8 @@ function P:Build(id)
 				local naoEmpilha = st.rc.item and st.rc.item ~= 0 and (st.rc.ps or 20) == 1
 				local limpar = naoEmpilha and L.PROF_CRAFT_CLEAR
 				-- a ferramenta feita como receita de skill (a chave, o bastão): guardar uma para as receitas seguintes
-				for _, t in pairs(naoEmpilha and ns.profTools or {}) do
-					for _, x in ipairs(t.sat) do
+				for _, ft in pairs(naoEmpilha and ns.profTools or {}) do
+					for _, x in ipairs(ft.sat) do
 						if x == st.rc.item then limpar = L.PROF_CRAFT_CLEAR .. " " .. L.PROF_CRAFT_KEEP end
 					end
 				end
