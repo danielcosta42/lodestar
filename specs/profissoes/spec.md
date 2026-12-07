@@ -83,7 +83,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   criar de novo não tem `hasitem` e espera o skill (a receita seguinte pode pedir o skill que falta). "A seguir"
   (Viewer), na rota de profissão, julga os passos como se o jogador seguisse o plano (`hasitem` vale com
   `sim.items`: o criar do lote aparece, o juntar mais não) e não repete o criar do mesmo lote (o mesmo `complete` do
-  criar atual ou do último mostrado); o criar do lote seguinte aparece.
+  criar atual ou do último mostrado); o criar do lote seguinte aparece. No juntar mais (o material acabou), os
+  juntar mais seguidos valem pela bolsa de verdade (o do outro reagente vem a seguir).
 - **Página**: as vezes de cada passo com uma margem só (`P.Total`: média + 1 desvio do passo inteiro) — a sobra de
   cada lote serve ao seguinte, a soma das margens dos lotes não se compra.
 - **Guia** (`P.Body`): aprender/treinar = `talk NPC##id |goto … |complete skill(id)>=1` / `skillmax(id)>=teto`; o
@@ -148,5 +149,6 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha nem serve depois), o `need` só no meio da
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
-  (nem o juntar mais nem o criar de novo) e no meio da receita (o criar do lote seguinte), o total da
+  (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
+  reagentes (o do outro), o total da
   página menor que a soma dos lotes, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.

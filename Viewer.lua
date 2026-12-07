@@ -950,10 +950,14 @@ function V:Refresh()
 		for _, g in ipairs(st and st.goals or {}) do if g.verb == "craft" then return g.complete end end
 	end
 	local ultimoFim = fimDe(guide.steps[cur])
+	-- no meio do juntar mais (o material acabou), os outros juntar mais seguidos valem pela bolsa de verdade
+	local function juntar(st) return ((st and st.only) or ""):find("not hasitem(", 1, true) ~= nil end
+	local juntando = plano and juntar(guide.steps[cur])
 	while shown < 2 and guide.steps[idx] do
 		local s = guide.steps[idx]
 		local fim = fimDe(s)
-		if ns:IsStepActive(s, plano) and not (fim and fim == ultimoFim) then
+		if not juntar(s) then juntando = false end
+		if ns:IsStepActive(s, not juntando and plano or nil) and not (fim and fim == ultimoFim) then
 			if fim then ultimoFim = fim end
 			shown = shown + 1
 			local p = previewPool[shown]

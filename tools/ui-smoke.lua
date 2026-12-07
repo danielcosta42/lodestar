@@ -897,6 +897,21 @@ step("Professions", function()
 			"a seguir no meio da receita: " .. table.concat(f3, " | "))
 	end
 	assert(meio, "Ferraria: um lote no meio da receita")
+	-- no juntar mais de uma receita de dois reagentes, o juntar mais do outro vem a seguir (a bolsa de verdade)
+	skills[2] = { name = "Blacksmithing", rank = 120, maxRank = 150 }
+	assert(P:Start(164), "a rota de Ferraria 120")
+	local g2, dupla = ns.currentGuide, nil
+	for i = 1, #g2.steps - 1 do
+		local a, b3 = g2.steps[i].only or "", g2.steps[i + 1].only or ""
+		if not dupla and a:find("not hasitem(", 1, true) and b3:find("not hasitem(", 1, true) then dupla = i end
+	end
+	assert(dupla, "Ferraria 120: dois juntar mais seguidos")
+	ns.char.hold, ns.char.currentStep = nil, dupla
+	local f4 = fila()
+	assert(f4[1] == texto(g2.steps[dupla + 1]), "a seguir no juntar mais: o outro juntar mais (" .. table.concat(f4, " | ") .. ")")
+	skills[2] = { name = "Blacksmithing", rank = 30, maxRank = 75 }
+	assert(P:Start(164), "a rota de Ferraria de volta")
+	g = ns.currentGuide
 	ns.char.currentStep = idx
 	ns:CheckProgress()
 	assert(ns.char.currentStep == idx + 1, "sem material, o guia vai ao juntar mais (" .. ns.char.currentStep .. ")")
