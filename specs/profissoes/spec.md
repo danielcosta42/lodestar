@@ -73,11 +73,17 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   ocupam até `BAG_SLOTS` (16) espaços da bolsa (pela pilha do ProfData) — o `collect`/`buy` conta a bolsa, e 1660
   barras ou 71 capas não cabem. Cada lote: material e criar até o skill do fim dele. Um ponto sozinho que já passa
   (perto do cinza, o item que não empilha) fica inteiro, e o passo de criar avisa: venda ou desencante no caminho; o
-  item que não empilha avisa para limpar a bolsa antes do lote seguinte.
+  item que não empilha nada (pilha 1) e não é reagente de outra receita avisa para limpar a bolsa antes do lote
+  seguinte (a poção empilha; o Fine Leather Belt vira o Dark Leather Belt).
 - **Conta de chance**: as vezes de um lote são média + `MARGIN_SD` (1) desvio (a soma das geométricas de cada
   ponto, variância (1−p)/p²). Ainda assim pode faltar: o passo de criar tem `only … hasitem(reagente,qtd)` (o
   material de uma vez) e sai sozinho quando acaba; o guia cai no passo de juntar mais (mais 1 desvio, "o material
-  acabou antes do N") e no de criar de novo. Faltou de novo: o lote seguinte cobre.
+  acabou antes do N"; `only … not hasitem(reagente,pedido)`: some enquanto o material do lote dura e não entra no "a
+  seguir") e no de criar de novo. Faltou de novo: no meio da receita, o lote seguinte cobre; no último lote dela, o
+  criar de novo não tem `hasitem` e espera o skill (a receita seguinte pode pedir o skill que falta). "A seguir"
+  (Viewer) não mostra o criar de novo da mesma receita do passo atual.
+- **Página**: as vezes de cada passo com uma margem só (`P.Total`: média + 1 desvio do passo inteiro) — a sobra de
+  cada lote serve ao seguinte, a soma das margens dos lotes não se compra.
 - **Guia** (`P.Body`): aprender/treinar = `talk NPC##id |goto … |complete skill(id)>=1` / `skillmax(id)>=teto`; o
   circuito = passos `only skill(id)<fim` com `goto`, 3 voltas, e um passo final que espera no primeiro ponto
   (`goto … |complete skill(id)>=fim`); aprender a receita = `talk Treinador##id |goto … |complete knows(feitiço)`
@@ -132,10 +138,12 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
   fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
   conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia, a
-  margem do lote e a variância de cada ponto, o `only hasitem` do criar.
+  margem do lote e a variância de cada ponto, o `only hasitem` do criar, o juntar mais com `not hasitem`, o total da
+  página com uma margem só.
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
-  além da bolsa (cada lote cabe ou avisa; a capa avisa para limpar), sem material o guia sai do criar para o de
-  juntar mais, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.
+  além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha nem serve depois), o `need` só no meio da
+  receita, sem material o guia sai do criar para o de juntar mais e "a seguir" não mostra o criar de novo, o total da
+  página menor que a soma dos lotes, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.

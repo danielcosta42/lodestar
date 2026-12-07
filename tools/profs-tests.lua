@@ -161,6 +161,12 @@ for k = 1, 4 do mg.parts[k] = { from = k, to = k + 1, n = 2, v = 2 } end
 local mgl = P.Batches(mg, 16)
 check(#mgl == 1 and mgl[1].n == 11 and mgl[1].v == 8, "a margem do lote: 8 + √8 → 11")
 check(tp[1].parts[1].v == 0 and tp[1].parts[10].v > 0, "a variância de cada ponto: zero no laranja")
+-- a página: uma margem só no passo (não a soma das dos lotes)
+local dois = { rc = { r = { 104, 20 } }, parts = {} }
+for k = 1, 4 do dois.parts[k] = { from = k, to = k + 1, n = 2, v = 2 } end
+local soma = 0
+for _, b in ipairs(P.Batches(dois, 4)) do soma = soma + b.n end
+check(P.Total(dois) == 11 and soma > 11, "o total do passo: 8 + √8 → 11 (lotes: " .. soma .. ")")
 local rg = P.Reagents({ rc = receitas[3], n = 7 })
 check(rg[100] == 14, "reagentes: vezes × quantidade")
 check(P.TrainNeeded(55, 75).key == "JOURNEYMAN" and P.TrainNeeded(40, 75) == nil and P.TrainNeeded(130, 225) == nil,
@@ -183,6 +189,9 @@ check(P.Body(164, { { kind = "craft", n = 30, name = "Cuffs", to = 295, note = "
 check(P.Body(164, { { kind = "craft", n = 3, name = "Belt", to = 90, need = { { 2840, 6 }, { 2320, 2 } } } })
 	:find("only skill(164)<90 hasitem(2840,6) hasitem(2320,2)\n  craft 3× Belt", 1, true),
 	"o criar sai sozinho sem o material de uma vez")
+check(P.Body(164, { { kind = "buy", item = 2840, n = 12, name = "Copper Bar", to = 90, ifless = true } })
+	:find("only skill(164)<90 not hasitem(2840,12)\n  buy 12 Copper Bar##2840", 1, true),
+	"juntar mais só com menos que o pedido na bolsa")
 check(body:find("only skill(186)<40\n  note Aprenda\n  talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete knows(2661)", 1, true),
 	"aprender a receita no treinador")
 check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")

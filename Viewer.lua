@@ -22,6 +22,7 @@ local EMPTY_H = 236
 
 local frame
 local rowPool, distRows, timedRows, previewPool, tabPool = {}, {}, {}, {}, {}
+V._preview = previewPool                  -- a fila "a seguir" (o ui-smoke lê)
 
 local function verbLabel(verb)
 	if verb == "note" then return "" end
@@ -937,13 +938,19 @@ function V:Refresh()
 		by = by + 30 + 10
 	end
 
-	-- a seguir
+	-- a seguir (o "criar de novo" da mesma receita das rotas de profissão, #149, não: só vale se o material acabar)
 	local shown = 0
 	local idx = cur + 1
 	local py = by + 16
+	local function receitaDe(st)
+		for _, g in ipairs(st and st.goals or {}) do
+			if g.verb == "craft" then return ((g.text or ""):gsub("^%d+%S*%s+", "")) end
+		end
+	end
+	local criando = receitaDe(guide.steps[cur])
 	while shown < 2 and guide.steps[idx] do
 		local s = guide.steps[idx]
-		if ns:IsStepActive(s) then
+		if ns:IsStepActive(s) and not (criando and receitaDe(s) == criando) then
 			shown = shown + 1
 			local p = previewPool[shown]
 			if not p then

@@ -735,17 +735,30 @@ step("Professions", function()
 	local bs = P:Build(164)
 	local temCraft, ultimo, refaz = false, 30, false
 	local SHORT = ns.L.PROF_CRAFT_SHORT:format(0):match("^[^0]+")
-	for _, it in ipairs(bs.itens) do
+	-- o próximo passo que não é material (a compra da receita conta: é aprender)
+	local function proximo(lista, i)
+		for j = i + 1, #lista do
+			local o = lista[j]
+			if not ((o.kind == "buy" or o.kind == "collect") and not o.spell) then return o end
+		end
+	end
+	for i, it in ipairs(bs.itens) do
 		if it.kind == "craft" then
 			temCraft = true
 			-- o de criar de novo (depois de juntar mais) repete o fim do lote; os outros, não se sobrepõem
 			assert(it.to > ultimo or (refaz and it.to == ultimo),
 				"Ferraria: as faixas não se sobrepõem (" .. it.to .. " depois de " .. ultimo .. ")")
-			assert(it.need and #it.need > 0, "o criar sai sem o material (need)")
+			-- no meio da receita, o criar sai sem o material (need: o lote seguinte cobre); no fim dela, espera o
+			-- skill (a receita seguinte pode pedir o skill que falta)
+			local o = proximo(bs.itens, i)
+			local meio = o and o.kind == "craft" and o.name == it.name
+			assert((meio and it.need and #it.need > 0) or (not meio and not it.need),
+				it.name .. " até " .. it.to .. ": need " .. tostring(it.need ~= nil) .. " (meio " .. tostring(meio) .. ")")
 			ultimo, refaz = it.to, false
 		elseif it.kind == "buy" or it.kind == "collect" then
 			local junta = it.note and it.note:find(SHORT, 1, true)
 			assert(it.to and (it.to > ultimo or (junta and it.to == ultimo)), "o material vale só até o fim da faixa dele")
+			assert(not junta == not it.ifless, "juntar mais só com menos que o pedido na bolsa (ifless)")
 			if junta then refaz = true end
 		end
 	end
@@ -806,9 +819,13 @@ step("Professions", function()
 				assert(P.Slots(rc, it.n) <= P.BAG_SLOTS or nota:find(ns.L.PROF_CRAFT_FULL, 1, true),
 					it.name .. " até " .. it.to .. ": passa da bolsa sem aviso")
 				if nota:find(ns.L.PROF_CRAFT_FULL, 1, true) then cheio[it.to] = true end
-				if (rc.ps or 20) < 20 and not cheio[it.to] then
+				-- limpar: só o que não empilha nada e não é reagente (a poção empilha 5; o cinto fino vira o escuro)
+				local solto = (rc.ps or 20) == 1 and not ns.profReagents[rc.item]
+				if solto and not cheio[it.to] then
 					assert(nota:find(ns.L.PROF_CRAFT_CLEAR, 1, true), it.name .. ": não empilha, sem o aviso de limpar")
 					limpa = limpa + 1
+				elseif not solto then
+					assert(not nota:find(ns.L.PROF_CRAFT_CLEAR, 1, true), it.name .. ": o aviso de limpar no que empilha ou serve")
 				end
 			elseif (it.kind == "buy" or it.kind == "collect") and (it.note or ""):find(SHORT, 1, true) then
 				curta = curta + 1
@@ -820,28 +837,54 @@ step("Professions", function()
 	assert(cheio[295] and limpa > 0 and curta > 0, "Alfaiataria 250: Runecloth Cuffs no 295 avisa a bolsa cheia")
 	-- no guia: sem o material (a bolsa do cliente falso está vazia), o passo de criar sai e o guia cai no de juntar mais
 	local antes, antesStep = ns.currentGuide and ns.currentGuide.key, ns.char.currentStep
-	assert(P:Start(197), "a rota de Alfaiataria")
+	assert(P:Start(164), "a rota de Ferraria")
 	local g, idx = ns.currentGuide, nil
 	for i, st in ipairs(g.steps) do
 		local cria = false
 		for _, goal in ipairs(st.goals) do if goal.verb == "craft" then cria = true end end
 		local prox = g.steps[i + 1]
-		if cria and prox then
+		-- o último lote da receita: o criar de novo espera o skill (ativo sem material), e "a seguir" o esconde
+		local refazer
+		for j = i + 1, #g.steps do
+			for _, goal in ipairs(g.steps[j].goals) do if goal.verb == "craft" then refazer = g.steps[j] end end
+			if refazer then break end
+		end
+		-- (um reagente só: o juntar mais é um passo, e "a seguir" chega ao criar de novo)
+		if cria and prox and refazer == g.steps[i + 2] and not (refazer.only or ""):find("hasitem(", 1, true) then
 			for _, goal in ipairs(prox.goals) do
 				if goal.verb == "note" and (goal.text or ""):find(SHORT, 1, true) then idx = idx or i end
 			end
 		end
 	end
-	assert(idx, "Alfaiataria: o passo de juntar mais depois do de criar")
+	assert(idx, "Ferraria: o passo de juntar mais depois do de criar")
 	assert(g.steps[idx].only and g.steps[idx].only:find("hasitem(", 1, true), "o criar pede o material (only hasitem)")
 	ns.char.hold, ns.char.currentStep = nil, idx
+	-- "a seguir", com o criar na tela: não mostra o criar de novo da mesma receita
+	local nome = ""
+	for _, goal in ipairs(g.steps[idx].goals) do if goal.verb == "craft" then nome = goal.text:gsub("^%d+%S*%s+", "") end end
+	ns.Viewer:Refresh()
+	for _, p in pairs(ns.Viewer._preview) do
+		if p:IsShown() then
+			assert(not p.text:GetText():find(nome, 1, true), "a seguir: o criar de novo de " .. nome)
+		end
+	end
 	ns:CheckProgress()
 	assert(ns.char.currentStep == idx + 1, "sem material, o guia vai ao juntar mais (" .. ns.char.currentStep .. ")")
-	ns:CloseGuide(P.Key(197))
+	ns:CloseGuide(P.Key(164))
 	if antes then ns:LoadGuide(antes, true, true); ns.char.currentStep = antesStep end
 	local _, limpa2 = lotes(197, 75)
 	assert(limpa2 > 0, "Alfaiataria 75: a capa avisa para limpar a bolsa")
-	lotes(164, 1); lotes(165, 1); lotes(202, 1)
+	lotes(164, 1); lotes(165, 1); lotes(202, 1); lotes(171, 1)
+	-- a página: as vezes do passo com uma margem só (a sobra de cada lote serve ao seguinte)
+	skills[3] = { name = "Tailoring", rank = 250, maxRank = 300 }
+	local tl = P:Build(197)
+	local somaGuia, cuffs = 0, nil
+	for _, it in ipairs(tl.itens) do if it.kind == "craft" and it.name == "Runecloth Cuffs" then somaGuia = somaGuia + it.n end end
+	for _, li in ipairs(tl.linhas) do
+		local n = li.title:match("· (%d+)× Runecloth Cuffs$")
+		if n then cuffs = tonumber(n) end
+	end
+	assert(cuffs and cuffs < somaGuia, "a página não soma a margem de cada lote (" .. tostring(cuffs) .. " / " .. somaGuia .. ")")
 	skills[3] = nil
 	-- a fonte do reagente pede o skill da parceira: Mineração 1 não funde Mithril
 	skills[4] = { name = "Mining", rank = 1, maxRank = 75 }
