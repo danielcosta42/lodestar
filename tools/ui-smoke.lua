@@ -858,16 +858,46 @@ step("Professions", function()
 	end
 	assert(idx, "Ferraria: o passo de juntar mais depois do de criar")
 	assert(g.steps[idx].only and g.steps[idx].only:find("hasitem(", 1, true), "o criar pede o material (only hasitem)")
-	ns.char.hold, ns.char.currentStep = nil, idx
-	-- "a seguir", com o criar na tela: não mostra o criar de novo da mesma receita
-	local nome = ""
-	for _, goal in ipairs(g.steps[idx].goals) do if goal.verb == "craft" then nome = goal.text:gsub("^%d+%S*%s+", "") end end
-	ns.Viewer:Refresh()
-	for _, p in pairs(ns.Viewer._preview) do
-		if p:IsShown() then
-			assert(not p.text:GetText():find(nome, 1, true), "a seguir: o criar de novo de " .. nome)
+	-- "a seguir", como se o jogador seguisse o plano (a bolsa vazia do cliente falso não conta): no material, o criar
+	-- do lote primeiro; no criar, nem o juntar mais nem o criar de novo do mesmo lote
+	local function texto(st)
+		for _, goal in ipairs(st.goals) do
+			if goal.verb ~= "note" then return (ns.L["VERB_" .. goal.verb] or goal.verb) .. " " .. (goal.text or "") end
 		end
 	end
+	local function fila()
+		ns.Viewer:Refresh()
+		local t = {}
+		for i = 1, 2 do
+			local p = ns.Viewer._preview[i]
+			if p and p:IsShown() then t[#t + 1] = p.text:GetText() end
+		end
+		return t
+	end
+	local A, topo, B = texto(g.steps[idx]), texto(g.steps[idx + 1]), texto(g.steps[idx + 2])
+	ns.char.hold, ns.char.currentStep = nil, idx - 1
+	local f1 = fila()
+	assert(f1[1] == A and f1[2] ~= topo and f1[2] ~= B, "a seguir no material: " .. table.concat(f1, " | "))
+	ns.char.currentStep = idx
+	local f2 = fila()
+	assert(#f2 > 0 and f2[1] ~= topo and f2[1] ~= B and f2[2] ~= B, "a seguir no criar: " .. table.concat(f2, " | "))
+	-- no meio da receita (o criar de novo com hasitem, um reagente), o criar do lote seguinte aparece
+	local meio
+	for i = 1, #g.steps - 4 do
+		local a, b2, a2 = texto(g.steps[i]), g.steps[i + 2], g.steps[i + 4]
+		if meio == nil and a and a:find(ns.L.VERB_craft or "craft", 1, true) and (b2.only or ""):find("hasitem(", 1, true)
+			and texto(b2):find(ns.L.VERB_craft or "craft", 1, true) and texto(a2):find(ns.L.VERB_craft or "craft", 1, true) then
+			meio = i
+		end
+	end
+	if meio then
+		ns.char.currentStep = meio
+		local f3 = fila()
+		assert(f3[1] == texto(g.steps[meio + 3]) and f3[2] == texto(g.steps[meio + 4]),
+			"a seguir no meio da receita: " .. table.concat(f3, " | "))
+	end
+	assert(meio, "Ferraria: um lote no meio da receita")
+	ns.char.currentStep = idx
 	ns:CheckProgress()
 	assert(ns.char.currentStep == idx + 1, "sem material, o guia vai ao juntar mais (" .. ns.char.currentStep .. ")")
 	ns:CloseGuide(P.Key(164))

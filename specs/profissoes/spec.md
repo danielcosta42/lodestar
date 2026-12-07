@@ -81,7 +81,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   acabou antes do N"; `only … not hasitem(reagente,pedido)`: some enquanto o material do lote dura e não entra no "a
   seguir") e no de criar de novo. Faltou de novo: no meio da receita, o lote seguinte cobre; no último lote dela, o
   criar de novo não tem `hasitem` e espera o skill (a receita seguinte pode pedir o skill que falta). "A seguir"
-  (Viewer) não mostra o criar de novo da mesma receita do passo atual.
+  (Viewer), na rota de profissão, julga os passos como se o jogador seguisse o plano (`hasitem` vale com
+  `sim.items`: o criar do lote aparece, o juntar mais não) e não repete o criar do mesmo lote (o mesmo `complete` do
+  criar atual ou do último mostrado); o criar do lote seguinte aparece.
 - **Página**: as vezes de cada passo com uma margem só (`P.Total`: média + 1 desvio do passo inteiro) — a sobra de
   cada lote serve ao seguinte, a soma das margens dos lotes não se compra.
 - **Guia** (`P.Body`): aprender/treinar = `talk NPC##id |goto … |complete skill(id)>=1` / `skillmax(id)>=teto`; o
@@ -145,5 +147,6 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha nem serve depois), o `need` só no meio da
-  receita, sem material o guia sai do criar para o de juntar mais e "a seguir" não mostra o criar de novo, o total da
+  receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
+  (nem o juntar mais nem o criar de novo) e no meio da receita (o criar do lote seguinte), o total da
   página menor que a soma dos lotes, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.

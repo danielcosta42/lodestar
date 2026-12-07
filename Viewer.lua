@@ -938,19 +938,23 @@ function V:Refresh()
 		by = by + 30 + 10
 	end
 
-	-- a seguir (o "criar de novo" da mesma receita das rotas de profissão, #149, não: só vale se o material acabar)
+	-- a seguir. Nas rotas de profissão (#149) como se o jogador seguisse o plano: o material que ele junta está na
+	-- bolsa (`hasitem` vale; o "juntar mais", `not hasitem`, não entra), e o "criar de novo" do mesmo lote (o mesmo
+	-- `complete`, skill(id)>=fim, do criar atual ou do último mostrado) não se repete
 	local shown = 0
 	local idx = cur + 1
 	local py = by + 16
-	local function receitaDe(st)
-		for _, g in ipairs(st and st.goals or {}) do
-			if g.verb == "craft" then return ((g.text or ""):gsub("^%d+%S*%s+", "")) end
-		end
+	local plano = ns.Profs and ns.Profs.IsRoute and ns.Profs.IsRoute(guide.key)
+		and { haveq = {}, completed = {}, items = true } or nil
+	local function fimDe(st)
+		for _, g in ipairs(st and st.goals or {}) do if g.verb == "craft" then return g.complete end end
 	end
-	local criando = receitaDe(guide.steps[cur])
+	local ultimoFim = fimDe(guide.steps[cur])
 	while shown < 2 and guide.steps[idx] do
 		local s = guide.steps[idx]
-		if ns:IsStepActive(s) and not (criando and receitaDe(s) == criando) then
+		local fim = fimDe(s)
+		if ns:IsStepActive(s, plano) and not (fim and fim == ultimoFim) then
+			if fim then ultimoFim = fim end
 			shown = shown + 1
 			local p = previewPool[shown]
 			if not p then

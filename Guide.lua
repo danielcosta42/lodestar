@@ -110,7 +110,9 @@ local function evalToken(tok, sim)
 				or false
 		elseif fn == "hasitem" then
 			local id, n = arg:match("^(%d+),?(%d*)$")
-			result = ItemCount(tonumber(id)) >= (tonumber(n) or 1)
+			-- `sim.items` (o "a seguir" das rotas de profissão, #149): o jogador junta o que o plano pede
+			if sim and sim.items then result = true
+			else result = ItemCount(tonumber(id)) >= (tonumber(n) or 1) end
 		else result = false end
 	elseif tok == "isdead" then
 		result = UnitIsDeadOrGhost("player")
