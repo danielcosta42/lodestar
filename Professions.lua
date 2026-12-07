@@ -670,24 +670,30 @@ function P:Build(id)
 	-- o juntar mais; `sem`: o da ferramenta, que sai com ela na bolsa)
 	local ferramenta                      -- (abaixo) a ferramenta: a de colher o material da parceira também
 	-- A barra fundida (`ns.profSmelt`, a dela e as que entram nela — o bronze pede o estanho; o aço, o ferro): aprender
-	-- no treinador de Mineração as do treinador que o jogador não sabe (numa visita: o da facção que ensina todas),
-	-- comprar o que entra do vendedor (o carvão); o minério, a parceira colhe. Devolve a nota do `collect` (o que
-	-- minerar e fundir).
-	local function fundir(barra, n, ate, pre, ifless, sem)
-		local ensinar, comprar, f0 = {}, {}, fac()
-		local function anda(b, q)
-			local f = ns.profSmelt and ns.profSmelt[b]
-			if not f then return end
-			if f.t and not sabeAqui(f.sp) then ensinar[#ensinar + 1] = f end
-			local vezesF = math.ceil(q / (f.c or 1) - 1e-9)
-			for i = 1, #f.r - 1, 2 do
-				local it, k = f.r[i], f.r[i + 1]
-				local rr = ns.profReagents and ns.profReagents[it]
-				if rr and rr[2] == 1 then comprar[it] = (comprar[it] or 0) + vezesF * k
-				else anda(it, vezesF * k) end
-			end
+	-- no treinador de Mineração as do treinador que o jogador não sabe, comprar o que entra do vendedor (o carvão); o
+	-- minério, a parceira colhe. `cadeia` anda a barra até o minério: as fundições a ensinar, o que comprar (e quanto)
+	-- e os minérios (o item e o nó).
+	local function cadeia(barra, q, ensinar, comprar, minas)
+		local f = ns.profSmelt and ns.profSmelt[barra]
+		if not f then return end
+		if f.t and not sabeAqui(f.sp) then ensinar[#ensinar + 1] = f end
+		local vezesF = math.ceil(q / (f.c or 1) - 1e-9)
+		for i = 1, #f.r - 1, 2 do
+			local it, k = f.r[i], f.r[i + 1]
+			local rr = ns.profReagents and ns.profReagents[it]
+			local tipo, no = ((rr and rr[3]) or ""):match("^(%a+):([^:]+)")
+			if rr and rr[2] == 1 then comprar[it] = (comprar[it] or 0) + vezesF * k
+			elseif tipo == "m" then minas[#minas + 1] = { it, no }
+			else cadeia(it, vezesF * k, ensinar, comprar, minas) end
 		end
-		anda(barra, n)
+	end
+	-- as fundições a ensinar, numa visita: o treinador de Mineração da facção que ensina todas (senão, cada uma no
+	-- mais perto que a ensina)
+	local function ensinarFundicoes(ensinar, ate, sem)
+		local f0, falta, visto = fac(), {}, {}
+		for _, f in ipairs(ensinar) do
+			if not visto[f.sp] and not sabeAqui(f.sp) then visto[f.sp] = true; falta[#falta + 1] = f end
+		end
 		local function quem(lista)
 			local out = {}
 			for _, e in ipairs(ns.profTeachers[186] or {}) do
@@ -701,8 +707,8 @@ function P:Build(id)
 			end
 			return lugarDe(out)
 		end
-		local todas = #ensinar > 0 and quem(ensinar)
-		for _, f in ipairs(ensinar) do
+		local todas = #falta > 0 and quem(falta)
+		for _, f in ipairs(falta) do
 			local e = todas or quem({ f })
 			if e then
 				aprendeu[f.sp] = true
@@ -713,6 +719,35 @@ function P:Build(id)
 				linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(f.n), sub = sub, glyph = "treinador" }
 			end
 		end
+	end
+	-- a zona com todos os minérios da barra (a de maior mínimo entre eles: o bronze pede cobre e estanho — Durotar
+	-- tem cobre e nenhum estanho), o mesmo continente antes; o ponto entre os nós de lá
+	local function lugarDosNos(nos)
+		local dados = {}
+		for _, n in ipairs(ns.profNodes and ns.profNodes[186] or {}) do
+			for _, x in ipairs(nos) do if n.n == x then dados[#dados + 1] = n; break end end
+		end
+		if #dados == 0 then return end
+		local cont, best, bc, f0 = sameCont(), nil, 0, fac()
+		for z in pairs(dados[1].z) do
+			if not (P.ENEMY[f0] and P.ENEMY[f0][z]) then
+				local m = huge
+				for _, n in ipairs(dados) do m = min(m, count(n.z[z])) end
+				m = m * (cont(z) and 1 or 0.5)
+				if m > bc then best, bc = z, m end
+			end
+		end
+		if not best then return lugarDoNo(186, nos[1]) end
+		local pts = {}
+		for _, n in ipairs(dados) do for _, p in ipairs(P.Decode(n.z[best])) do pts[#pts + 1] = p end end
+		local lp = P.Loop(pts, 1)[1]
+		return best, lp
+	end
+	-- o `collect` da barra: comprar o que entra do vendedor, e a nota (os minérios a minerar e fundir) e o lugar
+	local function fundir(barra, n, ate, pre, ifless, sem)
+		local ensinar, comprar, minas = {}, {}, {}
+		cadeia(barra, n, ensinar, comprar, minas)
+		ensinarFundicoes(ensinar, ate, sem)              -- (a de antes, em `materiais`, já ensinou: aqui, nada)
 		local lista = {}
 		for it, q in pairs(comprar) do lista[#lista + 1] = { it, q } end
 		table.sort(lista, function(a, c) return a[1] < c[1] end)
@@ -721,17 +756,28 @@ function P:Build(id)
 			itens[#itens + 1] = { kind = "buy", item = e[1], n = e[2], name = rr[1], to = ate,
 				note = (pre and (pre .. " ") or "") .. L.PROF_MAT_VENDOR, ifless = ifless, sem = sem }
 		end
-		local f, entra = ns.profSmelt and ns.profSmelt[barra], {}
-		for i = 1, #(f and f.r or {}) - 1, 2 do
-			local rr = ns.profReagents and ns.profReagents[f.r[i]]
-			entra[#entra + 1] = rr and rr[1] or ("item:" .. f.r[i])
+		local nomes, nos, visto = {}, {}, {}
+		for _, m in ipairs(minas) do
+			if not visto[m[1]] then
+				visto[m[1]] = true
+				nomes[#nomes + 1] = ns.profReagents[m[1]][1]
+				nos[#nos + 1] = m[2]
+			end
 		end
-		if #entra > 0 then return (pre and (pre .. " ") or "") .. L.PROF_MAT_SMELT:format(table.concat(entra, " + ")) end
+		if #nomes == 0 then return end
+		local z, lp = lugarDosNos(nos)
+		return (pre and (pre .. " ") or "") .. L.PROF_MAT_SMELT:format(table.concat(nomes, " + ")), z, lp
 	end
 	local function materiais(rc, ate, vezesN, pre, ifless, sem)
 		local lista = {}
 		for item, n in pairs(P.Reagents({ rc = rc, n = vezesN })) do lista[#lista + 1] = { item, n } end
 		table.sort(lista, function(a, c) return a[1] < c[1] end)
+		-- as fundições de todas as barras da receita numa visita (a Silvered Bronze Gauntlets: bronze e prata)
+		local ensinar = {}
+		for _, e in ipairs(lista) do
+			if P.Source(e[1], skills) == "gather" then cadeia(e[1], e[2], ensinar, {}, {}) end
+		end
+		ensinarFundicoes(ensinar, ate, sem)
 		for _, e in ipairs(lista) do
 			local item, n = e[1], e[2]
 			local onde = P.Source(item, skills)
@@ -747,16 +793,14 @@ function P:Build(id)
 				local parceira = (kind == "m" or kind == "smelt") and 186 or kind == "s" and 393 or nil
 				local pt = parceira and ns.profLineTools and ns.profLineTools[parceira]
 				if pt then ferramenta(pt) end
-				if kind == "smelt" then nota = fundir(item, n, ate, pre, ifless, sem) or nota end
-				-- a barra: o ponto do minério que entra nela (o primeiro da cadeia: o bronze, o cobre)
-				local b = kind == "smelt" and item
-				while b and ns.profSmelt and ns.profSmelt[b] do
-					b = ns.profSmelt[b].r[1]
-					local k2, no2 = ((ns.profReagents[b] or {})[3] or ""):match("^(%a+):([^:]+)")
-					if k2 == "m" then linha, no, b = 186, no2, nil end
-				end
 				local z, lp = nil, nil
-				if linha then z, lp = lugarDoNo(linha, no) end
+				if kind == "smelt" then
+					local nf
+					nf, z, lp = fundir(item, n, ate, pre, ifless, sem)
+					nota = nf or nota
+				elseif linha then
+					z, lp = lugarDoNo(linha, no)
+				end
 				itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
 					x = lp and lp.x, y = lp and lp.y, note = nota, ifless = ifless, sem = sem }
 			else

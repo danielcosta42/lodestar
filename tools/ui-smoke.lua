@@ -920,9 +920,13 @@ step("Professions", function()
 	local function fundicoes(linha, mineracao, sk)
 		skills[1], skills[2] = { name = "Mining", rank = mineracao, maxRank = 300 },
 			{ name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
-		local sabeF, comprou, fundiu, visita = {}, {}, {}, {}
+		local sabeF, comprou, fundiu, coletou = {}, {}, {}, false
 		for k, it in ipairs(P:Build(linha).itens) do
 			local fs = it.kind == "learnrc" and porSp[it.spell]
+			if it.kind == "craft" then coletou = false end
+			-- as fundições do material de uma receita numa visita (bronze e prata: não volta ao treinador no meio)
+			assert(not (fs and coletou), "a fundição " .. (fs and fs.n or "") .. " depois de juntar o material da receita")
+			if it.kind == "collect" then coletou = true end
 			if fs then
 				sabeF[it.spell] = true
 				assert(it.note == ns.L.PROF_LEARN_SMELT:format(fs.n), "a nota de aprender a fundição")
@@ -949,12 +953,45 @@ step("Professions", function()
 				end
 				anda(it.item)
 				assert(it.note:find(ns.L.PROF_MAT_SMELT:match("^[^%(]+"), 1, true) and it.zone, it.name .. ": minerar e fundir, no minério")
+				-- a zona tem todos os minérios da barra (o bronze: cobre e estanho), e a nota diz quais
+				local function minas(b)
+					local f = ns.profSmelt[b]
+					for i = 1, #f.r - 1, 2 do
+						local rr = ns.profReagents[f.r[i]]
+						local no = rr[3]:match("^m:([^:]+)")
+						if no then
+							assert(it.note:find(rr[1], 1, true), it.name .. ": a nota sem " .. rr[1])
+							local tem = false
+							for _, n in ipairs(ns.profNodes[186]) do
+								if n.n == no and #(n.z[it.zone] or "") > 0 then tem = true end
+							end
+							assert(tem, it.name .. ": " .. it.zone .. " sem " .. no)
+						elseif rr[2] ~= 1 then minas(f.r[i]) end
+					end
+				end
+				minas(it.item)
 			end
 		end
 		return fundiu, sabeF
 	end
 	local fb, sb = fundicoes(164, 200, 100)
 	assert(fb[2841] and sb[3304], "Ferraria 100 com Mineração 200: o bronze, com a fundição do estanho")
+	-- na Horda em Kalimdor, o melhor cobre (Durotar) não tem estanho: o bronze vai aonde há os dois
+	-- (o cliente falso não tem mapas: o continente pelo nome da zona)
+	local KAL = { Durotar = 1, Mulgore = 1, ["The Barrens"] = 1, Darkshore = 1, Ashenvale = 1, ["Thousand Needles"] = 1,
+		Desolace = 1, ["Stonetalon Mountains"] = 1, Teldrassil = 1, Orgrimmar = 1, ["Thunder Bluff"] = 1, Tanaris = 1,
+		Feralas = 1, ["Dustwallow Marsh"] = 1, Azshara = 1, Felwood = 1, ["Un'Goro Crater"] = 1, Silithus = 1,
+		Winterspring = 1, Moonglade = 1, Darnassus = 1 }
+	local fg0, pw0, w0 = G.UnitFactionGroup, ns.Travel.PlayerWorld, ns.Travel.World
+	G.UnitFactionGroup = function() return "Horde", "Horda" end
+	ns.Travel.PlayerWorld = function() return { c = 1, x = 50, y = 50 } end
+	ns.Travel.World = function(z, x, y) return { c = KAL[z] and 1 or 0, x = x, y = y } end
+	local okH, fh = pcall(fundicoes, 164, 200, 100)
+	G.UnitFactionGroup, ns.Travel.PlayerWorld, ns.Travel.World = fg0, pw0, w0
+	assert(okH, fh)
+	assert(fh[2841], "Horda em Kalimdor: o bronze")
+	local fg = fundicoes(164, 300, 140)
+	assert(fg[2841] and fg[2842], "Ferraria 140 com Mineração 300: bronze e prata (Silvered Bronze Gauntlets)")
 	local fa = fundicoes(164, 300, 186)
 	local fe = fundicoes(202, 300, 171)
 	assert(fa[3859] or fe[3859], "o aço: o ferro e o carvão")

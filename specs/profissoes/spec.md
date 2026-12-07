@@ -126,9 +126,12 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
   fonte (a fundição: com a Mineração, do treinador ou, a de quest, sabida — e o que entra nela dá para colher,
   fundir ou comprar no vendedor; até 10 prata na AH, compra). A barra fundida custa o que entra nela por barra que
-  sai (o aço: o ferro e o carvão); antes do `collect` dela, "aprender Smelt X" no treinador de Mineração da facção
-  — a dela e a das barras que entram (o estanho no bronze, o ferro no aço), numa visita ao que ensina todas — e
-  comprar o que entra do vendedor (o carvão); a nota diz o que minerar e fundir e o ponto é o do minério > AH (Auctionator) > desconhecido. O custo segue o
+  sai (o aço: o ferro e o carvão); antes do material da receita, "aprender Smelt X" no treinador de Mineração da
+  facção — a de cada barra dela e a das barras que entram (o estanho no bronze, o ferro no aço), numa visita ao que
+  ensina todas (a Silvered Bronze Gauntlets: bronze, estanho e prata juntas) — e, antes do `collect` da barra,
+  comprar o que entra do vendedor (o carvão); a nota diz os minérios a minerar e fundir (Copper Ore + Tin Ore) e o
+  ponto é a zona com todos eles (o maior mínimo entre os nós, o mesmo continente antes: na Horda em Kalimdor, o
+  bronze não vai a Durotar, que não tem estanho) > AH (Auctionator) > desconhecido. O custo segue o
   valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele — o mesmo na AH até 10 prata
   (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó.
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
@@ -191,7 +194,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   com o de prata) e o de prata depois (aprendido na mesma visita ao treinador, como a chave da Engenharia sem
   Mineração; a de toda ferramenta do Encantamento ao lado de outra receita no mesmo treinador), a picareta antes do
   minério da parceira, a fundição do treinador aprendida antes de fundir (o Mithril com Mineração 175; a Dark Iron
-  só sabida) com a das barras que entram, numa visita (o estanho no bronze; o ferro no aço, e o carvão comprado), o
-  custo do aço pelo ferro e o carvão, a barra custando o minério, o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
+  só sabida) com a das barras que entram, numa visita (o estanho no bronze; o ferro no aço, e o carvão comprado; o
+  bronze e a prata da mesma receita, sem voltar ao treinador depois de juntar), a zona da barra com todos os
+  minérios e a nota com eles (o bronze da Horda em Kalimdor), o custo do aço pelo ferro e o carvão, a barra custando
+  o minério, o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
   com o martelo e a chave (aprender antes de criar; guardar uma das feitas), e a picareta, a faca e a vara (com
   "equipe") logo depois de aprender.
