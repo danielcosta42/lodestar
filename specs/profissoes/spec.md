@@ -137,7 +137,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó — a zona com mais pontos dele no continente do jogador
   (o outro só sem nenhuma aqui: o Leste tem muito mais pontos e ganharia sempre).
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
-  (dentro de instância, "dentro de X"), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
+  — logo depois de um treino de rank, o do treino, se a ensina (o jogador está ali) — (dentro de instância, "dentro
+  de X"), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
   venda: "comprar X" no vendedor mais perto da facção. O que a rota manda aprender ou comprar vale como sabido nas
   faixas seguintes (não compra de novo).
 - **Ferramentas**: o cliente pede a ferramenta na bolsa para criar e para colher (a vara, equipada). Antes da
@@ -190,7 +191,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha e o plano não gasta depois — o Fine Leather
   Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca) e 225/225 sem o treino de
-  Artesão, a vara antes da quest de Artesão da Pesca, o `need` só no meio da
+  Artesão, a vara antes da quest de Artesão da Pesca, a receita logo depois do treino com o treinador dele (75, 150
+  e 225 das criações), o `need` só no meio da
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da

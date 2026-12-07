@@ -638,7 +638,9 @@ function P:Build(id)
 	local itens, linhas = {}, {}
 	local lvl = UnitLevel("player") or 1
 	-- o treino (ou aprender): no treinador mais perto que ensina o rank; os especiais do ProfData (ns.profSpecial):
-	-- o livro de Especialista, a quest de Artesão
+	-- o livro de Especialista, a quest de Artesão. `treinouCom`: o treinador e o passo do último treino (o jogador
+	-- está ali: a receita logo depois, se ele a ensina, é com ele)
+	local treinouCom
 	local function treino(rank, aprender)
 		local rk = L["PROF_RANK_" .. rank.key]
 		local t, nota, titulo, glifo = treinador(line, rank), nil, L.PROF_TRAIN:format(rk), "treinador"
@@ -660,6 +662,7 @@ function P:Build(id)
 		if rank.lvl > lvl then nota = (nota and (nota .. " ") or "") .. L.PROF_TRAIN_LVL:format(rank.lvl) end
 		itens[#itens + 1] = { kind = aprender and "learn" or "train", n = t.n, npc = t.id or t.npc, zone = t.zone,
 			x = t.x, y = t.y, cap = rank.cap, note = nota }
+		treinouCom = not quem and { t = t, it = itens[#itens] } or nil
 		local sub = ("%s · %s"):format(t.n, ns.LocalizedZone(t.zone))
 		if t.inst then sub = sub .. " · " .. t.inst end
 		linhas[#linhas + 1] = { title = titulo, sub = sub, glyph = glifo }
@@ -983,10 +986,12 @@ function P:Build(id)
 				function(rc) return #ensinam(id, rc) > 0 end, ferramentasOk)
 			for i, st in ipairs(steps) do
 				local mats = {}
-				-- a receita do treinador que o jogador ainda não sabe: aprender no treinador mais perto que a ensina,
-				-- e junto as próximas da faixa que ele ensina e o skill já deixa
+				-- a receita do treinador que o jogador ainda não sabe: aprender no treinador mais perto que a ensina
+				-- (logo depois do treino, o do treino, se a ensina), e junto as próximas da faixa que ele ensina e o
+				-- skill já deixa
 				if st.rc.src == 0 and not st.rc.a and not sabeAqui(st.rc.id) then
-					local t = lugarDe(ensinam(id, st.rc))
+					local aqui = treinouCom and itens[#itens] == treinouCom.it and ensina(treinouCom.t, st.rc)
+					local t = aqui and treinouCom.t or lugarDe(ensinam(id, st.rc))
 					if t then
 						for j = i, #steps do
 							local r = steps[j].rc

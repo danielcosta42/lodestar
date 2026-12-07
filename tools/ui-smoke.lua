@@ -1219,6 +1219,33 @@ step("Professions", function()
 	local _, limpa2 = lotes(197, 75)
 	assert(limpa2 > 0, "Alfaiataria 75: a capa avisa para limpar a bolsa")
 	lotes(164, 1); lotes(165, 1); lotes(202, 1); lotes(171, 1)
+	-- logo depois do treino de rank, a receita que o treinador do treino ensina é com ele (o jogador está ali), não
+	-- com outro mais perto de onde a rota foi montada (Alfaiataria 225: o Mageweave Bag com o Timothy Worthington)
+	local s3t, comEle = skills[3], 0
+	for _, linha in ipairs({ 164, 165, 171, 185, 129, 197, 202, 333 }) do
+		for _, sk in ipairs({ 75, 150, 225 }) do
+			skills[3] = { name = P.BY_ID[linha].en, rank = sk, maxRank = sk }
+			local its = P:Build(linha).itens
+			for k = 1, #its - 1 do
+				local tr, lr = its[k], its[k + 1]
+				if (tr.kind == "train" or tr.kind == "learn") and lr.kind == "learnrc" then
+					local ensinaEle = false
+					for _, r in ipairs(ns.profRecipes[linha]) do
+						if r.id == lr.spell then
+							for _, e in ipairs(r.t or {}) do if e == tr.npc then ensinaEle = true end end
+						end
+					end
+					if ensinaEle then
+						assert(lr.npc == tr.npc, linha .. " " .. sk .. ": " .. tostring(lr.spell) .. " com " .. lr.n
+							.. ", não com " .. tr.n .. " do treino")
+						comEle = comEle + 1
+					end
+				end
+			end
+		end
+	end
+	skills[3] = s3t
+	assert(comEle > 0, "a receita logo depois do treino com o treinador dele")
 	-- o cinto fino (reagente do escuro) que o plano não gasta: limpar a bolsa (Couraria do 1 com Esfolamento 300)
 	local s1c = skills[1]
 	skills[1] = { name = "Skinning", rank = 300, maxRank = 300 }
