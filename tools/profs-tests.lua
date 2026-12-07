@@ -391,6 +391,7 @@ check(ns.profTools[373].item == 6218 and ns.profTools[373].sp == 7421 and ns.pro
 check(ns.profLineTools[186] == 165 and ns.profLineTools[393] == 166 and ns.profLineTools[356] == "pole"
 	and ns.profTools[165].item == 2901 and ns.profTools[166].item == 7005 and ns.profTools.pole.item == 6256,
 	"a coleta: picareta, faca e vara")
+for _, x in ipairs(ns.profTools.pole.sat) do check(x ~= 4598, "a Goblin Fishing Pole não se equipa: não é vara") end
 local rodPede = 0
 for _, r in ipairs(ns.profRecipes[333]) do if r.tl and r.tl[1] == 373 then rodPede = rodPede + 1 end end
 check(rodPede > 10 and receita(164, "Copper Chain Belt").tl[1] == 162, "o encantamento pede o bastão; a ferraria, o martelo")

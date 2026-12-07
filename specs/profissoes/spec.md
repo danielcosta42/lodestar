@@ -54,7 +54,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   `ns.profTools[categoria] = { item, n, sat = { itens que servem }, sp = receita da linha que a cria, v =
   { vendedores } }` — o martelo, a picareta e a faca à venda; os bastões rúnicos, a Arclight Spanner, o Gyromatic
   Micro-Adjustor e a Philosopher's Stone criados. A coleta: `ns.profLineTools` (Mineração → picareta, Esfolar →
-  faca, Pesca → a vara, `"pole"`: o feitiço de pescar pede a vara equipada).
+  faca, Pesca → a vara, `"pole"`: o feitiço de pescar pede a vara equipada; só a que se equipa — a Goblin Fishing
+  Pole, `InventoryType` 0, não).
 
 ## Núcleo (`Professions.lua`, topo; `tools/profs-tests.lua`)
 
@@ -92,7 +93,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (Viewer), na rota de profissão, julga os passos como se o jogador seguisse o plano (`hasitem` vale com
   `sim.items`: o criar do lote aparece, o juntar mais não) e não repete o criar do mesmo lote (o mesmo `complete` do
   criar atual ou do último mostrado); o criar do lote seguinte aparece. No juntar mais (o material acabou), os
-  juntar mais seguidos valem pela bolsa de verdade (o do outro reagente vem a seguir).
+  juntar mais seguidos valem pela bolsa de verdade (o do outro reagente vem a seguir). Só o `hasitem(id,n)` (o
+  material) é simulado; o `hasitem(id)` da ferramenta é a bolsa de verdade — o "a seguir" mostra comprar a vara.
 - **Página**: as vezes de cada passo com uma margem só (`P.Total`: média + 1 desvio do passo inteiro) — a sobra de
   cada lote serve ao seguinte, a soma das margens dos lotes não se compra.
 - **Guia** (`P.Body`): aprender/treinar = `talk NPC##id |goto … |complete skill(id)>=1` / `skillmax(id)>=teto`; o
@@ -127,8 +129,10 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Ferramentas**: o cliente pede a ferramenta na bolsa para criar e para colher (a vara, equipada). Antes da
   primeira receita que pede uma que o jogador não tem (bolsa e equipado, `GetItemCount`) e a rota ainda não deu:
   a de vendedor, "comprar X" no mais perto da facção; a criada, aprender a receita dela (treinador ou vendedor), o
-  material de uma e "criar 1" — e antes as ferramentas que ela pede (a chave pede o martelo). Na coleta, logo
-  depois de aprender (a vara: "equipe para pescar"). A página mostra cada uma. A ferramenta feita como receita de
+  material de uma e "criar 1" — e antes as ferramentas que ela pede (a chave pede o martelo). A receita dela vai
+  na visita ao treinador que ensina as receitas da faixa (se ele a ensina e o skill deixa), não numa volta depois.
+  Na coleta, logo depois de aprender (a vara: "equipe para pescar"); o material de minerar ou esfolar da parceira
+  (o minério, a barra, o couro), a picareta ou a faca antes do primeiro `collect`. A página mostra cada uma. A ferramenta feita como receita de
   skill (a chave, o bastão) avisa no "limpar a bolsa" para guardar uma.
 - **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali e a página diz
   "suba de nível e reabra a rota".
@@ -160,7 +164,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   margem do lote e a variância de cada ponto, o `only hasitem` do criar, o juntar mais com `not hasitem`, o total da
   página com uma margem só; o plano sem a receita cuja ferramenta não dá para ter, os passos da ferramenta (`sem`,
   criar até tê-la), cada categoria pedida com a ferramenta nos dados (vendedor nas duas facções ou receita na
-  linha), o bastão, a chave, o martelo, a picareta, a faca e a vara.
+  linha), o bastão, a chave, o martelo, a picareta, a faca e a vara (sem a Goblin Fishing Pole).
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
@@ -172,6 +176,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   página menor que a soma dos lotes, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes;
   as ferramentas: cada criar e cada circuito com a ferramenta antes (o martelo da Ferraria, que some com o que serve
   na bolsa; nenhum passo com ela na bolsa), o Runed Copper Rod criado antes do primeiro encantamento (o `only` some
-  com o de prata) e o de prata depois, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
+  com o de prata) e o de prata depois (aprendido na mesma visita ao treinador, como a chave da Engenharia sem
+  Mineração), a picareta antes do minério da parceira, o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
   com o martelo e a chave (aprender antes de criar; guardar uma das feitas), e a picareta, a faca e a vara (com
   "equipe") logo depois de aprender.

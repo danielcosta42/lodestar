@@ -651,6 +651,7 @@ function P:Build(id)
 	local function sabeAqui(sp) return aprendeu[sp] or sabeReceita(sp) end
 	-- o material de `vezesN` criações de `rc`, até o skill `ate` (`pre`: o aviso antes da nota da fonte; `ifless`:
 	-- o juntar mais; `sem`: o da ferramenta, que sai com ela na bolsa)
+	local ferramenta                      -- (abaixo) a ferramenta: a de colher o material da parceira também
 	local function materiais(rc, ate, vezesN, pre, ifless, sem)
 		local lista = {}
 		for item, n in pairs(P.Reagents({ rc = rc, n = vezesN })) do lista[#lista + 1] = { item, n } end
@@ -666,6 +667,10 @@ function P:Build(id)
 			if onde == "gather" then
 				local kind, no = (r and r[3] or ""):match("^(%a+):([^:]+)")
 				local linha = kind == "m" and 186 or kind == "h" and 182 or nil
+				-- minerar (o minério, a barra) pede a picareta; esfolar, a faca
+				local parceira = (kind == "m" or kind == "smelt") and 186 or kind == "s" and 393 or nil
+				local pt = parceira and ns.profLineTools and ns.profLineTools[parceira]
+				if pt then ferramenta(pt) end
 				local z, lp = nil, nil
 				if linha then z, lp = lugarDoNo(linha, no) end
 				itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
@@ -713,7 +718,23 @@ function P:Build(id)
 		for _, c in ipairs(rc.tl or {}) do if not obtem(c, nv) then return false end end
 		return true
 	end
-	local function ferramenta(cat, nv)
+	-- a receita da ferramenta que o treinador `e` ensina e o skill `nv` deixa (a criada, sem vendedor), se falta
+	local function receitaFerr(cat, e, nv)
+		local t = ns.profTools and ns.profTools[cat]
+		if not t or temFerr(cat) or #vendem(t) > 0 or not t.sp then return end
+		local tr = receitaDe(t.sp)
+		if tr and tr.src == 0 and not tr.a and not sabeAqui(tr.id) and tr.min <= nv and ensina(e, tr) then return tr, t end
+	end
+	local function aprenderFerr(tr, t, e)
+		aprendeu[tr.id] = true
+		local nota = L.PROF_LEARN_TOOL:format(tr.n)
+		local sub = ("%s · %s"):format(e.n, ns.LocalizedZone(e.zone))
+		if e.inst then nota, sub = nota .. " " .. L.PROF_INSIDE:format(e.inst), sub .. " · " .. e.inst end
+		itens[#itens + 1] = { kind = "learnrc", spell = tr.id, n = e.n, npc = e.id, zone = e.zone, x = e.x, y = e.y,
+			note = nota, sem = t.sat }
+		linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(tr.n), sub = sub, glyph = "treinador" }
+	end
+	function ferramenta(cat, nv)
 		if temFerr(cat) then return end
 		local t = ns.profTools[cat]
 		tem[t.item] = true
@@ -730,16 +751,7 @@ function P:Build(id)
 		for _, c in ipairs(tr.tl or {}) do ferramenta(c, nv) end        -- a chave pede o martelo
 		if tr.src == 0 and not tr.a and not sabeAqui(tr.id) then
 			local e = lugarDe(ensinam(id, tr))
-			if e then
-				aprendeu[tr.id] = true
-				local nota = L.PROF_LEARN_RECIPE:format(tr.n)
-				if e.inst then nota = nota .. " " .. L.PROF_INSIDE:format(e.inst) end
-				itens[#itens + 1] = { kind = "learnrc", spell = tr.id, n = e.n, npc = e.id, zone = e.zone, x = e.x,
-					y = e.y, note = nota, sem = t.sat }
-				linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(tr.n),
-					sub = ("%s · %s"):format(e.n, ns.LocalizedZone(e.zone)) .. (e.inst and (" · " .. e.inst) or ""),
-					glyph = "treinador" }
-			end
+			if e then aprenderFerr(tr, t, e) end
 		elseif tr.src ~= 0 and not sabeAqui(tr.id) then
 			aprendeu[tr.id] = true
 			local ri = ns.profRecipeItems[tr.src]
@@ -847,6 +859,11 @@ function P:Build(id)
 								itens[#itens + 1] = { kind = "learnrc", spell = r.id, n = t.n, npc = t.id, zone = t.zone,
 									x = t.x, y = t.y, to = steps[j].to, note = nota }
 								linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(r.n), sub = sub, glyph = "treinador" }
+							end
+							-- a receita da ferramenta que as próximas pedem, se ele a ensina: na mesma visita
+							for _, c in ipairs(r.tl or {}) do
+								local tr, ft = receitaFerr(c, t, st.from)
+								if tr then aprenderFerr(tr, ft, t) end
 							end
 						end
 					end

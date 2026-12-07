@@ -267,6 +267,7 @@ def main(argv):
                 pede[int(r["SpellID"])].add(int(r[k]))
     cat_item = {int(r["ID"]): int(r["TotemCategoryID"] or 0) for r in isp if int(r["TotemCategoryID"] or 0) in cat}
     nome_item = {int(r["ID"]): r["Display_lang"] for r in isp}
+    vestir = {int(r["ID"]): int(r["InventoryType"] or 0) for r in isp}    # 0: não se equipa
     pilha = {int(r["ID"]): int(r["Stackable"] or 1) for r in isp}      # quantos cabem num espaço da bolsa
     de_reputacao = {int(r["ID"]) for r in isp if int(r["MinFactionID"] or 0) > 0}   # a receita pede reputação
     vendido, ilimitado = set(), set()  # o cmangos: estoque limitado (Lhara, da Feira) não é "vendedor"
@@ -475,8 +476,9 @@ def main(argv):
         if not exata:
             sys.exit("ferramenta da categoria %d sem item no Forever" % c)
         ferramentas[c] = (exata[0], sat)
-    polos = sorted(i for i, n in nome_item.items() if i in itens and (re.search(r"Fishing Pole$", n or "") and
-                   not n.startswith("Monster") or n == "Nat Pagle's Extreme Angler FC-5000"))
+    # a vara se equipa para pescar: a Goblin Fishing Pole (4598) não se equipa (é item de quest, empilha 10)
+    polos = sorted(i for i, n in nome_item.items() if i in itens and vestir.get(i) and (re.search(
+        r"Fishing Pole$", n or "") and not n.startswith("Monster") or n == "Nat Pagle's Extreme Angler FC-5000"))
     ferramentas["pole"] = (6256, polos)
     for c, (it, sat) in sorted(ferramentas.items(), key=lambda x: str(x[0])):
         sp = feito_por.get(it)

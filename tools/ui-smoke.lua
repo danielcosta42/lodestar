@@ -787,6 +787,12 @@ step("Professions", function()
 			end
 		end
 		for i, it in ipairs(itens) do
+			-- minerar (o minério, a barra) e esfolar da parceira pedem a picareta e a faca
+			if it.kind == "collect" then
+				local k = (ns.profReagents[it.item][3] or ""):match("^(%a+)")
+				local c = (k == "m" or k == "smelt") and 165 or k == "s" and 166 or nil
+				assert(not c or serve(c), id .. ": " .. it.name .. " sem a ferramenta da parceira")
+			end
 			if it.sem then
 				-- o passo da ferramenta: some com qualquer item que serve (o `only` com not hasitem de cada um)
 				assert(it.kind ~= "loop" and #it.sem > 0, id .. ": a ferramenta sem a lista do que serve")
@@ -813,8 +819,14 @@ step("Professions", function()
 		return viu
 	end
 	local vbs = comFerramentas(164, bs.itens)
-	assert(vbs[1] and vbs[1].item == 5956 and vbs[1].note == ns.L.PROF_TOOL_BUY and vbs[1].zone,
-		"Ferraria: comprar o Blacksmith Hammer no vendedor")
+	-- (com Mineração 60, a barra vem de minerar: a picareta antes, e o martelo)
+	local martelo, picareta = nil, nil
+	for k, v in ipairs(vbs) do
+		if v.item == 5956 then martelo = v end
+		if v.item == 2901 then picareta = k end
+	end
+	assert(martelo and martelo.note == ns.L.PROF_TOOL_BUY and martelo.zone, "Ferraria: comprar o Blacksmith Hammer no vendedor")
+	assert(picareta, "Ferraria com Mineração: a picareta para minerar o material")
 	local corpo = P.Body(164, bs.itens)
 	assert(corpo:find("only not hasitem(5956) not hasitem(260811)", 1, true)
 		and corpo:find("buy 1 Blacksmith Hammer##5956", 1, true), "o passo do martelo some com ele na bolsa")
@@ -839,6 +851,16 @@ step("Professions", function()
 	local temSilver = false
 	for _, v in ipairs(venc) do if v.tool == 6339 then temSilver = true end end
 	assert(temSilver, "Encantamento: o Runed Silver Rod para as receitas do 110 em diante")
+	-- a receita da ferramenta se aprende na mesma visita ao treinador (com as receitas que o skill já deixa)
+	local function mesmaVisita(itens, sp, nome)
+		for k, it in ipairs(itens) do
+			if it.kind == "learnrc" and it.spell == sp then
+				local a = itens[k - 1]
+				return it.note == ns.L.PROF_LEARN_TOOL:format(nome) and a and a.kind == "learnrc" and a.npc == it.npc
+			end
+		end
+	end
+	assert(mesmaVisita(enc.itens, 7795, "Runed Silver Rod"), "Encantamento: o Runed Silver Rod na mesma visita ao treinador")
 	-- a receita que pede a ferramenta que não dá para ter no skill dela (o Runed Arcanite Rod só no 290, de item
 	-- que não se vende) fica fora do plano, por mais barata que seja
 	local barata = { id = 999001, n = "Teste Arcanite", item = 0, c = 1, min = 1, y = 300, g = 300, src = 0, a = 1,
@@ -860,8 +882,18 @@ step("Professions", function()
 			guarda = it.note:find(ns.L.PROF_CRAFT_KEEP, 1, true) ~= nil
 		end
 	end
-	assert(veng[1] and veng[1].item == 5956 and veng[2] and veng[2].tool == 6219 and guarda,
-		"Engenharia: o martelo, depois a Arclight Spanner (guardar uma das feitas)")
+	local iM, iC = nil, nil                       -- (com Mineração, a picareta vem antes: a pedra é minerada)
+	for k, v in ipairs(veng) do
+		if v.item == 5956 then iM = k end
+		if v.tool == 6219 then iC = k end
+	end
+	assert(iM and iC and iM < iC and guarda, "Engenharia: o martelo, depois a Arclight Spanner (guardar uma das feitas)")
+	-- sem Mineração (a barra na AH), a chave não é receita de skill: só ferramenta, aprendida na visita de antes
+	local s1 = skills[1]
+	skills[1] = { name = "Herbalism", rank = 1, maxRank = 75 }
+	assert(mesmaVisita(P:Build(202).itens, 7430, "Arclight Spanner"),
+		"Engenharia: a Arclight Spanner na mesma visita ao treinador")
+	skills[1] = s1
 	-- a coleta: a ferramenta logo depois de aprender (a pesca: equipar a vara)
 	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do
 		local pl = P:Build(c[1])
@@ -1015,6 +1047,17 @@ step("Professions", function()
 	assert(ns.char.currentStep == idx + 1, "sem material, o guia vai ao juntar mais (" .. ns.char.currentStep .. ")")
 	ns:CloseGuide(P.Key(164))
 	if antes then ns:LoadGuide(antes, true, true); ns.char.currentStep = antesStep end
+	-- "a seguir" mostra a ferramenta (a bolsa de verdade, não a do plano): Pesca do zero, no aprender, a vara
+	local s3 = skills[3]
+	skills[3] = nil
+	assert(P:Start(356), "a rota de Pesca")
+	ns.char.hold, ns.char.currentStep = nil, 1
+	local vara, fv = texto(ns.currentGuide.steps[2]), fila()
+	assert(vara and vara:find("Fishing Pole", 1, true) and fv[1] == vara,
+		"a seguir no aprender: a vara (" .. table.concat(fv, " | ") .. ")")
+	ns:CloseGuide(P.Key(356))
+	if antes then ns:LoadGuide(antes, true, true); ns.char.currentStep = antesStep end
+	skills[3] = s3
 	local _, limpa2 = lotes(197, 75)
 	assert(limpa2 > 0, "Alfaiataria 75: a capa avisa para limpar a bolsa")
 	lotes(164, 1); lotes(165, 1); lotes(202, 1); lotes(171, 1)
