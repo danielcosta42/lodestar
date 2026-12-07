@@ -339,6 +339,7 @@ HOME.refresh = function(page)
 		local name = (g.key:match("[^/]+$") or g.key):gsub("%s*%(.-%)%s*$", "")
 		if g.key:match("^Leveling/") then name = ns.LocalizedZone(name) end
 		if ns.LogRoute and g.key == ns.LogRoute.KEY then name = L.LOGR_GUIDE end      -- a rota do diário (#144)
+		if ns.Profs and ns.Profs.TitleOf then name = ns.Profs.TitleOf(g.key) or name end      -- profissão (#149)
 		cont.title:SetText(name .. ("  |cff%s%s|r"):format(UI.Hex("dim"),
 			L.V3_STEP_OF:format(ns.char.currentStep, #g.steps)))
 		local step = ns:GetStep()

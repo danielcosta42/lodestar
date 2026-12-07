@@ -30,6 +30,11 @@ See [docs/forever.md](docs/forever.md) for the measurements and what is still op
 - **Gear** for your spec: pick it (or let Lodestar read it from your talents), tune the stat weights or paste a Pawn
   string, and see for every slot what you wear and the best upgrade within reach — dungeons for your level, rewards of
   the quests on your route and your bags — with where it comes from and how much it gains.
+- **Professions**: a leveling route for each of the 12 professions from your skill to 300 — the gathering zone with
+  the most nodes that still give skill and a loop through it, the beasts to skin, the fishing zone where nothing gets
+  away, the cheapest recipe per point with its materials (vendor, auction house or your own gathering), every
+  training (the Artisan trainers, the Expert books and the Artisan quests) and the professions that level well
+  together. "Do the route" opens it as a guide tab.
 - **Collections**: mounts and pets from the game's own journals, with where each comes from, a source filter,
   "missing only" and Guide me.
 - **Legacy**: Forever's Legacy challenges, your account points, each group's progress, your highest character of each

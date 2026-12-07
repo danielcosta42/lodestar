@@ -110,6 +110,20 @@ local function evalToken(tok, sim)
 		else result = false end
 	elseif tok == "isdead" then
 		result = UnitIsDeadOrGhost("player")
+	elseif tok:match("^skill%a*%(%d+%)[<>=]") then
+		-- skill(186)<125, skillmax(186)>=150: a perícia da linha (Professions.lua, #149); não aprendida fica abaixo
+		local which, id, op, n = tok:match("^(skill%a*)%((%d+)%)([<>=]=?)(%d+)$")
+		local s, m
+		if ns.ProfSkill then s, m = ns.ProfSkill(tonumber(id)) end
+		local v = which == "skillmax" and m or s
+		n = tonumber(n)
+		if not (op and n) then result = false
+		elseif not v then result = op == "<" or op == "<="
+		elseif op == ">=" then result = v >= n
+		elseif op == "<=" then result = v <= n
+		elseif op == ">" then result = v > n
+		elseif op == "<" then result = v < n
+		else result = v == n end
 	elseif tok:match("^level%s*[<>=]") then
 		local op, n = tok:match("^level%s*([<>=]=?)%s*(%d+)$")
 		local lvl = UnitLevel("player")

@@ -1,0 +1,723 @@
+--=============================================================================
+-- Professions — as rotas de up das profissões (issue #149, specs/profissoes): a página Profissões da Central e a
+-- rota viva (aba de guia "Profissões/<nome>") do skill de agora até 300.
+--   coleta (Mineração, Herborismo): por faixa, a zona com mais nós que ainda dão skill, e um circuito nela;
+--   Esfolar: as feras do nível; Pesca: a zona sem escapar peixe;
+--   criação (e Culinária, Primeiros Socorros): a receita de menor custo por ponto em cada faixa, os materiais pelo
+--   mais barato (vendedor, AH pelo Auctionator, ou coleta se o jogador tem a parceira);
+--   os treinos: o treinador (da capital, do Jornaleiro em diante), o de Artesão, o livro ou a quest (ProfData).
+-- Dados: ProfData.lua (tools/gen_profs.py). No topo, o núcleo puro (tools/profs-tests.lua); abaixo, o jogo.
+--=============================================================================
+local ADDON, ns = ...
+local P = {}
+ns.Profs = P
+
+P.LINES = {
+	{ id = 186, key = "MINING", spell = 2575, kind = "gather", en = "Mining" },
+	{ id = 182, key = "HERBALISM", spell = 2366, kind = "gather", en = "Herbalism" },
+	{ id = 393, key = "SKINNING", spell = 8613, kind = "skin", en = "Skinning" },
+	{ id = 356, key = "FISHING", spell = 7620, kind = "fish", en = "Fishing" },
+	{ id = 171, key = "ALCHEMY", spell = 2259, kind = "craft", en = "Alchemy", partner = 182 },
+	{ id = 164, key = "BLACKSMITHING", spell = 2018, kind = "craft", en = "Blacksmithing", partner = 186 },
+	{ id = 333, key = "ENCHANTING", spell = 7411, kind = "craft", en = "Enchanting", partner = 197 },
+	{ id = 202, key = "ENGINEERING", spell = 4036, kind = "craft", en = "Engineering", partner = 186 },
+	{ id = 165, key = "LEATHERWORKING", spell = 2108, kind = "craft", en = "Leatherworking", partner = 393 },
+	{ id = 197, key = "TAILORING", spell = 3908, kind = "craft", en = "Tailoring", partner = 333 },
+	{ id = 185, key = "COOKING", spell = 2550, kind = "craft", en = "Cooking", partner = 356 },
+	{ id = 129, key = "FIRST_AID", spell = 3273, kind = "craft", en = "First Aid" },
+}
+P.BY_ID = {}
+for _, l in ipairs(P.LINES) do P.BY_ID[l.id] = l end
+
+-- as combinações: as duas e o porquê (L.COMBO_*)
+P.COMBOS = {
+	{ 186, 164, "MINE_BS" }, { 186, 202, "MINE_ENG" }, { 182, 171, "HERB_ALCH" }, { 393, 165, "SKIN_LW" },
+	{ 197, 333, "TAIL_ENCH" }, { 182, 186, "HERB_MINE" }, { 182, 393, "HERB_SKIN" }, { 186, 393, "MINE_SKIN" },
+	{ 356, 185, "FISH_COOK" },
+}
+-- os treinos: até onde cada um vai, de que skill e de que nível
+P.RANKS = {
+	{ cap = 75, at = 1, lvl = 5, key = "APPRENTICE" }, { cap = 150, at = 50, lvl = 10, key = "JOURNEYMAN" },
+	{ cap = 225, at = 125, lvl = 20, key = "EXPERT" }, { cap = 300, at = 200, lvl = 35, key = "ARTISAN" },
+}
+-- as zonas iniciais e capitais da outra facção: fora da rota de coleta
+P.ENEMY = {
+	H = { ["Elwynn Forest"] = true, ["Dun Morogh"] = true, ["Teldrassil"] = true, ["Stormwind City"] = true,
+		["Ironforge"] = true, ["Darnassus"] = true },
+	A = { ["Durotar"] = true, ["Mulgore"] = true, ["Tirisfal Glades"] = true, ["Orgrimmar"] = true,
+		["Thunder Bluff"] = true, ["Undercity"] = true },
+}
+-- as capitais: do Jornaleiro em diante, o treinador de lá (o júnior das vilas só ensina o Aprendiz)
+P.CAPITALS = { ["Orgrimmar"] = true, ["Thunder Bluff"] = true, ["Undercity"] = true, ["Stormwind City"] = true,
+	["Ironforge"] = true, ["Darnassus"] = true }
+P.LOOP_SPOTS = 12       -- pontos do circuito de coleta
+P.LOOP_TIMES = 3        -- voltas no guia (o passo some quando o skill chega)
+P.CHUNK = 5             -- pontos de skill por decisão da receita
+
+local floor, max, min, huge = math.floor, math.max, math.min, math.huge
+
+-- "xxyy..." (2 letras base 36, x10) -> { { x, y } }
+function P.Decode(s)
+	local out = {}
+	for i = 1, #(s or "") - 3, 4 do
+		out[#out + 1] = { tonumber(s:sub(i, i + 1), 36) / 10, tonumber(s:sub(i + 2, i + 3), 36) / 10 }
+	end
+	return out
+end
+
+local function count(s) return floor(#(s or "") / 4) end
+
+-- a chance de subir no nó (coleta): laranja até +25, depois cai até o cinza em +100
+function P.NodeChance(req, s)
+	req = max(req or 1, 1)
+	if s < req then return 0 end
+	if s < req + 25 then return 1 end
+	if s >= req + 100 then return 0 end
+	return (req + 100 - s) / 75
+end
+
+-- a chance de subir na receita: laranja até o amarelo; do amarelo ao cinza, cai em linha
+function P.Chance(rc, s)
+	if s < rc.min or s >= rc.g then return 0 end
+	if s < rc.y then return 1 end
+	return (rc.g - s) / (rc.g - rc.y)
+end
+
+-- o skill para esfolar uma fera do nível L
+function P.SkinReq(L)
+	if L <= 10 then return 1 end
+	if L <= 20 then return (L - 10) * 10 end
+	return L * 5
+end
+
+-- os pontos de corte entre `from` e `to`: os dados (`extra`) e os treinos
+local function cortes(from, to, extra)
+	local set, out = { [from] = true, [to] = true }, {}
+	for _, r in ipairs(P.RANKS) do if r.cap > from and r.cap < to then set[r.cap] = true end end
+	for _, v in ipairs(extra or {}) do if v > from and v < to then set[v] = true end end
+	for v in pairs(set) do out[#out + 1] = v end
+	table.sort(out)
+	return out
+end
+
+-- Por faixa, a zona de maior valor: Σ (pontos na zona × chance) de cada fonte ("nó") disponível no meio da faixa.
+-- `fontes` = { { n, req, z = { [zona] = pontos } } }; opts = { fac, sameCont(zona) -> bool, level }
+local function porFaixa(fontes, from, to, opts, extra)
+	local cs = cortes(from, to, extra)
+	local out = {}
+	for i = 1, #cs - 1 do
+		local a, b = cs[i], cs[i + 1]
+		local mid = (a + b) / 2
+		local score, quem = {}, {}
+		for _, f in ipairs(fontes) do
+			local ch = f.req <= a and P.NodeChance(f.req, mid) or 0
+			if ch > 0 then
+				for z, pts in pairs(f.z) do
+					if not (opts.fac and P.ENEMY[opts.fac] and P.ENEMY[opts.fac][z]) then
+						local v = count(pts) * ch * ((opts.sameCont and not opts.sameCont(z)) and 0.6 or 1)
+						score[z] = (score[z] or 0) + v
+						quem[z] = quem[z] or {}
+						quem[z][#quem[z] + 1] = { f = f, n = count(pts) }
+					end
+				end
+			end
+		end
+		local best
+		for z, v in pairs(score) do
+			if not best or v > score[best] or (v == score[best] and z < best) then best = z end
+		end
+		local last = out[#out]
+		if best and last and last.zone == best then
+			last.to = b
+		elseif best then
+			table.sort(quem[best], function(x, y) return x.n > y.n end)
+			out[#out + 1] = { from = a, to = b, zone = best, fontes = quem[best], score = score[best] }
+		else
+			out[#out + 1] = { from = a, to = b, none = true }
+		end
+	end
+	return out
+end
+
+-- Mineração/Herborismo: `nodes` = ns.profNodes[linha] ({ n, s, z })
+function P.GatherPlan(nodes, from, to, opts)
+	local fontes, ex = {}, {}
+	for _, n in ipairs(nodes or {}) do
+		fontes[#fontes + 1] = { n = n.n, req = max(n.s, 1), z = n.z }
+		ex[#ex + 1] = max(n.s, 1)
+	end
+	return porFaixa(fontes, from, to, opts or {}, ex)
+end
+
+-- Esfolar: as feras até 3 níveis acima do jogador (`opts.level`)
+function P.SkinPlan(feras, from, to, opts)
+	opts = opts or {}
+	local fontes, ex = {}, {}
+	for _, f in ipairs(feras or {}) do
+		if not opts.level or f.lo <= opts.level + 3 then
+			local req = P.SkinReq(f.hi)
+			fontes[#fontes + 1] = { n = f.n, req = req, z = f.z, lo = f.lo, hi = f.hi }
+		end
+	end
+	for v = 25, 275, 25 do ex[#ex + 1] = v end
+	return porFaixa(fontes, from, to, opts, ex)
+end
+
+-- Pesca: a zona de maior nível sem escapar peixe (nível dela + 95 até o skill; as de -70 sempre), com cardumes
+function P.FishPlan(fish, from, to, opts)
+	opts = opts or {}
+	local out = {}
+	local cs = cortes(from, to, { 25, 75, 150, 225 })
+	for i = 1, #cs - 1 do
+		local a, b = cs[i], cs[i + 1]
+		local best, bz
+		for z, f in pairs(fish or {}) do
+			local ok = (f.r == -70 or f.r + 95 <= a) and count(f.p) > 0
+				and not (opts.fac and P.ENEMY[opts.fac] and P.ENEMY[opts.fac][z])
+			if ok then
+				local k = { f.r, (opts.sameCont and opts.sameCont(z)) and 1 or 0, count(f.p) }
+				if not best or k[1] > best[1] or (k[1] == best[1] and (k[2] > best[2]
+					or (k[2] == best[2] and (k[3] > best[3] or (k[3] == best[3] and z < bz))))) then
+					best, bz = k, z
+				end
+			end
+		end
+		local last = out[#out]
+		if bz and last and last.zone == bz then last.to = b
+		else out[#out + 1] = { from = a, to = b, zone = bz, none = bz == nil } end
+	end
+	return out
+end
+
+-- O circuito numa zona: os pontos em células de 4 unidades, as `k` mais cheias, na ordem do vizinho mais perto e
+-- melhorada trocando trechos (2-opt). -> { { x, y, n } }
+function P.Loop(pts, k)
+	k = k or P.LOOP_SPOTS
+	local cel = {}
+	for _, p in ipairs(pts) do
+		local key = floor(p[1] / 4) .. ":" .. floor(p[2] / 4)
+		local c = cel[key]
+		if not c then c = { x = 0, y = 0, n = 0, key = key }; cel[key] = c end
+		c.x, c.y, c.n = c.x + p[1], c.y + p[2], c.n + 1
+	end
+	local lista = {}
+	for _, c in pairs(cel) do lista[#lista + 1] = { x = c.x / c.n, y = c.y / c.n, n = c.n, key = c.key } end
+	table.sort(lista, function(a, b) if a.n ~= b.n then return a.n > b.n end return a.key < b.key end)
+	while #lista > k do table.remove(lista) end
+	if #lista <= 2 then return lista end
+	local function d(a, b) return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) end
+	local ord, usado = { lista[1] }, { [1] = true }
+	for _ = 2, #lista do
+		local cur, best, bd = ord[#ord], nil, huge
+		for i, c in ipairs(lista) do
+			if not usado[i] and d(cur, c) < bd then best, bd = i, d(cur, c) end
+		end
+		usado[best] = true
+		ord[#ord + 1] = lista[best]
+	end
+	local n, melhorou = #ord, true
+	local voltas = 0
+	while melhorou and voltas < 20 do
+		melhorou, voltas = false, voltas + 1
+		for i = 1, n - 1 do
+			for j = i + 1, n do
+				local a, b, c, e = ord[i], ord[i + 1], ord[j], ord[j % n + 1]
+				if b ~= c and d(a, c) + d(b, e) < d(a, b) + d(c, e) - 1e-9 then
+					local lo, hi = i + 1, j
+					while lo < hi do ord[lo], ord[hi] = ord[hi], ord[lo]; lo, hi = lo + 1, hi - 1 end
+					melhorou = true
+				end
+			end
+		end
+	end
+	return ord
+end
+
+-- Criação: de `from` a `to`, a cada CHUNK pontos a receita de menor custo esperado (custo ÷ chance) entre as que se
+-- aprendem (treinador, ou a de item que o jogador já sabe: `known(id)`); `cost(rc)` -> custo de uma vez ou nil.
+-- -> { { rc, from, to, n (vezes) } }, e o skill onde parou sem receita (ou nil)
+function P.CraftPlan(recipes, from, to, cost, known)
+	local steps, s = {}, from
+	while s < to do
+		local best, bc
+		for _, rc in ipairs(recipes or {}) do
+			if rc.min <= s and rc.g > s and (rc.src == 0 or (known and known(rc.id))) then
+				local c = cost(rc)
+				if c then
+					local e, ok, pts = 0, true, 0
+					for k = s, min(s + P.CHUNK - 1, to - 1, rc.g - 1) do      -- até o cinza: a faixa encurta
+						local p = P.Chance(rc, k)
+						if p <= 0 then ok = false; break end
+						e, pts = e + c / p, pts + 1
+					end
+					e = pts > 0 and e / pts or huge            -- por ponto: a faixa curta não sai mais barata
+					if ok and (not bc or e < bc or (e == bc and rc.id < best.id)) then best, bc = rc, e end
+				end
+			end
+		end
+		if not best then return steps, s end
+		local t = min(s + P.CHUNK, to, best.g)
+		local n = 0
+		for k = s, t - 1 do n = n + 1 / P.Chance(best, k) end
+		local last = steps[#steps]
+		if last and last.rc == best then
+			last.to, last.n = t, last.n + n
+		else
+			steps[#steps + 1] = { rc = best, from = s, to = t, n = n }
+		end
+		s = t
+	end
+	for _, st in ipairs(steps) do st.n = math.ceil(st.n - 1e-9) end
+	return steps, nil
+end
+
+-- os reagentes de um passo: { [item] = quantidade }
+function P.Reagents(step)
+	local out = {}
+	local r = step.rc.r
+	for i = 1, #r - 1, 2 do out[r[i]] = (out[r[i]] or 0) + r[i + 1] * step.n end
+	return out
+end
+
+-- o treino que falta para seguir de `s` com o máximo `maxRank` -> o rank (P.RANKS) ou nil
+function P.TrainNeeded(s, maxRank)
+	for _, r in ipairs(P.RANKS) do
+		if s >= r.at and (maxRank or 0) < r.cap and s < r.cap then return r end
+	end
+	return nil
+end
+
+local function clean(s) return (tostring(s or ""):gsub("[#|\r\n]", "")) end
+
+-- O guia: `itens` = a lista de passos { kind, ... } que P.Build monta; `id` = a linha da perícia
+function P.Body(id, itens)
+	local out = {}
+	local function add(s) out[#out + 1] = s end
+	for _, it in ipairs(itens) do
+		if it.kind == "train" or it.kind == "learn" then
+			add("step")
+			if it.note then add("  note " .. clean(it.note)) end
+			add(("  talk %s##%d |goto %s %.2f,%.2f |complete %s"):format(clean(it.n), it.npc, it.zone, it.x, it.y,
+				it.kind == "learn" and ("skill(%d)>=1"):format(id) or ("skillmax(%d)>=%d"):format(id, it.cap)))
+		elseif it.kind == "loop" then
+			for _ = 1, P.LOOP_TIMES do
+				for _, p in ipairs(it.pts) do
+					add("step")
+					add(("  only skill(%d)<%d"):format(id, it.to))
+					add("  note " .. clean(it.note))
+					add(("  goto %s %.2f,%.2f"):format(it.zone, p.x, p.y))
+				end
+			end
+		elseif it.kind == "buy" then
+			add("step")
+			if it.note then add("  note " .. clean(it.note)) end
+			add(("  buy %d %s##%d%s"):format(it.n, clean(it.name), it.item,
+				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
+		elseif it.kind == "collect" then
+			add("step")
+			if it.note then add("  note " .. clean(it.note)) end
+			add(("  collect %d %s##%d%s"):format(it.n, clean(it.name), it.item,
+				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
+		elseif it.kind == "craft" then
+			add("step")
+			add(("  craft %d× %s |complete skill(%d)>=%d"):format(it.n, clean(it.name), id, it.to))
+		end
+	end
+	return table.concat(out, "\n")
+end
+
+--------------------------------------------------------------------------------
+-- No jogo
+--------------------------------------------------------------------------------
+if not ns.On then return end
+
+local L = ns.L
+local UI = ns.UI
+
+local function fac() return UnitFactionGroup("player") == "Horde" and "H" or "A" end
+
+-- o nome da profissão no cliente (o feitiço dela) e em inglês e no idioma do addon
+local function nomes(line)
+	local t = { [line.en:lower()] = true }
+	local n = ns.SpellName and ns.SpellName(line.spell)
+	if n then t[n:lower()] = true end
+	local l = rawget(L, "PROF_" .. line.key)
+	if l then t[l:lower()] = true end
+	return t
+end
+
+-- o skill e o máximo da linha `id` (nil se não aprendida)
+function P.Skill(id)
+	local line = P.BY_ID[id]
+	if not (line and ns.NumSkillLines) then return nil end
+	local ns_ = nomes(line)
+	for i = 1, ns.NumSkillLines() or 0 do
+		local info = ns.SkillLine(i)
+		if info and not info.isHeader and info.name and ns_[info.name:lower()] then
+			return info.rank or 0, info.maxRank or info.max or info.skillMaxRank or 0
+		end
+	end
+	return nil
+end
+ns.ProfSkill = P.Skill          -- as condições do guia: skill(id), skillmax(id)
+
+local function lugarDe(npcList, capital)
+	-- o treinador mais perto do jogador, da facção (`capital`: só os das capitais, se houver)
+	local T = ns.Travel
+	local from = T and T.PlayerWorld()
+	local lista = npcList or {}
+	if capital then
+		local cap = {}
+		for _, e in ipairs(lista) do if P.CAPITALS[e.zone] then cap[#cap + 1] = e end end
+		if #cap > 0 then lista = cap end
+	end
+	local best, bd
+	for _, e in ipairs(lista) do
+		local w = T and T.World(e.zone, e.x, e.y)
+		local d = (w and from and w.c == from.c) and ((w.x - from.x) ^ 2 + (w.y - from.y) ^ 2) or 1e12
+		if not best or d < bd then best, bd = e, d end
+	end
+	return best
+end
+
+local function treinador(line, rank)
+	local t = ns.profTrainers and ns.profTrainers[line.en]
+	return lugarDe(t and t[UnitFactionGroup("player")], rank and rank.key ~= "APPRENTICE")
+end
+
+local function sameCont()
+	local T = ns.Travel
+	local from = T and T.PlayerWorld()
+	return function(zone)
+		local w = from and T.World(zone, 50, 50)
+		return not from or not w or w.c == from.c
+	end
+end
+
+-- o preço de um item: vendedor (o de venda x4), a AH (Auctionator) ou nil
+local function precoAH(item)
+	local A = _G.Auctionator
+	local api = A and A.API and A.API.v1
+	if api and api.GetAuctionPriceByItemID then
+		local ok, v = pcall(api.GetAuctionPriceByItemID, ADDON, item)
+		if ok and type(v) == "number" and v > 0 then return v end
+	end
+	return nil
+end
+
+-- De onde tirar cada reagente: "gather" (o jogador tem a coleta), "vendor", "ah" ou "?" -> fonte, custo por unidade
+function P.Source(item, skills)
+	local r = ns.profReagents and ns.profReagents[item]
+	local fonte = r and r[3] or ""
+	local kind = fonte:match("^(%a+):")
+	local function sabe(linha) return skills[linha] ~= nil end
+	local ah = precoAH(item)
+	if r and r[2] == 1 then
+		local venda = select(11, ns.ItemInfo(item))
+		return "vendor", (venda and venda > 0) and venda * 4 or 50
+	end
+	if (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393)) then
+		if ah and ah <= 1000 then return "ah", ah end        -- até 10 prata: comprar sai melhor que ir colher
+		return "gather", 1
+	end
+	if kind == "smelt" and sabe(186) then return "gather", 2 end
+	if ah then return "ah", ah end
+	return "?", 500
+end
+
+local function custo(skills)
+	local cache = {}
+	return function(rc)
+		local c = cache[rc]
+		if c then return c end
+		c = 0
+		for i = 1, #rc.r - 1, 2 do
+			local _, v = P.Source(rc.r[i], skills)
+			c = c + v * rc.r[i + 1]
+		end
+		cache[rc] = c
+		return c
+	end
+end
+
+local function minhasPericias()
+	local out = {}
+	for _, l in ipairs(P.LINES) do
+		local s, m = P.Skill(l.id)
+		if s then out[l.id] = { s = s, m = m } end
+	end
+	return out
+end
+
+-- o melhor lugar de coleta de um nó para o reagente (a zona com mais pontos dele no continente)
+local function lugarDoNo(linha, nome)
+	for _, n in ipairs(ns.profNodes and ns.profNodes[linha] or {}) do
+		if n.n == nome then
+			local cont, best, bc = sameCont(), nil, -1
+			for z, pts in pairs(n.z) do
+				local c = count(pts) * (cont(z) and 1 or 0.5)
+				if not (P.ENEMY[fac()] and P.ENEMY[fac()][z]) and c > bc then best, bc = z, c end
+			end
+			local lp = best and P.Loop(P.Decode(n.z[best]), 1)[1]
+			return best, lp
+		end
+	end
+end
+
+-- O plano inteiro da linha `id`: { itens (para o guia), linhas (para a página), stuck } — do skill de agora até 300
+function P:Build(id)
+	local line = P.BY_ID[id]
+	local skills = minhasPericias()
+	local cur = skills[id]
+	local s, m = cur and cur.s or 0, cur and cur.m or 0
+	local itens, linhas = {}, {}
+	local lvl = UnitLevel("player") or 1
+	-- o treino (ou aprender): no treinador mais perto (da capital, do Jornaleiro em diante); os especiais do
+	-- ProfData (ns.profSpecial): o treinador de Artesão, o livro de Especialista, a quest de Artesão
+	local function treino(rank, aprender)
+		local rk = L["PROF_RANK_" .. rank.key]
+		local t, nota, titulo, glifo = treinador(line, rank), nil, L.PROF_TRAIN:format(rk), "treinador"
+		local esp = ns.profSpecial and ns.profSpecial[id] and ns.profSpecial[id][rank.key]
+		local quem = esp and esp[fac()]
+		if quem then
+			t = quem
+			if esp.k == "book" then
+				nota, titulo, glifo = L.PROF_BOOK:format(esp.b), L.PROF_BOOK_T:format(rk, esp.b), "livro"
+			elseif esp.k == "quest" then
+				nota, titulo, glifo = L.PROF_QUEST:format(quem.qn), L.PROF_QUEST_T:format(rk, quem.qn), "bandeira"
+			elseif quem.inst then
+				nota = L.PROF_INSIDE:format(quem.inst)
+			end
+		end
+		if not t then return end
+		if rank.lvl > lvl then nota = (nota and (nota .. " ") or "") .. L.PROF_TRAIN_LVL:format(rank.lvl) end
+		itens[#itens + 1] = { kind = aprender and "learn" or "train", n = t.n, npc = t.id or t.npc, zone = t.zone,
+			x = t.x, y = t.y, cap = rank.cap, note = nota }
+		local sub = ("%s · %s"):format(t.n, ns.LocalizedZone(t.zone))
+		if t.inst then sub = sub .. " · " .. t.inst end
+		linhas[#linhas + 1] = { title = titulo, sub = sub, glyph = glifo }
+	end
+	if not cur then treino(P.RANKS[1], true); s = 1 end
+	-- as faixas de treino: em cada uma, o treino que falta e o plano da profissão
+	local faixas = {}
+	for _, r in ipairs(P.RANKS) do
+		if r.cap > s then faixas[#faixas + 1] = { from = max(s, r.at), to = r.cap, rank = r } end
+	end
+	for _, f in ipairs(faixas) do
+		local precisa = cur and m < f.rank.cap or (not cur and f.rank.key ~= "APPRENTICE")
+		if precisa then treino(f.rank) end
+		local opts = { fac = fac(), sameCont = sameCont(), level = lvl }
+		if line.kind == "gather" then
+			for _, b in ipairs(P.GatherPlan(ns.profNodes[id], f.from, f.to, opts)) do
+				if b.zone then
+					local pts = {}
+					for _, q in ipairs(b.fontes) do
+						for _, p in ipairs(P.Decode(q.f.z[b.zone])) do pts[#pts + 1] = p end
+					end
+					local nomesF = {}
+					for j = 1, min(3, #b.fontes) do nomesF[j] = b.fontes[j].f.n end
+					local txt = table.concat(nomesF, ", ")
+					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = P.Loop(pts),
+						note = L.PROF_GATHER_NOTE:format(txt, b.to) }
+					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
+						sub = txt, glyph = "seta-rota" }
+				end
+			end
+		elseif line.kind == "skin" then
+			for _, b in ipairs(P.SkinPlan(ns.profSkin, f.from, f.to, opts)) do
+				if b.zone then
+					local pts, nomesF = {}, {}
+					for j, q in ipairs(b.fontes) do
+						for _, p in ipairs(P.Decode(q.f.z[b.zone])) do pts[#pts + 1] = p end
+						if j <= 3 then nomesF[j] = ("%s (%d-%d)"):format(q.f.n, q.f.lo, q.f.hi) end
+					end
+					local txt = table.concat(nomesF, ", ")
+					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = P.Loop(pts),
+						note = L.PROF_SKIN_NOTE:format(txt, b.to) }
+					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
+						sub = txt, glyph = "seta-rota" }
+				end
+			end
+		elseif line.kind == "fish" then
+			for _, b in ipairs(P.FishPlan(ns.profFish, f.from, f.to, opts)) do
+				if b.zone then
+					local p = P.Loop(P.Decode(ns.profFish[b.zone].p), 3)
+					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = p,
+						note = L.PROF_FISH_NOTE:format(b.to) }
+					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
+						sub = L.PROF_FISH_SUB, glyph = "seta-rota" }
+				end
+			end
+		else
+			local steps, parou = P.CraftPlan(ns.profRecipes[id], f.from, f.to, custo(skills),
+				function(sp) return (IsPlayerSpell and IsPlayerSpell(sp)) or (ns.IsSpellKnown(sp) and true) end)
+			for _, st in ipairs(steps) do
+				local mats = {}
+				for item, n in pairs(P.Reagents(st)) do
+					local onde = P.Source(item, skills)
+					local r = ns.profReagents and ns.profReagents[item]
+					local nome = r and r[1] or ("item:" .. item)
+					mats[#mats + 1] = ("%d %s"):format(n, nome)
+					if onde == "gather" then
+						local kind, no = (r and r[3] or ""):match("^(%a+):(.+)$")
+						local linha = kind == "m" and 186 or kind == "h" and 182 or nil
+						local z, lp = nil, nil
+						if linha then z, lp = lugarDoNo(linha, no) end
+						itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z,
+							x = lp and lp.x, y = lp and lp.y, note = L.PROF_MAT_GATHER }
+					else
+						itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome,
+							note = onde == "vendor" and L.PROF_MAT_VENDOR or L.PROF_MAT_AH }
+					end
+				end
+				table.sort(mats)
+				itens[#itens + 1] = { kind = "craft", n = st.n, name = st.rc.n, to = st.to }
+				linhas[#linhas + 1] = { title = ("%d–%d · %d× %s"):format(st.from, st.to, st.n, st.rc.n),
+					sub = table.concat(mats, ", "), glyph = "martelo" }
+			end
+			if parou then
+				linhas[#linhas + 1] = { title = L.PROF_STUCK:format(parou), sub = L.PROF_STUCK_D, glyph = "relogio" }
+				break
+			end
+		end
+	end
+	return { itens = itens, linhas = linhas, skill = cur and s or nil, max = m }
+end
+
+-- a rota viva: a aba "Profissões/<nome>", que volta ao guia de antes no fim (como a rota do diário, LogRoute)
+function P.Key(id) return "Profissoes/" .. P.BY_ID[id].en end
+-- o nome da aba no idioma do jogador (Viewer, Central, toast)
+function P.TitleOf(key)
+	local en = type(key) == "string" and key:match("^Profissoes/(.+)$")
+	if not en then return nil end
+	for _, l in ipairs(P.LINES) do if l.en == en then return L["PROF_" .. l.key] end end
+	return nil
+end
+local function registrar(id, r)
+	ns:RegisterGuide(P.Key(id), { faction = r.faction, next = r.next, author = "Lodestar", dynamic = true }, r.body)
+end
+
+function P:Start(id)
+	local plan = self:Build(id)
+	if #plan.itens == 0 then ns:Print(L.PROF_NONE); return false end
+	local key = P.Key(id)
+	local g = ns.currentGuide
+	local prev = g and g.key
+	if prev and prev:match("^Profissoes/") then prev = g.meta and g.meta.next end
+	if ns.LogRoute and prev == ns.LogRoute.KEY then prev = g.meta and g.meta.next end
+	ns.char.profRoutes = ns.char.profRoutes or {}
+	ns.char.profRoutes[id] = { body = P.Body(id, plan.itens), next = prev, faction = UnitFactionGroup("player") }
+	registrar(id, ns.char.profRoutes[id])
+	if g and g.key == key then ns.char.currentStep = 1 end
+	ns.char.steps[key] = nil
+	local pre = key .. "\0"
+	for k in pairs(ns.char.completedGoals or {}) do
+		if type(k) == "string" and k:sub(1, #pre) == pre then ns.char.completedGoals[k] = nil end
+	end
+	ns:LoadGuide(key, false, true)
+	if ns.currentGuide ~= ns.guides[key] then return false end
+	ns:Print(L.PROF_STARTED:format(L["PROF_" .. P.BY_ID[id].key]))
+	return true
+end
+
+ns:On("_INIT", function()
+	for id, r in pairs(ns.char and ns.char.profRoutes or {}) do
+		if P.BY_ID[id] and r.body then registrar(id, r) end
+	end
+end)
+
+--------------------------------------------------------------------------------
+-- a página Profissões
+--------------------------------------------------------------------------------
+local PAGE = { label = L.PROF_PAGE, glyph = "martelo", order = 5 }
+local sel = 186
+
+function P:Select(id) sel = id end
+
+PAGE.build = function(page, H)
+	local C = UI.COL
+	H.PageTitle(page, L.PROF_PAGE)
+	P._page = page
+	local cw = H:ContentWidth() - 8
+	local left = UI.Card(page, { color = C.card })
+	left:SetPoint("TOPLEFT", 0, -52); left:SetSize(250, 520)
+	page.lscroll, page.list = UI.Scroll(left)
+	page.lscroll:SetPoint("TOPLEFT", 6, -8); page.lscroll:SetPoint("BOTTOMRIGHT", -10, 8)
+	page.lrows = {}
+	local right = UI.Card(page, { color = C.card })
+	right:SetPoint("TOPLEFT", left, "TOPRIGHT", 14, 0); right:SetSize(cw - 250 - 14, 520)
+	page.title = UI.Text(right, 16, C.active, { bold = true, wrap = false })
+	page.title:SetPoint("TOPLEFT", 16, -14); page.title:SetPoint("RIGHT", -150, 0)
+	page.sub = UI.Text(right, 12, C.dim, { wrap = true })
+	page.sub:SetPoint("TOPLEFT", page.title, "BOTTOMLEFT", 0, -4); page.sub:SetPoint("RIGHT", -16, 0)
+	page.go = UI.Button(right, L.PROF_GO, 124, 26); page.go:SetPoint("TOPRIGHT", -14, -12)
+	page.go:SetScript("OnClick", function() if P:Start(sel) then ns.Hub:Hide() end end)
+	page.dscroll, page.detail = UI.Scroll(right)
+	page.dscroll:SetPoint("TOPLEFT", 8, -70); page.dscroll:SetPoint("BOTTOMRIGHT", -10, 8)
+	page.cLabel = H.Label(page.detail, L.PROF_COMBOS_H)
+	page.pLabel = H.Label(page.detail, L.PROF_PLAN_H)
+	page.crows, page.prows = {}, {}
+end
+
+PAGE.refresh = function(page, H)
+	local C = UI.COL
+	local skills = minhasPericias()
+	local y = 0
+	for i, l in ipairs(P.LINES) do
+		local r = page.lrows[i] or UI.ListRow(page.list, 40); page.lrows[i] = r
+		r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.list, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", page.list, "RIGHT")
+		local sk = skills[l.id]
+		r:Set({ title = L["PROF_" .. l.key], titleColor = l.id == sel and C.accent or (sk and C.active or C.muted),
+			value = sk and ("%d/%d"):format(sk.s, sk.m) or L.PROF_NOT_LEARNED, valueColor = sk and C.dim or C.faded })
+		r._click = true
+		r:SetScript("OnClick", function() sel = l.id; PAGE.refresh(page, H) end)
+		r:Show()
+		y = y + 40
+	end
+	page.list:SetHeight(y + 8); page.lscroll.Sync()
+	local line = P.BY_ID[sel]
+	local plan = P:Build(sel)
+	page.title:SetText(L["PROF_" .. line.key])
+	page.sub:SetText(plan.skill and L.PROF_SUB:format(plan.skill, plan.max, L["PROF_KIND_" .. line.kind:upper()])
+		or L.PROF_SUB_NEW:format(L["PROF_KIND_" .. line.kind:upper()]))
+	page.go:SetShown(#plan.itens > 0)
+	for _, r in ipairs(page.crows) do r:Hide() end
+	for _, r in ipairs(page.prows) do r:Hide() end
+	y = 4
+	page.cLabel:ClearAllPoints(); page.cLabel:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 8, -y)
+	y = y + 22
+	local n = 0
+	for _, c in ipairs(P.COMBOS) do
+		if c[1] == sel or c[2] == sel then
+			n = n + 1
+			local outra = P.BY_ID[c[1] == sel and c[2] or c[1]]
+			local r = page.crows[n] or UI.ListRow(page.detail, 44); page.crows[n] = r
+			r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", page.detail, "RIGHT")
+			r:Set({ glyph = "estrela", tone = skills[outra.id] and "ok" or "gold", title = L["PROF_" .. outra.key],
+				sub = L["COMBO_" .. c[3]] })
+			r:Show()
+			y = y + 44
+		end
+	end
+	y = y + 8
+	page.pLabel:ClearAllPoints(); page.pLabel:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 8, -y)
+	y = y + 22
+	for i, li in ipairs(plan.linhas) do
+		local r = page.prows[i] or UI.ListRow(page.detail, 48); page.prows[i] = r
+		r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", page.detail, "RIGHT")
+		r:Set({ glyph = li.glyph or "passo-atual", tone = "info", title = li.title, sub = li.sub })
+		r:Show()
+		y = y + 48
+	end
+	if #plan.linhas == 0 then
+		local r = page.prows[1] or UI.ListRow(page.detail, 48); page.prows[1] = r
+		r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", page.detail, "RIGHT")
+		r:Set({ glyph = "check", tone = "ok", title = L.PROF_DONE })
+		r:Show()
+		y = y + 48
+	end
+	page.detail:SetHeight(y + 8); page.dscroll.Sync()
+end
+
+if ns.Hub then ns.Hub:RegisterPage("professions", PAGE) end
+ns:On("SKILL_LINES_CHANGED", function() if ns.Hub and ns.Hub.Refresh then ns.Hub:Refresh() end end)

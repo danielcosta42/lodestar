@@ -1,0 +1,341 @@
+"""Gera ProfData.lua (#149, specs/profissoes): os dados das rotas de profissão.
+
+Fontes:
+- coleta: o skill de cada nó de minério e erva e os cardumes de pesca do pfQuest (MIT, db/meta.lua: "mines",
+  "herbs", "fish"; os nomes de db/enUS/objects.lua); onde eles nascem, do banco do Forever
+  (tools/build/forever/objects.json, coordenada do Forever) — pelo nome, então o nó novo do Forever com o nome de
+  um conhecido entra também;
+- esfolar: as feras do banco do Forever (npcs.json) pelo nome (`FERAS`), comuns, com nível e onde nascem;
+- pesca: o nível de pesca de cada zona (`PESCA`, a tabela do jogo clássico) e os cardumes de lá;
+- criação: SkillLineAbility, SpellReagents, SpellEffect e SpellName do cliente 1.60.1.71139 (wago.tools, em
+  tools/build/): a receita, as cores (laranja até o amarelo, verde na metade, cinza), os reagentes e o item feito;
+  de onde se aprende: o item de receita do banco ("Plans: X", "Recipe: X"...) pelo nome, senão o treinador;
+  de onde vem cada reagente: vendedor (banco), o nó de coleta ou a fera (pelo nome), o pano (drop).
+
+    python3 tools/gen_profs.py <pasta do QuestieDB> <pasta do pfQuest>      # escreve ../ProfData.lua
+"""
+import csv
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from questiedb import entidades_fonte  # noqa: E402
+
+BUILD = os.path.join(HERE, "build")
+FOREVER = os.path.join(BUILD, "forever")
+CLIENTE = "1.60.1.71139"
+OUT = os.path.join(HERE, "..", "ProfData.lua")
+
+MINING, HERB, SKIN, FISH = 186, 182, 393, 356
+CRIACAO = {171: "Alchemy", 164: "Blacksmithing", 333: "Enchanting", 202: "Engineering", 165: "Leatherworking",
+           197: "Tailoring", 185: "Cooking", 129: "First Aid"}
+SOD_SPELL = 400000            # feitiço do Season of Discovery e depois: fora
+# as feras que se esfolam, pelo fim do nome (aranha não: dá seda, não couro)
+FERAS = ("Wolf", "Worg", "Boar", "Bear", "Grizzly", "Panther", "Tiger", "Lion", "Lioness", "Lynx", "Cougar",
+         "Leopard", "Jaguar", "Raptor", "Crocolisk", "Plainstrider", "Kodo", "Hyena", "Stag", "Ram", "Gorilla",
+         "Silverback", "Thunder Lizard", "Thunderhead", "Basilisk", "Scorpid", "Turtle", "Tortoise", "Snapjaw",
+         "Bat", "Owl", "Wind Serpent", "Carrion Bird", "Vulture", "Buzzard", "Condor", "Devilsaur", "Stegodon",
+         "Diemetradon", "Ravasaur", "Pterrordax", "Threshadon", "Stalker", "Prowler", "Mountain Lion", "Zhevra",
+         "Thunderhawk", "Mastiff", "Hound", "Felstalker", "Chimaera", "Ironfur", "Shardtooth", "Frostsaber",
+         "Nightsaber", "Shadowcat", "Cat", "Crawler", "Hippogryph", "Gryphon", "Strider", "Swoop", "Fleshripper")
+# a zona e o skill de pesca dela (o jogo clássico: o mínimo para não escapar é este + 95)
+PESCA = {
+    -70: ["Elwynn Forest", "Dun Morogh", "Teldrassil", "Durotar", "Mulgore", "Tirisfal Glades", "Stormwind City",
+          "Orgrimmar", "Darnassus", "Thunder Bluff", "Undercity", "Ironforge"],
+    -20: ["Westfall", "Loch Modan", "Darkshore", "Silverpine Forest", "The Barrens"],
+    55: ["Redridge Mountains", "Duskwood", "Wetlands", "Hillsbrad Foothills", "Ashenvale", "Stonetalon Mountains"],
+    130: ["Alterac Mountains", "Arathi Highlands", "Desolace", "Dustwallow Marsh", "Stranglethorn Vale",
+          "Swamp of Sorrows", "Thousand Needles"],
+    205: ["Azshara", "Felwood", "Feralas", "The Hinterlands", "Tanaris", "Un'Goro Crater", "Western Plaguelands"],
+    330: ["Deadwind Pass", "Eastern Plaguelands", "Moonglade", "Silithus", "Winterspring"],
+}
+# o que o nó dá (o minério e a pedra; a erva tem o nome do nó)
+MINERIO = {"Copper Vein": ["Copper Ore", "Rough Stone"], "Tin Vein": ["Tin Ore", "Coarse Stone"],
+           "Silver Vein": ["Silver Ore"], "Iron Deposit": ["Iron Ore", "Heavy Stone"], "Gold Vein": ["Gold Ore"],
+           "Mithril Deposit": ["Mithril Ore", "Solid Stone"], "Truesilver Deposit": ["Truesilver Ore"],
+           "Dark Iron Deposit": ["Dark Iron Ore"], "Small Thorium Vein": ["Thorium Ore", "Dense Stone"],
+           "Rich Thorium Vein": ["Thorium Ore", "Dense Stone"], "Incendicite Mineral Vein": ["Incendicite Ore"],
+           "Indurium Mineral Vein": ["Indurium Ore"], "Lesser Bloodstone Deposit": ["Lesser Bloodstone Ore"]}
+# o couro pelo nível da fera (o que ela mais dá)
+COURO = [(20, "Light Leather"), (30, "Medium Leather"), (40, "Heavy Leather"), (50, "Thick Leather"),
+         (99, "Rugged Leather")]
+PANO = {"Linen Cloth", "Wool Cloth", "Silk Cloth", "Mageweave Cloth", "Runecloth", "Felcloth"}
+# os treinos que não são no treinador comum (o jogo clássico): o treinador de Artesão de cada criação, os livros de
+# Especialista (os vendedores do banco) e as quests de Artesão. rank -> ("train", {facção: npc}) | ("book", item) |
+# ("quest", {facção: quest})
+ESPECIAIS = {
+    171: {"ARTISAN": ("train", {"A": 7948, "H": 1386})},           # Kylanna Windwhisper / Rogvar
+    164: {"ARTISAN": ("train", {"A": 2836, "H": 2836})},           # Brikk Keencraft
+    333: {"ARTISAN": ("train", {"A": 11073, "H": 11073})},         # Annora (Uldaman)
+    202: {"ARTISAN": ("train", {"A": 8736, "H": 8736})},           # Buzzek Bracketswing
+    165: {"ARTISAN": ("train", {"A": 11097, "H": 11098})},         # Drakk Stonehand / Hahrana Ironhide
+    197: {"ARTISAN": ("train", {"A": 11052, "H": 2399})},          # Timothy Worthington / Daryl Stack
+    185: {"EXPERT": ("book", 16072), "ARTISAN": ("train", {"A": 8125, "H": 8125})},   # Dirge Quikcleave
+    129: {"EXPERT": ("book", 16084), "ARTISAN": ("quest", {"A": 6624, "H": 6622})},   # Triage
+    356: {"EXPERT": ("book", 16083), "ARTISAN": ("quest", {"A": 6607, "H": 6607})},   # Nat Pagle
+}
+# o NPC dentro de instância (o banco não tem a posição): a entrada dela
+DENTRO = {11073: ("Badlands", 42.9, 13.6, "Uldaman")}
+RECEITA = re.compile(r"^(?:Plans|Recipe|Pattern|Formula|Schematic|Manual|Design): (.+)$")
+
+
+def csv_db2(nome):
+    path = os.path.join(BUILD, "%s-%s.csv" % (nome, CLIENTE))
+    if not os.path.exists(path):
+        sys.exit("falta %s (baixe de https://wago.tools/db2/%s/csv?build=%s)" % (path, nome, CLIENTE))
+    with open(path, encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def b36(n):
+    n = max(0, min(1295, int(round(n))))
+    d = "0123456789abcdefghijklmnopqrstuvwxyz"
+    return d[n // 36] + d[n % 36]
+
+
+def pontos(lista):
+    """[(x, y)] em 0-100 -> "xxyy..." (2 letras base 36 cada, x10); sem os pontos fora do mapa e repetidos."""
+    vistos, out = set(), []
+    for x, y in lista:
+        if x < 0 or y < 0:
+            continue
+        k = (round(x * 10), round(y * 10))
+        if k in vistos:
+            continue
+        vistos.add(k)
+        out.append(b36(k[0]) + b36(k[1]))
+    return "".join(out)
+
+
+def lua_str(s):
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def meta_pfquest(pfquest):
+    texto = open(os.path.join(pfquest, "db", "meta.lua"), encoding="utf-8").read()
+    out = {}
+    for cat in ("mines", "herbs", "fish"):
+        m = re.search(r'\["%s"\] = \{(.*?)\n  \},' % cat, texto, re.S)
+        out[cat] = {-int(k): v for k, v in re.findall(r'\[(-?\d+)\] = ("?[\w]+"?)', m.group(1))}
+    nomes = {}
+    for k, v in re.findall(r'^\s*\[(\d+)\] = "((?:[^"\\]|\\.)*)",', open(
+            os.path.join(pfquest, "db", "enUS", "objects.lua"), encoding="utf-8").read(), re.M):
+        nomes[int(k)] = v.replace('\\"', '"')
+    return out, nomes
+
+
+def main(argv):
+    if len(argv) < 2:
+        sys.exit(__doc__)
+    pasta, pfquest = argv[0], argv[1]
+    objs = json.load(open(os.path.join(FOREVER, "objects.json"), encoding="utf-8"))
+    npcs = json.load(open(os.path.join(FOREVER, "npcs.json"), encoding="utf-8"))
+    zonas = json.load(open(os.path.join(FOREVER, "zones.json"), encoding="utf-8"))
+    itens = {int(k): v for k, v in entidades_fonte(pasta)["Item"].items()}
+    meta, pfnomes = meta_pfquest(pfquest)
+
+    def zona(z):
+        n = (zonas.get(str(z)) or {}).get("name")
+        return n if n and " - " not in n else None
+
+    # -- coleta: o skill de cada nome de nó, e onde nascem os objetos com esse nome
+    skill_nome = {MINING: {}, HERB: {}}
+    for cat, linha in (("mines", MINING), ("herbs", HERB)):
+        for oid, s in meta[cat].items():
+            n = pfnomes.get(oid)
+            if n and s.isdigit():
+                skill_nome[linha][n] = min(int(s), skill_nome[linha].get(n, 999))
+    nos = {MINING: defaultdict(lambda: defaultdict(list)), HERB: defaultdict(lambda: defaultdict(list))}
+    peixe_nomes = {pfnomes.get(o) for o in meta["fish"]} - {None}
+    cardumes = defaultdict(list)
+    for o in objs.values():
+        n = o.get("name")
+        for linha in (MINING, HERB):
+            if n in skill_nome[linha]:
+                for z, pts in (o.get("spawns") or {}).items():
+                    if zona(z):
+                        nos[linha][n][zona(z)] += pts
+        if n in peixe_nomes:
+            for z, pts in (o.get("spawns") or {}).items():
+                if zona(z):
+                    cardumes[zona(z)] += pts
+
+    # -- esfolar: as feras comuns, com nível
+    feras = []
+    for k, v in npcs.items():
+        n = v.get("name") or ""
+        lo, hi = int(v.get("minLevel") or 0), int(v.get("maxLevel") or 0)
+        if not (lo and hi) or int(v.get("rank") or 0) or int(v.get("npcFlags") or 0):
+            continue
+        if not any(n == f or n.endswith(" " + f) for f in FERAS):
+            continue
+        z = {zona(zz): pts for zz, pts in (v.get("spawns") or {}).items() if zona(zz)}
+        if sum(len(p) for p in z.values()) >= 4:
+            feras.append((n, lo, hi, z))
+
+    # -- criação
+    nome_feitico = {int(r["ID"]): r["Name_lang"] for r in csv_db2("SpellName")}
+    reag = {}
+    for r in csv_db2("SpellReagents"):
+        lista = []
+        for i in range(8):
+            it, c = int(r["Reagent_%d" % i] or 0), int(r["ReagentCount_%d" % i] or 0)
+            if it > 0 and c > 0:
+                lista += [it, c]
+        reag[int(r["SpellID"])] = lista
+    cria = {}
+    for r in csv_db2("SpellEffect"):
+        if r["Effect"] == "24" and int(r["EffectItemType"] or 0) > 0:
+            cria[int(r["SpellID"])] = (int(r["EffectItemType"]), max(1, int(float(r["EffectBasePointsF"] or 1))))
+    por_nome_receita = {}
+    for iid, it in itens.items():
+        m = RECEITA.match(it.get(1) or "")
+        if m and (it.get(14) or it.get(2) or it.get(3) or it.get(6)):
+            por_nome_receita.setdefault(m.group(1).lower(), iid)
+    receitas = defaultdict(list)
+    fundir = {}                        # barra -> minério (a fundição da Mineração)
+    for r in csv_db2("SkillLineAbility"):
+        linha, sp = int(r["SkillLine"]), int(r["Spell"])
+        if linha == MINING and sp in cria and reag.get(sp):
+            fundir.setdefault(cria[sp][0], reag[sp][0])
+        if linha not in CRIACAO or sp >= SOD_SPELL or sp not in reag:
+            continue
+        mn, lo, hi = int(r["MinSkillLineRank"] or 0), int(r["TrivialSkillLineRankLow"] or 0), int(
+            r["TrivialSkillLineRankHigh"] or 0)
+        if hi <= 0 or hi < mn:
+            continue
+        item, n = cria.get(sp, (0, 1))
+        if item and item not in itens:
+            continue                   # o item feito não existe no Forever
+        nome = nome_feitico.get(sp) or (itens.get(item) or {}).get(1) or ("spell:%d" % sp)
+        fonte = por_nome_receita.get(nome.lower()) or por_nome_receita.get(((itens.get(item) or {}).get(1) or "").lower())
+        receitas[linha].append({"id": sp, "n": nome, "item": item, "c": n, "min": max(1, mn),
+                                "y": max(lo, mn), "g": hi, "src": fonte or 0, "r": reag[sp]})
+
+    # -- de onde vem cada reagente
+    usados = {it for rs in receitas.values() for rc in rs for it in rc["r"][0::2]}
+    item_nome = {}
+    for linha in (MINING, HERB):
+        for no in nos[linha]:
+            if linha == HERB:
+                item_nome.setdefault(no, ("h", no))
+            for nm in MINERIO.get(no, []):
+                item_nome.setdefault(nm, ("m", no))
+    reagentes = {}
+    for it in sorted(usados):
+        e = itens.get(it) or {}
+        nome = e.get(1) or ""
+        vend = bool(e.get(14))
+        fonte = ""
+        if nome in item_nome:
+            fonte = item_nome[nome][0] + ":" + item_nome[nome][1]
+        elif it in fundir:
+            fonte = "smelt:%d" % fundir[it]
+        elif nome in PANO:
+            fonte = "cloth"
+        elif any(nome == c for _, c in COURO):
+            fonte = "s:" + nome
+        reagentes[it] = (nome, 1 if vend else 0, fonte)
+
+    lines = ["-- AUTO-GERADO (tools/gen_profs.py, #149). As rotas de profissão: onde nascem os nós, as feras e os",
+             "-- cardumes, e as receitas. Pontos: \"xxyy...\" (2 letras base 36, coordenada x10).",
+             "local ADDON, ns = ...", "if not ns then return end", "ns.profNodes = {"]
+    for linha in (MINING, HERB):
+        lines.append("\t[%d] = {" % linha)
+        for no in sorted(nos[linha], key=lambda n: (skill_nome[linha][n], n)):
+            zs = ", ".join("[%s] = %s" % (lua_str(z), lua_str(pontos(p))) for z, p in sorted(nos[linha][no].items())
+                           if pontos(p))
+            lines.append("\t\t{ n = %s, s = %d, z = { %s } }," % (lua_str(no), skill_nome[linha][no], zs))
+        lines.append("\t},")
+    lines.append("}")
+    lines.append("ns.profSkin = {")
+    for n, lo, hi, z in sorted(feras, key=lambda f: (f[1], f[0])):
+        zs = ", ".join("[%s] = %s" % (lua_str(zz), lua_str(pontos(p))) for zz, p in sorted(z.items()) if pontos(p))
+        lines.append("\t{ n = %s, lo = %d, hi = %d, z = { %s } }," % (lua_str(n), lo, hi, zs))
+    lines.append("}")
+    lines.append("ns.profFish = {")
+    for req, zs in sorted(PESCA.items()):
+        for z in zs:
+            lines.append("\t[%s] = { r = %d, p = %s }," % (lua_str(z), req, lua_str(pontos(cardumes.get(z, [])))))
+    lines.append("}")
+    lines.append("ns.profRecipes = {")
+    for linha in sorted(receitas):
+        lines.append("\t[%d] = {" % linha)
+        for rc in sorted(receitas[linha], key=lambda r: (r["min"], r["y"], r["id"])):
+            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d, r = { %s } },"
+                         % (rc["id"], lua_str(rc["n"]), rc["item"], rc["c"], rc["min"], rc["y"], rc["g"], rc["src"],
+                            ", ".join(str(x) for x in rc["r"])))
+        lines.append("\t},")
+    lines.append("}")
+    # -- os treinos especiais
+    qs = entidades_fonte(pasta)["Quest"]
+
+    def onde(npc):
+        v = npcs.get(str(npc)) or {}
+        if npc in DENTRO:
+            z, x, y, inst = DENTRO[npc]
+            return {"n": v.get("name"), "id": npc, "zone": z, "x": x, "y": y, "inst": inst}
+        for zz, pts in (v.get("spawns") or {}).items():
+            if zona(zz) and pts and pts[0][0] >= 0:
+                return {"n": v.get("name"), "id": npc, "zone": zona(zz), "x": pts[0][0], "y": pts[0][1]}
+        sys.exit("sem posição: NPC %s" % npc)
+
+    def lado(npc, fac):
+        f = (npcs.get(str(npc)) or {}).get("faction") or ""
+        return fac in f
+
+    lines.append("-- ns.profSpecial[linha][rank] = { k = \"train\"|\"book\"|\"quest\", b = livro, A = {...}, H = {...} }")
+    lines.append("ns.profSpecial = {")
+    for linha in sorted(ESPECIAIS):
+        lines.append("\t[%d] = {" % linha)
+        for rank, (k, v) in sorted(ESPECIAIS[linha].items()):
+            por = {}
+            extra = ""
+            if k == "train":
+                por = {fac: onde(npc) for fac, npc in v.items()}
+            elif k == "book":
+                it = itens[v]
+                extra = ", b = %s, item = %d" % (lua_str(it[1]), v)
+                vend = sorted((it.get(14) or {}).values())
+                for fac in ("A", "H"):
+                    ok = [n for n in vend if lado(n, fac)]
+                    if not ok:
+                        sys.exit("livro %d sem vendedor da facção %s" % (v, fac))
+                    por[fac] = onde(ok[0])
+            else:
+                for fac, q in v.items():
+                    qq = qs.get(q) or qs.get(str(q))
+                    npc = list(qq[2][1].values())[0]
+                    por[fac] = dict(onde(npc), q=q, qn=qq[1])
+            partes = []
+            for fac in ("A", "H"):
+                e = por[fac]
+                campos = "n = %s, id = %d, zone = %s, x = %.2f, y = %.2f" % (lua_str(e["n"]), e["id"], lua_str(e["zone"]),
+                                                                          e["x"], e["y"])
+                if e.get("inst"):
+                    campos += ", inst = %s" % lua_str(e["inst"])
+                if e.get("q"):
+                    campos += ", q = %d, qn = %s" % (e["q"], lua_str(e["qn"]))
+                partes.append("%s = { %s }" % (fac, campos))
+            lines.append("\t\t%s = { k = %s%s, %s }," % (rank, lua_str(k), extra, ", ".join(partes)))
+        lines.append("\t},")
+    lines.append("}")
+    lines.append("-- ns.profReagents[item] = { nome, vendedor (1/0), fonte (\"m:nó\" minério, \"h:nó\" erva, \"s:couro\","
+                 " \"smelt:minério\" barra, \"cloth\", \"\") }")
+    lines.append("ns.profReagents = {")
+    for it, (n, v, f) in sorted(reagentes.items()):
+        lines.append("\t[%d] = { %s, %d, %s }," % (it, lua_str(n), v, lua_str(f)))
+    lines.append("}")
+    with open(OUT, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print("ok: nós %d minério / %d erva, %d feras, %d zonas de pesca, receitas %s, %d reagentes" % (
+        len(nos[MINING]), len(nos[HERB]), len(feras), sum(len(z) for z in PESCA.values()),
+        {CRIACAO[k]: len(v) for k, v in receitas.items()}, len(reagentes)))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

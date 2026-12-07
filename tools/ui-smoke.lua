@@ -654,7 +654,7 @@ step("TravelPanel height", function()
 end)
 for _, id in ipairs({ "home", "leveling", "dungeons", "gear", "collections", "legacy", "rares", "characters",
 	"class", "dungeonguides", "reputation",
-	"attunements", "events" }) do
+	"attunements", "events", "professions" }) do
 	step("Hub:" .. id, function() ns.Hub:Show(id); ns.Hub:Show(id) end)
 end
 -- o modo Sets do Equipamento (#147): a lista da classe (guerreiro, Aliança), o detalhe com as peças e onde fazer
@@ -692,6 +692,67 @@ step("GearSets", function()
 		"o 0.5 do guerreiro da Aliança não abre o Dungeon Set 2: " .. tostring(g8937 and g8937.key))
 	page.mode.buttons[1]:Click()
 	assert(page.table:IsShown() and not page.sets:IsShown(), "voltar ao modo Agora")
+end)
+-- Profissões (#149): a página com o plano de cada uma, a rota viva (treino, circuito, criação) e as condições de skill
+step("Professions", function()
+	local P = ns.Profs
+	local n0, s0 = ns.NumSkillLines, ns.SkillLine
+	local skills = { { name = "Mining", rank = 60, maxRank = 75 }, { name = "Blacksmithing", rank = 30, maxRank = 75 } }
+	ns.NumSkillLines = function() return #skills end
+	ns.SkillLine = function(i) return skills[i] end
+	local s, m = P.Skill(186)
+	assert(s == 60 and m == 75 and P.Skill(171) == nil, "o skill lido do cliente")
+	assert(ns:EvalCondition("skill(186)<65") and not ns:EvalCondition("skill(186)>=65")
+		and ns:EvalCondition("skillmax(186)>=75") and not ns:EvalCondition("skill(171)>=1")
+		and ns:EvalCondition("skill(171)<1"), "as condições de skill no guia")
+	for _, l in ipairs(P.LINES) do
+		local plan = P:Build(l.id)
+		assert(plan and plan.itens and plan.linhas, "o plano de " .. l.en)
+	end
+	local mine = P:Build(186)
+	local temLoop, temTreino
+	for _, it in ipairs(mine.itens) do
+		if it.kind == "loop" then temLoop = true end
+		if it.kind == "train" and it.cap == 150 then temTreino = true end
+	end
+	assert(temLoop and temTreino, "Mineração 60/75: o treino de Jornaleiro e o circuito")
+	-- os treinos especiais: o livro de Culinária de Especialista e o Artesão da Ferraria (Brikk Keencraft)
+	skills[3] = { name = "Cooking", rank = 140, maxRank = 150 }
+	local fac = UnitFactionGroup("player") == "Horde" and "H" or "A"
+	local livro
+	for _, it in ipairs(P:Build(185).itens) do
+		if it.kind == "train" and it.cap == 225 then livro = it end
+	end
+	assert(livro and livro.npc == ns.profSpecial[185].EXPERT[fac].id and livro.note:find("Expert Cookbook", 1, true),
+		"Culinária 140/150: o livro de Especialista no vendedor da facção")
+	skills[2] = { name = "Blacksmithing", rank = 210, maxRank = 225 }
+	local mestre
+	for _, it in ipairs(P:Build(164).itens) do
+		if it.kind == "train" and it.cap == 300 then mestre = it end
+	end
+	assert(mestre and mestre.npc == 2836, "Ferraria 210/225: o Artesão com Brikk Keencraft")
+	skills[2], skills[3] = { name = "Blacksmithing", rank = 30, maxRank = 75 }, nil
+	local bs = P:Build(164)
+	local temCraft
+	for _, it in ipairs(bs.itens) do if it.kind == "craft" then temCraft = true end end
+	assert(temCraft, "Ferraria: passos de fazer")
+	-- a página
+	P:Select(186)
+	ns.Hub:Show("professions")
+	local page = P._page
+	assert(page and page.title:GetText() == ns.L.PROF_MINING and page.prows[1]:IsShown(), "a página de Mineração")
+	P:Select(171); ns.Hub:Show("professions")
+	assert(page.title:GetText() == ns.L.PROF_ALCHEMY, "a página de Alquimia (não aprendida)")
+	-- a rota viva e a volta
+	local back, backStep = ns.currentGuide and ns.currentGuide.key, ns.char.currentStep
+	assert(P:Start(186), "a rota de Mineração não abriu")
+	assert(ns.currentGuide.key == P.Key(186) and #ns.currentGuide.steps > 3, "a aba da Mineração")
+	assert(P.TitleOf(P.Key(186)) == ns.L.PROF_MINING, "o nome da aba")
+	ns.char.currentStep = #ns.currentGuide.steps
+	ns:AdvanceStep(1)
+	assert(ns.currentGuide.key == back and ns.char.currentStep == backStep, "no fim, o guia de antes volta")
+	ns.NumSkillLines, ns.SkillLine = n0, s0
+	ns.Hub:Hide()
 end)
 step("GuideMenu = Hub", function() assert(ns.GuideMenu == ns.Hub, "ns.GuideMenu aponta a Central") end)
 step("Dungeons:GoToDoor", function() ns.Dungeons:GoToDoor(ns.dungeonData[3]) end)

@@ -1,0 +1,187 @@
+-- Testes das rotas de profissão (issue #149, specs/profissoes): o núcleo puro do Professions.lua (cores e chance,
+-- faixas de coleta, esfolar e pesca, o circuito, o plano de criação, o texto do guia) e a sanidade do ProfData.lua.
+--
+--   lua5.1 tools/profs-tests.lua
+--
+-- Sai com 1 no primeiro check que falha.
+local ROOT = (arg and arg[0] or ""):gsub("[^/\\]*$", "") .. ".."
+
+local checks = 0
+local function check(cond, what)
+	checks = checks + 1
+	if not cond then
+		io.stderr:write("FAIL: " .. what .. "\n")
+		os.exit(1)
+	end
+end
+
+local ns = {}
+assert(loadfile(ROOT .. "/Professions.lua"))("Lodestar", ns)
+assert(loadfile(ROOT .. "/ProfData.lua"))("Lodestar", ns)
+local P = ns.Profs
+
+local function b36(n)
+	local d, a = "0123456789abcdefghijklmnopqrstuvwxyz", math.floor(n / 36)
+	return d:sub(a + 1, a + 1) .. d:sub(n % 36 + 1, n % 36 + 1)
+end
+local function enc(pts)
+	local t = {}
+	for _, p in ipairs(pts) do t[#t + 1] = b36(math.floor(p[1] * 10 + 0.5)) .. b36(math.floor(p[2] * 10 + 0.5)) end
+	return table.concat(t)
+end
+
+-- ── chance ──────────────────────────────────────────────────────────────────
+check(P.NodeChance(65, 60) == 0 and P.NodeChance(65, 65) == 1 and P.NodeChance(65, 89) == 1, "nó: antes do skill 0, laranja 1")
+check(math.abs(P.NodeChance(65, 120) - 45 / 75) < 1e-9 and P.NodeChance(65, 165) == 0, "nó: cai até o cinza em +100")
+check(P.NodeChance(0, 1) == 1, "nó de skill 0 vale como 1")
+local rc = { min = 1, y = 15, g = 55 }
+check(P.Chance(rc, 10) == 1 and math.abs(P.Chance(rc, 35) - 0.5) < 1e-9 and P.Chance(rc, 55) == 0 and P.Chance(rc, 0) == 0,
+	"receita: laranja até o amarelo, metade no meio, cinza zero")
+check(P.SkinReq(5) == 1 and P.SkinReq(15) == 50 and P.SkinReq(30) == 150, "esfolar: o skill pelo nível da fera")
+
+-- ── decodificar e circuito ──────────────────────────────────────────────────
+local pts = P.Decode(enc({ { 10, 10 }, { 10.5, 10.4 }, { 50, 50 }, { 90, 12 } }))
+check(#pts == 4 and pts[2][1] == 10.5 and pts[2][2] == 10.4, "os pontos voltam do texto")
+local cheio = {}
+for i = 0, 9 do for j = 0, 9 do cheio[#cheio + 1] = { 5 + i * 9, 5 + j * 9 } end end
+local laco = P.Loop(cheio, 12)
+check(#laco == 12, "o circuito tem as 12 células mais cheias")
+local function comp(l)
+	local t = 0
+	for i = 1, #l do local a, b = l[i], l[i % #l + 1]; t = t + math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) end
+	return t
+end
+local ingenuo = {}
+for i, c in ipairs(laco) do ingenuo[i] = c end
+table.sort(ingenuo, function(a, b) return a.x * 7 + a.y * 3 < b.x * 7 + b.y * 3 end)
+check(comp(laco) <= comp(ingenuo) + 1e-6, "o circuito não é mais longo que uma ordem qualquer")
+check(#P.Loop({ { 1, 1 } }) == 1 and #P.Loop({}) == 0, "circuito de um ponto e vazio")
+
+-- ── coleta ──────────────────────────────────────────────────────────────────
+local nodes = {
+	{ n = "Copper Vein", s = 0, z = { ["Durotar"] = enc({ { 10, 10 }, { 11, 11 }, { 12, 12 } }), ["Elwynn Forest"] = enc({ { 1, 1 }, { 2, 2 }, { 3, 3 }, { 4, 4 } }) } },
+	{ n = "Tin Vein", s = 65, z = { ["Wetlands"] = enc({ { 10, 10 }, { 11, 11 }, { 12, 12 }, { 13, 13 }, { 14, 14 } }) } },
+}
+local plan = P.GatherPlan(nodes, 1, 150, { fac = "H" })
+check(plan[1].zone == "Durotar" and plan[1].from == 1, "Horda: o cobre em Durotar (Elwynn é da Aliança)")
+check(plan[#plan].zone == "Wetlands" and plan[#plan].to == 150, "depois do 65, o estanho em Wetlands")
+local cortes = {}
+for _, b in ipairs(plan) do cortes[#cortes + 1] = b.from .. "-" .. b.to end
+check(table.concat(cortes, ","):find("^1%-65,65%-") ~= nil, "a faixa troca no 65 (" .. table.concat(cortes, ",") .. ")")
+local planA = P.GatherPlan(nodes, 1, 60, { fac = "A" })
+check(planA[1].zone == "Elwynn Forest", "Aliança: Elwynn (mais nós)")
+check(planA[1].fontes[1].f.n == "Copper Vein", "a faixa diz o nó")
+
+-- ── esfolar ─────────────────────────────────────────────────────────────────
+local feras = {
+	{ n = "Young Wolf", lo = 2, hi = 3, z = { ["Elwynn Forest"] = enc({ { 1, 1 }, { 2, 2 }, { 3, 3 }, { 4, 4 } }) } },
+	{ n = "Mottled Boar", lo = 1, hi = 3, z = { ["Durotar"] = enc({ { 1, 1 }, { 2, 2 }, { 3, 3 } }) } },
+	{ n = "Ridge Stalker", lo = 36, hi = 37, z = { ["Badlands"] = enc({ { 1, 1 }, { 2, 2 }, { 3, 3 } }) } },
+}
+local sp = P.SkinPlan(feras, 1, 100, { fac = "H", level = 10 })
+check(sp[1].zone == "Durotar", "esfolar da Horda no 1: os javalis de Durotar")
+for _, b in ipairs(sp) do check(b.zone ~= "Badlands", "fera muito acima do nível do jogador fica de fora") end
+
+-- ── pesca ───────────────────────────────────────────────────────────────────
+local fish = { ["Durotar"] = { r = -70, p = enc({ { 50, 50 } }) }, ["The Barrens"] = { r = -20, p = enc({ { 60, 60 } }) },
+	["Wetlands"] = { r = 55, p = enc({ { 10, 10 } }) }, ["Stranglethorn Vale"] = { r = 130, p = enc({ { 20, 20 } }) },
+	["Feralas"] = { r = 205, p = "" } }
+local fp = P.FishPlan(fish, 1, 300, { fac = "H" })
+local zonas = {}
+for _, b in ipairs(fp) do zonas[#zonas + 1] = (b.zone or "-") .. ":" .. b.from end
+local zs = table.concat(zonas, ",")
+check(zs:find("Durotar:1") and zs:find("The Barrens:75") and zs:find("Wetlands:150") and zs:find("Stranglethorn Vale:225"),
+	"pesca: a zona sobe com o skill (" .. zs .. ")")
+check(not zs:find("Feralas"), "zona sem cardume fica de fora")
+
+-- ── criação ─────────────────────────────────────────────────────────────────
+local receitas = {
+	{ id = 1, n = "Barata", min = 1, y = 30, g = 60, src = 0, r = { 100, 1 } },
+	{ id = 2, n = "Cara", min = 1, y = 40, g = 80, src = 0, r = { 101, 1 } },
+	{ id = 3, n = "Depois", min = 50, y = 70, g = 110, src = 0, r = { 100, 2 } },
+	{ id = 4, n = "De item", min = 1, y = 75, g = 120, src = 999, r = { 100, 1 } },
+}
+local preco = { [100] = 10, [101] = 30 }
+local function cost(r) local c = 0; for i = 1, #r.r - 1, 2 do c = c + preco[r.r[i]] * r.r[i + 1] end; return c end
+local steps, parou = P.CraftPlan(receitas, 1, 75, cost)
+check(steps[1].rc.id == 1 and steps[1].from == 1 and parou == nil, "a barata primeiro")
+check(steps[#steps].to == 75, "o plano chega ao fim da faixa")
+local usou = {}
+for _, st in ipairs(steps) do usou[st.rc.id] = true; check(st.n >= st.to - st.from, "vezes ≥ pontos (" .. st.rc.n .. ")") end
+check(not usou[4], "a receita de item que o jogador não sabe fica de fora")
+local st2 = P.CraftPlan(receitas, 1, 75, cost, function(id) return id == 4 end)
+check(st2[1].rc.id == 1, "sabendo a de item, a barata ainda vence no começo")
+local _, parou2 = P.CraftPlan({ receitas[1] }, 1, 75, cost)
+check(parou2 == 60, "sem receita depois do cinza: para no 60")
+local rg = P.Reagents({ rc = receitas[3], n = 7 })
+check(rg[100] == 14, "reagentes: vezes × quantidade")
+check(P.TrainNeeded(55, 75).key == "JOURNEYMAN" and P.TrainNeeded(40, 75) == nil and P.TrainNeeded(130, 225) == nil,
+	"o treino que falta")
+
+-- ── o guia ──────────────────────────────────────────────────────────────────
+local body = P.Body(186, {
+	{ kind = "learn", n = "Trainer", npc = 5, zone = "Orgrimmar", x = 1, y = 2 },
+	{ kind = "train", n = "Trainer", npc = 5, zone = "Orgrimmar", x = 1, y = 2, cap = 150, note = "x" },
+	{ kind = "loop", zone = "Durotar", to = 65, note = "Colete", pts = { { x = 10, y = 20 }, { x = 30, y = 40 } } },
+	{ kind = "buy", item = 2840, n = 10, name = "Copper Bar" },
+	{ kind = "collect", item = 2770, n = 20, name = "Copper Ore", zone = "Durotar", x = 5, y = 6 },
+	{ kind = "craft", n = 12, name = "Rough Sharpening Stone", to = 25 },
+})
+check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")
+check(body:find("|complete skillmax(186)>=150", 1, true), "treinar até o teto")
+local _, voltas = body:gsub("only skill%(186%)<65", "")
+check(voltas == 2 * P.LOOP_TIMES, "o circuito repete (" .. voltas .. ")")
+check(body:find("buy 10 Copper Bar##2840", 1, true) and body:find("collect 20 Copper Ore##2770 |goto Durotar 5.00,6.00", 1, true),
+	"comprar e coletar")
+check(body:find("craft 12× Rough Sharpening Stone |complete skill(186)>=25", 1, true), "fazer N×")
+
+-- ── os dados ────────────────────────────────────────────────────────────────
+for _, id in ipairs({ 186, 182 }) do
+	local nodes2 = ns.profNodes[id]
+	check(nodes2 and #nodes2 >= 10, "nós da linha " .. id)
+	check(nodes2[1].s <= 1, "o primeiro nó é de skill 1 (" .. nodes2[1].n .. ")")
+end
+check(#ns.profSkin > 50, "feras para esfolar")
+local tiers = {}
+for _, f in pairs(ns.profFish) do if #f.p > 0 then tiers[f.r] = true end end
+check(tiers[-70] and tiers[-20] and tiers[55] and tiers[130], "cardumes nas zonas de cada nível de pesca")
+for _, l in ipairs(P.LINES) do
+	if l.kind == "craft" then
+		local rs = ns.profRecipes[l.id]
+		check(rs and #rs > 5, "receitas de " .. l.en)
+		local comeco
+		for _, r in ipairs(rs) do if r.min <= 1 and r.src == 0 then comeco = true end end
+		check(comeco, l.en .. ": uma receita de treinador no skill 1")
+		for _, r in ipairs(rs) do
+			check(r.y >= r.min and r.g > r.min, l.en .. ": cores em ordem (" .. r.n .. ")")
+			for i = 1, #r.r - 1, 2 do check(ns.profReagents[r.r[i]], l.en .. ": o reagente " .. r.r[i] .. " tem nome") end
+		end
+		-- o plano todo, com custo igual, chega longe a partir do 1
+		local st, p = P.CraftPlan(rs, 1, 75, function() return 1 end)
+		check(#st > 0 and (p == nil or p > 30), l.en .. ": o plano do 1 ao 75 anda (" .. tostring(p) .. ")")
+	end
+end
+
+-- os treinos especiais: cada um com as duas facções e posição; os ranks que o treinador comum não ensina
+for linha, rs in pairs(ns.profSpecial) do
+	check(P.BY_ID[linha], "treino especial de linha conhecida (" .. linha .. ")")
+	for rank, e in pairs(rs) do
+		check(e.k == "train" or e.k == "book" or e.k == "quest", "tipo do treino " .. linha .. "/" .. rank)
+		check(e.k ~= "book" or (e.b and e.item), "o livro tem nome e item")
+		for _, f in ipairs({ "A", "H" }) do
+			local q = e[f]
+			check(q and q.n and q.id and q.zone and q.x and q.y, "o treino " .. linha .. "/" .. rank .. " da facção " .. f)
+			check(e.k ~= "quest" or (q.q and q.qn), "a quest do treino " .. linha .. "/" .. rank)
+		end
+	end
+end
+check(ns.profSpecial[185].EXPERT.k == "book" and ns.profSpecial[129].ARTISAN.k == "quest"
+	and ns.profSpecial[356].ARTISAN.A.id == 12919 and ns.profSpecial[164].ARTISAN.H.id == 2836,
+	"Culinária pelo livro, Primeiros Socorros pela quest, Nat Pagle, Brikk Keencraft")
+for _, l in ipairs(P.LINES) do
+	if l.kind == "craft" and l.id ~= 129 then
+		check(ns.profSpecial[l.id] and ns.profSpecial[l.id].ARTISAN, l.en .. ": o Artesão não é no treinador comum")
+	end
+end
+
+print(("ok: %d checks"):format(checks))
