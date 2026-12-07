@@ -920,13 +920,13 @@ step("Professions", function()
 	local function fundicoes(linha, mineracao, sk)
 		skills[1], skills[2] = { name = "Mining", rank = mineracao, maxRank = 300 },
 			{ name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
-		local sabeF, comprou, fundiu, coletou = {}, {}, {}, false
+		local sabeF, comprou, fundiu, coletou, zonas = {}, {}, {}, false, {}
 		for k, it in ipairs(P:Build(linha).itens) do
 			local fs = it.kind == "learnrc" and porSp[it.spell]
 			if it.kind == "craft" then coletou = false end
 			-- as fundições do material de uma receita numa visita (bronze e prata: não volta ao treinador no meio)
 			assert(not (fs and coletou), "a fundição " .. (fs and fs.n or "") .. " depois de juntar o material da receita")
-			if it.kind == "collect" then coletou = true end
+			if it.kind == "collect" then coletou = true; if it.zone then zonas[#zonas + 1] = it.zone end end
 			if fs then
 				sabeF[it.spell] = true
 				assert(it.note == ns.L.PROF_LEARN_SMELT:format(fs.n), "a nota de aprender a fundição")
@@ -972,7 +972,7 @@ step("Professions", function()
 				minas(it.item)
 			end
 		end
-		return fundiu, sabeF
+		return fundiu, sabeF, zonas
 	end
 	local fb, sb = fundicoes(164, 200, 100)
 	assert(fb[2841] and sb[3304], "Ferraria 100 com Mineração 200: o bronze, com a fundição do estanho")
@@ -986,16 +986,39 @@ step("Professions", function()
 	G.UnitFactionGroup = function() return "Horde", "Horda" end
 	ns.Travel.PlayerWorld = function() return { c = 1, x = 50, y = 50 } end
 	ns.Travel.World = function(z, x, y) return { c = KAL[z] and 1 or 0, x = x, y = y } end
-	local okH, fh = pcall(fundicoes, 164, 200, 100)
+	local okH, fh, _, zh = pcall(fundicoes, 164, 200, 100)
+	local okC, _, _, zc = pcall(fundicoes, 164, 150, 60)          -- a Coarse Stone (o melhor nó é o de Arathi)
+	assert(okC, zc)
+	for _, z in ipairs(zc) do zh[#zh + 1] = z end
+	-- o material de colher no continente do jogador (a erva da Alquimia também)
+	local herbasK = {}
+	if okH then
+		skills[3] = { name = "Herbalism", rank = 150, maxRank = 150 }
+		skills[2] = { name = "Alchemy", rank = 60, maxRank = 75 }
+		for _, it in ipairs(P:Build(171).itens) do
+			if it.kind == "collect" and (ns.profReagents[it.item][3]):match("^h:") then herbasK[#herbasK + 1] = it.zone end
+		end
+		skills[3] = nil
+	end
 	G.UnitFactionGroup, ns.Travel.PlayerWorld, ns.Travel.World = fg0, pw0, w0
 	assert(okH, fh)
 	assert(fh[2841], "Horda em Kalimdor: o bronze")
+	-- (todo material de colher: as barras, a pedra da Mineração)
+	for _, z in ipairs(zh) do assert(KAL[z], "Horda em Kalimdor: o material em " .. z .. " (outro continente)") end
+	assert(#herbasK > 0, "Alquimia em Kalimdor: colher as ervas")
+	for _, z in ipairs(herbasK) do assert(KAL[z], "Horda em Kalimdor: a erva em " .. z .. " (outro continente)") end
 	local fg = fundicoes(164, 300, 140)
 	assert(fg[2841] and fg[2842], "Ferraria 140 com Mineração 300: bronze e prata (Silvered Bronze Gauntlets)")
 	local fa = fundicoes(164, 300, 186)
 	local fe = fundicoes(202, 300, 171)
 	assert(fa[3859] or fe[3859], "o aço: o ferro e o carvão")
 	skills[1], skills[2] = s1, s2
+	-- no 300, nada a subir: sem rota só para comprar a ferramenta
+	local s1b = skills[1]
+	skills[1] = { name = "Mining", rank = 300, maxRank = 300 }
+	local m300 = P:Build(186)
+	skills[1] = s1b
+	assert(#m300.itens == 0 and #m300.linhas == 0, "Mineração 300 sem a picareta: nada (" .. #m300.itens .. ")")
 	-- a coleta: a ferramenta logo depois de aprender (a pesca: equipar a vara)
 	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do
 		local pl = P:Build(c[1])

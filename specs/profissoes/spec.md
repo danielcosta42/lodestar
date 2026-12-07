@@ -130,10 +130,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   facção — a de cada barra dela e a das barras que entram (o estanho no bronze, o ferro no aço), numa visita ao que
   ensina todas (a Silvered Bronze Gauntlets: bronze, estanho e prata juntas) — e, antes do `collect` da barra,
   comprar o que entra do vendedor (o carvão); a nota diz os minérios a minerar e fundir (Copper Ore + Tin Ore) e o
-  ponto é a zona com todos eles (o maior mínimo entre os nós, o mesmo continente antes: na Horda em Kalimdor, o
-  bronze não vai a Durotar, que não tem estanho) > AH (Auctionator) > desconhecido. O custo segue o
+  ponto é a zona com todos eles (o maior mínimo entre os nós; no continente do jogador, o outro só sem nenhuma aqui:
+  na Horda em Kalimdor, o bronze não vai a Durotar, que não tem estanho, nem a Westfall) > AH (Auctionator) > desconhecido. O custo segue o
   valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele — o mesmo na AH até 10 prata
-  (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó.
+  (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó — a zona com mais pontos dele no continente do jogador
+  (o outro só sem nenhuma aqui: o Leste tem muito mais pontos e ganharia sempre).
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
   (dentro de instância, "dentro de X"), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
   venda: "comprar X" no vendedor mais perto da facção. O que a rota manda aprender ou comprar vale como sabido nas
@@ -148,6 +149,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Na coleta, logo depois de aprender (a vara: "equipe para pescar"); o material de minerar ou esfolar da parceira
   (o minério, a barra, o couro), a picareta ou a faca antes do primeiro `collect`. A página mostra cada uma. A ferramenta feita como receita de
   skill (a chave, o bastão) avisa no "limpar a bolsa" para guardar uma.
+- **No 300** (nada a subir): sem rota e sem passo de ferramenta (a página diz "já no 300").
 - **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali e a página diz
   "suba de nível e reabra a rota".
 - **Página Profissões** (Central): à esquerda as 12, com skill/máximo; à direita a profissão, as combinações
@@ -196,7 +198,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   minério da parceira, a fundição do treinador aprendida antes de fundir (o Mithril com Mineração 175; a Dark Iron
   só sabida) com a das barras que entram, numa visita (o estanho no bronze; o ferro no aço, e o carvão comprado; o
   bronze e a prata da mesma receita, sem voltar ao treinador depois de juntar), a zona da barra com todos os
-  minérios e a nota com eles (o bronze da Horda em Kalimdor), o custo do aço pelo ferro e o carvão, a barra custando
+  minérios e a nota com eles, no continente do jogador (o bronze e a Coarse Stone da Horda em Kalimdor, a erva da
+  Alquimia), a Mineração no 300 sem rota, o custo do aço pelo ferro e o carvão, a barra custando
   o minério, o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
   com o martelo e a chave (aprender antes de criar; guardar uma das feitas), e a picareta, a faca e a vara (com
   "equipe") logo depois de aprender.

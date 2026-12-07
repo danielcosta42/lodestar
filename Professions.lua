@@ -593,10 +593,13 @@ end
 local function lugarDoNo(linha, nome)
 	for _, n in ipairs(ns.profNodes and ns.profNodes[linha] or {}) do
 		if n.n == nome then
-			local cont, best, bc = sameCont(), nil, -1
+			-- o mesmo continente antes (o outro só sem nenhuma zona aqui): o Leste tem muito mais pontos
+			local cont, best, bc, bk = sameCont(), nil, -1, -1
 			for z, pts in pairs(n.z) do
-				local c = count(pts) * (cont(z) and 1 or 0.5)
-				if not (P.ENEMY[fac()] and P.ENEMY[fac()][z]) and c > bc then best, bc = z, c end
+				local c, k = count(pts), cont(z) and 1 or 0
+				if not (P.ENEMY[fac()] and P.ENEMY[fac()][z]) and c > 0 and (k > bk or (k == bk and c > bc)) then
+					best, bc, bk = z, c, k
+				end
 			end
 			local lp = best and P.Loop(P.Decode(n.z[best]), 1)[1]
 			return best, lp
@@ -728,13 +731,12 @@ function P:Build(id)
 			for _, x in ipairs(nos) do if n.n == x then dados[#dados + 1] = n; break end end
 		end
 		if #dados == 0 then return end
-		local cont, best, bc, f0 = sameCont(), nil, 0, fac()
+		local cont, best, bc, bk, f0 = sameCont(), nil, 0, -1, fac()
 		for z in pairs(dados[1].z) do
 			if not (P.ENEMY[f0] and P.ENEMY[f0][z]) then
-				local m = huge
+				local m, k = huge, cont(z) and 1 or 0
 				for _, n in ipairs(dados) do m = min(m, count(n.z[z])) end
-				m = m * (cont(z) and 1 or 0.5)
-				if m > bc then best, bc = z, m end
+				if m > 0 and (k > bk or (k == bk and m > bc)) then best, bc, bk = z, m, k end
 			end
 		end
 		if not best then return lugarDoNo(186, nos[1]) end
@@ -900,7 +902,8 @@ function P:Build(id)
 		linhas[#linhas + 1] = { title = L.PROF_TOOL_T:format(t.n), sub = table.concat(mats, ", "), glyph = "martelo" }
 	end
 	-- a coleta: a ferramenta logo depois de aprender
-	if ns.profLineTools and ns.profLineTools[id] then ferramenta(ns.profLineTools[id], s) end
+	-- (no 300, nada a subir: sem rota só para comprar a ferramenta)
+	if ns.profLineTools and ns.profLineTools[id] and s < P.RANKS[#P.RANKS].cap then ferramenta(ns.profLineTools[id], s) end
 	local faixas, antes = {}, 1
 	for _, r in ipairs(P.RANKS) do                 -- sem sobrepor: cada faixa começa onde a anterior acaba
 		if r.cap > s then faixas[#faixas + 1] = { from = max(s, antes), to = r.cap, rank = r } end
