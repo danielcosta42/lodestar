@@ -106,6 +106,7 @@ ns.SpellIcon       = Spell.GetSpellTexture or nada
 ns.IsSpellKnown    = Book.IsSpellKnown or IsSpellKnown or nada
 ns.NumSkillLines   = Skill.GetNumSkillLines or function() return 0 end
 ns.SkillLine       = Skill.GetSkillLineInfo or nada   -- tabela: name, isHeader, rank, isAbandonable
+ns.SkillLineByID   = Skill.GetSkillLineInfoByID       -- a linha pelo id (skillID, rank, maxRank), ou nil
 
 function ns.SpellName(id)
 	local info = Spell.GetSpellInfo and Spell.GetSpellInfo(id)

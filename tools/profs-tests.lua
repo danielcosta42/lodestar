@@ -68,6 +68,13 @@ check(plan[#plan].zone == "Wetlands" and plan[#plan].to == 150, "depois do 65, o
 local cortes = {}
 for _, b in ipairs(plan) do cortes[#cortes + 1] = b.from .. "-" .. b.to end
 check(table.concat(cortes, ","):find("^1%-65,65%-") ~= nil, "a faixa troca no 65 (" .. table.concat(cortes, ",") .. ")")
+-- a faixa na mesma zona só junta com os mesmos nós: o nó que libera no meio entra no circuito
+local nodes3 = {
+	{ n = "A", s = 0, z = { ["Z"] = enc({ { 1, 1 }, { 2, 2 }, { 3, 3 } }) } },
+	{ n = "B", s = 50, z = { ["Z"] = enc({ { 10, 10 }, { 11, 11 } }) } },
+}
+local pz = P.GatherPlan(nodes3, 1, 100, {})
+check(#pz == 2 and pz[1].to == 50 and #pz[2].fontes == 2, "o nó B entra na faixa de 50 em diante")
 local planA = P.GatherPlan(nodes, 1, 60, { fac = "A" })
 check(planA[1].zone == "Elwynn Forest", "Aliança: Elwynn (mais nós)")
 check(planA[1].fontes[1].f.n == "Copper Vein", "a faixa diz o nó")
@@ -80,6 +87,9 @@ local feras = {
 }
 local sp = P.SkinPlan(feras, 1, 100, { fac = "H", level = 10 })
 check(sp[1].zone == "Durotar", "esfolar da Horda no 1: os javalis de Durotar")
+local espalhada = { { n = "Rabid Longtooth", lo = 8, hi = 48, z = { ["Feralas"] = enc({ { 1, 1 }, { 2, 2 }, { 3, 3 } }) } } }
+local sp2 = P.SkinPlan(espalhada, 1, 300, { level = 10 })
+check(sp2[1].none, "a fera de nível 8–48 não entra para quem é 10")
 for _, b in ipairs(sp) do check(b.zone ~= "Badlands", "fera muito acima do nível do jogador fica de fora") end
 
 -- ── pesca ───────────────────────────────────────────────────────────────────
@@ -122,6 +132,8 @@ local sv2 = P.CraftPlan({ venda[1] }, 1, 75, cost, nil, function(rc) return rc.s
 check(sv2[1].rc.id == 5 and sv2[1].buy and #sv2 == 1, "só a vendida: compra uma vez")
 local _, p3 = P.CraftPlan({ venda[1] }, 1, 75, cost)
 check(p3 == 1, "sem `buyable`, a vendida não entra")
+local _, p4 = P.CraftPlan({ venda[2] }, 1, 75, cost, nil, nil, function() return false end)
+check(p4 == 1, "a do treinador que nenhum treinador da facção ensina não entra")
 local rg = P.Reagents({ rc = receitas[3], n = 7 })
 check(rg[100] == 14, "reagentes: vezes × quantidade")
 check(P.TrainNeeded(55, 75).key == "JOURNEYMAN" and P.TrainNeeded(40, 75) == nil and P.TrainNeeded(130, 225) == nil,
@@ -134,8 +146,11 @@ local body = P.Body(186, {
 	{ kind = "loop", zone = "Durotar", to = 65, note = "Colete", pts = { { x = 10, y = 20 }, { x = 30, y = 40 } } },
 	{ kind = "buy", item = 2840, n = 10, name = "Copper Bar", to = 25 },
 	{ kind = "collect", item = 2770, n = 20, name = "Copper Ore", zone = "Durotar", x = 5, y = 6 },
+	{ kind = "learnrc", spell = 2661, n = "Trainer", npc = 5, zone = "Orgrimmar", x = 1, y = 2, to = 40, note = "Aprenda" },
 	{ kind = "craft", n = 12, name = "Rough Sharpening Stone", to = 25 },
 })
+check(body:find("only skill(186)<40\n  note Aprenda\n  talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete knows(2661)", 1, true),
+	"aprender a receita no treinador")
 check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")
 check(body:find("|complete skillmax(186)>=150", 1, true), "treinar até o teto")
 local _, voltas = body:gsub("only skill%(186%)<65", "")
@@ -166,9 +181,10 @@ for _, l in ipairs(P.LINES) do
 			check(r.y >= r.min and r.g > r.min, l.en .. ": cores em ordem (" .. r.n .. ")")
 			for i = 1, #r.r - 1, 2 do check(ns.profReagents[r.r[i]], l.en .. ": o reagente " .. r.r[i] .. " tem nome") end
 		end
-		-- o plano todo, com custo igual e as receitas de vendedor, vai do 1 ao 300
+		-- o plano todo, com custo igual e as receitas de vendedor, vai do 1 ao 300 (a Alfaiataria, ao 295: dali em
+		-- diante só receita de drop — o Mooncloth tem recarga e fica de fora)
 		local st, p = P.CraftPlan(rs, 1, 300, function() return 1 end, nil, function(rc) return rc.sv == 1 end)
-		check(#st > 0 and p == nil, l.en .. ": o plano do 1 ao 300 (parou em " .. tostring(p) .. ")")
+		check(#st > 0 and (p == nil or (l.id == 197 and p >= 295)), l.en .. ": o plano do 1 ao 300 (parou em " .. tostring(p) .. ")")
 		for _, x in ipairs(st) do
 			check(x.rc.min <= x.from, l.en .. ": " .. x.rc.n .. " só depois do skill de aprender")
 			check(x.rc.src == 0 or (x.rc.sv == 1 and ns.profRecipeItems[x.rc.src]), l.en .. ": " .. x.rc.n .. " se aprende")
@@ -191,6 +207,16 @@ for _, n in ipairs({ "Goblin Rocket Fuel Recipe", "Gordok Ogre Suit", "Icebane B
 		check(not r or (r.src ~= 0 and r.sv ~= 1), n .. " não é de treinador nem à venda")
 	end
 end
+-- fora: a receita com recarga, a da especialização, a de reputação "à venda"
+check(not receita(197, "Mooncloth") and not receita(171, "Transmute: Arcanite"), "receita com recarga fora")
+check(not receita(202, "Inlaid Mithril Cylinder Plans") and not receita(202, "Goblin Mortar"), "receita de especialização fora")
+check(receita(164, "Girdle of the Dawn") and receita(164, "Girdle of the Dawn").sv ~= 1, "receita de reputação não é à venda")
+-- a receita do treinador diz quem a ensina; a que vem com a profissão, não
+check(#(receita(164, "Copper Chain Belt").t or {}) > 0 and receita(164, "Rough Sharpening Stone").a == 1,
+	"quem ensina a receita")
+-- a fonte do reagente diz o skill de coleta
+check(ns.profReagents[3860][3] == "smelt:3858:175" and ns.profReagents[2319][3] == "s:Medium Leather:100",
+	"o skill para fundir e esfolar")
 -- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
 for _, r in pairs(ns.profReagents) do
 	if r[1] == "Medium Leather" or r[1] == "Thick Leather" or r[1] == "Dreamfoil" then

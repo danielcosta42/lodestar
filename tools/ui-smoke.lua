@@ -744,6 +744,37 @@ step("Professions", function()
 		end
 	end
 	assert(temCraft and ultimo == 300, "Ferraria: do 30 ao 300 (" .. ultimo .. ")")
+	-- cada receita de treinador que o plano usa tem o passo de aprender antes do primeiro "fazer" dela
+	local aprende, ok2 = {}, true
+	for _, it in ipairs(bs.itens) do
+		if it.kind == "learnrc" then aprende[it.spell] = true end
+		if it.kind == "craft" then
+			for _, r in ipairs(ns.profRecipes[164]) do
+				if r.n == it.name and r.src == 0 and not r.a and not aprende[r.id] then ok2 = false end
+			end
+		end
+	end
+	assert(ok2, "Ferraria: aprender a receita no treinador antes de fazê-la")
+	assert(not ns:EvalCondition("knows(2661)"), "knows(): a receita que o jogador não sabe")
+	-- a receita à venda se compra uma vez, mesmo usada em duas faixas (Primeiros Socorros: Mageweave)
+	skills[3] = { name = "First Aid", rank = 210, maxRank = 225 }
+	local manuais = {}
+	for _, it in ipairs(P:Build(129).itens) do
+		if it.kind == "buy" and ns.profRecipeItems[it.item] then
+			assert(not manuais[it.item], "a receita " .. it.name .. " comprada duas vezes")
+			manuais[it.item] = true
+		end
+	end
+	skills[3] = nil
+	-- a fonte do reagente pede o skill da parceira: Mineração 1 não funde Mithril
+	skills[4] = { name = "Mining", rank = 1, maxRank = 75 }
+	assert(P.Source(3860, { [186] = { s = 1, m = 75 } }) ~= "gather" and
+		P.Source(3860, { [186] = { s = 200, m = 225 } }) == "gather", "fundir Mithril pede Mineração 175")
+	skills[4] = nil
+	-- a linha pelo id direto (com o cabeçalho fechado, a lista não a mostra)
+	ns.SkillLineByID = function(i) if i == 393 then return { skillID = 393, rank = 42, maxRank = 75 } end end
+	assert(P.Skill(393) == 42, "a linha pelo GetSkillLineInfoByID")
+	ns.SkillLineByID = nil
 	-- o id da linha vale em qualquer idioma (o nome do cliente não bate)
 	skills[1] = { name = "Minería", skillID = 186, rank = 60, maxRank = 75 }
 	assert(P.Skill(186) == 60, "a linha pelo skillID")

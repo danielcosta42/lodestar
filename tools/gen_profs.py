@@ -81,6 +81,12 @@ ESPECIAIS = {
 LINHAS = {MINING: "Mining", HERB: "Herbalism", SKIN: "Skinning", FISH: "Fishing", **CRIACAO}
 # o feitiço de rank pelo skill pedido no treinador -> o teto que ele dá
 RANK_TETO = {0: 75, 1: 75, 50: 150, 125: 225, 200: 300}
+# o treinador de especialização (Goblin, Gnomo, Dragonscale, Elemental, Tribal, Armorsmith, Weaponsmith...): só ensina
+# quem escolheu a especialização — fora
+ESPECIALIZACAO = re.compile(r"Dragonscale|Elemental|Tribal|Goblin|Gnome|Crafter|Weaponsmith|Armorsmith")
+# o couro e o skill de esfolar das feras que o dão (o nível de baixo da faixa do COURO)
+COURO_SKILL = {"Light Leather": 1, "Medium Leather": 100, "Heavy Leather": 150, "Thick Leather": 200,
+               "Rugged Leather": 250}
 # o NPC dentro de instância (o banco não tem a posição): a entrada dela
 DENTRO = {11073: ("Badlands", 42.9, 13.6, "Uldaman")}
 RECEITA = re.compile(r"^(?:Plans|Recipe|Pattern|Formula|Schematic|Manual|Design): (.+)$")
@@ -223,10 +229,15 @@ def main(argv):
     ensinos = [(int(r["entry"]), r) for r in cm["npc_trainer"]]
     for e, c in ct.items():
         ensinos += [(e, r) for r in modelos.get(int(c["TrainerTemplateId"] or 0), [])]
-    aprende = {}                       # receita -> skill para aprender no treinador
-    for _, r in ensinos:
+    ensinos = [(e, r) for e, r in ensinos if not ESPECIALIZACAO.search((ct.get(e) or {}).get("SubName") or "")]
+    aprende, quem_ensina = {}, defaultdict(set)    # receita -> skill para aprender no treinador; -> os treinadores
+    for e, r in ensinos:
         sp = ensina(int(r["spell"]))
         aprende[sp] = min(int(r["reqskillvalue"] or 0), aprende.get(sp, 999))
+        quem_ensina[sp].add(e)
+    # a receita com recarga (Mooncloth, transmutações): não sobe skill em série — fora
+    recarga = {int(r["Id"]) for r in cm["spell_template"]
+               if int(r["RecoveryTime"] or 0) > 0 or int(r["CategoryRecoveryTime"] or 0) > 0}
     sla = csv_db2("SkillLineAbility")
     nome_linha = {k: {v} for k, v in LINHAS.items()}
     nome_linha[HERB].add("Herb Gathering")         # o nome antigo do feitiço da Herborismo
@@ -243,7 +254,9 @@ def main(argv):
         if sp in rank_de:
             linha, t = rank_de[sp]
             teto[linha][e] = max(teto[linha].get(e, 0), t)
-    rank_item = {int(r["ID"]): int(r["RequiredSkillRank"] or 0) for r in csv_db2("ItemSparse")}
+    isp = csv_db2("ItemSparse")
+    rank_item = {int(r["ID"]): int(r["RequiredSkillRank"] or 0) for r in isp}
+    de_reputacao = {int(r["ID"]) for r in isp if int(r["MinFactionID"] or 0) > 0}   # a receita pede reputação
     vendido, ilimitado = set(), set()  # o cmangos: estoque limitado (Lhara, da Feira) não é "vendedor"
     for r in cm["npc_vendor"] + cm["npc_vendor_template"]:
         vendido.add(int(r["item"]))
@@ -262,8 +275,8 @@ def main(argv):
     for r in sla:
         linha, sp = int(r["SkillLine"]), int(r["Spell"])
         if linha == MINING and sp in cria and reag.get(sp):
-            fundir.setdefault(cria[sp][0], reag[sp][0])
-        if linha not in CRIACAO or sp in SOD or sp not in reag:
+            fundir.setdefault(cria[sp][0], (reag[sp][0], max(1, aprende.get(sp, 1))))
+        if linha not in CRIACAO or sp in SOD or sp not in reag or sp in recarga:
             continue
         lo, hi = int(r["TrivialSkillLineRankLow"] or 0), int(r["TrivialSkillLineRankHigh"] or 0)
         item, n = cria.get(sp, (0, 1))
@@ -271,7 +284,8 @@ def main(argv):
             continue                   # o item feito não existe no Forever
         nome = nome_feitico.get(sp) or (itens.get(item) or {}).get(1) or ("spell:%d" % sp)
         # de onde se aprende: junto com a profissão, no treinador, ou o item de receita (com o skill dele)
-        if r["AcquireMethod"] == "1":
+        auto = r["AcquireMethod"] == "1"
+        if auto:
             mn, fonte = 1, 0
         elif sp in aprende:
             mn, fonte = aprende[sp], 0
@@ -284,33 +298,61 @@ def main(argv):
         mn = max(1, mn)
         if hi <= mn:
             continue
+        for e in (quem_ensina.get(sp, ()) if not auto and not fonte else ()):
+            teto[linha].setdefault(e, 0)          # quem só ensina receitas (teto 0: não serve para treinar rank)
         receitas[linha].append({"id": sp, "n": nome, "item": item, "c": n, "min": mn, "y": max(lo, mn), "g": hi,
-                                "src": fonte, "sv": 1 if fonte and a_venda(fonte) else 0, "r": reag[sp]})
+                                "src": fonte, "sv": 1 if fonte and a_venda(fonte) and fonte not in de_reputacao else 0,
+                                "a": auto, "t": quem_ensina.get(sp, set()) if not auto and not fonte else set(),
+                                "r": reag[sp]})
 
     # -- de onde vem cada reagente
     usados = {it for rs in receitas.values() for rc in rs for it in rc["r"][0::2]}
-    item_nome = {}
+    item_nome = {}                     # item -> (tipo, o nó de menor skill que o dá, esse skill)
     for linha in (MINING, HERB):
-        for no in nos[linha]:
+        for no in sorted(nos[linha], key=lambda n: (skill_nome[linha][n], n)):
+            sk = max(1, skill_nome[linha][no])
             if linha == HERB:
-                item_nome.setdefault(no, ("h", no))
+                item_nome.setdefault(no, ("h", no, sk))
             for nm in MINERIO.get(no, []):
-                item_nome.setdefault(nm, ("m", no))
+                item_nome.setdefault(nm, ("m", no, sk))
     reagentes = {}
     for it in sorted(usados):
         e = itens.get(it) or {}
         nome = e.get(1) or ""
         vend = a_venda(it)
         fonte = ""
+        # "tipo:o quê:skill" — o skill da coleta (nó, fundição, couro) que a parceira precisa ter
         if nome in item_nome:
-            fonte = item_nome[nome][0] + ":" + item_nome[nome][1]
+            fonte = "%s:%s:%d" % item_nome[nome]
         elif it in fundir:
-            fonte = "smelt:%d" % fundir[it]
+            fonte = "smelt:%d:%d" % fundir[it]
         elif nome in PANO:
             fonte = "cloth"
-        elif any(nome == c for _, c in COURO):
-            fonte = "s:" + nome
+        elif nome in COURO_SKILL:
+            fonte = "s:%s:%d" % (nome, COURO_SKILL[nome])
         reagentes[it] = (nome, 1 if vend else 0, fonte)
+
+    def onde(npc, precisa=True):
+        v = npcs.get(str(npc)) or {}
+        if npc in DENTRO:
+            z, x, y, inst = DENTRO[npc]
+            return {"n": v.get("name"), "id": npc, "zone": z, "x": x, "y": y, "inst": inst}
+        for zz, pts in (v.get("spawns") or {}).items():
+            if zona(zz) and pts and pts[0][0] >= 0:
+                return {"n": v.get("name"), "id": npc, "zone": zona(zz), "x": pts[0][0], "y": pts[0][1]}
+        if precisa:
+            sys.exit("sem posição: NPC %s" % npc)
+        return None
+
+    def campos(e):
+        c = "n = %s, id = %d, zone = %s, x = %.2f, y = %.2f" % (lua_str(e["n"]), e["id"], lua_str(e["zone"]), e["x"],
+                                                               e["y"])
+        if e.get("inst"):
+            c += ", inst = %s" % lua_str(e["inst"])
+        return c
+
+    def tem_lugar(npc):
+        return onde(npc, False) is not None and ((npcs.get(str(npc)) or {}).get("faction") or "") in ("A", "H", "AH")
 
     lines = ["-- AUTO-GERADO (tools/gen_profs.py, #149). As rotas de profissão: onde nascem os nós, as feras e os",
              "-- cardumes, e as receitas. Pontos: \"xxyy...\" (2 letras base 36, coordenada x10).",
@@ -337,35 +379,19 @@ def main(argv):
     for linha in sorted(receitas):
         lines.append("\t[%d] = {" % linha)
         for rc in sorted(receitas[linha], key=lambda r: (r["min"], r["y"], r["id"])):
-            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d,%s r = { %s } },"
+            t = sorted(e for e in rc["t"] if tem_lugar(e))
+            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d,%s%s%s r = { %s } },"
                          % (rc["id"], lua_str(rc["n"]), rc["item"], rc["c"], rc["min"], rc["y"], rc["g"], rc["src"],
-                            " sv = 1," if rc["sv"] else "", ", ".join(str(x) for x in rc["r"])))
+                            " sv = 1," if rc["sv"] else "", " a = 1," if rc["a"] else "",
+                            (" t = { %s }," % ", ".join(map(str, t))) if t else "",
+                            ", ".join(str(x) for x in rc["r"])))
         lines.append("\t},")
     lines.append("}")
     # -- os treinos especiais
     qs = entidades_fonte(pasta)["Quest"]
 
-    def onde(npc, precisa=True):
-        v = npcs.get(str(npc)) or {}
-        if npc in DENTRO:
-            z, x, y, inst = DENTRO[npc]
-            return {"n": v.get("name"), "id": npc, "zone": z, "x": x, "y": y, "inst": inst}
-        for zz, pts in (v.get("spawns") or {}).items():
-            if zona(zz) and pts and pts[0][0] >= 0:
-                return {"n": v.get("name"), "id": npc, "zone": zona(zz), "x": pts[0][0], "y": pts[0][1]}
-        if precisa:
-            sys.exit("sem posição: NPC %s" % npc)
-        return None
-
-    def campos(e):
-        c = "n = %s, id = %d, zone = %s, x = %.2f, y = %.2f" % (lua_str(e["n"]), e["id"], lua_str(e["zone"]), e["x"],
-                                                               e["y"])
-        if e.get("inst"):
-            c += ", inst = %s" % lua_str(e["inst"])
-        return c
-
     # os treinadores (cmangos) que o Forever tem, com a facção e até que rank ensinam
-    lines.append("-- ns.profTeachers[linha] = { { n, id, zone, x, y, f = \"A\"|\"H\"|\"AH\", cap } }")
+    lines.append("-- ns.profTeachers[linha] = { { n, id, zone, x, y, f = \"A\"|\"H\"|\"AH\", cap } } (cap 0: só receitas)")
     lines.append("ns.profTeachers = {")
     n_prof = 0
     for linha in sorted(LINHAS):

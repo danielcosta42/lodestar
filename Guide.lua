@@ -104,6 +104,10 @@ local function evalToken(tok, sim)
 		elseif fn == "collected" then           -- collected(books:12): o colecionável já foi pego (Collect.lua)
 			local kind, id = arg:match("^(%a+):([%w_]+)$")
 			result = kind and ns.Collect and ns.Collect.IsDoneKey and ns.Collect:IsDoneKey(kind, id) or false
+		elseif fn == "knows" then              -- knows(3275): o jogador sabe o feitiço (a receita; #149)
+			local n = tonumber(arg)
+			result = n and ((IsPlayerSpell and IsPlayerSpell(n)) or (ns.IsSpellKnown and ns.IsSpellKnown(n))) and true
+				or false
 		elseif fn == "hasitem" then
 			local id, n = arg:match("^(%d+),?(%d*)$")
 			result = ItemCount(tonumber(id)) >= (tonumber(n) or 1)
