@@ -892,7 +892,8 @@ function P:Build(id)
 				sub = rv and ("%s · %s"):format(rv.n, ns.LocalizedZone(rv.zone)) or "", glyph = "livro" }
 		end
 		materiais(tr, nil, 1, nil, nil, t.sat)
-		itens[#itens + 1] = { kind = "craft", n = 1, name = tr.n, tool = t.item, note = L.PROF_TOOL_CRAFT, sem = t.sat }
+		itens[#itens + 1] = { kind = "craft", n = 1, name = tr.n, tool = t.item, note = L.PROF_TOOL_CRAFT, sem = t.sat,
+			rc = tr }
 		local mats = {}
 		for item, n in pairs(P.Reagents({ rc = tr, n = 1 })) do
 			local r = ns.profReagents and ns.profReagents[item]
@@ -902,8 +903,12 @@ function P:Build(id)
 		linhas[#linhas + 1] = { title = L.PROF_TOOL_T:format(t.n), sub = table.concat(mats, ", "), glyph = "martelo" }
 	end
 	-- a coleta: a ferramenta logo depois de aprender
-	-- (no 300, nada a subir: sem rota só para comprar a ferramenta)
-	if ns.profLineTools and ns.profLineTools[id] and s < P.RANKS[#P.RANKS].cap then ferramenta(ns.profLineTools[id], s) end
+	-- a coleta: a ferramenta antes do primeiro circuito (no 300 ou sem lugar para o nível, nada a colher: sem rota só
+	-- para comprar a ferramenta)
+	local ferrLinha = ns.profLineTools and ns.profLineTools[id]
+	local function antesDeColher()
+		if ferrLinha then ferramenta(ferrLinha, s); ferrLinha = nil end
+	end
 	local faixas, antes = {}, 1
 	for _, r in ipairs(P.RANKS) do                 -- sem sobrepor: cada faixa começa onde a anterior acaba
 		if r.cap > s then faixas[#faixas + 1] = { from = max(s, antes), to = r.cap, rank = r } end
@@ -930,6 +935,7 @@ function P:Build(id)
 					local nomesF = {}
 					for j = 1, min(3, #b.fontes) do nomesF[j] = b.fontes[j].f.n end
 					local txt = table.concat(nomesF, ", ")
+					antesDeColher()
 					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = P.Loop(pts),
 						note = L.PROF_GATHER_NOTE:format(txt, b.to) }
 					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
@@ -947,6 +953,7 @@ function P:Build(id)
 						if j <= 3 then nomesF[j] = ("%s (%d-%d)"):format(q.f.n, q.f.lo, q.f.hi) end
 					end
 					local txt = table.concat(nomesF, ", ")
+					antesDeColher()
 					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = P.Loop(pts),
 						note = L.PROF_SKIN_NOTE:format(txt, b.to) }
 					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
@@ -959,6 +966,7 @@ function P:Build(id)
 			for _, b in ipairs(P.FishPlan(ns.profFish, f.from, f.to, opts)) do
 				if b.zone then
 					local p = P.Loop(P.Decode(ns.profFish[b.zone].p), 3)
+					antesDeColher()
 					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = p,
 						note = L.PROF_FISH_NOTE:format(b.to) }
 					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),
@@ -1011,11 +1019,9 @@ function P:Build(id)
 				for _, c in ipairs(st.rc.tl or {}) do ferramenta(c, st.from) end
 				-- em lotes que cabem na bolsa: o material de cada lote, e criar até o skill do fim dele
 				local total = 0
-				-- o item feito que não empilha (a capa): limpar a bolsa antes do lote seguinte
-				-- (só o que não empilha nada e não é reagente de outra receita: a poção empilha 5, o cinto fino vira o
-				-- escuro)
+				-- o item feito que não empilha nada (a capa; a poção empilha 5): limpar a bolsa antes do lote seguinte
+				-- — se o plano não o gasta depois (o fim do P:Build decide: `solto`)
 				local naoEmpilha = st.rc.item and st.rc.item ~= 0 and (st.rc.ps or 20) == 1
-					and not (ns.profReagents and ns.profReagents[st.rc.item])
 				local limpar = naoEmpilha and L.PROF_CRAFT_CLEAR
 				-- a ferramenta feita como receita de skill (a chave, o bastão): guardar uma para as receitas seguintes
 				for _, t in pairs(naoEmpilha and ns.profTools or {}) do
@@ -1031,9 +1037,9 @@ function P:Build(id)
 					materiais(st.rc, b.to, b.n)
 					-- o aviso do passo de criar: um ponto só que já passa da bolsa (perto do cinza, o item que não
 					-- empilha); o item que não empilha (limpar antes do lote seguinte)
-					local nota = P.Slots(st.rc, b.n) > P.BAG_SLOTS and L.PROF_CRAFT_FULL or limpar or nil
-					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to, note = nota,
-						need = not (ultimo and b.v == 0) and porVez or nil }
+					local nota = P.Slots(st.rc, b.n) > P.BAG_SLOTS and L.PROF_CRAFT_FULL or nil
+					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to, note = nota, rc = st.rc,
+						solto = limpar or nil, need = not (ultimo and b.v == 0) and porVez or nil }
 					-- a conta é de chance: acabou o material antes do fim do lote, o passo de criar sai (`hasitem`) e
 					-- o guia cai aqui — juntar mais (a margem do lote: MARGIN_SD desvios) e criar de novo. Faltou de
 					-- novo: no meio da receita, o lote seguinte cobre; no último lote, o criar espera o skill (a
@@ -1042,8 +1048,8 @@ function P:Build(id)
 						local extra = math.max(1, math.ceil(math.sqrt(b.v) * P.MARGIN_SD - 1e-9))
 						local curta = L.PROF_CRAFT_SHORT:format(b.to)
 						materiais(st.rc, b.to, extra, curta, true)
-						itens[#itens + 1] = { kind = "craft", n = extra, name = st.rc.n, to = b.to,
-							need = not ultimo and porVez or nil,
+						itens[#itens + 1] = { kind = "craft", n = extra, name = st.rc.n, to = b.to, rc = st.rc,
+							solto = limpar or nil, need = not ultimo and porVez or nil,
 							note = ultimo and (nota and (nota .. " " .. curta) or curta) or nota }
 					end
 				end
@@ -1060,6 +1066,24 @@ function P:Build(id)
 				linhas[#linhas + 1] = { title = L.PROF_STUCK:format(parou), sub = L.PROF_STUCK_D, glyph = "relogio" }
 				break
 			end
+		end
+	end
+	-- o que não empilha e o plano não gasta todo depois (o Fine Leather Belt: 120 feitos, nenhum usado) avisa para
+	-- limpar a bolsa; o que as receitas seguintes gastam, não. De trás para a frente: o que os passos seguintes pedem
+	-- do item, contra o que cada passo faz.
+	local pedem = {}
+	for k = #itens, 1, -1 do
+		local it = itens[k]
+		if it.kind == "craft" and it.rc then
+			if it.solto then
+				local feito = (it.rc.c or 1) * it.n
+				-- (o lote que já passa da bolsa avisa isso: um ponto só, sem lote seguinte)
+				if (pedem[it.rc.item] or 0) < feito and not (it.note or ""):find(L.PROF_CRAFT_FULL, 1, true) then
+					it.note = it.solto .. (it.note and (" " .. it.note) or "")
+				end
+				pedem[it.rc.item] = max(0, (pedem[it.rc.item] or 0) - feito)
+			end
+			for i = 1, #it.rc.r - 1, 2 do pedem[it.rc.r[i]] = (pedem[it.rc.r[i]] or 0) + it.rc.r[i + 1] * it.n end
 		end
 	end
 	return { itens = itens, linhas = linhas, skill = cur and s or nil, max = m }

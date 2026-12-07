@@ -87,8 +87,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   ocupam até `BAG_SLOTS` (16) espaços da bolsa (pela pilha do ProfData) — o `collect`/`buy` conta a bolsa, e 1660
   barras ou 71 capas não cabem. Cada lote: material e criar até o skill do fim dele. Um ponto sozinho que já passa
   (perto do cinza, o item que não empilha) fica inteiro, e o passo de criar avisa: venda ou desencante no caminho; o
-  item que não empilha nada (pilha 1) e não é reagente de outra receita avisa para limpar a bolsa antes do lote
-  seguinte (a poção empilha; o Fine Leather Belt vira o Dark Leather Belt).
+  item que não empilha nada (pilha 1) e que os passos seguintes do plano não gastam todo avisa para limpar a bolsa
+  antes do lote seguinte (a poção empilha; o Fine Leather Belt avisa quando nenhum passo o vira Dark Leather Belt;
+  o que uma receita seguinte gasta, não).
 - **Conta de chance**: as vezes de um lote são média + `MARGIN_SD` (1) desvio (a soma das geométricas de cada
   ponto, variância (1−p)/p²). Ainda assim pode faltar: o passo de criar tem `only … hasitem(reagente,qtd)` (o
   material de uma vez) e sai sozinho quando acaba; o guia cai no passo de juntar mais (mais 1 desvio, "o material
@@ -146,7 +147,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   na visita ao treinador que ensina as receitas da faixa (se ele a ensina e o skill deixa) — também a da primeira
   receita da visita: a ferramenta (material e criar) vem depois de aprender e comprar as receitas —, não numa volta
   depois.
-  Na coleta, logo depois de aprender (a vara: "equipe para pescar"); o material de minerar ou esfolar da parceira
+  Na coleta, antes do primeiro circuito (a vara: "equipe para pescar"); sem circuito (faixa sem lugar para o nível),
+  sem a ferramenta. O material de minerar ou esfolar da parceira
   (o minério, a barra, o couro), a picareta ou a faca antes do primeiro `collect`. A página mostra cada uma. A ferramenta feita como receita de
   skill (a chave, o bastão) avisa no "limpar a bolsa" para guardar uma.
 - **No 300** (nada a subir): sem rota e sem passo de ferramenta (a página diz "já no 300").
@@ -186,7 +188,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
-  além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha nem serve depois), o `need` só no meio da
+  além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha e o plano não gasta depois — o Fine Leather
+  Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca), o `need` só no meio da
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da

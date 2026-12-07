@@ -1019,6 +1019,11 @@ step("Professions", function()
 	local m300 = P:Build(186)
 	skills[1] = s1b
 	assert(#m300.itens == 0 and #m300.linhas == 0, "Mineração 300 sem a picareta: nada (" .. #m300.itens .. ")")
+	skills[1] = { name = "Skinning", rank = 255, maxRank = 300 }
+	local sk255 = P:Build(393)
+	skills[1] = s1b
+	-- sem lugar para o nível (Esfolamento 255 no 18): nada a colher, nem a faca
+	assert(#sk255.itens == 0 and #sk255.linhas == 1, "Esfolamento 255 no 18: só o aviso de sem lugar (" .. #sk255.itens .. ")")
 	-- a coleta: a ferramenta logo depois de aprender (a pesca: equipar a vara)
 	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do
 		local pl = P:Build(c[1])
@@ -1067,15 +1072,29 @@ step("Professions", function()
 	local function lotes(linha, sk)
 		skills[3] = { name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
 		local cheio, limpa, curta = {}, 0, 0
-		for _, it in ipairs(P:Build(linha).itens) do
+		local itens = P:Build(linha).itens
+		-- limpar: o que não empilha nada (a poção empilha 5) e os passos seguintes do plano não gastam todo (o cinto
+		-- fino que nenhum passo vira escuro); de trás para a frente, o que se pede do item contra o que se faz
+		local soltoEm, pedem = {}, {}
+		for k = #itens, 1, -1 do
+			local it = itens[k]
+			if it.kind == "craft" then
+				local rc = receitaDe(linha, it.name)
+				if not it.tool and rc.item ~= 0 and (rc.ps or 20) == 1 then
+					soltoEm[k] = (pedem[rc.item] or 0) < (rc.c or 1) * it.n
+					pedem[rc.item] = math.max(0, (pedem[rc.item] or 0) - (rc.c or 1) * it.n)
+				end
+				for i = 1, #rc.r - 1, 2 do pedem[rc.r[i]] = (pedem[rc.r[i]] or 0) + rc.r[i + 1] * it.n end
+			end
+		end
+		for k, it in ipairs(itens) do
 			if it.kind == "craft" and not it.tool then           -- (criar a ferramenta: uma, até tê-la)
 				local rc = receitaDe(linha, it.name)
 				local nota = it.note or ""
 				assert(P.Slots(rc, it.n) <= P.BAG_SLOTS or nota:find(ns.L.PROF_CRAFT_FULL, 1, true),
 					it.name .. " até " .. it.to .. ": passa da bolsa sem aviso")
 				if nota:find(ns.L.PROF_CRAFT_FULL, 1, true) then cheio[it.to] = true end
-				-- limpar: só o que não empilha nada e não é reagente (a poção empilha 5; o cinto fino vira o escuro)
-				local solto = (rc.ps or 20) == 1 and not ns.profReagents[rc.item]
+				local solto = soltoEm[k]
 				if solto and not cheio[it.to] then
 					assert(nota:find(ns.L.PROF_CRAFT_CLEAR, 1, true), it.name .. ": não empilha, sem o aviso de limpar")
 					limpa = limpa + 1
@@ -1186,6 +1205,19 @@ step("Professions", function()
 	local _, limpa2 = lotes(197, 75)
 	assert(limpa2 > 0, "Alfaiataria 75: a capa avisa para limpar a bolsa")
 	lotes(164, 1); lotes(165, 1); lotes(202, 1); lotes(171, 1)
+	-- o cinto fino (reagente do escuro) que o plano não gasta: limpar a bolsa (Couraria do 1 com Esfolamento 300)
+	local s1c = skills[1]
+	skills[1] = { name = "Skinning", rank = 300, maxRank = 300 }
+	lotes(165, 1)
+	local cintos = 0
+	for _, it in ipairs(P:Build(165).itens) do
+		if it.kind == "craft" and it.name == "Fine Leather Belt" then
+			assert((it.note or ""):find(ns.L.PROF_CRAFT_CLEAR, 1, true), "Fine Leather Belt sem o aviso de limpar")
+			cintos = cintos + 1
+		end
+	end
+	assert(cintos > 0, "Couraria do 1: o Fine Leather Belt no plano")
+	skills[1] = s1c
 	-- a página: as vezes do passo com uma margem só (a sobra de cada lote serve ao seguinte)
 	skills[3] = { name = "Tailoring", rank = 250, maxRank = 300 }
 	local tl = P:Build(197)
