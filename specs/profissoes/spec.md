@@ -16,8 +16,8 @@ Fontes: o banco do Forever (`tools/build/forever`, posições e facções), o Qu
 o skill dos nós e os cardumes), o cliente 1.60.1.71139 (DB2 da wago.tools) e o **cmangos classic-db** (GPL-2.0, o
 jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não traz.
 
-- **Coleta** (`ns.profNodes[186|182]`): o skill de cada nó de minério e erva (pfQuest `meta.lua`); onde nascem, do
-  banco do Forever, pelo nome. Pontos por zona em texto "xxyy" (base 36, ×10).
+- **Coleta** (`ns.profNodes[186|182]`): o skill de cada nó de minério e erva (pfQuest `meta.lua`; o nome sem o
+  escape do Lua — `Khadgar\'s Whisker`); onde nascem, do banco do Forever, pelo nome. Pontos por zona em texto "xxyy" (base 36, ×10).
 - **Esfolar** (`ns.profSkin`): as criaturas do banco do Forever que o cmangos diz serem fera (`CreatureType` 1) com
   esfola (`SkinningLootId`); a nova do Forever (fora do cmangos), pelo fim do nome (`FERAS`). Comuns, com nível e ao
   menos 4 pontos.
@@ -33,7 +33,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   transmutações — `RecoveryTime`/`CategoryRecoveryTime` do cmangos), a dos treinadores de especialização (Goblin,
   Gnomo, Dragonscale, Elemental, Tribal, Armorsmith/Weaponsmith — pelo título; `ESPECIALIZACAO`). `sv = 1`: o item de
   receita é vendido sem limite e não pede reputação (`MinFactionID` do ItemSparse); `a = 1`: vem com a profissão;
-  `t = { npcs }`: os treinadores (com posição no Forever) que a ensinam.
+  `t = { npcs }`: os treinadores (com posição no Forever) que a ensinam; `ps`: a pilha do item feito, quando não é 20
+  (a capa, 1; a munição, 200).
 - **Reagentes** (`ns.profReagents[item] = { nome, vendedor, fonte, venda, pilha }`): vendedor = o banco tem vendedor
   e o cmangos não o limita (o de estoque limitado, como a Lhara da Feira, não conta); fonte "tipo:o quê:skill" —
   "m:nó:skill" / "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`),
@@ -68,9 +69,10 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   `taught`, só se um treinador da facção a ensina; a que vem com a profissão sempre), a de item que o jogador sabe,
   ou a de item à venda num vendedor da facção (`buyable`), que custa `BUY_FACTOR` (1,5)× — a ida ao vendedor — e é
   comprada uma vez (`buy`). Sem nenhuma: para ali (`stuck`).
-- **Lotes** (`P.Batches`, `P.Slots`): o passo se parte ponto a ponto em lotes cujos reagentes ocupam até
-  `BAG_SLOTS` (16) espaços da bolsa (pela pilha do ProfData) — o `collect`/`buy` conta a bolsa, e 1660 barras não
-  cabem. Cada lote: material e criar até o skill do fim dele.
+- **Lotes** (`P.Batches`, `P.Slots`): o passo se parte ponto a ponto em lotes cujos reagentes e o que se cria
+  ocupam até `BAG_SLOTS` (16) espaços da bolsa (pela pilha do ProfData) — o `collect`/`buy` conta a bolsa, e 1660
+  barras ou 71 capas não cabem. Cada lote: material e criar até o skill do fim dele. Um ponto sozinho que já passa
+  (perto do cinza, o item que não empilha) fica inteiro, e o passo de criar avisa: venda ou desencante no caminho.
 - **Guia** (`P.Body`): aprender/treinar = `talk NPC##id |goto … |complete skill(id)>=1` / `skillmax(id)>=teto`; o
   circuito = passos `only skill(id)<fim` com `goto`, 3 voltas, e um passo final que espera no primeiro ponto
   (`goto … |complete skill(id)>=fim`); aprender a receita = `talk Treinador##id |goto … |complete knows(feitiço)`
@@ -91,8 +93,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   serviços, `Trainers.lua`).
 - **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
   fonte (e o feitiço, na de quest; até 10 prata na AH, compra) > AH (Auctionator) > desconhecido. O custo segue o
-  valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele; o desconhecido, o dobro (ao
-  menos 5 prata). O `collect` de minério/erva aponta o melhor ponto do nó.
+  valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele — o mesmo na AH até 10 prata
+  (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó.
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
   (dentro de instância, "dentro de X"), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
   venda: "comprar X" no vendedor mais perto da facção. O que a rota manda aprender ou comprar vale como sabido nas
@@ -110,7 +112,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 
 ## Fora de escopo
 
-- Preço por servidor sem Auctionator (sem ele: vendedor, coleta, ou "?" com custo neutro).
+- Preço por servidor sem Auctionator (sem ele, o valor de venda do item como régua).
 - Receitas de drop, reputação e vendedor de estoque limitado (só entram se já aprendidas).
 - Especializações (Armeiro, Goblin…) e o Artesão além de 300.
 
@@ -123,9 +125,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   ensine, o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
   especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
   fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
-  conclui com `knows()`.
+  conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia.
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
-  fundir, o custo pelo valor, o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
+  fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
   além da bolsa, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.

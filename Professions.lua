@@ -291,8 +291,9 @@ function P.CraftPlan(recipes, from, to, cost, known, buyable, taught)
 end
 
 -- Lotes que cabem na bolsa (#149): o material de um passo inteiro (166 receitas = 1660 barras) não cabe, e o `collect`
--- conta a bolsa. O passo se parte ponto a ponto (`parts`), juntando enquanto os reagentes de um lote
--- ocupam até `P.BAG_SLOTS` espaços (pilha do ProfData; sem ela, 20). Cada lote: { from, to, n }.
+-- conta a bolsa. O passo se parte ponto a ponto (`parts`), juntando enquanto os reagentes e o que se cria num lote
+-- ocupam até `P.BAG_SLOTS` espaços (pilha do ProfData: `ps` do item feito, a 5ª do reagente; sem ela, 20 — a capa
+-- não empilha: 71 capas não cabem). Cada lote: { from, to, n }.
 P.BAG_SLOTS = 16
 function P.Slots(rc, n)
 	local slots = 0
@@ -300,6 +301,7 @@ function P.Slots(rc, n)
 		local d = ns.profReagents and ns.profReagents[rc.r[i]]
 		slots = slots + math.ceil(rc.r[i + 1] * n / (d and d[5] or 20) - 1e-9)
 	end
+	if rc.item and rc.item ~= 0 then slots = slots + math.ceil((rc.c or 1) * n / (rc.ps or 20) - 1e-9) end
 	return slots
 end
 function P.Batches(step, maxSlots)
@@ -382,6 +384,7 @@ function P.Body(id, itens)
 				it.y, it.spell))
 		elseif it.kind == "craft" then
 			add("step")
+			if it.note then add("  note " .. clean(it.note)) end
 			add(("  craft %d× %s |complete skill(%d)>=%d"):format(it.n, clean(it.name), id, it.to))
 		end
 	end
@@ -503,11 +506,13 @@ function P.Source(item, skills)
 	local valor = ah or (venda > 0 and venda * 4) or 100
 	if (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393))
 		or (kind == "smelt" and sabe(186) and (not sp or sabeReceita(sp))) then
-		if ah and ah <= 1000 then return "ah", ah end        -- até 10 prata: comprar sai melhor que ir colher
-		return "gather", max(1, valor * P.GATHER_FACTOR)
+		-- até 10 prata: comprar sai melhor que ir colher (só o lugar muda; o custo é o mesmo, sem salto nos 10 prata)
+		local c = max(1, valor * P.GATHER_FACTOR)
+		if ah and ah <= 1000 then return "ah", c end
+		return "gather", c
 	end
 	if ah then return "ah", ah end
-	return "?", max(500, valor * 2)
+	return "?", valor * 2
 end
 
 local function custo(skills)
@@ -731,7 +736,9 @@ function P:Build(id)
 								note = onde == "vendor" and L.PROF_MAT_VENDOR or L.PROF_MAT_AH }
 						end
 					end
-					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to }
+					-- um ponto só que já passa da bolsa (perto do cinza, o item que não empilha): o aviso
+					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to,
+						note = P.Slots(st.rc, b.n) > P.BAG_SLOTS and L.PROF_CRAFT_FULL or nil }
 					total = total + b.n
 				end
 				for item, n in pairs(P.Reagents({ rc = st.rc, n = total })) do

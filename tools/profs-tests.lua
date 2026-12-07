@@ -172,6 +172,8 @@ local body = P.Body(186, {
 	{ kind = "buy", item = 6716, n = 1, name = "Schematic", to = 30, spell = 3922 },
 })
 check(body:find("buy 1 Schematic##6716 |complete knows(3922)", 1, true), "a receita comprada conclui ao aprender (ler gasta o item)")
+check(P.Body(164, { { kind = "craft", n = 30, name = "Cuffs", to = 295, note = "cheio" } }):find("note cheio\n  craft 30× Cuffs", 1, true),
+	"o aviso de bolsa cheia no passo de criar")
 check(body:find("only skill(186)<40\n  note Aprenda\n  talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete knows(2661)", 1, true),
 	"aprender a receita no treinador")
 check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")
@@ -225,7 +227,9 @@ for _, l in ipairs(P.LINES) do
 	if l.kind == "craft" then
 		for _, x in ipairs((P.CraftPlan(ns.profRecipes[l.id], 1, 300, valor, nil, function(rc) return rc.sv == 1 end))) do
 			for _, b in ipairs(P.Batches(x, P.BAG_SLOTS)) do
-				check(P.Slots(x.rc, b.n) <= P.BAG_SLOTS, l.en .. ": o lote de " .. x.rc.n .. " cabe na bolsa (" .. b.from .. ")")
+				-- só o ponto sozinho pode passar (o guia avisa: PROF_CRAFT_FULL)
+				check(P.Slots(x.rc, b.n) <= P.BAG_SLOTS or b.to == b.from + 1,
+					l.en .. ": o lote de " .. x.rc.n .. " cabe na bolsa (" .. b.from .. ")")
 			end
 		end
 	end
@@ -233,6 +237,15 @@ end
 check(ns.profReagents[11371][3] == "smelt:11370:230:14891", "a fundição de quest (Dark Iron): o skill e o feitiço")
 check(ns.profReagents[2840][3] == "smelt:2770:1", "a fundição do treinador: só o skill")
 check(ns.profReagents[3860][4] == 400 and ns.profReagents[3860][5] == 20, "o preço de venda e a pilha")
+local capa, bala
+for _, r in ipairs(ns.profRecipes[197]) do if r.n == "Woolen Cape" then capa = r end end
+for _, r in ipairs(ns.profRecipes[202]) do if r.n == "Hi-Impact Mithril Slugs" then bala = r end end
+check(capa.ps == 1 and P.Slots(capa, 20) == 20 + P.Slots({ r = capa.r }, 20), "a capa não empilha: cada uma, um espaço")
+check(bala.ps == 200 and P.Slots(bala, 2) == 2 + 2, "a munição empilha 200: 400 balas, 2 espaços (e 2 de reagente)")
+local herbas = {}
+for _, n in ipairs(ns.profNodes[182]) do herbas[n.n] = n.s end
+check(herbas["Khadgar's Whisker"] == 185 and herbas["Arthas' Tears"] == 220, "as ervas com apóstrofo (\\' no pfQuest)")
+check(ns.profReagents[3358][3] == "h:Khadgar's Whisker:185", "Khadgar's Whisker vem da erva")
 
 -- o skill de aprender e de onde (cmangos): o cliente dá 1 para quase tudo
 local function receita(linha, nome)

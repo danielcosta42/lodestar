@@ -133,7 +133,7 @@ def meta_pfquest(pfquest):
     nomes = {}
     for k, v in re.findall(r'^\s*\[(\d+)\] = "((?:[^"\\]|\\.)*)",', open(
             os.path.join(pfquest, "db", "enUS", "objects.lua"), encoding="utf-8").read(), re.M):
-        nomes[int(k)] = v.replace('\\"', '"')
+        nomes[int(k)] = re.sub(r"\\(.)", r"\1", v)    # \" e \' (Khadgar\'s Whisker, Arthas\' Tears)
     return out, nomes
 
 
@@ -388,9 +388,11 @@ def main(argv):
         lines.append("\t[%d] = {" % linha)
         for rc in sorted(receitas[linha], key=lambda r: (r["min"], r["y"], r["id"])):
             t = sorted(e for e in rc["t"] if tem_lugar(e))
-            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d,%s%s%s r = { %s } },"
+            ps = pilha.get(rc["item"], 20) if rc["item"] else 20     # o item feito ocupa a bolsa também
+            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d,%s%s%s%s r = { %s } },"
                          % (rc["id"], lua_str(rc["n"]), rc["item"], rc["c"], rc["min"], rc["y"], rc["g"], rc["src"],
                             " sv = 1," if rc["sv"] else "", " a = 1," if rc["a"] else "",
+                            (" ps = %d," % ps) if ps != 20 else "",
                             (" t = { %s }," % ", ".join(map(str, t))) if t else "",
                             ", ".join(str(x) for x in rc["r"])))
         lines.append("\t},")

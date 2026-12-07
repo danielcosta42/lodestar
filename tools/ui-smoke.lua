@@ -796,6 +796,19 @@ step("Professions", function()
 		P.Source(3860, { [186] = { s = 200, m = 225 } }) == "gather", "fundir Mithril pede Mineração 175")
 	local _, cm = P.Source(3860, { [186] = { s = 200, m = 225 } })
 	assert(cm == 400 * 4 * P.GATHER_FACTOR, "o custo de colher segue o valor do item (" .. cm .. ")")
+	-- sem fonte conhecida: o dobro do valor, sem piso (o pano barato não custa o mesmo que o rolo)
+	local _, linho = P.Source(2589, {})
+	local _, rolo = P.Source(2996, {})
+	assert(linho == 13 * 4 * 2 and rolo == 40 * 4 * 2, "o custo do desconhecido segue o valor (" .. linho .. ", " .. rolo .. ")")
+	-- com a AH, o custo de colher não salta nos 10 prata (só o lugar muda)
+	local A0 = _G.Auctionator
+	local precos = { [3860] = 1000 }
+	_G.Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, i) return precos[i] end } } }
+	local k1, c1 = P.Source(3860, { [186] = { s = 200, m = 225 } })
+	precos[3860] = 1001
+	local k2, c2 = P.Source(3860, { [186] = { s = 200, m = 225 } })
+	_G.Auctionator = A0
+	assert(k1 == "ah" and k2 == "gather" and c1 == 500 and math.abs(c2 - 500.5) < 1e-9, "sem salto nos 10 prata")
 	assert(P.Source(11371, { [186] = { s = 300, m = 300 } }) ~= "gather", "Dark Iron: fundir pede o feitiço (quest)")
 	skills[4] = nil
 	-- a linha pelo id direto (com o cabeçalho fechado, a lista não a mostra)
