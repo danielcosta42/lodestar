@@ -759,17 +759,44 @@ step("Professions", function()
 	-- a receita à venda se compra uma vez, mesmo usada em duas faixas (Primeiros Socorros: Mageweave)
 	skills[3] = { name = "First Aid", rank = 210, maxRank = 225 }
 	local manuais = {}
-	for _, it in ipairs(P:Build(129).itens) do
+	local fa = P:Build(129)
+	for _, it in ipairs(fa.itens) do
 		if it.kind == "buy" and ns.profRecipeItems[it.item] then
 			assert(not manuais[it.item], "a receita " .. it.name .. " comprada duas vezes")
+			assert(it.spell, "a compra da receita conclui ao aprender")
 			manuais[it.item] = true
 		end
+	end
+	assert(next(manuais) and P.Body(129, fa.itens):find("|complete knows(", 1, true), "a compra da receita: knows()")
+	-- o material de coleta aponta o melhor ponto do nó (Alquimia com Herborismo)
+	skills[3] = { name = "Herbalism", rank = 150, maxRank = 150 }
+	local herbas = 0
+	for _, it in ipairs(P:Build(171).itens) do
+		if it.kind == "collect" and (ns.profReagents[it.item][3]):match("^h:") then
+			assert(it.zone and it.x, "o collect de " .. it.name .. " sem o ponto do nó")
+			herbas = herbas + 1
+		end
+	end
+	assert(herbas > 0, "Alquimia com Herborismo: colher as ervas")
+	-- a receita de quem fica dentro de instância (Annora, em Uldaman): "dentro de"
+	skills[3] = { name = "Enchanting", rank = 250, maxRank = 300 }
+	local annora
+	for _, it in ipairs(P:Build(333).itens) do
+		if it.kind == "learnrc" and it.npc == 11073 then annora = it end
+	end
+	assert(annora and annora.note:find(ns.L.PROF_INSIDE:format("Uldaman"), 1, true), "Annora: aprender dentro de Uldaman")
+	-- nenhum material passa da bolsa (16 espaços, pilha de 20)
+	for _, it in ipairs(bs.itens) do
+		if it.kind == "buy" or it.kind == "collect" then assert(it.n <= P.BAG_SLOTS * 20, it.name .. ": " .. it.n) end
 	end
 	skills[3] = nil
 	-- a fonte do reagente pede o skill da parceira: Mineração 1 não funde Mithril
 	skills[4] = { name = "Mining", rank = 1, maxRank = 75 }
 	assert(P.Source(3860, { [186] = { s = 1, m = 75 } }) ~= "gather" and
 		P.Source(3860, { [186] = { s = 200, m = 225 } }) == "gather", "fundir Mithril pede Mineração 175")
+	local _, cm = P.Source(3860, { [186] = { s = 200, m = 225 } })
+	assert(cm == 400 * 4 * P.GATHER_FACTOR, "o custo de colher segue o valor do item (" .. cm .. ")")
+	assert(P.Source(11371, { [186] = { s = 300, m = 300 } }) ~= "gather", "Dark Iron: fundir pede o feitiço (quest)")
 	skills[4] = nil
 	-- a linha pelo id direto (com o cabeçalho fechado, a lista não a mostra)
 	ns.SkillLineByID = function(i) if i == 393 then return { skillID = 393, rank = 42, maxRank = 75 } end end

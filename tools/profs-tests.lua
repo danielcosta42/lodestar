@@ -134,6 +134,27 @@ local _, p3 = P.CraftPlan({ venda[1] }, 1, 75, cost)
 check(p3 == 1, "sem `buyable`, a vendida não entra")
 local _, p4 = P.CraftPlan({ venda[2] }, 1, 75, cost, nil, nil, function() return false end)
 check(p4 == 1, "a do treinador que nenhum treinador da facção ensina não entra")
+-- cada vez custa CRAFT_COST (o tempo): a receita de 1 cobre não segue até o cinza contra a de 60 que ainda é laranja
+local tempo = {
+	{ id = 7, n = "Pedra", min = 1, y = 1, g = 20, src = 0, r = { 102, 1 } },
+	{ id = 8, n = "Cinto", min = 1, y = 50, g = 60, src = 0, r = { 103, 1 } },
+}
+local preco2 = { [102] = 1, [103] = 60 }
+local tp = P.CraftPlan(tempo, 1, 30, function(r) return preco2[r.r[1]] end)
+check(tp[1].rc.id == 7 and tp[1].to == 11 and tp[2].rc.id == 8 and tp[2].to == 30,
+	"o tempo de criar: a de 1 cobre sai na metade do verde (" .. tp[1].to .. ")")
+check(#tp[1].parts == 10 and tp[1].parts[1].from == 1 and tp[1].parts[10].to == 11, "as vezes de cada ponto (parts)")
+-- os lotes que cabem na bolsa: 10 vezes × 4 por ponto = 2 espaços; 16 espaços = 8 pontos
+local lote = { rc = { r = { 104, 4 } }, parts = {} }
+for k = 1, 10 do lote.parts[k] = { from = k, to = k + 1, n = 10 } end
+local lotes = P.Batches(lote, 16)
+check(#lotes == 2 and lotes[1].from == 1 and lotes[1].to == 9 and lotes[1].n == 80 and lotes[2].from == 9
+	and lotes[2].to == 11 and lotes[2].n == 20, "lotes: até 16 espaços, contíguos")
+check(P.Slots(lote.rc, 80) == 16 and P.Slots({ r = { 2840, 10 } }, 3) == 2, "espaços: a pilha do ProfData (20)")
+local grande = P.Batches({ rc = lote.rc, parts = { { from = 1, to = 2, n = 100 }, { from = 2, to = 3, n = 1 } } }, 16)
+check(#grande == 2 and grande[1].n == 100, "o ponto que sozinho não cabe vai num lote só dele")
+local sem = P.Batches({ rc = lote.rc, from = 1, to = 5, n = 2.5 }, 16)
+check(#sem == 1 and sem[1].to == 5 and sem[1].n == 3, "passo sem parts: um lote")
 local rg = P.Reagents({ rc = receitas[3], n = 7 })
 check(rg[100] == 14, "reagentes: vezes × quantidade")
 check(P.TrainNeeded(55, 75).key == "JOURNEYMAN" and P.TrainNeeded(40, 75) == nil and P.TrainNeeded(130, 225) == nil,
@@ -148,7 +169,9 @@ local body = P.Body(186, {
 	{ kind = "collect", item = 2770, n = 20, name = "Copper Ore", zone = "Durotar", x = 5, y = 6 },
 	{ kind = "learnrc", spell = 2661, n = "Trainer", npc = 5, zone = "Orgrimmar", x = 1, y = 2, to = 40, note = "Aprenda" },
 	{ kind = "craft", n = 12, name = "Rough Sharpening Stone", to = 25 },
+	{ kind = "buy", item = 6716, n = 1, name = "Schematic", to = 30, spell = 3922 },
 })
+check(body:find("buy 1 Schematic##6716 |complete knows(3922)", 1, true), "a receita comprada conclui ao aprender (ler gasta o item)")
 check(body:find("only skill(186)<40\n  note Aprenda\n  talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete knows(2661)", 1, true),
 	"aprender a receita no treinador")
 check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")
@@ -191,6 +214,25 @@ for _, l in ipairs(P.LINES) do
 		end
 	end
 end
+
+-- com o custo pelo valor do item, nenhum lote passa da bolsa
+local function valor(r)
+	local c = 0
+	for i = 1, #r.r - 1, 2 do c = c + math.max(1, (ns.profReagents[r.r[i]][4] or 0) * 4) * r.r[i + 1] end
+	return c
+end
+for _, l in ipairs(P.LINES) do
+	if l.kind == "craft" then
+		for _, x in ipairs((P.CraftPlan(ns.profRecipes[l.id], 1, 300, valor, nil, function(rc) return rc.sv == 1 end))) do
+			for _, b in ipairs(P.Batches(x, P.BAG_SLOTS)) do
+				check(P.Slots(x.rc, b.n) <= P.BAG_SLOTS, l.en .. ": o lote de " .. x.rc.n .. " cabe na bolsa (" .. b.from .. ")")
+			end
+		end
+	end
+end
+check(ns.profReagents[11371][3] == "smelt:11370:230:14891", "a fundição de quest (Dark Iron): o skill e o feitiço")
+check(ns.profReagents[2840][3] == "smelt:2770:1", "a fundição do treinador: só o skill")
+check(ns.profReagents[3860][4] == 400 and ns.profReagents[3860][5] == 20, "o preço de venda e a pilha")
 
 -- o skill de aprender e de onde (cmangos): o cliente dá 1 para quase tudo
 local function receita(linha, nome)

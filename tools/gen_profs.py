@@ -256,6 +256,8 @@ def main(argv):
             teto[linha][e] = max(teto[linha].get(e, 0), t)
     isp = csv_db2("ItemSparse")
     rank_item = {int(r["ID"]): int(r["RequiredSkillRank"] or 0) for r in isp}
+    venda = {int(r["ID"]): int(r["SellPrice"] or 0) for r in isp}      # o preço de venda: a régua do custo
+    pilha = {int(r["ID"]): int(r["Stackable"] or 1) for r in isp}      # quantos cabem num espaço da bolsa
     de_reputacao = {int(r["ID"]) for r in isp if int(r["MinFactionID"] or 0) > 0}   # a receita pede reputação
     vendido, ilimitado = set(), set()  # o cmangos: estoque limitado (Lhara, da Feira) não é "vendedor"
     for r in cm["npc_vendor"] + cm["npc_vendor_template"]:
@@ -275,7 +277,12 @@ def main(argv):
     for r in sla:
         linha, sp = int(r["SkillLine"]), int(r["Spell"])
         if linha == MINING and sp in cria and reag.get(sp):
-            fundir.setdefault(cria[sp][0], (reag[sp][0], max(1, aprende.get(sp, 1))))
+            # o skill de fundir: o do treinador; a que vem com a Mineração, 1; a de quest (Dark Iron…), o amarelo do
+            # cliente, e o feitiço vai junto (o jogador tem de sabê-lo: nenhum treinador o ensina)
+            if sp in aprende or r["AcquireMethod"] == "1":
+                fundir.setdefault(cria[sp][0], (reag[sp][0], max(1, aprende.get(sp, 1)), 0))
+            else:
+                fundir.setdefault(cria[sp][0], (reag[sp][0], max(1, int(r["TrivialSkillLineRankLow"] or 1)), sp))
         if linha not in CRIACAO or sp in SOD or sp not in reag or sp in recarga:
             continue
         lo, hi = int(r["TrivialSkillLineRankLow"] or 0), int(r["TrivialSkillLineRankHigh"] or 0)
@@ -325,12 +332,13 @@ def main(argv):
         if nome in item_nome:
             fonte = "%s:%s:%d" % item_nome[nome]
         elif it in fundir:
-            fonte = "smelt:%d:%d" % fundir[it]
+            ore, sk, sp = fundir[it]
+            fonte = "smelt:%d:%d" % (ore, sk) + (":%d" % sp if sp else "")
         elif nome in PANO:
             fonte = "cloth"
         elif nome in COURO_SKILL:
             fonte = "s:%s:%d" % (nome, COURO_SKILL[nome])
-        reagentes[it] = (nome, 1 if vend else 0, fonte)
+        reagentes[it] = (nome, 1 if vend else 0, fonte, venda.get(it, 0), max(1, pilha.get(it, 20)))
 
     def onde(npc, precisa=True):
         v = npcs.get(str(npc)) or {}
@@ -456,11 +464,11 @@ def main(argv):
             lines.append("\t\t%s = { k = %s%s, %s }," % (rank, lua_str(k), extra, ", ".join(partes)))
         lines.append("\t},")
     lines.append("}")
-    lines.append("-- ns.profReagents[item] = { nome, vendedor (1/0), fonte (\"m:nó\" minério, \"h:nó\" erva, \"s:couro\","
-                 " \"smelt:minério\" barra, \"cloth\", \"\") }")
+    lines.append("-- ns.profReagents[item] = { nome, vendedor (1/0), fonte (\"m:nó:skill\" minério, \"h:nó:skill\" erva,"
+                 " \"s:couro:skill\", \"smelt:minério:skill[:feitiço]\" barra, \"cloth\", \"\"), venda (cobre), pilha }")
     lines.append("ns.profReagents = {")
-    for it, (n, v, f) in sorted(reagentes.items()):
-        lines.append("\t[%d] = { %s, %d, %s }," % (it, lua_str(n), v, lua_str(f)))
+    for it, (n, v, f, pv, pl) in sorted(reagentes.items()):
+        lines.append("\t[%d] = { %s, %d, %s, %d, %d }," % (it, lua_str(n), v, lua_str(f), pv, pl))
     lines.append("}")
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")

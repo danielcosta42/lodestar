@@ -34,10 +34,12 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Gnomo, Dragonscale, Elemental, Tribal, Armorsmith/Weaponsmith — pelo título; `ESPECIALIZACAO`). `sv = 1`: o item de
   receita é vendido sem limite e não pede reputação (`MinFactionID` do ItemSparse); `a = 1`: vem com a profissão;
   `t = { npcs }`: os treinadores (com posição no Forever) que a ensinam.
-- **Reagentes** (`ns.profReagents[item] = { nome, vendedor, fonte }`): vendedor = o banco tem vendedor e o cmangos
-  não o limita (o de estoque limitado, como a Lhara da Feira, não conta); fonte "tipo:o quê:skill" — "m:nó:skill" /
-  "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`), "smelt:minério:skill" (o
-  skill de fundir, do treinador), ou "cloth" (`PANO`).
+- **Reagentes** (`ns.profReagents[item] = { nome, vendedor, fonte, venda, pilha }`): vendedor = o banco tem vendedor
+  e o cmangos não o limita (o de estoque limitado, como a Lhara da Feira, não conta); fonte "tipo:o quê:skill" —
+  "m:nó:skill" / "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`),
+  "smelt:minério:skill[:feitiço]" (o skill de fundir do treinador; a fundição de quest — Dark Iron, Azerothium, Heavy
+  Thorium — leva o amarelo do cliente e o feitiço, que o jogador tem de saber), ou "cloth" (`PANO`); venda e pilha
+  do ItemSparse (`SellPrice`, `Stackable`).
 - **Treinadores** (`ns.profTeachers[linha] = { { n, id, zone, x, y, f, cap } }`): os do cmangos que o Forever tem
   (com posição e facção), e até onde cada um ensina (o maior feitiço de rank: skill pedido 0/50/125/200 → teto
   75/150/225/300); quem só ensina receitas (os médicos de Primeiros Socorros) entra com teto 0. Sem os de
@@ -60,16 +62,21 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Pesca** (`P.FishPlan`): por faixa, a zona de maior nível sem escapar peixe com ponto (as de −70 sempre), o mesmo
   continente antes.
 - **Circuito** (`P.Loop`): os pontos em células de 4, as 12 mais cheias, vizinho mais perto + 2-opt.
-- **Criação** (`P.CraftPlan`): a cada 5 pontos, a receita aprendível de menor custo esperado por ponto (custo ÷
-  chance, até o cinza dela; vezes = Σ 1/chance). Aprendível: a do treinador (a partir do skill de aprender; com
+- **Criação** (`P.CraftPlan`): a cada 5 pontos, a receita aprendível de menor custo esperado por ponto ((custo +
+  `CRAFT_COST`) ÷ chance, até o cinza dela; vezes = Σ 1/chance, guardadas ponto a ponto em `parts`). O `CRAFT_COST`
+  (50 cobre por vez: o tempo de criar e juntar) tira a receita quase de graça do verde fundo. Aprendível: a do treinador (a partir do skill de aprender; com
   `taught`, só se um treinador da facção a ensina; a que vem com a profissão sempre), a de item que o jogador sabe,
   ou a de item à venda num vendedor da facção (`buyable`), que custa `BUY_FACTOR` (1,5)× — a ida ao vendedor — e é
   comprada uma vez (`buy`). Sem nenhuma: para ali (`stuck`).
+- **Lotes** (`P.Batches`, `P.Slots`): o passo se parte ponto a ponto em lotes cujos reagentes ocupam até
+  `BAG_SLOTS` (16) espaços da bolsa (pela pilha do ProfData) — o `collect`/`buy` conta a bolsa, e 1660 barras não
+  cabem. Cada lote: material e criar até o skill do fim dele.
 - **Guia** (`P.Body`): aprender/treinar = `talk NPC##id |goto … |complete skill(id)>=1` / `skillmax(id)>=teto`; o
   circuito = passos `only skill(id)<fim` com `goto`, 3 voltas, e um passo final que espera no primeiro ponto
   (`goto … |complete skill(id)>=fim`); aprender a receita = `talk Treinador##id |goto … |complete knows(feitiço)`
-  com `only skill(id)<fim`; material = `buy`/`collect` com `only skill(id)<fim da faixa dele`; criar =
-  `craft N× Receita |complete skill(id)>=fim`.
+  com `only skill(id)<fim`; comprar a receita = `buy 1 Receita##item |complete knows(feitiço)` (ler gasta o item);
+  material = `buy`/`collect` com `only skill(id)<fim do lote`; criar = `craft N× Receita |complete skill(id)>=fim do
+  lote`.
 
 ## Jogo
 
@@ -82,11 +89,12 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   ("compre e leia X") ou a quest ("faça a quest X") do `ns.profSpecial`; dentro de instância, "dentro de X"; nível
   abaixo do rank, "(pede o nível N)". Sem ninguém nos dados: a linha da página diz (para aprender, cai na lista de
   serviços, `Trainers.lua`).
-- **Material** (`P.Source`): vendedor (venda ×4) > coleta se o jogador tem a parceira com o skill da fonte (até 10
-  prata na AH, compra) > fundir (Mineração com o skill de fundir) > AH (Auctionator) > desconhecido. O `collect` de
-  minério/erva aponta o melhor ponto do nó.
-- **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina,
-  antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
+- **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
+  fonte (e o feitiço, na de quest; até 10 prata na AH, compra) > AH (Auctionator) > desconhecido. O custo segue o
+  valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele; o desconhecido, o dobro (ao
+  menos 5 prata). O `collect` de minério/erva aponta o melhor ponto do nó.
+- **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
+  (dentro de instância, "dentro de X"), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
   venda: "comprar X" no vendedor mais perto da facção. O que a rota manda aprender ou comprar vale como sabido nas
   faixas seguintes (não compra de novo).
 - **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali e a página diz
@@ -113,8 +121,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (Copper Chain Belt 35, Wool Bandage 80), receitas que não se aprendem fora, couro da Feira não é de vendedor,
   feras que não se esfolam fora, pesca nas zonas iniciais das duas facções, cada linha × facção × rank com quem
   ensine, o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
-  especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente.
+  especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
+  fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
+  conclui com `knows()`.
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
-  receita antes de fazê-la, a receita à venda comprada uma vez, o skill da parceira para fundir, a página, a rota
-  viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.
+  receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
+  fundir, o custo pelo valor, o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
+  além da bolsa, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.

@@ -240,9 +240,12 @@ end
 -- Criação: de `from` a `to`, a cada CHUNK pontos a receita de menor custo esperado (custo ÷ chance) entre as que se
 -- aprendem (a do treinador — se `taught(rc)`, um treinador da facção a ensina —, a de item que o jogador já sabe:
 -- `known(id)`, ou a de item à venda: `buyable(rc)`, que custa BUY_FACTOR× — a ida ao vendedor); `cost(rc)` -> custo
--- de uma vez ou nil.
--- -> { { rc, from, to, n (vezes), buy (comprar a receita) } }, e o skill onde parou sem receita (ou nil)
+-- de uma vez ou nil. Cada vez ainda custa `CRAFT_COST` (o tempo de criar e de juntar): sem ele, a receita de 2 pedras
+-- seguia até 8% de chance (118 vezes para 10 pontos).
+-- -> { { rc, from, to, n (vezes), parts (as vezes de cada ponto), buy (comprar a receita) } }, e o skill onde parou
+-- sem receita (ou nil)
 P.BUY_FACTOR = 1.5
+P.CRAFT_COST = 50
 function P.CraftPlan(recipes, from, to, cost, known, buyable, taught)
 	local steps, s = {}, from
 	while s < to do
@@ -257,7 +260,7 @@ function P.CraftPlan(recipes, from, to, cost, known, buyable, taught)
 					for k = s, min(s + P.CHUNK - 1, to - 1, rc.g - 1) do      -- até o cinza: a faixa encurta
 						local p = P.Chance(rc, k)
 						if p <= 0 then ok = false; break end
-						e, pts = e + c / p, pts + 1
+						e, pts = e + (c + P.CRAFT_COST) / p, pts + 1
 					end
 					e = pts > 0 and e / pts or huge            -- por ponto: a faixa curta não sai mais barata
 					if ok and (not bc or e < bc or (e == bc and rc.id < best.id)) then best, bc = rc, e end
@@ -266,21 +269,51 @@ function P.CraftPlan(recipes, from, to, cost, known, buyable, taught)
 		end
 		if not best then return steps, s end
 		local t = min(s + P.CHUNK, to, best.g)
-		local n = 0
-		for k = s, t - 1 do n = n + 1 / P.Chance(best, k) end
+		local n, parts = 0, {}
+		for k = s, t - 1 do
+			local q = 1 / P.Chance(best, k)
+			n, parts[#parts + 1] = n + q, { from = k, to = k + 1, n = q }
+		end
 		local last = steps[#steps]
 		if last and last.rc == best then
 			last.to, last.n = t, last.n + n
+			for _, p in ipairs(parts) do last.parts[#last.parts + 1] = p end
 		else
 			local comprou = false                      -- a receita comprada antes não se compra de novo
 			for _, st in ipairs(steps) do if st.rc == best then comprou = true end end
-			steps[#steps + 1] = { rc = best, from = s, to = t, n = n,
+			steps[#steps + 1] = { rc = best, from = s, to = t, n = n, parts = parts,
 				buy = not comprou and best.src ~= 0 and not (known and known(best.id)) or nil }
 		end
 		s = t
 	end
 	for _, st in ipairs(steps) do st.n = math.ceil(st.n - 1e-9) end
 	return steps, nil
+end
+
+-- Lotes que cabem na bolsa (#149): o material de um passo inteiro (166 receitas = 1660 barras) não cabe, e o `collect`
+-- conta a bolsa. O passo se parte ponto a ponto (`parts`), juntando enquanto os reagentes de um lote
+-- ocupam até `P.BAG_SLOTS` espaços (pilha do ProfData; sem ela, 20). Cada lote: { from, to, n }.
+P.BAG_SLOTS = 16
+function P.Slots(rc, n)
+	local slots = 0
+	for i = 1, #rc.r - 1, 2 do
+		local d = ns.profReagents and ns.profReagents[rc.r[i]]
+		slots = slots + math.ceil(rc.r[i + 1] * n / (d and d[5] or 20) - 1e-9)
+	end
+	return slots
+end
+function P.Batches(step, maxSlots)
+	local out, cur = {}, nil
+	for _, p in ipairs(step.parts or { step }) do
+		if cur and P.Slots(step.rc, math.ceil(cur.n + p.n - 1e-9)) <= maxSlots then
+			cur.to, cur.n = p.to, cur.n + p.n
+		else
+			cur = { from = p.from, to = p.to, n = p.n }
+			out[#out + 1] = cur
+		end
+	end
+	for _, b in ipairs(out) do b.n = math.ceil(b.n - 1e-9) end
+	return out
 end
 
 -- os reagentes de um passo: { [item] = quantidade }
@@ -332,8 +365,9 @@ function P.Body(id, itens)
 			add("step")
 			if it.to then add(("  only skill(%d)<%d"):format(id, it.to)) end
 			if it.note then add("  note " .. clean(it.note)) end
-			add(("  buy %d %s##%d%s"):format(it.n, clean(it.name), it.item,
-				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
+			add(("  buy %d %s##%d%s%s"):format(it.n, clean(it.name), it.item,
+				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or "",
+				it.spell and (" |complete knows(%d)"):format(it.spell) or ""))
 		elseif it.kind == "collect" then
 			add("step")
 			if it.to then add(("  only skill(%d)<%d"):format(id, it.to)) end
@@ -449,26 +483,31 @@ local function precoAH(item)
 	return nil
 end
 
--- De onde tirar cada reagente: "gather" (o jogador tem a coleta), "vendor", "ah" ou "?" -> fonte, custo por unidade
+local function sabeReceita(sp) return (IsPlayerSpell and IsPlayerSpell(sp)) or (ns.IsSpellKnown(sp) and true) end
+
+-- De onde tirar cada reagente: "gather" (o jogador tem a coleta), "vendor", "ah" ou "?" -> fonte, custo por unidade.
+-- O custo segue o valor do item (a AH; sem ela, o preço de vendedor = 4× o de venda do ProfData): colher custa
+-- `GATHER_FACTOR` dele (é tempo, não ouro) — de graça, a barra de cobre deixava a receita ir até o cinza (#149).
+P.GATHER_FACTOR = 0.5
 function P.Source(item, skills)
 	local r = ns.profReagents and ns.profReagents[item]
 	local fonte = r and r[3] or ""
-	local kind, req = fonte:match("^(%a+):[^:]*:?(%d*)$")
-	req = tonumber(req) or 1
-	-- a parceira com skill para colher (o nó, o couro) ou fundir
+	local kind, req, sp = fonte:match("^(%a+):[^:]*:?(%d*):?(%d*)$")
+	req, sp = tonumber(req) or 1, tonumber(sp)
+	-- a parceira com skill para colher (o nó, o couro) ou fundir (e o feitiço, a fundição de quest)
 	local function sabe(linha) return skills[linha] ~= nil and skills[linha].s >= req end
 	local ah = precoAH(item)
-	if r and r[2] == 1 then
-		local venda = select(11, ns.ItemInfo(item))
-		return "vendor", (venda and venda > 0) and venda * 4 or 50
-	end
-	if (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393)) then
+	local venda = r and r[4] or 0
+	if venda <= 0 then venda = select(11, ns.ItemInfo(item)) or 0 end
+	if r and r[2] == 1 then return "vendor", venda > 0 and venda * 4 or 50 end
+	local valor = ah or (venda > 0 and venda * 4) or 100
+	if (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393))
+		or (kind == "smelt" and sabe(186) and (not sp or sabeReceita(sp))) then
 		if ah and ah <= 1000 then return "ah", ah end        -- até 10 prata: comprar sai melhor que ir colher
-		return "gather", 1
+		return "gather", max(1, valor * P.GATHER_FACTOR)
 	end
-	if kind == "smelt" and sabe(186) then return "gather", 2 end
 	if ah then return "ah", ah end
-	return "?", 500
+	return "?", max(500, valor * 2)
 end
 
 local function custo(skills)
@@ -524,7 +563,6 @@ local function ensinam(linha, rc)
 end
 
 -- a receita que o jogador sabe; a de item à venda num vendedor da facção dele
-local function sabeReceita(sp) return (IsPlayerSpell and IsPlayerSpell(sp)) or (ns.IsSpellKnown(sp) and true) end
 local function vendedores(rc)
 	local ri = rc.sv and ns.profRecipeItems and ns.profRecipeItems[rc.src]
 	local out, f = {}, fac()
@@ -651,10 +689,12 @@ function P:Build(id)
 							if r.src == 0 and not r.a and not sabeAqui(r.id) and r.min <= st.from
 								and (j == i or ensina(t, r)) then
 								aprendeu[r.id] = true
+								local nota, sub = L.PROF_LEARN_RECIPE:format(r.n), ("%s · %s"):format(t.n,
+									ns.LocalizedZone(t.zone))
+								if t.inst then nota, sub = nota .. " " .. L.PROF_INSIDE:format(t.inst), sub .. " · " .. t.inst end
 								itens[#itens + 1] = { kind = "learnrc", spell = r.id, n = t.n, npc = t.id, zone = t.zone,
-									x = t.x, y = t.y, to = steps[j].to, note = L.PROF_LEARN_RECIPE:format(r.n) }
-								linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(r.n),
-									sub = ("%s · %s"):format(t.n, ns.LocalizedZone(t.zone)), glyph = "treinador" }
+									x = t.x, y = t.y, to = steps[j].to, note = nota }
+								linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(r.n), sub = sub, glyph = "treinador" }
 							end
 						end
 					end
@@ -663,31 +703,43 @@ function P:Build(id)
 					aprendeu[st.rc.id] = true
 					local ri = ns.profRecipeItems[st.rc.src]
 					local v = lugarDe(vendedores(st.rc))
-					itens[#itens + 1] = { kind = "buy", item = st.rc.src, n = 1, name = ri.n, to = st.to,
+					itens[#itens + 1] = { kind = "buy", item = st.rc.src, n = 1, name = ri.n, to = st.to, spell = st.rc.id,
 						zone = v and v.zone, x = v and v.x, y = v and v.y, note = L.PROF_RECIPE_BUY }
 					linhas[#linhas + 1] = { title = L.PROF_RECIPE_T:format(ri.n),
 						sub = v and ("%s · %s"):format(v.n, ns.LocalizedZone(v.zone)) or "", glyph = "livro" }
 				end
-				for item, n in pairs(P.Reagents(st)) do
-					local onde = P.Source(item, skills)
-					local r = ns.profReagents and ns.profReagents[item]
-					local nome = r and r[1] or ("item:" .. item)
-					mats[#mats + 1] = ("%d %s"):format(n, nome)
-					if onde == "gather" then
-						local kind, no = (r and r[3] or ""):match("^(%a+):(.+)$")
-						local linha = kind == "m" and 186 or kind == "h" and 182 or nil
-						local z, lp = nil, nil
-						if linha then z, lp = lugarDoNo(linha, no) end
-						itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = st.to,
-							x = lp and lp.x, y = lp and lp.y, note = L.PROF_MAT_GATHER }
-					else
-						itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome, to = st.to,
-							note = onde == "vendor" and L.PROF_MAT_VENDOR or L.PROF_MAT_AH }
+				-- em lotes que cabem na bolsa: o material de cada lote, e criar até o skill do fim dele
+				local total = 0
+				for _, b in ipairs(P.Batches(st, P.BAG_SLOTS)) do
+					local lista = {}
+					for item, n in pairs(P.Reagents({ rc = st.rc, n = b.n })) do lista[#lista + 1] = { item, n } end
+					table.sort(lista, function(a, c) return a[1] < c[1] end)
+					for _, e in ipairs(lista) do
+						local item, n = e[1], e[2]
+						local onde = P.Source(item, skills)
+						local r = ns.profReagents and ns.profReagents[item]
+						local nome = r and r[1] or ("item:" .. item)
+						if onde == "gather" then
+							local kind, no = (r and r[3] or ""):match("^(%a+):([^:]+)")
+							local linha = kind == "m" and 186 or kind == "h" and 182 or nil
+							local z, lp = nil, nil
+							if linha then z, lp = lugarDoNo(linha, no) end
+							itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = b.to,
+								x = lp and lp.x, y = lp and lp.y, note = L.PROF_MAT_GATHER }
+						else
+							itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome, to = b.to,
+								note = onde == "vendor" and L.PROF_MAT_VENDOR or L.PROF_MAT_AH }
+						end
 					end
+					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to }
+					total = total + b.n
+				end
+				for item, n in pairs(P.Reagents({ rc = st.rc, n = total })) do
+					local r = ns.profReagents and ns.profReagents[item]
+					mats[#mats + 1] = ("%d %s"):format(n, r and r[1] or ("item:" .. item))
 				end
 				table.sort(mats)
-				itens[#itens + 1] = { kind = "craft", n = st.n, name = st.rc.n, to = st.to }
-				linhas[#linhas + 1] = { title = ("%d–%d · %d× %s"):format(st.from, st.to, st.n, st.rc.n),
+				linhas[#linhas + 1] = { title = ("%d–%d · %d× %s"):format(st.from, st.to, total, st.rc.n),
 					sub = table.concat(mats, ", "), glyph = "martelo" }
 			end
 			if parou then
