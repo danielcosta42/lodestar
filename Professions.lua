@@ -246,13 +246,14 @@ end
 -- sem receita (ou nil)
 P.BUY_FACTOR = 1.5
 P.CRAFT_COST = 50
-function P.CraftPlan(recipes, from, to, cost, known, buyable, taught)
+function P.CraftPlan(recipes, from, to, cost, known, buyable, taught, tools)
 	local steps, s = {}, from
 	while s < to do
 		local best, bc
 		for _, rc in ipairs(recipes or {}) do
 			local sabe = (rc.src == 0 and (rc.a or not taught or taught(rc))) or (known and known(rc.id))
-			if rc.min <= s and rc.g > s and (sabe or (buyable and buyable(rc))) then
+			-- a ferramenta que a receita pede (`tl`): o jogador tem, um vendedor vende ou a linha cria nesse skill
+			if rc.min <= s and rc.g > s and (sabe or (buyable and buyable(rc))) and not (tools and not tools(rc, s)) then
 				local c = cost(rc)
 				if c and not sabe then c = c * P.BUY_FACTOR end
 				if c then
@@ -352,9 +353,17 @@ local function clean(s) return (tostring(s or ""):gsub("[#|\r\n]", "")) end
 function P.Body(id, itens)
 	-- juntar mais (`ifless`): o passo só aparece com menos que o pedido na bolsa (não fica na fila "a seguir"
 	-- enquanto o material do lote dura)
-	local function menos(it) return it.ifless and (" not hasitem(%d,%d)"):format(it.item, it.n) or "" end
+	-- a ferramenta (`sem`): o passo sai com qualquer item que serve na bolsa
 	local out = {}
 	local function add(s) out[#out + 1] = s end
+	local function so(it)
+		local t = {}
+		if it.to then t[#t + 1] = ("skill(%d)<%d"):format(id, it.to) end
+		if it.ifless then t[#t + 1] = ("not hasitem(%d,%d)"):format(it.item, it.n) end
+		for _, r in ipairs(it.need or {}) do t[#t + 1] = ("hasitem(%d,%d)"):format(r[1], r[2]) end
+		for _, x in ipairs(it.sem or {}) do t[#t + 1] = ("not hasitem(%d)"):format(x) end
+		if #t > 0 then add("  only " .. table.concat(t, " ")) end
+	end
 	for _, it in ipairs(itens) do
 		if it.kind == "train" or it.kind == "learn" then
 			add("step")
@@ -380,31 +389,31 @@ function P.Body(id, itens)
 			end
 		elseif it.kind == "buy" then
 			add("step")
-			if it.to then add(("  only skill(%d)<%d%s"):format(id, it.to, menos(it))) end
+			so(it)
 			if it.note then add("  note " .. clean(it.note)) end
 			add(("  buy %d %s##%d%s%s"):format(it.n, clean(it.name), it.item,
 				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or "",
 				it.spell and (" |complete knows(%d)"):format(it.spell) or ""))
 		elseif it.kind == "collect" then
 			add("step")
-			if it.to then add(("  only skill(%d)<%d%s"):format(id, it.to, menos(it))) end
+			so(it)
 			if it.note then add("  note " .. clean(it.note)) end
 			add(("  collect %d %s##%d%s"):format(it.n, clean(it.name), it.item,
 				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
 		elseif it.kind == "learnrc" then              -- aprender a receita no treinador
 			add("step")
-			if it.to then add(("  only skill(%d)<%d"):format(id, it.to)) end
+			so(it)
 			add("  note " .. clean(it.note))
 			add(("  talk %s##%d |goto %s %.2f,%.2f |complete knows(%d)"):format(clean(it.n), it.npc, it.zone, it.x,
 				it.y, it.spell))
 		elseif it.kind == "craft" then
 			-- sem o material de uma vez (`need`), o passo sai sozinho: o guia segue para o de juntar mais
+			-- a ferramenta criada (`tool`): o passo acaba com ela na bolsa, não com o skill
 			add("step")
-			local so = ("  only skill(%d)<%d"):format(id, it.to)
-			for _, r in ipairs(it.need or {}) do so = so .. (" hasitem(%d,%d)"):format(r[1], r[2]) end
-			add(so)
+			so(it)
 			if it.note then add("  note " .. clean(it.note)) end
-			add(("  craft %d× %s |complete skill(%d)>=%d"):format(it.n, clean(it.name), id, it.to))
+			add(("  craft %d× %s |complete %s"):format(it.n, clean(it.name), it.tool and ("hasitem(%d)"):format(it.tool)
+				or ("skill(%d)>=%d"):format(id, it.to)))
 		end
 	end
 	return table.concat(out, "\n")
@@ -419,6 +428,11 @@ local L = ns.L
 local UI = ns.UI
 
 local function fac() return UnitFactionGroup("player") == "Horde" and "H" or "A" end
+-- quantos o jogador tem (bolsa e equipado), lido na hora
+local function contar(item)
+	local f = (C_Item and C_Item.GetItemCount) or GetItemCount
+	return f and (f(item) or 0) or 0
+end
 
 -- o nome da profissão no cliente (o feitiço dela) e em inglês e no idioma do addon
 local function nomes(line)
@@ -635,6 +649,118 @@ function P:Build(id)
 	-- o que a rota já faz o jogador aprender ou comprar (vale para as faixas seguintes)
 	local aprendeu = {}
 	local function sabeAqui(sp) return aprendeu[sp] or sabeReceita(sp) end
+	-- o material de `vezesN` criações de `rc`, até o skill `ate` (`pre`: o aviso antes da nota da fonte; `ifless`:
+	-- o juntar mais; `sem`: o da ferramenta, que sai com ela na bolsa)
+	local function materiais(rc, ate, vezesN, pre, ifless, sem)
+		local lista = {}
+		for item, n in pairs(P.Reagents({ rc = rc, n = vezesN })) do lista[#lista + 1] = { item, n } end
+		table.sort(lista, function(a, c) return a[1] < c[1] end)
+		for _, e in ipairs(lista) do
+			local item, n = e[1], e[2]
+			local onde = P.Source(item, skills)
+			local r = ns.profReagents and ns.profReagents[item]
+			local nome = r and r[1] or ("item:" .. item)
+			local nota = onde == "gather" and L.PROF_MAT_GATHER or onde == "vendor" and L.PROF_MAT_VENDOR
+				or L.PROF_MAT_AH
+			if pre then nota = pre .. " " .. nota end
+			if onde == "gather" then
+				local kind, no = (r and r[3] or ""):match("^(%a+):([^:]+)")
+				local linha = kind == "m" and 186 or kind == "h" and 182 or nil
+				local z, lp = nil, nil
+				if linha then z, lp = lugarDoNo(linha, no) end
+				itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
+					x = lp and lp.x, y = lp and lp.y, note = nota, ifless = ifless, sem = sem }
+			else
+				itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome, to = ate, note = nota,
+					ifless = ifless, sem = sem }
+			end
+		end
+	end
+	-- As ferramentas (#149): o cliente pede a ferramenta na bolsa para criar (o bastão rúnico, o martelo, a chave)
+	-- e para colher (a picareta, a faca; a vara equipada). A rota compra a de vendedor; a que a linha cria, aprende,
+	-- junta o material e cria uma. `tem`: o que a rota já deu ao jogador (vale para as receitas seguintes).
+	local tem = {}
+	local function temFerr(cat)
+		local t = ns.profTools and ns.profTools[cat]
+		if not t then return true end
+		for _, it in ipairs(t.sat) do if tem[it] or contar(it) > 0 then return true end end
+		return false
+	end
+	local function vendem(t)
+		local out, f = {}, fac()
+		for _, v in ipairs(t.v or {}) do if v.f:find(f, 1, true) then out[#out + 1] = v end end
+		return out
+	end
+	local function receitaDe(sp)
+		for _, rc in ipairs(ns.profRecipes[id] or {}) do if rc.id == sp then return rc end end
+	end
+	-- a receita da ferramenta que dá para ter no skill `nv`: do treinador (ou automática), à venda ou já sabida
+	local function daPraCriar(tr, nv)
+		return tr.min <= nv and ((tr.src == 0 and (tr.a or #ensinam(id, tr) > 0)) or sabeAqui(tr.id) or aVenda(tr))
+	end
+	local function obtem(cat, nv, visto)
+		if temFerr(cat) then return true end
+		local t = ns.profTools[cat]
+		if #vendem(t) > 0 then return true end
+		local tr = t.sp and receitaDe(t.sp)
+		visto = visto or {}
+		if not tr or visto[cat] or not daPraCriar(tr, nv) then return false end
+		visto[cat] = true
+		for _, c in ipairs(tr.tl or {}) do if not obtem(c, nv, visto) then return false end end
+		return true
+	end
+	local function ferramentasOk(rc, nv)
+		for _, c in ipairs(rc.tl or {}) do if not obtem(c, nv) then return false end end
+		return true
+	end
+	local function ferramenta(cat, nv)
+		if temFerr(cat) then return end
+		local t = ns.profTools[cat]
+		tem[t.item] = true
+		local v = lugarDe(vendem(t))
+		if v then
+			itens[#itens + 1] = { kind = "buy", item = t.item, n = 1, name = t.n, zone = v.zone, x = v.x, y = v.y,
+				note = cat == "pole" and L.PROF_TOOL_POLE or L.PROF_TOOL_BUY, sem = t.sat }
+			linhas[#linhas + 1] = { title = L.PROF_TOOL_T:format(t.n),
+				sub = ("%s · %s"):format(v.n, ns.LocalizedZone(v.zone)), glyph = "martelo" }
+			return
+		end
+		local tr = t.sp and receitaDe(t.sp)
+		if not tr then return end
+		for _, c in ipairs(tr.tl or {}) do ferramenta(c, nv) end        -- a chave pede o martelo
+		if tr.src == 0 and not tr.a and not sabeAqui(tr.id) then
+			local e = lugarDe(ensinam(id, tr))
+			if e then
+				aprendeu[tr.id] = true
+				local nota = L.PROF_LEARN_RECIPE:format(tr.n)
+				if e.inst then nota = nota .. " " .. L.PROF_INSIDE:format(e.inst) end
+				itens[#itens + 1] = { kind = "learnrc", spell = tr.id, n = e.n, npc = e.id, zone = e.zone, x = e.x,
+					y = e.y, note = nota, sem = t.sat }
+				linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(tr.n),
+					sub = ("%s · %s"):format(e.n, ns.LocalizedZone(e.zone)) .. (e.inst and (" · " .. e.inst) or ""),
+					glyph = "treinador" }
+			end
+		elseif tr.src ~= 0 and not sabeAqui(tr.id) then
+			aprendeu[tr.id] = true
+			local ri = ns.profRecipeItems[tr.src]
+			local rv = lugarDe(vendedores(tr))
+			itens[#itens + 1] = { kind = "buy", item = tr.src, n = 1, name = ri and ri.n or tr.n, spell = tr.id,
+				zone = rv and rv.zone, x = rv and rv.x, y = rv and rv.y, note = L.PROF_RECIPE_BUY, sem = t.sat }
+			linhas[#linhas + 1] = { title = L.PROF_RECIPE_T:format(ri and ri.n or tr.n),
+				sub = rv and ("%s · %s"):format(rv.n, ns.LocalizedZone(rv.zone)) or "", glyph = "livro" }
+		end
+		materiais(tr, nil, 1, nil, nil, t.sat)
+		itens[#itens + 1] = { kind = "craft", n = 1, name = tr.n, tool = t.item, note = L.PROF_TOOL_CRAFT, sem = t.sat }
+		local mats = {}
+		for item, n in pairs(P.Reagents({ rc = tr, n = 1 })) do
+			local r = ns.profReagents and ns.profReagents[item]
+			mats[#mats + 1] = ("%d %s"):format(n, r and r[1] or ("item:" .. item))
+		end
+		table.sort(mats)
+		linhas[#linhas + 1] = { title = L.PROF_TOOL_T:format(t.n), sub = table.concat(mats, ", "), glyph = "martelo" }
+	end
+	-- a coleta: a ferramenta logo depois de aprender
+	if ns.profLineTools and ns.profLineTools[id] then ferramenta(ns.profLineTools[id], s) end
 	local faixas, antes = {}, 1
 	for _, r in ipairs(P.RANKS) do                 -- sem sobrepor: cada faixa começa onde a anterior acaba
 		if r.cap > s then faixas[#faixas + 1] = { from = max(s, antes), to = r.cap, rank = r } end
@@ -700,9 +826,11 @@ function P:Build(id)
 			end
 		else
 			local steps, parou = P.CraftPlan(ns.profRecipes[id], f.from, f.to, custo(skills), sabeAqui, aVenda,
-				function(rc) return #ensinam(id, rc) > 0 end)
+				function(rc) return #ensinam(id, rc) > 0 end, ferramentasOk)
 			for i, st in ipairs(steps) do
 				local mats = {}
+				-- a ferramenta que a receita pede, antes de aprender e juntar o material dela
+				for _, c in ipairs(st.rc.tl or {}) do ferramenta(c, st.from) end
 				-- a receita do treinador que o jogador ainda não sabe: aprender no treinador mais perto que a ensina,
 				-- e junto as próximas da faixa que ele ensina e o skill já deixa
 				if st.rc.src == 0 and not st.rc.a and not sabeAqui(st.rc.id) then
@@ -739,30 +867,11 @@ function P:Build(id)
 				-- escuro)
 				local naoEmpilha = st.rc.item and st.rc.item ~= 0 and (st.rc.ps or 20) == 1
 					and not (ns.profReagents and ns.profReagents[st.rc.item])
-				-- o material de `vezes` criações, até o skill `ate` (`pre`: o aviso antes da nota da fonte)
-				local function materiais(ate, vezesN, pre, ifless)
-					local lista = {}
-					for item, n in pairs(P.Reagents({ rc = st.rc, n = vezesN })) do lista[#lista + 1] = { item, n } end
-					table.sort(lista, function(a, c) return a[1] < c[1] end)
-					for _, e in ipairs(lista) do
-						local item, n = e[1], e[2]
-						local onde = P.Source(item, skills)
-						local r = ns.profReagents and ns.profReagents[item]
-						local nome = r and r[1] or ("item:" .. item)
-						local nota = onde == "gather" and L.PROF_MAT_GATHER or onde == "vendor" and L.PROF_MAT_VENDOR
-							or L.PROF_MAT_AH
-						if pre then nota = pre .. " " .. nota end
-						if onde == "gather" then
-							local kind, no = (r and r[3] or ""):match("^(%a+):([^:]+)")
-							local linha = kind == "m" and 186 or kind == "h" and 182 or nil
-							local z, lp = nil, nil
-							if linha then z, lp = lugarDoNo(linha, no) end
-							itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
-								x = lp and lp.x, y = lp and lp.y, note = nota, ifless = ifless }
-						else
-							itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome, to = ate, note = nota,
-								ifless = ifless }
-						end
+				local limpar = naoEmpilha and L.PROF_CRAFT_CLEAR
+				-- a ferramenta feita como receita de skill (a chave, o bastão): guardar uma para as receitas seguintes
+				for _, t in pairs(naoEmpilha and ns.profTools or {}) do
+					for _, x in ipairs(t.sat) do
+						if x == st.rc.item then limpar = L.PROF_CRAFT_CLEAR .. " " .. L.PROF_CRAFT_KEEP end
 					end
 				end
 				local porVez = {}                                  -- o material de uma vez (o `only` do criar)
@@ -770,11 +879,10 @@ function P:Build(id)
 				local lotes = P.Batches(st, P.BAG_SLOTS)
 				for k, b in ipairs(lotes) do
 					local ultimo = k == #lotes          -- o último lote da receita: o fim espera o skill (sem `need`)
-					materiais(b.to, b.n)
+					materiais(st.rc, b.to, b.n)
 					-- o aviso do passo de criar: um ponto só que já passa da bolsa (perto do cinza, o item que não
 					-- empilha); o item que não empilha (limpar antes do lote seguinte)
-					local nota = P.Slots(st.rc, b.n) > P.BAG_SLOTS and L.PROF_CRAFT_FULL
-						or naoEmpilha and L.PROF_CRAFT_CLEAR or nil
+					local nota = P.Slots(st.rc, b.n) > P.BAG_SLOTS and L.PROF_CRAFT_FULL or limpar or nil
 					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to, note = nota,
 						need = not (ultimo and b.v == 0) and porVez or nil }
 					-- a conta é de chance: acabou o material antes do fim do lote, o passo de criar sai (`hasitem`) e
@@ -784,7 +892,7 @@ function P:Build(id)
 					if b.v > 0 then
 						local extra = math.max(1, math.ceil(math.sqrt(b.v) * P.MARGIN_SD - 1e-9))
 						local curta = L.PROF_CRAFT_SHORT:format(b.to)
-						materiais(b.to, extra, curta, true)
+						materiais(st.rc, b.to, extra, curta, true)
 						itens[#itens + 1] = { kind = "craft", n = extra, name = st.rc.n, to = b.to,
 							need = not ultimo and porVez or nil,
 							note = ultimo and (nota and (nota .. " " .. curta) or curta) or nota }

@@ -257,6 +257,16 @@ def main(argv):
     isp = csv_db2("ItemSparse")
     rank_item = {int(r["ID"]): int(r["RequiredSkillRank"] or 0) for r in isp}
     venda = {int(r["ID"]): int(r["SellPrice"] or 0) for r in isp}      # o preço de venda: a régua do custo
+    # as ferramentas: a categoria que o feitiço pede (SpellTotems) e a de cada item; a de máscara maior do mesmo
+    # tipo também serve (o bastão de prata faz o que o de cobre faz; a faca gnômica, tudo)
+    cat = {int(r["ID"]): (int(r["TotemCategoryType"]), int(r["TotemCategoryMask"])) for r in csv_db2("TotemCategory")}
+    pede = defaultdict(set)
+    for r in csv_db2("SpellTotems"):
+        for k in ("RequiredTotemCategoryID_0", "RequiredTotemCategoryID_1"):
+            if int(r[k] or 0) in cat:
+                pede[int(r["SpellID"])].add(int(r[k]))
+    cat_item = {int(r["ID"]): int(r["TotemCategoryID"] or 0) for r in isp if int(r["TotemCategoryID"] or 0) in cat}
+    nome_item = {int(r["ID"]): r["Display_lang"] for r in isp}
     pilha = {int(r["ID"]): int(r["Stackable"] or 1) for r in isp}      # quantos cabem num espaço da bolsa
     de_reputacao = {int(r["ID"]) for r in isp if int(r["MinFactionID"] or 0) > 0}   # a receita pede reputação
     vendido, ilimitado = set(), set()  # o cmangos: estoque limitado (Lhara, da Feira) não é "vendedor"
@@ -310,7 +320,7 @@ def main(argv):
         receitas[linha].append({"id": sp, "n": nome, "item": item, "c": n, "min": mn, "y": max(lo, mn), "g": hi,
                                 "src": fonte, "sv": 1 if fonte and a_venda(fonte) and fonte not in de_reputacao else 0,
                                 "a": auto, "t": quem_ensina.get(sp, set()) if not auto and not fonte else set(),
-                                "r": reag[sp]})
+                                "r": reag[sp], "tl": sorted(pede.get(sp, ()))})
 
     # -- de onde vem cada reagente
     usados = {it for rs in receitas.values() for rc in rs for it in rc["r"][0::2]}
@@ -389,10 +399,11 @@ def main(argv):
         for rc in sorted(receitas[linha], key=lambda r: (r["min"], r["y"], r["id"])):
             t = sorted(e for e in rc["t"] if tem_lugar(e))
             ps = pilha.get(rc["item"], 20) if rc["item"] else 20     # o item feito ocupa a bolsa também
-            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d,%s%s%s%s r = { %s } },"
+            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d,%s%s%s%s%s r = { %s } },"
                          % (rc["id"], lua_str(rc["n"]), rc["item"], rc["c"], rc["min"], rc["y"], rc["g"], rc["src"],
                             " sv = 1," if rc["sv"] else "", " a = 1," if rc["a"] else "",
                             (" ps = %d," % ps) if ps != 20 else "",
+                            (" tl = { %s }," % ", ".join(map(str, rc["tl"]))) if rc["tl"] else "",
                             (" t = { %s }," % ", ".join(map(str, t))) if t else "",
                             ", ".join(str(x) for x in rc["r"])))
         lines.append("\t},")
@@ -431,6 +442,51 @@ def main(argv):
     def lado(npc, fac):
         f = (npcs.get(str(npc)) or {}).get("faction") or ""
         return fac in f
+
+    def vendem(it):
+        vs = []
+        if not a_venda(it):
+            return vs
+        for npc in sorted(set((itens[it].get(14) or {}).values())):
+            fac = (npcs.get(str(npc)) or {}).get("faction") or ""
+            e = onde(npc, False)
+            if e and fac in ("A", "H", "AH"):
+                vs.append("{ %s, f = %s }" % (campos(e), lua_str(fac)))
+        return vs
+
+    # as ferramentas que a rota pede: a das receitas e a da coleta (o rank da Mineração e do Esfolar pede a picareta
+    # e a faca); e a vara de pescar (equipada: o cliente não a põe no SpellTotems)
+    def serve(ci, cr):
+        (t1, m1), (t2, m2) = cat[ci], cat[cr]
+        return t1 == t2 and (m1 & m2) == m2
+    da_linha = {}
+    for sp, (linha, _t) in rank_de.items():
+        for c in pede.get(sp, ()):
+            da_linha[linha] = c
+    precisa_cat = {c for rs in receitas.values() for rc in rs for c in rc["tl"]} | set(da_linha.values())
+    feito_por = {rc["item"]: rc["id"] for rs in receitas.values() for rc in rs if rc["item"]}
+    lines.append("-- ns.profTools[categoria|\"pole\"] = { item, n, sat = { itens que servem }, sp = receita que a faz,"
+                 " v = { vendedores } }")
+    lines.append("ns.profTools = {")
+    ferramentas = {}
+    for c in sorted(precisa_cat):
+        sat = sorted(i for i, ci in cat_item.items() if i in itens and serve(ci, c))
+        exata = [i for i in sat if cat_item[i] == c] or sat
+        if not exata:
+            sys.exit("ferramenta da categoria %d sem item no Forever" % c)
+        ferramentas[c] = (exata[0], sat)
+    polos = sorted(i for i, n in nome_item.items() if i in itens and (re.search(r"Fishing Pole$", n or "") and
+                   not n.startswith("Monster") or n == "Nat Pagle's Extreme Angler FC-5000"))
+    ferramentas["pole"] = (6256, polos)
+    for c, (it, sat) in sorted(ferramentas.items(), key=lambda x: str(x[0])):
+        sp = feito_por.get(it)
+        lines.append("\t[%s] = { item = %d, n = %s, sat = { %s },%s v = { %s } }," % (
+            lua_str(c) if c == "pole" else str(c), it, lua_str(nome_item.get(it) or itens[it][1]),
+            ", ".join(map(str, sat)), (" sp = %d," % sp) if sp else "", ", ".join(vendem(it))))
+    lines.append("}")
+    da_linha[FISH] = "pole"
+    lines.append("ns.profLineTools = { %s }" % ", ".join(
+        "[%d] = %s" % (l, lua_str(c) if c == "pole" else str(c)) for l, c in sorted(da_linha.items())))
 
     lines.append("-- ns.profSpecial[linha][rank] = { k = \"book\"|\"quest\", b = livro, A = {...}, H = {...} }")
     lines.append("ns.profSpecial = {")

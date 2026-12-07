@@ -49,6 +49,12 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Primeiros Socorros é um livro (os vendedores do banco, por facção); o Artesão deles é uma quest (Nat Pagle,
   Clamlette Surprise, Triage) — o gerador confere no cmangos que a quest dá um rank da linha.
 - **Receitas à venda** (`ns.profRecipeItems[item] = { n, v = { vendedores com posição e facção } }`).
+- **Ferramentas** (`TotemCategory` e `SpellTotems` do cliente): a receita guarda a categoria que pede (`tl`); um
+  item serve à categoria do mesmo tipo cuja máscara está contida na dele (o Runed Silver Rod serve ao de cobre).
+  `ns.profTools[categoria] = { item, n, sat = { itens que servem }, sp = receita da linha que a cria, v =
+  { vendedores } }` — o martelo, a picareta e a faca à venda; os bastões rúnicos, a Arclight Spanner, o Gyromatic
+  Micro-Adjustor e a Philosopher's Stone criados. A coleta: `ns.profLineTools` (Mineração → picareta, Esfolar →
+  faca, Pesca → a vara, `"pole"`: o feitiço de pescar pede a vara equipada).
 
 ## Núcleo (`Professions.lua`, topo; `tools/profs-tests.lua`)
 
@@ -68,7 +74,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (50 cobre por vez: o tempo de criar e juntar) tira a receita quase de graça do verde fundo. Aprendível: a do treinador (a partir do skill de aprender; com
   `taught`, só se um treinador da facção a ensina; a que vem com a profissão sempre), a de item que o jogador sabe,
   ou a de item à venda num vendedor da facção (`buyable`), que custa `BUY_FACTOR` (1,5)× — a ida ao vendedor — e é
-  comprada uma vez (`buy`). Sem nenhuma: para ali (`stuck`).
+  comprada uma vez (`buy`). Com `tools`, a receita que pede ferramenta só entra se dá para tê-la naquele skill (o
+  jogador tem, um vendedor da facção vende, ou a linha a cria: a receita dela aprendível nesse skill e as
+  ferramentas dela também). Sem nenhuma: para ali (`stuck`).
 - **Lotes** (`P.Batches`, `P.Slots`): o passo se parte ponto a ponto em lotes cujos reagentes e o que se cria
   ocupam até `BAG_SLOTS` (16) espaços da bolsa (pela pilha do ProfData) — o `collect`/`buy` conta a bolsa, e 1660
   barras ou 71 capas não cabem. Cada lote: material e criar até o skill do fim dele. Um ponto sozinho que já passa
@@ -93,7 +101,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   com `only skill(id)<fim`; comprar a receita = `buy 1 Receita##item |complete knows(feitiço)` (ler gasta o item);
   material = `buy`/`collect` com `only skill(id)<fim do lote`; criar = `only skill(id)<fim hasitem(…)…` +
   `craft N× Receita |complete skill(id)>=fim do lote`; depois dele, juntar mais e criar de novo (só com a conta de
-  chance).
+  chance). A ferramenta: `only not hasitem(a) not hasitem(b)…` (cada item que serve: o passo some com qualquer um
+  na bolsa, sem depender do skill); comprar `buy 1 Ferramenta##item |goto vendedor`; criar
+  `craft 1× Ferramenta |complete hasitem(item)`.
 
 ## Jogo
 
@@ -114,6 +124,12 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (dentro de instância, "dentro de X"), antes do primeiro "fazer" dela — e, na mesma visita, as próximas da faixa que ele ensina e o skill já deixa; a à
   venda: "comprar X" no vendedor mais perto da facção. O que a rota manda aprender ou comprar vale como sabido nas
   faixas seguintes (não compra de novo).
+- **Ferramentas**: o cliente pede a ferramenta na bolsa para criar e para colher (a vara, equipada). Antes da
+  primeira receita que pede uma que o jogador não tem (bolsa e equipado, `GetItemCount`) e a rota ainda não deu:
+  a de vendedor, "comprar X" no mais perto da facção; a criada, aprender a receita dela (treinador ou vendedor), o
+  material de uma e "criar 1" — e antes as ferramentas que ela pede (a chave pede o martelo). Na coleta, logo
+  depois de aprender (a vara: "equipe para pescar"). A página mostra cada uma. A ferramenta feita como receita de
+  skill (a chave, o bastão) avisa no "limpar a bolsa" para guardar uma.
 - **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali e a página diz
   "suba de nível e reabra a rota".
 - **Página Profissões** (Central): à esquerda as 12, com skill/máximo; à direita a profissão, as combinações
@@ -142,7 +158,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
   conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia, a
   margem do lote e a variância de cada ponto, o `only hasitem` do criar, o juntar mais com `not hasitem`, o total da
-  página com uma margem só.
+  página com uma margem só; o plano sem a receita cuja ferramenta não dá para ter, os passos da ferramenta (`sem`,
+  criar até tê-la), cada categoria pedida com a ferramenta nos dados (vendedor nas duas facções ou receita na
+  linha), o bastão, a chave, o martelo, a picareta, a faca e a vara.
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
@@ -151,4 +169,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da
-  página menor que a soma dos lotes, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.
+  página menor que a soma dos lotes, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes;
+  as ferramentas: cada criar e cada circuito com a ferramenta antes (o martelo da Ferraria, que some com o que serve
+  na bolsa; nenhum passo com ela na bolsa), o Runed Copper Rod criado antes do primeiro encantamento (o `only` some
+  com o de prata) e o de prata depois, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
+  com o martelo e a chave (aprender antes de criar; guardar uma das feitas), e a picareta, a faca e a vara (com
+  "equipe") logo depois de aprender.

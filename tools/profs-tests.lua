@@ -134,6 +134,13 @@ local _, p3 = P.CraftPlan({ venda[1] }, 1, 75, cost)
 check(p3 == 1, "sem `buyable`, a vendida não entra")
 local _, p4 = P.CraftPlan({ venda[2] }, 1, 75, cost, nil, nil, function() return false end)
 check(p4 == 1, "a do treinador que nenhum treinador da facção ensina não entra")
+-- a ferramenta (`tools`): a receita que pede a que não dá para ter fica de fora; dá para ter a partir do skill dela
+local ferr = { { id = 7, n = "Com bastão", min = 1, y = 75, g = 120, src = 0, tl = { 373 }, r = { 100, 1 } },
+	{ id = 8, n = "Sem", min = 1, y = 75, g = 120, src = 0, r = { 101, 1 } } }
+local tf = P.CraftPlan(ferr, 1, 75, cost, nil, nil, nil, function(rc, s) return not rc.tl or s >= 30 end)
+check(tf[1].rc.id == 8 and tf[1].to >= 30 and tf[2].rc.id == 7 and tf[2].from >= 30, "sem a ferramenta até o 30, a outra receita: "
+	.. tf[1].rc.id .. " até " .. tf[1].to)
+check(P.CraftPlan(ferr, 1, 75, cost)[1].rc.id == 7, "sem `tools`, a ferramenta não conta")
 -- cada vez custa CRAFT_COST (o tempo): a receita de 1 cobre não segue até o cinza contra a de 60 que ainda é laranja
 local tempo = {
 	{ id = 7, n = "Pedra", min = 1, y = 1, g = 20, src = 0, r = { 102, 1 } },
@@ -194,6 +201,20 @@ check(P.Body(164, { { kind = "buy", item = 2840, n = 12, name = "Copper Bar", to
 	"juntar mais só com menos que o pedido na bolsa")
 check(body:find("only skill(186)<40\n  note Aprenda\n  talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete knows(2661)", 1, true),
 	"aprender a receita no treinador")
+-- a ferramenta (#149): o passo sai com qualquer item que serve na bolsa (`sem`); criar uma acaba com ela na bolsa
+local fb = P.Body(333, {
+	{ kind = "buy", item = 6217, n = 1, name = "Copper Rod", sem = { 6218, 6339 } },
+	{ kind = "craft", n = 1, name = "Runed Copper Rod", tool = 6218, sem = { 6218, 6339 } },
+	{ kind = "buy", item = 2901, n = 1, name = "Mining Pick", zone = "Orgrimmar", x = 1, y = 2, sem = { 2901 } },
+	{ kind = "learnrc", spell = 7430, n = "Trainer", npc = 5, zone = "Orgrimmar", x = 1, y = 2, note = "Aprenda", sem = { 6219 } },
+})
+check(fb:find("step\n  only not hasitem(6218) not hasitem(6339)\n  buy 1 Copper Rod##6217\n", 1, true),
+	"o material da ferramenta some com ela na bolsa")
+check(fb:find("only not hasitem(6218) not hasitem(6339)\n  craft 1× Runed Copper Rod |complete hasitem(6218)", 1, true),
+	"criar a ferramenta: sem skill, acaba com ela na bolsa")
+check(fb:find("only not hasitem(2901)\n  buy 1 Mining Pick##2901 |goto Orgrimmar 1.00,2.00", 1, true), "comprar a picareta")
+check(fb:find("only not hasitem(6219)\n  note Aprenda\n  talk Trainer##5", 1, true), "aprender a receita da ferramenta")
+check(not fb:find("skill(333)", 1, true), "os passos da ferramenta não dependem do skill")
 check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")
 check(body:find("|complete skillmax(186)>=150", 1, true), "treinar até o teto")
 local _, voltas = body:gsub("only skill%(186%)<65", "")
@@ -338,5 +359,40 @@ end
 check(ns.profSpecial[185].EXPERT.k == "book" and ns.profSpecial[185].ARTISAN.A.qn == "Clamlette Surprise"
 	and ns.profSpecial[129].ARTISAN.k == "quest" and ns.profSpecial[356].ARTISAN.A.id == 12919,
 	"Culinária: o livro e a quest do Dirge; Primeiros Socorros: Triage; Pesca: Nat Pagle")
+
+-- as ferramentas: a categoria que cada receita pede existe; a criada vem de uma receita da linha; a de vendedor tem
+-- vendedor nas duas facções; a coleta (picareta, faca, vara)
+local criaEm = {}
+for linha, rs in pairs(ns.profRecipes) do for _, r in ipairs(rs) do criaEm[r.id] = linha end end
+for linha, rs in pairs(ns.profRecipes) do
+	for _, r in ipairs(rs) do
+		for _, c in ipairs(r.tl or {}) do
+			local t = ns.profTools[c]
+			check(t and t.item and t.n and #t.sat > 0, "a ferramenta " .. c .. " de " .. r.n)
+			check(not t or #t.v > 0 or (t.sp and criaEm[t.sp] == linha), "a ferramenta " .. c .. " sem vendedor nem receita na linha")
+		end
+	end
+end
+for c, t in pairs(ns.profTools) do
+	local tem = false
+	for _, x in ipairs(t.sat) do if x == t.item then tem = true end end
+	check(tem, "a ferramenta " .. t.n .. " serve a si mesma")
+	if #t.v > 0 then
+		local fa = {}
+		for _, v in ipairs(t.v) do
+			check(v.n and v.zone and v.x and v.y and v.f, "o vendedor de " .. t.n)
+			for f in v.f:gmatch("[AH]") do fa[f] = true end
+		end
+		check(fa.A and fa.H, t.n .. " à venda nas duas facções")
+	end
+end
+check(ns.profTools[373].item == 6218 and ns.profTools[373].sp == 7421 and ns.profTools[14].sp == 7430
+	and ns.profTools[162].item == 5956, "o bastão de cobre, a chave e o martelo")
+check(ns.profLineTools[186] == 165 and ns.profLineTools[393] == 166 and ns.profLineTools[356] == "pole"
+	and ns.profTools[165].item == 2901 and ns.profTools[166].item == 7005 and ns.profTools.pole.item == 6256,
+	"a coleta: picareta, faca e vara")
+local rodPede = 0
+for _, r in ipairs(ns.profRecipes[333]) do if r.tl and r.tl[1] == 373 then rodPede = rodPede + 1 end end
+check(rodPede > 10 and receita(164, "Copper Chain Belt").tl[1] == 162, "o encantamento pede o bastão; a ferraria, o martelo")
 
 print(("ok: %d checks"):format(checks))

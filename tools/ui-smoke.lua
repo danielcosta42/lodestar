@@ -186,7 +186,9 @@ G.C_QuestLog = {
 }
 G.C_Item = {
 	GetItemInfo = function() return nil end, GetItemInfoInstant = function(id) return id, nil, nil, nil end,
-	GetItemCount = function() return 0 end, RequestLoadItemDataByID = noop, GetItemStats = function() return nil end,
+	-- a bolsa de mentira (FAKE_BAG[item] = n): o Guide lê a função na carga, então a tabela muda e a função fica
+	GetItemCount = function(id) return G.FAKE_BAG and G.FAKE_BAG[id] or 0 end, RequestLoadItemDataByID = noop,
+	GetItemStats = function() return nil end,
 	IsEquippableItem = function() return false end, GetItemIconByID = function() return 134400 end,
 	IsEquippedItem = function() return false end,
 }
@@ -755,7 +757,7 @@ step("Professions", function()
 			assert((meio and it.need and #it.need > 0) or (not meio and not it.need),
 				it.name .. " até " .. it.to .. ": need " .. tostring(it.need ~= nil) .. " (meio " .. tostring(meio) .. ")")
 			ultimo, refaz = it.to, false
-		elseif it.kind == "buy" or it.kind == "collect" then
+		elseif (it.kind == "buy" or it.kind == "collect") and not it.sem then      -- a ferramenta não tem faixa
 			local junta = it.note and it.note:find(SHORT, 1, true)
 			assert(it.to and (it.to > ultimo or (junta and it.to == ultimo)), "o material vale só até o fim da faixa dele")
 			assert(not junta == not it.ifless, "juntar mais só com menos que o pedido na bolsa (ifless)")
@@ -774,6 +776,102 @@ step("Professions", function()
 		end
 	end
 	assert(ok2, "Ferraria: aprender a receita no treinador antes de fazê-la")
+	-- As ferramentas (#149): o cliente pede a ferramenta na bolsa para criar (o martelo, o bastão rúnico, a chave) e
+	-- para colher (a picareta, a faca; a vara equipada). Sem ela, a rota compra (ou cria) antes do primeiro passo que
+	-- pede; o passo sai com qualquer item que serve na bolsa.
+	local function comFerramentas(id, itens)
+		local tem, viu = {}, {}
+		local function serve(cat)
+			for _, x in ipairs(ns.profTools[cat].sat) do
+				if tem[x] or (G.FAKE_BAG and G.FAKE_BAG[x]) then return true end
+			end
+		end
+		for i, it in ipairs(itens) do
+			if it.sem then
+				-- o passo da ferramenta: some com qualquer item que serve (o `only` com not hasitem de cada um)
+				assert(it.kind ~= "loop" and #it.sem > 0, id .. ": a ferramenta sem a lista do que serve")
+				local propria = false                 -- a compra da ferramenta (o item está na lista do que serve)
+				for _, x in ipairs(it.sem) do if x == it.item then propria = true end end
+				if it.kind == "buy" and propria then tem[it.item] = true; viu[#viu + 1] = it end
+				if it.kind == "craft" then
+					assert(it.tool and it.n == 1 and not it.to, id .. ": criar 1 ferramenta, até tê-la na bolsa")
+					tem[it.tool] = true; viu[#viu + 1] = it
+				end
+			elseif it.kind == "craft" then
+				for _, rc in ipairs(ns.profRecipes[id]) do
+					if rc.n == it.name then
+						for _, c in ipairs(rc.tl or {}) do
+							assert(serve(c), id .. ": " .. it.name .. " sem a ferramenta " .. ns.profTools[c].n)
+						end
+					end
+				end
+			elseif it.kind == "loop" then
+				local c = ns.profLineTools[id]
+				assert(not c or serve(c), id .. ": colher sem a ferramenta")
+			end
+		end
+		return viu
+	end
+	local vbs = comFerramentas(164, bs.itens)
+	assert(vbs[1] and vbs[1].item == 5956 and vbs[1].note == ns.L.PROF_TOOL_BUY and vbs[1].zone,
+		"Ferraria: comprar o Blacksmith Hammer no vendedor")
+	local corpo = P.Body(164, bs.itens)
+	assert(corpo:find("only not hasitem(5956) not hasitem(260811)", 1, true)
+		and corpo:find("buy 1 Blacksmith Hammer##5956", 1, true), "o passo do martelo some com ele na bolsa")
+	local pagina = false
+	for _, l in ipairs(bs.linhas) do if l.title == ns.L.PROF_TOOL_T:format("Blacksmith Hammer") then pagina = true end end
+	assert(pagina, "a página mostra o martelo")
+	-- já com o martelo (ou o que serve) na bolsa: nenhum passo
+	G.FAKE_BAG = { [260811] = 1 }
+	assert(#comFerramentas(164, P:Build(164).itens) == 0, "Ferraria com a ferramenta: sem comprar o martelo")
+	G.FAKE_BAG = nil
+	-- Encantamento do zero: o Runed Copper Rod (receita automática) antes do primeiro encantamento, com o material
+	local enc = P:Build(333)
+	local venc = comFerramentas(333, enc.itens)
+	assert(venc[1] and venc[1].tool == 6218, "Encantamento: criar o Runed Copper Rod")
+	local ce = P.Body(333, enc.itens)
+	local soRod = ce:match("  only ([^\n]*)\n[^\n]*\n  craft 1× Runed Copper Rod |complete hasitem%(6218%)")
+	assert(soRod and soRod:find("not hasitem(6218) not hasitem(6339)", 1, true), "o criar do bastão: " .. tostring(soRod))
+	assert(ns:EvalCondition(soRod), "sem o bastão, o passo vale")
+	G.FAKE_BAG = { [6339] = 1 }
+	assert(not ns:EvalCondition(soRod), "com o bastão de prata, o de cobre não se cria")
+	G.FAKE_BAG = nil
+	local temSilver = false
+	for _, v in ipairs(venc) do if v.tool == 6339 then temSilver = true end end
+	assert(temSilver, "Encantamento: o Runed Silver Rod para as receitas do 110 em diante")
+	-- a receita que pede a ferramenta que não dá para ter no skill dela (o Runed Arcanite Rod só no 290, de item
+	-- que não se vende) fica fora do plano, por mais barata que seja
+	local barata = { id = 999001, n = "Teste Arcanite", item = 0, c = 1, min = 1, y = 300, g = 300, src = 0, a = 1,
+		tl = { 377 }, r = { 247786, 1 } }
+	table.insert(ns.profRecipes[333], barata)
+	local usou = false
+	for _, it in ipairs(P:Build(333).itens) do if it.name == barata.n then usou = true end end
+	table.remove(ns.profRecipes[333])
+	assert(not usou, "Encantamento: a receita sem o bastão que dá para ter ficou no plano")
+	-- Engenharia do zero: o martelo (vendedor), depois a Arclight Spanner (aprender e criar)
+	local eng = P:Build(202)
+	-- (a chave também é receita de skill: a rota a aprende e cria antes; o passo da ferramenta pede só uma na bolsa,
+	-- e o "limpar a bolsa" manda guardar uma)
+	local veng, aprendeChave, guarda = comFerramentas(202, eng.itens), nil, false
+	for k, it in ipairs(eng.itens) do
+		if it.kind == "learnrc" and it.spell == 7430 then aprendeChave = aprendeChave or k end
+		if it.tool == 6219 then assert(aprendeChave and aprendeChave < k, "Engenharia: aprender a chave antes de criá-la") end
+		if it.kind == "craft" and it.name == "Arclight Spanner" and not it.tool and it.note then
+			guarda = it.note:find(ns.L.PROF_CRAFT_KEEP, 1, true) ~= nil
+		end
+	end
+	assert(veng[1] and veng[1].item == 5956 and veng[2] and veng[2].tool == 6219 and guarda,
+		"Engenharia: o martelo, depois a Arclight Spanner (guardar uma das feitas)")
+	-- a coleta: a ferramenta logo depois de aprender (a pesca: equipar a vara)
+	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do
+		local pl = P:Build(c[1])
+		comFerramentas(c[1], pl.itens)
+		local k = 1
+		while pl.itens[k] and (pl.itens[k].kind == "learn" or pl.itens[k].kind == "train") do k = k + 1 end
+		local it = pl.itens[k]
+		assert(it and it.kind == "buy" and it.item == c[2] and it.zone, c[1] .. ": a ferramenta depois de aprender")
+		assert((c[1] == 356) == (it.note == ns.L.PROF_TOOL_POLE), c[1] .. ": a nota da vara")
+	end
 	assert(not ns:EvalCondition("knows(2661)"), "knows(): a receita que o jogador não sabe")
 	-- a receita à venda se compra uma vez, mesmo usada em duas faixas (Primeiros Socorros: Mageweave)
 	skills[3] = { name = "First Aid", rank = 210, maxRank = 225 }
@@ -813,7 +911,7 @@ step("Professions", function()
 		skills[3] = { name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
 		local cheio, limpa, curta = {}, 0, 0
 		for _, it in ipairs(P:Build(linha).itens) do
-			if it.kind == "craft" then
+			if it.kind == "craft" and not it.tool then           -- (criar a ferramenta: uma, até tê-la)
 				local rc = receitaDe(linha, it.name)
 				local nota = it.note or ""
 				assert(P.Slots(rc, it.n) <= P.BAG_SLOTS or nota:find(ns.L.PROF_CRAFT_FULL, 1, true),
