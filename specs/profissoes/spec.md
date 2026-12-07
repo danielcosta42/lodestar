@@ -46,13 +46,15 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   q = 1 }`): o feitiço, o que entra (SpellReagents: o bronze, cobre + estanho e saem 2; o aço, ferro + carvão) e de
   onde se aprende — `t`, o treinador de Mineração (a rota ensina); `a`, com a Mineração (o cobre); `q`, quest (o
   jogador tem de saber).
-- **Treinadores** (`ns.profTeachers[linha] = { { n, id, zone, x, y, f, cap } }`): os do cmangos que o Forever tem
-  (com posição e facção), e até onde cada um ensina (o maior feitiço de rank: skill pedido 0/50/125/200 → teto
-  75/150/225/300); quem só ensina receitas (os médicos de Primeiros Socorros) entra com teto 0. Sem os de
+- **Treinadores** (`ns.profTeachers[linha] = { { n, id, zone, x, y, f, cap, rk } }`): os do cmangos que o Forever
+  tem (com posição e facção), os ranks que cada um ensina (`rk`, os feitiços de rank: skill pedido 0/50/125/200 →
+  teto 75/150/225/300 — o Drakk Stonehand só o Artesão de Couraria, o Simon Tanner só o Artífice) e o maior deles
+  (`cap`); quem só ensina receitas (os médicos de Primeiros Socorros) entra com teto 0. Sem os de
   especialização. Annora (Encantamento de Artesão) fica dentro de Uldaman: a entrada (`DENTRO`).
 - **Ranks sem treinador** (`ns.profSpecial[linha][rank]`, `ESPECIAIS`): o Especialista de Pesca, Culinária e
   Primeiros Socorros é um livro (os vendedores do banco, por facção); o Artesão deles é uma quest (Nat Pagle,
-  Clamlette Surprise, Triage) — o gerador confere no cmangos que a quest dá um rank da linha.
+  Clamlette Surprise, Triage) — o gerador confere no cmangos que a quest dá um rank da linha. `lvl`: o nível que o
+  livro (`RequiredLevel`; o de Pesca, 20; os outros, nenhum) ou a quest (`MinLevel`) pede.
 - **Receitas à venda** (`ns.profRecipeItems[item] = { n, v = { vendedores com posição e facção } }`).
 - **Ferramentas** (`TotemCategory` e `SpellTotems` do cliente): a receita guarda a categoria que pede (`tl`); um
   item serve à categoria do mesmo tipo cuja máscara está contida na dele (o Runed Silver Rod serve ao de cobre).
@@ -120,9 +122,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Condições no guia: `skill(id)<n`, `skillmax(id)>=n` (não aprendida: só `<`/`<=`) e `knows(feitiço)`
   (`IsPlayerSpell`). O `SKILL_LINES_CHANGED` atualiza a página e confere o guia (`ns.scheduleCheck`).
 - **Verbo** `craft` no Parser (texto + `|complete`).
-- **Treino**: o treinador mais perto (mesmo continente) da facção que ensina o rank (`ns.profTeachers`); o livro
-  ("compre e leia X") ou a quest ("faça a quest X") do `ns.profSpecial`; dentro de instância, "dentro de X"; nível
-  abaixo do rank, "(pede o nível N)". Sem ninguém nos dados: a linha da página diz (para aprender, cai na lista de
+- **Treino**: o treinador mais perto (mesmo continente) da facção que ensina o rank (`rk` do `ns.profTeachers`); o
+  livro ("compre e leia X") ou a quest ("faça a quest X") do `ns.profSpecial`; dentro de instância, "dentro de X";
+  nível abaixo do pedido (o do rank no treinador; o do livro ou da quest no especial), "(pede o nível N)". Sem ninguém nos dados: a linha da página diz (para aprender, cai na lista de
   serviços, `Trainers.lua`).
 - **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
   fonte (a fundição: com a Mineração, do treinador ou, a de quest, sabida — e o que entra nela dá para colher,
@@ -176,7 +178,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   item, receita à venda), reagentes, treinos, texto do guia; dados reais: skill de aprender de receitas conhecidas
   (Copper Chain Belt 35, Wool Bandage 80), receitas que não se aprendem fora, couro da Feira não é de vendedor,
   feras que não se esfolam fora, pesca nas zonas iniciais das duas facções, cada linha × facção × rank com quem
-  ensine, o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
+  ensine (pelo `rk`: o Drakk Stonehand só o Artesão, o teto é o maior rank), o nível dos livros e das quests de
+  Artesão, o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
   especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
   fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
   conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia, a
@@ -192,7 +195,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha e o plano não gasta depois — o Fine Leather
   Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca) e 225/225 sem o treino de
   Artesão, a vara antes da quest de Artesão da Pesca, a receita logo depois do treino com o treinador dele (75, 150
-  e 225 das criações), o `need` só no meio da
+  e 225 das criações), cada treino com quem ensina o rank (as 12, as duas facções, do aprender ao 225, de três
+  lugares num mapa falso), o nível do livro (o de Pesca pede 20; os outros, não), o `need` só no meio da
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da

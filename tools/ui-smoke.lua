@@ -1246,6 +1246,57 @@ step("Professions", function()
 	end
 	skills[3] = s3t
 	assert(comEle > 0, "a receita logo depois do treino com o treinador dele")
+	-- cada treino com quem ensina o rank (o Drakk Stonehand só o de Artesão de Couraria; o Simon Tanner só o de
+	-- Artífice): as 12, as duas facções, do aprender ao 225, de três lugares (um mapa falso: o ponto na zona é o
+	-- lugar, para o mais perto mudar com o jogador); o nível do livro, não o do rank
+	local salvaSk, fgT, lvlT, treinos = {}, G.UnitFactionGroup, _G.UnitLevel, 0
+	local pwT, wT = ns.Travel.PlayerWorld, ns.Travel.World
+	ns.Travel.World = function(_, x, y) return { c = 1, x = x, y = y } end
+	_G.UnitLevel = function() return 60 end
+	for i, v in ipairs(skills) do salvaSk[i] = v end
+	for _, onde in ipairs({ { 0, 0 }, { 100, 100 }, { 100, 0 } }) do
+		ns.Travel.PlayerWorld = function() return { c = 1, x = onde[1], y = onde[2] } end
+		for _, fa in ipairs({ "Alliance", "Horde" }) do
+			G.UnitFactionGroup = function() return fa, fa end
+			local fl = fa == "Horde" and "H" or "A"
+			for _, l in ipairs(P.LINES) do
+				for _, sk in ipairs({ 0, 75, 150, 225 }) do
+					for i = #skills, 1, -1 do skills[i] = nil end
+					if sk > 0 then skills[1] = { name = l.en, rank = sk, maxRank = sk } end
+					for _, it in ipairs(P:Build(l.id).itens) do
+						if it.kind == "train" or it.kind == "learn" then
+							local key
+							for _, r in ipairs(P.RANKS) do if r.cap == it.cap then key = r.key end end
+							local esp = ns.profSpecial[l.id] and ns.profSpecial[l.id][key]
+							local ok = esp and esp[fl] and esp[fl].id == it.npc
+							for _, e in ipairs(ns.profTeachers[l.id] or {}) do
+								if e.id == it.npc then
+									for _, c in ipairs(e.rk or {}) do if c == it.cap then ok = true end end
+								end
+							end
+							assert(ok, fa .. " " .. l.en .. " " .. sk .. ": " .. it.n .. " não ensina o " .. it.cap)
+							treinos = treinos + 1
+						end
+					end
+				end
+			end
+		end
+	end
+	ns.Travel.PlayerWorld, ns.Travel.World = pwT, wT
+	assert(treinos > 100, "os treinos conferidos (" .. treinos .. ")")
+	_G.UnitLevel = function() return 14 end
+	for i = #skills, 1, -1 do skills[i] = nil end
+	local function notaDoLivro(id)
+		skills[1] = { name = P.BY_ID[id].en, rank = 140, maxRank = 150 }
+		for _, it in ipairs(P:Build(id).itens) do if it.kind == "train" and it.cap == 225 then return it.note or "" end end
+	end
+	local nivel20 = ns.L.PROF_TRAIN_LVL:format(20)
+	assert(not notaDoLivro(129):find(nivel20, 1, true), "o livro de Primeiros Socorros não pede nível")
+	assert(not notaDoLivro(185):find(nivel20, 1, true), "o Expert Cookbook não pede nível")
+	assert(notaDoLivro(356):find(nivel20, 1, true), "o livro de Pesca pede o 20")
+	for i = #skills, 1, -1 do skills[i] = nil end
+	for i, v in ipairs(salvaSk) do skills[i] = v end
+	G.UnitFactionGroup, _G.UnitLevel = fgT, lvlT
 	-- o cinto fino (reagente do escuro) que o plano não gasta: limpar a bolsa (Couraria do 1 com Esfolamento 300)
 	local s1c = skills[1]
 	skills[1] = { name = "Skinning", rank = 300, maxRank = 300 }

@@ -352,7 +352,7 @@ for _, l in ipairs(P.LINES) do
 		for _, r in ipairs(P.RANKS) do
 			local tem = ns.profSpecial[l.id] and ns.profSpecial[l.id][r.key] and ns.profSpecial[l.id][r.key][f]
 			for _, e in ipairs(ns.profTeachers[l.id] or {}) do
-				if e.f:find(f, 1, true) and e.cap >= r.cap then tem = true end
+				for _, c in ipairs(e.rk or {}) do if e.f:find(f, 1, true) and c == r.cap then tem = true end end
 			end
 			check(tem, l.en .. " " .. r.key .. " (" .. f .. "): alguém ensina")
 		end
@@ -361,6 +361,30 @@ end
 local brikk
 for _, e in ipairs(ns.profTeachers[164]) do if e.id == 2836 and e.cap == 300 then brikk = true end end
 check(brikk, "Brikk Keencraft ensina o Artesão de Ferraria")
+-- os ranks de cada treinador (rk): só os que ele ensina — o Drakk Stonehand só o Artesão de Couraria, o Telonis só o
+-- Especialista, o Simon Tanner só o Artífice; o teto é o maior deles
+local function rkDe(linha, id)
+	for _, e in ipairs(ns.profTeachers[linha]) do if e.id == id then return table.concat(e.rk or {}, ",") end end
+end
+check(rkDe(165, 11097) == "300", "Drakk Stonehand: só o Artesão (" .. tostring(rkDe(165, 11097)) .. ")")
+check(rkDe(165, 4212) == "225", "Telonis: só o Especialista")
+check(rkDe(165, 5564) == "150", "Simon Tanner: só o Artífice")
+check(rkDe(164, 2836) == "75,150,225,300", "Brikk Keencraft: todos")
+for linha, es in pairs(ns.profTeachers) do
+	for _, e in ipairs(es) do
+		local maior = 0
+		for _, c in ipairs(e.rk or {}) do
+			check(c == 75 or c == 150 or c == 225 or c == 300, e.n .. ": rank " .. c)
+			maior = math.max(maior, c)
+		end
+		check(maior == e.cap, e.n .. " (" .. linha .. "): o teto é o maior rank que ensina")
+	end
+end
+-- o nível do treino especial: o do livro (o de Pesca pede 20; o de Culinária e o de Primeiros Socorros, nenhum) e o
+-- da quest de Artesão (35)
+check(ns.profSpecial[185].EXPERT.lvl == 0 and ns.profSpecial[129].EXPERT.lvl == 0, "livros de Culinária e Primeiros Socorros sem nível")
+check(ns.profSpecial[356].EXPERT.lvl == 20, "o livro de Pesca: nível 20")
+for _, l in ipairs({ 185, 129, 356 }) do check(ns.profSpecial[l].ARTISAN.lvl == 35, l .. ": a quest de Artesão no 35") end
 
 -- os treinos especiais: cada um com as duas facções e posição; os ranks que nenhum treinador ensina
 for linha, rs in pairs(ns.profSpecial) do

@@ -249,11 +249,13 @@ def main(argv):
             if sp in aprende:
                 rank_de[sp] = (linha, RANK_TETO[aprende[sp]])
     teto = defaultdict(dict)           # linha -> {npc: teto}
+    ranks = defaultdict(lambda: defaultdict(set))   # linha -> {npc: os tetos dos ranks que ele ensina}
     for e, r in ensinos:
         sp = ensina(int(r["spell"]))
         if sp in rank_de:
             linha, t = rank_de[sp]
             teto[linha][e] = max(teto[linha].get(e, 0), t)
+            ranks[linha][e].add(t)     # o de Artesão do Drakk Stonehand não ensina o de Especialista
     isp = csv_db2("ItemSparse")
     rank_item = {int(r["ID"]): int(r["RequiredSkillRank"] or 0) for r in isp}
     venda = {int(r["ID"]): int(r["SellPrice"] or 0) for r in isp}      # o preço de venda: a régua do custo
@@ -432,7 +434,8 @@ def main(argv):
     qs = entidades_fonte(pasta)["Quest"]
 
     # os treinadores (cmangos) que o Forever tem, com a facção e até que rank ensinam
-    lines.append("-- ns.profTeachers[linha] = { { n, id, zone, x, y, f = \"A\"|\"H\"|\"AH\", cap } } (cap 0: só receitas)")
+    lines.append("-- ns.profTeachers[linha] = { { n, id, zone, x, y, f = \"A\"|\"H\"|\"AH\", cap, rk = { tetos dos ranks"
+                 " que ensina } } } (cap 0: só receitas)")
     lines.append("ns.profTeachers = {")
     n_prof = 0
     for linha in sorted(LINHAS):
@@ -441,7 +444,9 @@ def main(argv):
             fac = (npcs.get(str(npc)) or {}).get("faction") or ""
             e = onde(npc, False)
             if e and fac in ("A", "H", "AH"):
-                lines.append("\t\t{ %s, f = %s, cap = %d }," % (campos(e), lua_str(fac), cap))
+                rk = sorted(ranks[linha].get(npc, ()))
+                lines.append("\t\t{ %s, f = %s, cap = %d%s }," % (campos(e), lua_str(fac), cap,
+                                                                (", rk = { %s }" % ", ".join(map(str, rk))) if rk else ""))
                 n_prof += 1
         lines.append("\t},")
     lines.append("}")
@@ -522,7 +527,10 @@ def main(argv):
     lines.append("ns.profLineTools = { %s }" % ", ".join(
         "[%d] = %s" % (l, lua_str(c) if c == "pole" else str(c)) for l, c in sorted(da_linha.items())))
 
-    lines.append("-- ns.profSpecial[linha][rank] = { k = \"book\"|\"quest\", b = livro, A = {...}, H = {...} }")
+    lines.append("-- ns.profSpecial[linha][rank] = { k = \"book\"|\"quest\", b = livro, lvl = nível pedido (o do livro, o"
+                 " da quest), A = {...}, H = {...} }")
+    nivel_item = {int(r["ID"]): int(r["RequiredLevel"] or 0) for r in isp}
+    nivel_quest = {int(r["entry"]): int(r["MinLevel"] or 0) for r in cm["quest_template"]}
     lines.append("ns.profSpecial = {")
     for linha in sorted(ESPECIAIS):
         lines.append("\t[%d] = {" % linha)
@@ -531,7 +539,7 @@ def main(argv):
             extra = ""
             if k == "book":
                 it = itens[v]
-                extra = ", b = %s, item = %d" % (lua_str(it[1]), v)
+                extra = ", b = %s, item = %d, lvl = %d" % (lua_str(it[1]), v, nivel_item.get(v, 0))
                 vend = sorted((it.get(14) or {}).values())
                 for fac in ("A", "H"):
                     ok = [n for n in vend if lado(n, fac)]
@@ -539,6 +547,7 @@ def main(argv):
                         sys.exit("livro %d sem vendedor da facção %s" % (v, fac))
                     por[fac] = onde(ok[0])
             else:
+                extra = ", lvl = %d" % max(nivel_quest.get(q, 0) for q in v.values())
                 for fac, q in v.items():
                     dado = {ensina(sp) for sp in rew.get(q, ())}
                     if not any(de_rank.get(sp) == linha for sp in dado):

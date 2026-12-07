@@ -485,12 +485,16 @@ local function lugarDe(lista)
 	return best
 end
 
--- o treinador que ensina o rank (ns.profTeachers: até onde cada um vai, da facção); sem nenhum nos dados, para
--- aprender, o da lista de serviços (Trainers.lua)
+-- o treinador que ensina o rank (ns.profTeachers: os ranks que cada um ensina — o Drakk Stonehand só o de Artesão —,
+-- da facção); sem nenhum nos dados, para aprender, o da lista de serviços (Trainers.lua)
+local function daORank(e, cap)
+	for _, c in ipairs(e.rk or {}) do if c == cap then return true end end
+	return false
+end
 local function treinador(line, rank)
 	local ok, f = {}, fac()
 	for _, e in ipairs(ns.profTeachers and ns.profTeachers[line.id] or {}) do
-		if e.f:find(f, 1, true) and e.cap >= rank.cap then ok[#ok + 1] = e end
+		if e.f:find(f, 1, true) and daORank(e, rank.cap) then ok[#ok + 1] = e end
 	end
 	if #ok == 0 and rank.key == "APPRENTICE" then
 		local t = ns.profTrainers and ns.profTrainers[line.en]
@@ -659,7 +663,9 @@ function P:Build(id)
 			return
 		end
 		if t.inst then nota = (nota and (nota .. " ") or "") .. L.PROF_INSIDE:format(t.inst) end
-		if rank.lvl > lvl then nota = (nota and (nota .. " ") or "") .. L.PROF_TRAIN_LVL:format(rank.lvl) end
+		-- o nível: o do rank no treinador; o do livro ou da quest no especial (o Expert Cookbook não pede nenhum)
+		local nivel = quem and (esp.lvl or 0) or rank.lvl
+		if nivel > lvl then nota = (nota and (nota .. " ") or "") .. L.PROF_TRAIN_LVL:format(nivel) end
 		itens[#itens + 1] = { kind = aprender and "learn" or "train", n = t.n, npc = t.id or t.npc, zone = t.zone,
 			x = t.x, y = t.y, cap = rank.cap, note = nota }
 		treinouCom = not quem and { t = t, it = itens[#itens] } or nil
