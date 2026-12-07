@@ -276,14 +276,23 @@ end
 check(ns.profReagents[11371][3] == "smelt:11370:230:14891", "a fundição de quest (Dark Iron): o skill e o feitiço")
 check(ns.profReagents[2840][3] == "smelt:2770:1", "a fundição que vem com a Mineração (cobre): só o skill")
 -- a do treinador: o skill de aprender e o feitiço, que a rota ensina (quem ensina em ns.profSmelt)
-check(ns.profReagents[3860][3] == "smelt:3858:175:10097" and ns.profSmelt[10097].n == "Smelt Mithril"
-	and #ns.profSmelt[10097].t > 0 and not ns.profSmelt[14891], "a fundição do treinador: o feitiço e quem ensina")
-for sp, f in pairs(ns.profSmelt) do
-	local fa = {}
-	for _, x in ipairs(f.t) do
-		for _, e in ipairs(ns.profTeachers[186]) do if e.id == x then for c in e.f:gmatch("[AH]") do fa[c] = true end end end
+check(ns.profReagents[3860][3] == "smelt:3858:175:10097" and ns.profSmelt[3860].sp == 10097
+	and ns.profSmelt[3860].n == "Smelt Mithril" and #ns.profSmelt[3860].t > 0 and ns.profSmelt[11371].q == 1
+	and ns.profSmelt[2840].a == 1, "a fundição do treinador: o feitiço e quem ensina; a de quest; a do cobre")
+-- o que entra: o bronze, cobre e estanho (saem 2); o aço, ferro e carvão (do vendedor) — e estão nos reagentes
+local br, aco = ns.profSmelt[2841], ns.profSmelt[3859]
+check(br.r[1] == 2840 and br.r[3] == 3576 and br.c == 2 and aco.r[1] == 3575 and aco.r[3] == 3857
+	and ns.profReagents[3857][2] == 1 and ns.profSmelt[3576].sp == 3304 and ns.profReagents[2771][3] == "m:Tin Vein:65",
+	"o bronze e o aço: o que entra, o estanho e o carvão")
+for b, f in pairs(ns.profSmelt) do
+	for i = 1, #f.r - 1, 2 do check(ns.profReagents[f.r[i]], f.n .. ": o que entra nos reagentes") end
+	if f.t then
+		local fa = {}
+		for _, x in ipairs(f.t) do
+			for _, e in ipairs(ns.profTeachers[186]) do if e.id == x then for c in e.f:gmatch("[AH]") do fa[c] = true end end end
+		end
+		check(fa.A and fa.H, f.n .. ": um treinador de Mineração nas duas facções")
 	end
-	check(fa.A and fa.H, f.n .. ": um treinador de Mineração nas duas facções")
 end
 check(ns.profReagents[3860][4] == 400 and ns.profReagents[3860][5] == 20, "o preço de venda e a pilha")
 local capa, bala

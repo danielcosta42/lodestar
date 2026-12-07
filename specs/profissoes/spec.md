@@ -39,9 +39,13 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   e o cmangos não o limita (o de estoque limitado, como a Lhara da Feira, não conta); fonte "tipo:o quê:skill" —
   "m:nó:skill" / "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`),
   "smelt:minério:skill[:feitiço]" (só a do cobre vem com a Mineração, skill 1 e sem feitiço; a do treinador leva o
-  skill de aprender e o feitiço — `ns.profSmelt[feitiço] = { n, t = { treinadores } }`, a rota a ensina; a de quest
-  — Dark Iron, Azerothium, Heavy Thorium — leva o amarelo do cliente e o feitiço, que o jogador tem de saber), ou
-  "cloth" (`PANO`); venda e pilha do ItemSparse (`SellPrice`, `Stackable`).
+  skill de aprender e o feitiço; a de quest — Dark Iron, Azerothium, Heavy Thorium — o amarelo do cliente e o
+  feitiço), ou "cloth" (`PANO`); venda e pilha do ItemSparse (`SellPrice`, `Stackable`). Entram também o que vai
+  na fundição das barras usadas, até o minério (a barra de estanho, o carvão, os minérios).
+- **Fundição** (`ns.profSmelt[barra] = { sp, n, r = { item, qtd, … }, c = quantas saem, t = { treinadores } | a = 1 |
+  q = 1 }`): o feitiço, o que entra (SpellReagents: o bronze, cobre + estanho e saem 2; o aço, ferro + carvão) e de
+  onde se aprende — `t`, o treinador de Mineração (a rota ensina); `a`, com a Mineração (o cobre); `q`, quest (o
+  jogador tem de saber).
 - **Treinadores** (`ns.profTeachers[linha] = { { n, id, zone, x, y, f, cap } }`): os do cmangos que o Forever tem
   (com posição e facção), e até onde cada um ensina (o maior feitiço de rank: skill pedido 0/50/125/200 → teto
   75/150/225/300); quem só ensina receitas (os médicos de Primeiros Socorros) entra com teto 0. Sem os de
@@ -120,8 +124,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   abaixo do rank, "(pede o nível N)". Sem ninguém nos dados: a linha da página diz (para aprender, cai na lista de
   serviços, `Trainers.lua`).
 - **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
-  fonte (a fundição: sabida, do treinador — a rota a ensina: "aprender Smelt X" no treinador de Mineração mais perto
-  da facção, antes do primeiro `collect` da barra — ou, a de quest, só sabida; até 10 prata na AH, compra) > AH (Auctionator) > desconhecido. O custo segue o
+  fonte (a fundição: com a Mineração, do treinador ou, a de quest, sabida — e o que entra nela dá para colher,
+  fundir ou comprar no vendedor; até 10 prata na AH, compra). A barra fundida custa o que entra nela por barra que
+  sai (o aço: o ferro e o carvão); antes do `collect` dela, "aprender Smelt X" no treinador de Mineração da facção
+  — a dela e a das barras que entram (o estanho no bronze, o ferro no aço), numa visita ao que ensina todas — e
+  comprar o que entra do vendedor (o carvão); a nota diz o que minerar e fundir e o ponto é o do minério > AH (Auctionator) > desconhecido. O custo segue o
   valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele — o mesmo na AH até 10 prata
   (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó.
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
@@ -168,8 +175,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   margem do lote e a variância de cada ponto, o `only hasitem` do criar, o juntar mais com `not hasitem`, o total da
   página com uma margem só; o plano sem a receita cuja ferramenta não dá para ter, os passos da ferramenta (`sem`,
   criar até tê-la), cada categoria pedida com a ferramenta nos dados (vendedor nas duas facções ou receita na
-  linha), o bastão, a chave, o martelo, a picareta, a faca e a vara (sem a Goblin Fishing Pole); a fundição do
-  treinador com o feitiço e quem ensina (um treinador de Mineração nas duas facções).
+  linha), o bastão, a chave, o martelo, a picareta, a faca e a vara (sem a Goblin Fishing Pole); a fundição com o
+  feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções).
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
@@ -184,6 +191,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   com o de prata) e o de prata depois (aprendido na mesma visita ao treinador, como a chave da Engenharia sem
   Mineração; a de toda ferramenta do Encantamento ao lado de outra receita no mesmo treinador), a picareta antes do
   minério da parceira, a fundição do treinador aprendida antes de fundir (o Mithril com Mineração 175; a Dark Iron
-  só sabida), o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
+  só sabida) com a das barras que entram, numa visita (o estanho no bronze; o ferro no aço, e o carvão comprado), o
+  custo do aço pelo ferro e o carvão, a barra custando o minério, o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
   com o martelo e a chave (aprender antes de criar; guardar uma das feitas), e a picareta, a faca e a vara (com
   "equipe") logo depois de aprender.

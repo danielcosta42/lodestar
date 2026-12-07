@@ -903,31 +903,61 @@ step("Professions", function()
 		"Engenharia: a Arclight Spanner na mesma visita ao treinador")
 	skills[1] = s1
 	-- a fundição do treinador que o jogador não sabe (só a do cobre vem com a Mineração): a rota a ensina no
-	-- treinador de Mineração antes do primeiro `collect` da barra; a de quest (Dark Iron), não
+	-- treinador de Mineração antes do primeiro `collect` da barra — e a das barras que entram nela (o estanho no
+	-- bronze, o ferro no aço), na mesma visita; o que entra do vendedor (o carvão), comprar; a de quest (Dark Iron),
+	-- só sabida. O custo da barra é o do que entra.
 	local s1, s2 = skills[1], skills[2]
-	skills[1], skills[2] = { name = "Mining", rank = 200, maxRank = 225 }, { name = "Blacksmithing", rank = 100, maxRank = 150 }
-	local P_sk = { [186] = { s = 200, m = 225 } }
-	assert(P.Source(3860, P_sk) == "gather" and P.Source(3860, { [186] = { s = 150, m = 150 } }) ~= "gather",
-		"o Mithril: a rota ensina a fundição com a Mineração 175")
+	assert(P.Source(3860, { [186] = { s = 200, m = 225 } }) == "gather"
+		and P.Source(3860, { [186] = { s = 150, m = 150 } }) ~= "gather", "o Mithril: a rota ensina a fundição com a Mineração 175")
 	assert(P.Source(11371, { [186] = { s = 250, m = 300 } }) ~= "gather", "a Dark Iron: só sabendo a fundição de quest")
-	local sabeF, fundiu = {}, 0
-	for _, it in ipairs(P:Build(164).itens) do
-		local fs = it.kind == "learnrc" and ns.profSmelt[it.spell]
-		if fs then
-			sabeF[it.spell] = true
-			assert(it.note == ns.L.PROF_LEARN_SMELT:format(fs.n), "a nota de aprender a fundição")
-			local ok = false
-			for _, x in ipairs(fs.t) do if x == it.npc then ok = true end end
-			assert(ok, fs.n .. ": num treinador que a ensina")
-		elseif it.kind == "collect" then
-			local sp = tonumber((ns.profReagents[it.item][3]):match("^smelt:%d+:%d+:(%d+)$"))
-			if sp and ns.profSmelt[sp] then
-				fundiu = fundiu + 1
-				assert(sabeF[sp], it.name .. ": fundir sem aprender " .. ns.profSmelt[sp].n)
+	local m300 = { [186] = { s = 300, m = 300 } }
+	local _, cAco = P.Source(3859, m300)
+	local _, cFerro = P.Source(3575, m300)
+	local _, cCarvao = P.Source(3857, m300)
+	assert(cAco >= cFerro + cCarvao, "o aço custa o ferro e o carvão (" .. cAco .. ")")
+	local porSp = {}
+	for _, f in pairs(ns.profSmelt) do porSp[f.sp] = f end
+	local function fundicoes(linha, mineracao, sk)
+		skills[1], skills[2] = { name = "Mining", rank = mineracao, maxRank = 300 },
+			{ name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
+		local sabeF, comprou, fundiu, visita = {}, {}, {}, {}
+		for k, it in ipairs(P:Build(linha).itens) do
+			local fs = it.kind == "learnrc" and porSp[it.spell]
+			if fs then
+				sabeF[it.spell] = true
+				assert(it.note == ns.L.PROF_LEARN_SMELT:format(fs.n), "a nota de aprender a fundição")
+				local ok = false
+				for _, x in ipairs(fs.t) do if x == it.npc then ok = true end end
+				assert(ok, fs.n .. ": num treinador que a ensina")
+				local a = P:Build(linha).itens[k - 1]
+				if a and a.kind == "learnrc" and porSp[a.spell] then
+					assert(a.npc == it.npc, fs.n .. ": as fundições da mesma barra numa visita")
+				end
+			elseif it.kind == "buy" then
+				comprou[it.item] = true
+			elseif it.kind == "collect" and ns.profSmelt[it.item] then
+				fundiu[it.item] = true
+				local function anda(b)
+					local f = ns.profSmelt[b]
+					if not f then return end
+					assert(not f.t or sabeF[f.sp], it.name .. ": fundir sem aprender " .. f.n)
+					for i = 1, #f.r - 1, 2 do
+						if ns.profReagents[f.r[i]][2] == 1 then
+							assert(comprou[f.r[i]], it.name .. ": sem comprar " .. ns.profReagents[f.r[i]][1])
+						else anda(f.r[i]) end
+					end
+				end
+				anda(it.item)
+				assert(it.note:find(ns.L.PROF_MAT_SMELT:match("^[^%(]+"), 1, true) and it.zone, it.name .. ": minerar e fundir, no minério")
 			end
 		end
+		return fundiu, sabeF
 	end
-	assert(fundiu > 0, "Ferraria 100 com Mineração 200: fundir a barra do treinador")
+	local fb, sb = fundicoes(164, 200, 100)
+	assert(fb[2841] and sb[3304], "Ferraria 100 com Mineração 200: o bronze, com a fundição do estanho")
+	local fa = fundicoes(164, 300, 186)
+	local fe = fundicoes(202, 300, 171)
+	assert(fa[3859] or fe[3859], "o aço: o ferro e o carvão")
 	skills[1], skills[2] = s1, s2
 	-- a coleta: a ferramenta logo depois de aprender (a pesca: equipar a vara)
 	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do
@@ -1111,19 +1141,21 @@ step("Professions", function()
 	skills[4] = { name = "Mining", rank = 1, maxRank = 75 }
 	assert(P.Source(3860, { [186] = { s = 1, m = 75 } }) ~= "gather" and
 		P.Source(3860, { [186] = { s = 200, m = 225 } }) == "gather", "fundir Mithril pede Mineração 175")
-	local _, cm = P.Source(3860, { [186] = { s = 200, m = 225 } })
-	assert(cm == 400 * 4 * P.GATHER_FACTOR, "o custo de colher segue o valor do item (" .. cm .. ")")
+	local _, cm = P.Source(3858, { [186] = { s = 200, m = 225 } })
+	assert(cm == 250 * 4 * P.GATHER_FACTOR, "o custo de colher segue o valor do item (" .. cm .. ")")
+	local _, cb = P.Source(3860, { [186] = { s = 200, m = 225 } })
+	assert(cb == cm, "a barra fundida custa o minério que entra (" .. cb .. ")")
 	-- sem fonte conhecida: o dobro do valor, sem piso (o pano barato não custa o mesmo que o rolo)
 	local _, linho = P.Source(2589, {})
 	local _, rolo = P.Source(2996, {})
 	assert(linho == 13 * 4 * 2 and rolo == 40 * 4 * 2, "o custo do desconhecido segue o valor (" .. linho .. ", " .. rolo .. ")")
 	-- com a AH, o custo de colher não salta nos 10 prata (só o lugar muda)
 	local A0 = _G.Auctionator
-	local precos = { [3860] = 1000 }
+	local precos = { [3858] = 1000 }
 	_G.Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, i) return precos[i] end } } }
-	local k1, c1 = P.Source(3860, { [186] = { s = 200, m = 225 } })
-	precos[3860] = 1001
-	local k2, c2 = P.Source(3860, { [186] = { s = 200, m = 225 } })
+	local k1, c1 = P.Source(3858, { [186] = { s = 200, m = 225 } })
+	precos[3858] = 1001
+	local k2, c2 = P.Source(3858, { [186] = { s = 200, m = 225 } })
 	_G.Auctionator = A0
 	assert(k1 == "ah" and k2 == "gather" and c1 == 500 and math.abs(c2 - 500.5) < 1e-9, "sem salto nos 10 prata")
 	assert(P.Source(11371, { [186] = { s = 300, m = 300 } }) ~= "gather", "Dark Iron: fundir pede o feitiço (quest)")

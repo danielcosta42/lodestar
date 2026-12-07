@@ -537,12 +537,29 @@ function P.Source(item, skills)
 	if venda <= 0 then venda = select(11, ns.ItemInfo(item)) or 0 end
 	if r and r[2] == 1 then return "vendor", venda > 0 and venda * 4 or 50 end
 	local valor = ah or (venda > 0 and venda * 4) or 100
-	if (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393))
-		or (kind == "smelt" and sabe(186) and (not sp or sabeReceita(sp) or (ns.profSmelt and ns.profSmelt[sp]))) then
-		-- até 10 prata: comprar sai melhor que ir colher (só o lugar muda; o custo é o mesmo, sem salto nos 10 prata)
-		local c = max(1, valor * P.GATHER_FACTOR)
-		if ah and ah <= 1000 then return "ah", c end
-		return "gather", c
+	local c
+	if kind == "smelt" then
+		-- a fundição (`ns.profSmelt`): a que vem com a Mineração, a do treinador (a rota a ensina) ou a de quest sabida;
+		-- o custo é o do que entra — o minério colhido, a barra fundida, o carvão do vendedor — por barra que sai (o
+		-- bronze pede cobre e estanho; o aço, ferro e carvão)
+		local f = ns.profSmelt and ns.profSmelt[item]
+		if f and sabe(186) and (f.a or f.t or sabeReceita(f.sp)) then
+			c = 0
+			for i = 1, #f.r - 1, 2 do
+				local fe, v, colhe = P.Source(f.r[i], skills)
+				if fe ~= "vendor" and not colhe then c = nil; break end
+				c = c + v * f.r[i + 1]
+			end
+			c = c and max(1, c / (f.c or 1))
+		end
+	elseif (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393)) then
+		c = max(1, valor * P.GATHER_FACTOR)
+	end
+	-- o 3º valor: dá para colher (ou fundir) — até 10 prata, comprar sai melhor que ir colher (só o lugar muda; o
+	-- custo é o mesmo, sem salto nos 10 prata)
+	if c then
+		if ah and ah <= 1000 then return "ah", c, true end
+		return "gather", c, true
 	end
 	if ah then return "ah", ah end
 	return "?", valor * 2
@@ -652,6 +669,65 @@ function P:Build(id)
 	-- o material de `vezesN` criações de `rc`, até o skill `ate` (`pre`: o aviso antes da nota da fonte; `ifless`:
 	-- o juntar mais; `sem`: o da ferramenta, que sai com ela na bolsa)
 	local ferramenta                      -- (abaixo) a ferramenta: a de colher o material da parceira também
+	-- A barra fundida (`ns.profSmelt`, a dela e as que entram nela — o bronze pede o estanho; o aço, o ferro): aprender
+	-- no treinador de Mineração as do treinador que o jogador não sabe (numa visita: o da facção que ensina todas),
+	-- comprar o que entra do vendedor (o carvão); o minério, a parceira colhe. Devolve a nota do `collect` (o que
+	-- minerar e fundir).
+	local function fundir(barra, n, ate, pre, ifless, sem)
+		local ensinar, comprar, f0 = {}, {}, fac()
+		local function anda(b, q)
+			local f = ns.profSmelt and ns.profSmelt[b]
+			if not f then return end
+			if f.t and not sabeAqui(f.sp) then ensinar[#ensinar + 1] = f end
+			local vezesF = math.ceil(q / (f.c or 1) - 1e-9)
+			for i = 1, #f.r - 1, 2 do
+				local it, k = f.r[i], f.r[i + 1]
+				local rr = ns.profReagents and ns.profReagents[it]
+				if rr and rr[2] == 1 then comprar[it] = (comprar[it] or 0) + vezesF * k
+				else anda(it, vezesF * k) end
+			end
+		end
+		anda(barra, n)
+		local function quem(lista)
+			local out = {}
+			for _, e in ipairs(ns.profTeachers[186] or {}) do
+				local todas = e.f:find(f0, 1, true) ~= nil
+				for _, f in ipairs(lista) do
+					local ok = false
+					for _, x in ipairs(f.t) do if x == e.id then ok = true end end
+					todas = todas and ok
+				end
+				if todas then out[#out + 1] = e end
+			end
+			return lugarDe(out)
+		end
+		local todas = #ensinar > 0 and quem(ensinar)
+		for _, f in ipairs(ensinar) do
+			local e = todas or quem({ f })
+			if e then
+				aprendeu[f.sp] = true
+				local nota, sub = L.PROF_LEARN_SMELT:format(f.n), ("%s · %s"):format(e.n, ns.LocalizedZone(e.zone))
+				if e.inst then nota, sub = nota .. " " .. L.PROF_INSIDE:format(e.inst), sub .. " · " .. e.inst end
+				itens[#itens + 1] = { kind = "learnrc", spell = f.sp, n = e.n, npc = e.id, zone = e.zone, x = e.x,
+					y = e.y, to = ate, note = nota, sem = sem }
+				linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(f.n), sub = sub, glyph = "treinador" }
+			end
+		end
+		local lista = {}
+		for it, q in pairs(comprar) do lista[#lista + 1] = { it, q } end
+		table.sort(lista, function(a, c) return a[1] < c[1] end)
+		for _, e in ipairs(lista) do
+			local rr = ns.profReagents[e[1]]
+			itens[#itens + 1] = { kind = "buy", item = e[1], n = e[2], name = rr[1], to = ate,
+				note = (pre and (pre .. " ") or "") .. L.PROF_MAT_VENDOR, ifless = ifless, sem = sem }
+		end
+		local f, entra = ns.profSmelt and ns.profSmelt[barra], {}
+		for i = 1, #(f and f.r or {}) - 1, 2 do
+			local rr = ns.profReagents and ns.profReagents[f.r[i]]
+			entra[#entra + 1] = rr and rr[1] or ("item:" .. f.r[i])
+		end
+		if #entra > 0 then return (pre and (pre .. " ") or "") .. L.PROF_MAT_SMELT:format(table.concat(entra, " + ")) end
+	end
 	local function materiais(rc, ate, vezesN, pre, ifless, sem)
 		local lista = {}
 		for item, n in pairs(P.Reagents({ rc = rc, n = vezesN })) do lista[#lista + 1] = { item, n } end
@@ -671,24 +747,13 @@ function P:Build(id)
 				local parceira = (kind == "m" or kind == "smelt") and 186 or kind == "s" and 393 or nil
 				local pt = parceira and ns.profLineTools and ns.profLineTools[parceira]
 				if pt then ferramenta(pt) end
-				-- a fundição do treinador que o jogador não sabe: aprender no treinador de Mineração mais perto
-				local fsp = kind == "smelt" and tonumber((r[3]):match("^smelt:%d+:%d+:(%d+)$"))
-				local fs = fsp and ns.profSmelt and ns.profSmelt[fsp]
-				if fs and not sabeAqui(fsp) then
-					local quem, f = {}, fac()
-					for _, e in ipairs(ns.profTeachers[186] or {}) do
-						for _, x in ipairs(fs.t) do
-							if x == e.id and e.f:find(f, 1, true) then quem[#quem + 1] = e end
-						end
-					end
-					local e = lugarDe(quem)
-					if e then
-						aprendeu[fsp] = true
-						itens[#itens + 1] = { kind = "learnrc", spell = fsp, n = e.n, npc = e.id, zone = e.zone, x = e.x,
-							y = e.y, to = ate, note = L.PROF_LEARN_SMELT:format(fs.n), sem = sem }
-						linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(fs.n),
-							sub = ("%s · %s"):format(e.n, ns.LocalizedZone(e.zone)), glyph = "treinador" }
-					end
+				if kind == "smelt" then nota = fundir(item, n, ate, pre, ifless, sem) or nota end
+				-- a barra: o ponto do minério que entra nela (o primeiro da cadeia: o bronze, o cobre)
+				local b = kind == "smelt" and item
+				while b and ns.profSmelt and ns.profSmelt[b] do
+					b = ns.profSmelt[b].r[1]
+					local k2, no2 = ((ns.profReagents[b] or {})[3] or ""):match("^(%a+):([^:]+)")
+					if k2 == "m" then linha, no, b = 186, no2, nil end
 				end
 				local z, lp = nil, nil
 				if linha then z, lp = lugarDoNo(linha, no) end
