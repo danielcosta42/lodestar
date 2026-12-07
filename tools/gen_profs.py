@@ -8,11 +8,17 @@ Fontes:
 - esfolar: as feras do banco do Forever (npcs.json) pelo nome (`FERAS`), comuns, com nível e onde nascem;
 - pesca: o nível de pesca de cada zona (`PESCA`, a tabela do jogo clássico) e os cardumes de lá;
 - criação: SkillLineAbility, SpellReagents, SpellEffect e SpellName do cliente 1.60.1.71139 (wago.tools, em
-  tools/build/): a receita, as cores (laranja até o amarelo, verde na metade, cinza), os reagentes e o item feito;
-  de onde se aprende: o item de receita do banco ("Plans: X", "Recipe: X"...) pelo nome, senão o treinador;
-  de onde vem cada reagente: vendedor (banco), o nó de coleta ou a fera (pelo nome), o pano (drop).
+  tools/build/): a receita, as cores (amarelo e cinza; o verde é o meio), os reagentes e o item feito;
+- de onde se aprende cada receita e com que skill (o cliente não traz: MinSkillLineRank vem 1): o treinador do
+  cmangos classic-db (GPL-2.0, o jogo clássico 1.12; npc_trainer + o feitiço de ensinar do spell_template), a
+  aprendida junto com a profissão (AcquireMethod 1 do cliente — as novas do Forever também), ou o item de receita do
+  banco ("Plans: X"...) pelo nome, com o skill do ItemSparse; a que não sai de nenhum desses fica de fora;
+- os treinadores de cada profissão e até que rank cada um ensina (cmangos), onde ficam (banco do Forever);
+- de onde vem cada reagente: vendedor (banco; o de estoque limitado no cmangos — Lhara, da Feira — não conta), o nó
+  de coleta ou a fera (pelo nome), o pano (drop); esfolar: só a fera (Beast) com esfola no cmangos;
+- pesca: os cardumes e os NPCs de pesca da zona (pescador, fornecedor: à beira d'água).
 
-    python3 tools/gen_profs.py <pasta do QuestieDB> <pasta do pfQuest>      # escreve ../ProfData.lua
+    python3 tools/gen_profs.py <pasta do QuestieDB> <pasta do pfQuest> <ClassicDB_*.sql.gz do cmangos>
 """
 import csv
 import json
@@ -24,6 +30,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from questiedb import entidades_fonte  # noqa: E402
+from cmangos import tabelas  # noqa: E402
 
 BUILD = os.path.join(HERE, "build")
 FOREVER = os.path.join(BUILD, "forever")
@@ -33,15 +40,15 @@ OUT = os.path.join(HERE, "..", "ProfData.lua")
 MINING, HERB, SKIN, FISH = 186, 182, 393, 356
 CRIACAO = {171: "Alchemy", 164: "Blacksmithing", 333: "Enchanting", 202: "Engineering", 165: "Leatherworking",
            197: "Tailoring", 185: "Cooking", 129: "First Aid"}
-SOD_SPELL = 400000            # feitiço do Season of Discovery e depois: fora
-# as feras que se esfolam, pelo fim do nome (aranha não: dá seda, não couro)
+SOD = range(400000, 1000000)  # feitiços do Season of Discovery: fora (os novos do Forever passam de 1000000)
+# a fera nova do Forever (fora do cmangos): pelo fim do nome (aranha não: dá seda, não couro)
 FERAS = ("Wolf", "Worg", "Boar", "Bear", "Grizzly", "Panther", "Tiger", "Lion", "Lioness", "Lynx", "Cougar",
          "Leopard", "Jaguar", "Raptor", "Crocolisk", "Plainstrider", "Kodo", "Hyena", "Stag", "Ram", "Gorilla",
          "Silverback", "Thunder Lizard", "Thunderhead", "Basilisk", "Scorpid", "Turtle", "Tortoise", "Snapjaw",
          "Bat", "Owl", "Wind Serpent", "Carrion Bird", "Vulture", "Buzzard", "Condor", "Devilsaur", "Stegodon",
-         "Diemetradon", "Ravasaur", "Pterrordax", "Threshadon", "Stalker", "Prowler", "Mountain Lion", "Zhevra",
-         "Thunderhawk", "Mastiff", "Hound", "Felstalker", "Chimaera", "Ironfur", "Shardtooth", "Frostsaber",
-         "Nightsaber", "Shadowcat", "Cat", "Crawler", "Hippogryph", "Gryphon", "Strider", "Swoop", "Fleshripper")
+         "Diemetradon", "Ravasaur", "Pterrordax", "Threshadon", "Prowler", "Mountain Lion", "Zhevra",
+         "Thunderhawk", "Mastiff", "Hound", "Chimaera", "Ironfur", "Shardtooth", "Frostsaber",
+         "Nightsaber", "Shadowcat", "Crawler", "Hippogryph", "Gryphon", "Strider", "Swoop", "Fleshripper")
 # a zona e o skill de pesca dela (o jogo clássico: o mínimo para não escapar é este + 95)
 PESCA = {
     -70: ["Elwynn Forest", "Dun Morogh", "Teldrassil", "Durotar", "Mulgore", "Tirisfal Glades", "Stormwind City",
@@ -64,20 +71,16 @@ MINERIO = {"Copper Vein": ["Copper Ore", "Rough Stone"], "Tin Vein": ["Tin Ore",
 COURO = [(20, "Light Leather"), (30, "Medium Leather"), (40, "Heavy Leather"), (50, "Thick Leather"),
          (99, "Rugged Leather")]
 PANO = {"Linen Cloth", "Wool Cloth", "Silk Cloth", "Mageweave Cloth", "Runecloth", "Felcloth"}
-# os treinos que não são no treinador comum (o jogo clássico): o treinador de Artesão de cada criação, os livros de
-# Especialista (os vendedores do banco) e as quests de Artesão. rank -> ("train", {facção: npc}) | ("book", item) |
-# ("quest", {facção: quest})
+# os ranks que nenhum treinador ensina (o jogo clássico): o Especialista é um livro (os vendedores do banco) e o
+# Artesão, uma quest (o cmangos confere: a quest dá o feitiço do rank). rank -> ("book", item) | ("quest", {facção: q})
 ESPECIAIS = {
-    171: {"ARTISAN": ("train", {"A": 7948, "H": 1386})},           # Kylanna Windwhisper / Rogvar
-    164: {"ARTISAN": ("train", {"A": 2836, "H": 2836})},           # Brikk Keencraft
-    333: {"ARTISAN": ("train", {"A": 11073, "H": 11073})},         # Annora (Uldaman)
-    202: {"ARTISAN": ("train", {"A": 8736, "H": 8736})},           # Buzzek Bracketswing
-    165: {"ARTISAN": ("train", {"A": 11097, "H": 11098})},         # Drakk Stonehand / Hahrana Ironhide
-    197: {"ARTISAN": ("train", {"A": 11052, "H": 2399})},          # Timothy Worthington / Daryl Stack
-    185: {"EXPERT": ("book", 16072), "ARTISAN": ("train", {"A": 8125, "H": 8125})},   # Dirge Quikcleave
+    185: {"EXPERT": ("book", 16072), "ARTISAN": ("quest", {"A": 6610, "H": 6610})},   # Clamlette Surprise
     129: {"EXPERT": ("book", 16084), "ARTISAN": ("quest", {"A": 6624, "H": 6622})},   # Triage
     356: {"EXPERT": ("book", 16083), "ARTISAN": ("quest", {"A": 6607, "H": 6607})},   # Nat Pagle
 }
+LINHAS = {MINING: "Mining", HERB: "Herbalism", SKIN: "Skinning", FISH: "Fishing", **CRIACAO}
+# o feitiço de rank pelo skill pedido no treinador -> o teto que ele dá
+RANK_TETO = {0: 75, 1: 75, 50: 150, 125: 225, 200: 300}
 # o NPC dentro de instância (o banco não tem a posição): a entrada dela
 DENTRO = {11073: ("Badlands", 42.9, 13.6, "Uldaman")}
 RECEITA = re.compile(r"^(?:Plans|Recipe|Pattern|Formula|Schematic|Manual|Design): (.+)$")
@@ -129,9 +132,12 @@ def meta_pfquest(pfquest):
 
 
 def main(argv):
-    if len(argv) < 2:
+    if len(argv) < 3:
         sys.exit(__doc__)
-    pasta, pfquest = argv[0], argv[1]
+    pasta, pfquest, dump = argv[0], argv[1], argv[2]
+    cm = tabelas(dump, ["npc_trainer", "npc_trainer_template", "creature_template", "spell_template", "npc_vendor",
+                        "npc_vendor_template", "quest_template"])
+    ct = {int(r["Entry"]): r for r in cm["creature_template"]}
     objs = json.load(open(os.path.join(FOREVER, "objects.json"), encoding="utf-8"))
     npcs = json.load(open(os.path.join(FOREVER, "npcs.json"), encoding="utf-8"))
     zonas = json.load(open(os.path.join(FOREVER, "zones.json"), encoding="utf-8"))
@@ -163,6 +169,12 @@ def main(argv):
             for z, pts in (o.get("spawns") or {}).items():
                 if zona(z):
                     cardumes[zona(z)] += pts
+    # os NPCs de pesca (pescador, fornecedor, treinador): à beira d'água — onde a zona não tem cardume no banco
+    for v in npcs.values():
+        if re.search(r"\bFish", v.get("subName") or ""):
+            for z, pts in (v.get("spawns") or {}).items():
+                if zona(z):
+                    cardumes[zona(z)] += [p for p in pts if p[0] >= 0][:1]
 
     # -- esfolar: as feras comuns, com nível
     feras = []
@@ -171,7 +183,11 @@ def main(argv):
         lo, hi = int(v.get("minLevel") or 0), int(v.get("maxLevel") or 0)
         if not (lo and hi) or int(v.get("rank") or 0) or int(v.get("npcFlags") or 0):
             continue
-        if not any(n == f or n.endswith(" " + f) for f in FERAS):
+        c = ct.get(int(k))
+        if c is not None:              # do jogo clássico: o cmangos diz se é fera e se esfola
+            if c["CreatureType"] != "1" or not int(c["SkinningLootId"] or 0):
+                continue
+        elif not any(n == f or n.endswith(" " + f) for f in FERAS):
             continue
         z = {zona(zz): pts for zz, pts in (v.get("spawns") or {}).items() if zona(zz)}
         if sum(len(p) for p in z.values()) >= 4:
@@ -191,6 +207,51 @@ def main(argv):
     for r in csv_db2("SpellEffect"):
         if r["Effect"] == "24" and int(r["EffectItemType"] or 0) > 0:
             cria[int(r["SpellID"])] = (int(r["EffectItemType"]), max(1, int(float(r["EffectBasePointsF"] or 1))))
+    # quem ensina o quê no cmangos: o feitiço de ensinar (efeito 36) aponta a receita; o skill pedido; o teto que cada
+    # treinador dá (o maior feitiço de rank que ele ensina)
+    st = {int(r["Id"]): r for r in cm["spell_template"]}
+
+    def ensina(sp):
+        r = st.get(sp)
+        for k in (1, 2, 3):
+            if r and r["Effect%d" % k] == "36":
+                return int(r["EffectTriggerSpell%d" % k])
+        return sp
+    modelos = defaultdict(list)
+    for r in cm["npc_trainer_template"]:
+        modelos[int(r["entry"])].append(r)
+    ensinos = [(int(r["entry"]), r) for r in cm["npc_trainer"]]
+    for e, c in ct.items():
+        ensinos += [(e, r) for r in modelos.get(int(c["TrainerTemplateId"] or 0), [])]
+    aprende = {}                       # receita -> skill para aprender no treinador
+    for _, r in ensinos:
+        sp = ensina(int(r["spell"]))
+        aprende[sp] = min(int(r["reqskillvalue"] or 0), aprende.get(sp, 999))
+    sla = csv_db2("SkillLineAbility")
+    nome_linha = {k: {v} for k, v in LINHAS.items()}
+    nome_linha[HERB].add("Herb Gathering")         # o nome antigo do feitiço da Herborismo
+    rank_de, de_rank = {}, {}          # feitiço de rank -> (linha, teto) no treinador; -> linha (todos)
+    for r in sla:
+        linha, sp = int(r["SkillLine"]), int(r["Spell"])
+        if linha in LINHAS and nome_feitico.get(sp) in nome_linha[linha]:
+            de_rank[sp] = linha
+            if sp in aprende:
+                rank_de[sp] = (linha, RANK_TETO[aprende[sp]])
+    teto = defaultdict(dict)           # linha -> {npc: teto}
+    for e, r in ensinos:
+        sp = ensina(int(r["spell"]))
+        if sp in rank_de:
+            linha, t = rank_de[sp]
+            teto[linha][e] = max(teto[linha].get(e, 0), t)
+    rank_item = {int(r["ID"]): int(r["RequiredSkillRank"] or 0) for r in csv_db2("ItemSparse")}
+    vendido, ilimitado = set(), set()  # o cmangos: estoque limitado (Lhara, da Feira) não é "vendedor"
+    for r in cm["npc_vendor"] + cm["npc_vendor_template"]:
+        vendido.add(int(r["item"]))
+        if not int(r["maxcount"] or 0):
+            ilimitado.add(int(r["item"]))
+
+    def a_venda(it):
+        return bool((itens.get(it) or {}).get(14)) and (it in ilimitado or it not in vendido)
     por_nome_receita = {}
     for iid, it in itens.items():
         m = RECEITA.match(it.get(1) or "")
@@ -198,23 +259,33 @@ def main(argv):
             por_nome_receita.setdefault(m.group(1).lower(), iid)
     receitas = defaultdict(list)
     fundir = {}                        # barra -> minério (a fundição da Mineração)
-    for r in csv_db2("SkillLineAbility"):
+    for r in sla:
         linha, sp = int(r["SkillLine"]), int(r["Spell"])
         if linha == MINING and sp in cria and reag.get(sp):
             fundir.setdefault(cria[sp][0], reag[sp][0])
-        if linha not in CRIACAO or sp >= SOD_SPELL or sp not in reag:
+        if linha not in CRIACAO or sp in SOD or sp not in reag:
             continue
-        mn, lo, hi = int(r["MinSkillLineRank"] or 0), int(r["TrivialSkillLineRankLow"] or 0), int(
-            r["TrivialSkillLineRankHigh"] or 0)
-        if hi <= 0 or hi < mn:
-            continue
+        lo, hi = int(r["TrivialSkillLineRankLow"] or 0), int(r["TrivialSkillLineRankHigh"] or 0)
         item, n = cria.get(sp, (0, 1))
         if item and item not in itens:
             continue                   # o item feito não existe no Forever
         nome = nome_feitico.get(sp) or (itens.get(item) or {}).get(1) or ("spell:%d" % sp)
-        fonte = por_nome_receita.get(nome.lower()) or por_nome_receita.get(((itens.get(item) or {}).get(1) or "").lower())
-        receitas[linha].append({"id": sp, "n": nome, "item": item, "c": n, "min": max(1, mn),
-                                "y": max(lo, mn), "g": hi, "src": fonte or 0, "r": reag[sp]})
+        # de onde se aprende: junto com a profissão, no treinador, ou o item de receita (com o skill dele)
+        if r["AcquireMethod"] == "1":
+            mn, fonte = 1, 0
+        elif sp in aprende:
+            mn, fonte = aprende[sp], 0
+        else:
+            fonte = por_nome_receita.get(nome.lower()) or por_nome_receita.get(
+                ((itens.get(item) or {}).get(1) or "").lower())
+            if not fonte:
+                continue               # nem treinador nem item: especialização, quest, evento... fora
+            mn = rank_item.get(fonte) or lo  # sem o skill no item: o amarelo (não promete antes)
+        mn = max(1, mn)
+        if hi <= mn:
+            continue
+        receitas[linha].append({"id": sp, "n": nome, "item": item, "c": n, "min": mn, "y": max(lo, mn), "g": hi,
+                                "src": fonte, "sv": 1 if fonte and a_venda(fonte) else 0, "r": reag[sp]})
 
     # -- de onde vem cada reagente
     usados = {it for rs in receitas.values() for rc in rs for it in rc["r"][0::2]}
@@ -229,7 +300,7 @@ def main(argv):
     for it in sorted(usados):
         e = itens.get(it) or {}
         nome = e.get(1) or ""
-        vend = bool(e.get(14))
+        vend = a_venda(it)
         fonte = ""
         if nome in item_nome:
             fonte = item_nome[nome][0] + ":" + item_nome[nome][1]
@@ -266,15 +337,15 @@ def main(argv):
     for linha in sorted(receitas):
         lines.append("\t[%d] = {" % linha)
         for rc in sorted(receitas[linha], key=lambda r: (r["min"], r["y"], r["id"])):
-            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d, r = { %s } },"
+            lines.append("\t\t{ id = %d, n = %s, item = %d, c = %d, min = %d, y = %d, g = %d, src = %d,%s r = { %s } },"
                          % (rc["id"], lua_str(rc["n"]), rc["item"], rc["c"], rc["min"], rc["y"], rc["g"], rc["src"],
-                            ", ".join(str(x) for x in rc["r"])))
+                            " sv = 1," if rc["sv"] else "", ", ".join(str(x) for x in rc["r"])))
         lines.append("\t},")
     lines.append("}")
     # -- os treinos especiais
     qs = entidades_fonte(pasta)["Quest"]
 
-    def onde(npc):
+    def onde(npc, precisa=True):
         v = npcs.get(str(npc)) or {}
         if npc in DENTRO:
             z, x, y, inst = DENTRO[npc]
@@ -282,22 +353,57 @@ def main(argv):
         for zz, pts in (v.get("spawns") or {}).items():
             if zona(zz) and pts and pts[0][0] >= 0:
                 return {"n": v.get("name"), "id": npc, "zone": zona(zz), "x": pts[0][0], "y": pts[0][1]}
-        sys.exit("sem posição: NPC %s" % npc)
+        if precisa:
+            sys.exit("sem posição: NPC %s" % npc)
+        return None
+
+    def campos(e):
+        c = "n = %s, id = %d, zone = %s, x = %.2f, y = %.2f" % (lua_str(e["n"]), e["id"], lua_str(e["zone"]), e["x"],
+                                                               e["y"])
+        if e.get("inst"):
+            c += ", inst = %s" % lua_str(e["inst"])
+        return c
+
+    # os treinadores (cmangos) que o Forever tem, com a facção e até que rank ensinam
+    lines.append("-- ns.profTeachers[linha] = { { n, id, zone, x, y, f = \"A\"|\"H\"|\"AH\", cap } }")
+    lines.append("ns.profTeachers = {")
+    n_prof = 0
+    for linha in sorted(LINHAS):
+        lines.append("\t[%d] = {" % linha)
+        for npc, cap in sorted(teto[linha].items()):
+            fac = (npcs.get(str(npc)) or {}).get("faction") or ""
+            e = onde(npc, False)
+            if e and fac in ("A", "H", "AH"):
+                lines.append("\t\t{ %s, f = %s, cap = %d }," % (campos(e), lua_str(fac), cap))
+                n_prof += 1
+        lines.append("\t},")
+    lines.append("}")
+    rew = {int(r["entry"]): (int(r["RewSpell"] or 0), int(r["RewSpellCast"] or 0)) for r in cm["quest_template"]}
+    # os itens de receita à venda: o nome e quem vende (com posição e facção)
+    lines.append("-- ns.profRecipeItems[item] = { n = nome, v = { { n, id, zone, x, y, f } } }")
+    lines.append("ns.profRecipeItems = {")
+    for it in sorted({rc["src"] for rs in receitas.values() for rc in rs if rc["sv"]}):
+        vs = []
+        for npc in sorted(set((itens[it].get(14) or {}).values())):
+            fac = (npcs.get(str(npc)) or {}).get("faction") or ""
+            e = onde(npc, False)
+            if e and fac in ("A", "H", "AH"):
+                vs.append("{ %s, f = %s }" % (campos(e), lua_str(fac)))
+        lines.append("\t[%d] = { n = %s, v = { %s } }," % (it, lua_str(itens[it][1]), ", ".join(vs)))
+    lines.append("}")
 
     def lado(npc, fac):
         f = (npcs.get(str(npc)) or {}).get("faction") or ""
         return fac in f
 
-    lines.append("-- ns.profSpecial[linha][rank] = { k = \"train\"|\"book\"|\"quest\", b = livro, A = {...}, H = {...} }")
+    lines.append("-- ns.profSpecial[linha][rank] = { k = \"book\"|\"quest\", b = livro, A = {...}, H = {...} }")
     lines.append("ns.profSpecial = {")
     for linha in sorted(ESPECIAIS):
         lines.append("\t[%d] = {" % linha)
         for rank, (k, v) in sorted(ESPECIAIS[linha].items()):
             por = {}
             extra = ""
-            if k == "train":
-                por = {fac: onde(npc) for fac, npc in v.items()}
-            elif k == "book":
+            if k == "book":
                 it = itens[v]
                 extra = ", b = %s, item = %d" % (lua_str(it[1]), v)
                 vend = sorted((it.get(14) or {}).values())
@@ -308,19 +414,19 @@ def main(argv):
                     por[fac] = onde(ok[0])
             else:
                 for fac, q in v.items():
+                    dado = {ensina(sp) for sp in rew.get(q, ())}
+                    if not any(de_rank.get(sp) == linha for sp in dado):
+                        sys.exit("a quest %d não dá um rank da linha %d no cmangos" % (q, linha))
                     qq = qs.get(q) or qs.get(str(q))
                     npc = list(qq[2][1].values())[0]
                     por[fac] = dict(onde(npc), q=q, qn=qq[1])
             partes = []
             for fac in ("A", "H"):
                 e = por[fac]
-                campos = "n = %s, id = %d, zone = %s, x = %.2f, y = %.2f" % (lua_str(e["n"]), e["id"], lua_str(e["zone"]),
-                                                                          e["x"], e["y"])
-                if e.get("inst"):
-                    campos += ", inst = %s" % lua_str(e["inst"])
+                c = campos(e)
                 if e.get("q"):
-                    campos += ", q = %d, qn = %s" % (e["q"], lua_str(e["qn"]))
-                partes.append("%s = { %s }" % (fac, campos))
+                    c += ", q = %d, qn = %s" % (e["q"], lua_str(e["qn"]))
+                partes.append("%s = { %s }" % (fac, c))
             lines.append("\t\t%s = { k = %s%s, %s }," % (rank, lua_str(k), extra, ", ".join(partes)))
         lines.append("\t},")
     lines.append("}")
@@ -332,9 +438,10 @@ def main(argv):
     lines.append("}")
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
-    print("ok: nós %d minério / %d erva, %d feras, %d zonas de pesca, receitas %s, %d reagentes" % (
-        len(nos[MINING]), len(nos[HERB]), len(feras), sum(len(z) for z in PESCA.values()),
-        {CRIACAO[k]: len(v) for k, v in receitas.items()}, len(reagentes)))
+    print("ok: nós %d minério / %d erva, %d feras, %d zonas de pesca (%d com ponto), receitas %s, %d reagentes, "
+          "%d treinadores" % (len(nos[MINING]), len(nos[HERB]), len(feras), sum(len(z) for z in PESCA.values()),
+                              sum(1 for zs in PESCA.values() for z in zs if pontos(cardumes.get(z, []))),
+                              {CRIACAO[k]: len(v) for k, v in receitas.items()}, len(reagentes), n_prof))
 
 
 if __name__ == "__main__":

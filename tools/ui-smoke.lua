@@ -733,9 +733,23 @@ step("Professions", function()
 	assert(mestre and mestre.npc == 2836, "Ferraria 210/225: o Artesão com Brikk Keencraft")
 	skills[2], skills[3] = { name = "Blacksmithing", rank = 30, maxRank = 75 }, nil
 	local bs = P:Build(164)
-	local temCraft
-	for _, it in ipairs(bs.itens) do if it.kind == "craft" then temCraft = true end end
-	assert(temCraft, "Ferraria: passos de fazer")
+	local temCraft, ultimo = false, 30
+	for _, it in ipairs(bs.itens) do
+		if it.kind == "craft" then
+			temCraft = true
+			assert(it.to > ultimo, "Ferraria: as faixas não se sobrepõem (" .. it.to .. " depois de " .. ultimo .. ")")
+			ultimo = it.to
+		elseif it.kind == "buy" or it.kind == "collect" then
+			assert(it.to and it.to > ultimo, "o material vale só até o fim da faixa dele")
+		end
+	end
+	assert(temCraft and ultimo == 300, "Ferraria: do 30 ao 300 (" .. ultimo .. ")")
+	-- o id da linha vale em qualquer idioma (o nome do cliente não bate)
+	skills[1] = { name = "Minería", skillID = 186, rank = 60, maxRank = 75 }
+	assert(P.Skill(186) == 60, "a linha pelo skillID")
+	skills[4] = { name = "Mining", skillID = 999, rank = 5, maxRank = 75 }
+	assert(P.Skill(186) == 60, "outra linha com o nome igual não conta")
+	skills[1], skills[4] = { name = "Mining", rank = 60, maxRank = 75 }, nil
 	-- a página
 	P:Select(186)
 	ns.Hub:Show("professions")
@@ -748,6 +762,17 @@ step("Professions", function()
 	assert(P:Start(186), "a rota de Mineração não abriu")
 	assert(ns.currentGuide.key == P.Key(186) and #ns.currentGuide.steps > 3, "a aba da Mineração")
 	assert(P.TitleOf(P.Key(186)) == ns.L.PROF_MINING, "o nome da aba")
+	local espera
+	for _, st in ipairs(ns.currentGuide.steps) do
+		for _, goal in ipairs(st.goals) do
+			if goal.goto_ and goal.complete == "skill(186)>=150" then espera = true end
+		end
+	end
+	assert(espera, "o circuito espera o skill antes de seguir")
+	-- outra rota de profissão aberta da de Mineração volta ao guia de antes, não à Mineração
+	assert(P:Start(171), "a rota de Alquimia não abriu")
+	assert(ns.currentGuide.meta.next == back, "a cadeia pula a outra rota de profissão")
+	assert(P:Start(186), "a rota de Mineração de novo")
 	ns.char.currentStep = #ns.currentGuide.steps
 	ns:AdvanceStep(1)
 	assert(ns.currentGuide.key == back and ns.char.currentStep == backStep, "no fim, o guia de antes volta")

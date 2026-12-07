@@ -5,7 +5,7 @@
 --   Esfolar: as feras do nível; Pesca: a zona sem escapar peixe;
 --   criação (e Culinária, Primeiros Socorros): a receita de menor custo por ponto em cada faixa, os materiais pelo
 --   mais barato (vendedor, AH pelo Auctionator, ou coleta se o jogador tem a parceira);
---   os treinos: o treinador (da capital, do Jornaleiro em diante), o de Artesão, o livro ou a quest (ProfData).
+--   os treinos: o treinador mais perto que ensina o rank, o livro ou a quest (ProfData).
 -- Dados: ProfData.lua (tools/gen_profs.py). No topo, o núcleo puro (tools/profs-tests.lua); abaixo, o jogo.
 --=============================================================================
 local ADDON, ns = ...
@@ -47,9 +47,6 @@ P.ENEMY = {
 	A = { ["Durotar"] = true, ["Mulgore"] = true, ["Tirisfal Glades"] = true, ["Orgrimmar"] = true,
 		["Thunder Bluff"] = true, ["Undercity"] = true },
 }
--- as capitais: do Jornaleiro em diante, o treinador de lá (o júnior das vilas só ensina o Aprendiz)
-P.CAPITALS = { ["Orgrimmar"] = true, ["Thunder Bluff"] = true, ["Undercity"] = true, ["Stormwind City"] = true,
-	["Ironforge"] = true, ["Darnassus"] = true }
 P.LOOP_SPOTS = 12       -- pontos do circuito de coleta
 P.LOOP_TIMES = 3        -- voltas no guia (o passo some quando o skill chega)
 P.CHUNK = 5             -- pontos de skill por decisão da receita
@@ -234,15 +231,19 @@ function P.Loop(pts, k)
 end
 
 -- Criação: de `from` a `to`, a cada CHUNK pontos a receita de menor custo esperado (custo ÷ chance) entre as que se
--- aprendem (treinador, ou a de item que o jogador já sabe: `known(id)`); `cost(rc)` -> custo de uma vez ou nil.
--- -> { { rc, from, to, n (vezes) } }, e o skill onde parou sem receita (ou nil)
-function P.CraftPlan(recipes, from, to, cost, known)
+-- aprendem (treinador, a de item que o jogador já sabe: `known(id)`, ou a de item à venda: `buyable(rc)`, que custa
+-- BUY_FACTOR× — a ida ao vendedor); `cost(rc)` -> custo de uma vez ou nil.
+-- -> { { rc, from, to, n (vezes), buy (comprar a receita) } }, e o skill onde parou sem receita (ou nil)
+P.BUY_FACTOR = 1.5
+function P.CraftPlan(recipes, from, to, cost, known, buyable)
 	local steps, s = {}, from
 	while s < to do
 		local best, bc
 		for _, rc in ipairs(recipes or {}) do
-			if rc.min <= s and rc.g > s and (rc.src == 0 or (known and known(rc.id))) then
+			local sabe = rc.src == 0 or (known and known(rc.id))
+			if rc.min <= s and rc.g > s and (sabe or (buyable and buyable(rc))) then
 				local c = cost(rc)
+				if c and not sabe then c = c * P.BUY_FACTOR end
 				if c then
 					local e, ok, pts = 0, true, 0
 					for k = s, min(s + P.CHUNK - 1, to - 1, rc.g - 1) do      -- até o cinza: a faixa encurta
@@ -263,7 +264,10 @@ function P.CraftPlan(recipes, from, to, cost, known)
 		if last and last.rc == best then
 			last.to, last.n = t, last.n + n
 		else
-			steps[#steps + 1] = { rc = best, from = s, to = t, n = n }
+			local comprou = false                      -- a receita comprada antes não se compra de novo
+			for _, st in ipairs(steps) do if st.rc == best then comprou = true end end
+			steps[#steps + 1] = { rc = best, from = s, to = t, n = n,
+				buy = not comprou and best.src ~= 0 and not (known and known(best.id)) or nil }
 		end
 		s = t
 	end
@@ -308,13 +312,23 @@ function P.Body(id, itens)
 					add(("  goto %s %.2f,%.2f"):format(it.zone, p.x, p.y))
 				end
 			end
+			-- as voltas acabaram e o skill não chegou: o passo espera aqui (só anda com o skill)
+			local p = it.pts[1]
+			if p then
+				add("step")
+				add(("  only skill(%d)<%d"):format(id, it.to))
+				add("  note " .. clean(it.note))
+				add(("  goto %s %.2f,%.2f |complete skill(%d)>=%d"):format(it.zone, p.x, p.y, id, it.to))
+			end
 		elseif it.kind == "buy" then
 			add("step")
+			if it.to then add(("  only skill(%d)<%d"):format(id, it.to)) end
 			if it.note then add("  note " .. clean(it.note)) end
 			add(("  buy %d %s##%d%s"):format(it.n, clean(it.name), it.item,
 				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
 		elseif it.kind == "collect" then
 			add("step")
+			if it.to then add(("  only skill(%d)<%d"):format(id, it.to)) end
 			if it.note then add("  note " .. clean(it.note)) end
 			add(("  collect %d %s##%d%s"):format(it.n, clean(it.name), it.item,
 				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
@@ -351,28 +365,30 @@ function P.Skill(id)
 	local line = P.BY_ID[id]
 	if not (line and ns.NumSkillLines) then return nil end
 	local ns_ = nomes(line)
+	local porNome
 	for i = 1, ns.NumSkillLines() or 0 do
 		local info = ns.SkillLine(i)
-		if info and not info.isHeader and info.name and ns_[info.name:lower()] then
-			return info.rank or 0, info.maxRank or info.max or info.skillMaxRank or 0
+		if info and not info.isHeader then
+			-- pelo id da linha (qualquer idioma); sem ele, pelo nome
+			if info.skillID == id or info.skillLineID == id then
+				return info.rank or 0, info.maxRank or info.max or info.skillMaxRank or 0
+			end
+			if not porNome and not (info.skillID or info.skillLineID) and info.name and ns_[info.name:lower()] then
+				porNome = info
+			end
 		end
 	end
+	if porNome then return porNome.rank or 0, porNome.maxRank or porNome.max or porNome.skillMaxRank or 0 end
 	return nil
 end
 ns.ProfSkill = P.Skill          -- as condições do guia: skill(id), skillmax(id)
 
-local function lugarDe(npcList, capital)
-	-- o treinador mais perto do jogador, da facção (`capital`: só os das capitais, se houver)
+local function lugarDe(lista)
+	-- o NPC mais perto do jogador (no mesmo continente; senão, o primeiro)
 	local T = ns.Travel
 	local from = T and T.PlayerWorld()
-	local lista = npcList or {}
-	if capital then
-		local cap = {}
-		for _, e in ipairs(lista) do if P.CAPITALS[e.zone] then cap[#cap + 1] = e end end
-		if #cap > 0 then lista = cap end
-	end
 	local best, bd
-	for _, e in ipairs(lista) do
+	for _, e in ipairs(lista or {}) do
 		local w = T and T.World(e.zone, e.x, e.y)
 		local d = (w and from and w.c == from.c) and ((w.x - from.x) ^ 2 + (w.y - from.y) ^ 2) or 1e12
 		if not best or d < bd then best, bd = e, d end
@@ -380,9 +396,18 @@ local function lugarDe(npcList, capital)
 	return best
 end
 
+-- o treinador que ensina o rank (ns.profTeachers: até onde cada um vai, da facção); sem nenhum nos dados, para
+-- aprender, o da lista de serviços (Trainers.lua)
 local function treinador(line, rank)
-	local t = ns.profTrainers and ns.profTrainers[line.en]
-	return lugarDe(t and t[UnitFactionGroup("player")], rank and rank.key ~= "APPRENTICE")
+	local ok, f = {}, fac()
+	for _, e in ipairs(ns.profTeachers and ns.profTeachers[line.id] or {}) do
+		if e.f:find(f, 1, true) and e.cap >= rank.cap then ok[#ok + 1] = e end
+	end
+	if #ok == 0 and rank.key == "APPRENTICE" then
+		local t = ns.profTrainers and ns.profTrainers[line.en]
+		ok = t and t[UnitFactionGroup("player")] or ok
+	end
+	return lugarDe(ok)
 end
 
 local function sameCont()
@@ -464,6 +489,16 @@ local function lugarDoNo(linha, nome)
 	end
 end
 
+-- a receita que o jogador sabe; a de item à venda num vendedor da facção dele
+local function sabeReceita(sp) return (IsPlayerSpell and IsPlayerSpell(sp)) or (ns.IsSpellKnown(sp) and true) end
+local function vendedores(rc)
+	local ri = rc.sv and ns.profRecipeItems and ns.profRecipeItems[rc.src]
+	local out, f = {}, fac()
+	for _, v in ipairs(ri and ri.v or {}) do if v.f:find(f, 1, true) then out[#out + 1] = v end end
+	return out
+end
+local function aVenda(rc) return #vendedores(rc) > 0 end
+
 -- O plano inteiro da linha `id`: { itens (para o guia), linhas (para a página), stuck } — do skill de agora até 300
 function P:Build(id)
 	local line = P.BY_ID[id]
@@ -472,8 +507,8 @@ function P:Build(id)
 	local s, m = cur and cur.s or 0, cur and cur.m or 0
 	local itens, linhas = {}, {}
 	local lvl = UnitLevel("player") or 1
-	-- o treino (ou aprender): no treinador mais perto (da capital, do Jornaleiro em diante); os especiais do
-	-- ProfData (ns.profSpecial): o treinador de Artesão, o livro de Especialista, a quest de Artesão
+	-- o treino (ou aprender): no treinador mais perto que ensina o rank; os especiais do ProfData (ns.profSpecial):
+	-- o livro de Especialista, a quest de Artesão
 	local function treino(rank, aprender)
 		local rk = L["PROF_RANK_" .. rank.key]
 		local t, nota, titulo, glifo = treinador(line, rank), nil, L.PROF_TRAIN:format(rk), "treinador"
@@ -483,13 +518,15 @@ function P:Build(id)
 			t = quem
 			if esp.k == "book" then
 				nota, titulo, glifo = L.PROF_BOOK:format(esp.b), L.PROF_BOOK_T:format(rk, esp.b), "livro"
-			elseif esp.k == "quest" then
+			else
 				nota, titulo, glifo = L.PROF_QUEST:format(quem.qn), L.PROF_QUEST_T:format(rk, quem.qn), "bandeira"
-			elseif quem.inst then
-				nota = L.PROF_INSIDE:format(quem.inst)
 			end
 		end
-		if not t then return end
+		if not t then
+			linhas[#linhas + 1] = { title = titulo, sub = L.PROF_NO_TRAINER, glyph = "relogio" }
+			return
+		end
+		if t.inst then nota = (nota and (nota .. " ") or "") .. L.PROF_INSIDE:format(t.inst) end
 		if rank.lvl > lvl then nota = (nota and (nota .. " ") or "") .. L.PROF_TRAIN_LVL:format(rank.lvl) end
 		itens[#itens + 1] = { kind = aprender and "learn" or "train", n = t.n, npc = t.id or t.npc, zone = t.zone,
 			x = t.x, y = t.y, cap = rank.cap, note = nota }
@@ -499,9 +536,10 @@ function P:Build(id)
 	end
 	if not cur then treino(P.RANKS[1], true); s = 1 end
 	-- as faixas de treino: em cada uma, o treino que falta e o plano da profissão
-	local faixas = {}
-	for _, r in ipairs(P.RANKS) do
-		if r.cap > s then faixas[#faixas + 1] = { from = max(s, r.at), to = r.cap, rank = r } end
+	local faixas, antes = {}, 1
+	for _, r in ipairs(P.RANKS) do                 -- sem sobrepor: cada faixa começa onde a anterior acaba
+		if r.cap > s then faixas[#faixas + 1] = { from = max(s, antes), to = r.cap, rank = r } end
+		antes = r.cap
 	end
 	for _, f in ipairs(faixas) do
 		local precisa = cur and m < f.rank.cap or (not cur and f.rank.key ~= "APPRENTICE")
@@ -549,10 +587,17 @@ function P:Build(id)
 				end
 			end
 		else
-			local steps, parou = P.CraftPlan(ns.profRecipes[id], f.from, f.to, custo(skills),
-				function(sp) return (IsPlayerSpell and IsPlayerSpell(sp)) or (ns.IsSpellKnown(sp) and true) end)
+			local steps, parou = P.CraftPlan(ns.profRecipes[id], f.from, f.to, custo(skills), sabeReceita, aVenda)
 			for _, st in ipairs(steps) do
 				local mats = {}
+				if st.buy then                              -- a receita à venda: o vendedor mais perto da facção
+					local ri = ns.profRecipeItems[st.rc.src]
+					local v = lugarDe(vendedores(st.rc))
+					itens[#itens + 1] = { kind = "buy", item = st.rc.src, n = 1, name = ri.n, to = st.to,
+						zone = v and v.zone, x = v and v.x, y = v and v.y, note = L.PROF_RECIPE_BUY }
+					linhas[#linhas + 1] = { title = L.PROF_RECIPE_T:format(ri.n),
+						sub = v and ("%s · %s"):format(v.n, ns.LocalizedZone(v.zone)) or "", glyph = "livro" }
+				end
 				for item, n in pairs(P.Reagents(st)) do
 					local onde = P.Source(item, skills)
 					local r = ns.profReagents and ns.profReagents[item]
@@ -563,10 +608,10 @@ function P:Build(id)
 						local linha = kind == "m" and 186 or kind == "h" and 182 or nil
 						local z, lp = nil, nil
 						if linha then z, lp = lugarDoNo(linha, no) end
-						itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z,
+						itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = st.to,
 							x = lp and lp.x, y = lp and lp.y, note = L.PROF_MAT_GATHER }
 					else
-						itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome,
+						itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome, to = st.to,
 							note = onde == "vendor" and L.PROF_MAT_VENDOR or L.PROF_MAT_AH }
 					end
 				end
@@ -586,6 +631,7 @@ end
 
 -- a rota viva: a aba "Profissões/<nome>", que volta ao guia de antes no fim (como a rota do diário, LogRoute)
 function P.Key(id) return "Profissoes/" .. P.BY_ID[id].en end
+function P.IsRoute(key) return type(key) == "string" and key:match("^Profissoes/") ~= nil end
 -- o nome da aba no idioma do jogador (Viewer, Central, toast)
 function P.TitleOf(key)
 	local en = type(key) == "string" and key:match("^Profissoes/(.+)$")
@@ -603,8 +649,12 @@ function P:Start(id)
 	local key = P.Key(id)
 	local g = ns.currentGuide
 	local prev = g and g.key
-	if prev and prev:match("^Profissoes/") then prev = g.meta and g.meta.next end
-	if ns.LogRoute and prev == ns.LogRoute.KEY then prev = g.meta and g.meta.next end
+	-- a volta é ao guia de antes que não é rota de profissão nem a do diário (a cadeia inteira)
+	local n = 0
+	while prev and n < 10 and (P.IsRoute(prev) or (ns.LogRoute and prev == ns.LogRoute.KEY)) do
+		local gg = ns.guides[prev]
+		prev, n = gg and gg.meta and gg.meta.next, n + 1
+	end
 	ns.char.profRoutes = ns.char.profRoutes or {}
 	ns.char.profRoutes[id] = { body = P.Body(id, plan.itens), next = prev, faction = UnitFactionGroup("player") }
 	registrar(id, ns.char.profRoutes[id])

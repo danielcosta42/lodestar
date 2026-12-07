@@ -16,6 +16,7 @@ tools/*
 !tools/travel-tests.lua
 !tools/logroute-tests.lua
 !tools/sets-tests.lua
+!tools/cmangos.py
 !tools/gen_sets.py
 !tools/gen_profs.py
 !tools/profs-tests.lua

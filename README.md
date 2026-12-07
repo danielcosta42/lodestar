@@ -169,6 +169,11 @@ what it always was: a file you hand over on purpose.
   **[pfQuest](https://github.com/shagu/pfQuest)** database by Shagu (MIT); `tools/gen_dungeons.py`,
   `tools/gen_rares.py` and `tools/gen_questlevels.py` regenerate `DungeonData.lua`, `RareData.lua` and
   `QuestLevels.lua`.
+- Profession routes (`ProfData.lua`, `tools/gen_profs.py`): gathering node skills and fishing pools from pfQuest;
+  who teaches each recipe and at what skill, how far each trainer goes, which beasts can be skinned and which vendors
+  have limited stock from the open **[cmangos classic-db](https://github.com/cmangos/classic-db)** (GPL-2.0, the
+  classic 1.12 world database; `tools/cmangos.py` reads its dump); recipes, colors and reagents from the game
+  client's own tables (SkillLineAbility, SpellReagents, SpellEffect).
 - The Secrets data (`tools/data/collect/`, regenerated into `CollectData.lua` by `tools/gen_collect.py`) are facts
   gathered from public guides, cited per entry; book item and quest IDs and some points come from the MIT-licensed
   [RXPGuides_LibraryBooks](https://github.com/heyitsmk/RXPGuides_LibraryBooks) and

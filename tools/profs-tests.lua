@@ -113,6 +113,15 @@ local st2 = P.CraftPlan(receitas, 1, 75, cost, function(id) return id == 4 end)
 check(st2[1].rc.id == 1, "sabendo a de item, a barata ainda vence no começo")
 local _, parou2 = P.CraftPlan({ receitas[1] }, 1, 75, cost)
 check(parou2 == 60, "sem receita depois do cinza: para no 60")
+-- a receita à venda: entra se `buyable`, custando BUY_FACTOR×, e o passo diz para comprá-la (uma vez)
+local venda = { { id = 5, n = "Vendida", min = 1, y = 75, g = 120, src = 777, sv = 1, r = { 100, 1 } },
+	{ id = 6, n = "Treinador", min = 1, y = 75, g = 120, src = 0, r = { 100, 1 } } }
+local sv = P.CraftPlan(venda, 1, 75, cost, nil, function(rc) return rc.sv == 1 end)
+check(sv[1].rc.id == 6, "com o mesmo custo, a do treinador vence a comprada")
+local sv2 = P.CraftPlan({ venda[1] }, 1, 75, cost, nil, function(rc) return rc.sv == 1 end)
+check(sv2[1].rc.id == 5 and sv2[1].buy and #sv2 == 1, "só a vendida: compra uma vez")
+local _, p3 = P.CraftPlan({ venda[1] }, 1, 75, cost)
+check(p3 == 1, "sem `buyable`, a vendida não entra")
 local rg = P.Reagents({ rc = receitas[3], n = 7 })
 check(rg[100] == 14, "reagentes: vezes × quantidade")
 check(P.TrainNeeded(55, 75).key == "JOURNEYMAN" and P.TrainNeeded(40, 75) == nil and P.TrainNeeded(130, 225) == nil,
@@ -123,15 +132,16 @@ local body = P.Body(186, {
 	{ kind = "learn", n = "Trainer", npc = 5, zone = "Orgrimmar", x = 1, y = 2 },
 	{ kind = "train", n = "Trainer", npc = 5, zone = "Orgrimmar", x = 1, y = 2, cap = 150, note = "x" },
 	{ kind = "loop", zone = "Durotar", to = 65, note = "Colete", pts = { { x = 10, y = 20 }, { x = 30, y = 40 } } },
-	{ kind = "buy", item = 2840, n = 10, name = "Copper Bar" },
+	{ kind = "buy", item = 2840, n = 10, name = "Copper Bar", to = 25 },
 	{ kind = "collect", item = 2770, n = 20, name = "Copper Ore", zone = "Durotar", x = 5, y = 6 },
 	{ kind = "craft", n = 12, name = "Rough Sharpening Stone", to = 25 },
 })
 check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")
 check(body:find("|complete skillmax(186)>=150", 1, true), "treinar até o teto")
 local _, voltas = body:gsub("only skill%(186%)<65", "")
-check(voltas == 2 * P.LOOP_TIMES, "o circuito repete (" .. voltas .. ")")
-check(body:find("buy 10 Copper Bar##2840", 1, true) and body:find("collect 20 Copper Ore##2770 |goto Durotar 5.00,6.00", 1, true),
+check(voltas == 2 * P.LOOP_TIMES + 1, "o circuito repete e espera (" .. voltas .. ")")
+check(body:find("goto Durotar 10.00,20.00 |complete skill(186)>=65", 1, true), "o passo de espera só anda com o skill")
+check(body:find("only skill(186)<25\n  buy 10 Copper Bar##2840", 1, true) and body:find("collect 20 Copper Ore##2770 |goto Durotar 5.00,6.00", 1, true),
 	"comprar e coletar")
 check(body:find("craft 12× Rough Sharpening Stone |complete skill(186)>=25", 1, true), "fazer N×")
 
@@ -156,17 +166,68 @@ for _, l in ipairs(P.LINES) do
 			check(r.y >= r.min and r.g > r.min, l.en .. ": cores em ordem (" .. r.n .. ")")
 			for i = 1, #r.r - 1, 2 do check(ns.profReagents[r.r[i]], l.en .. ": o reagente " .. r.r[i] .. " tem nome") end
 		end
-		-- o plano todo, com custo igual, chega longe a partir do 1
-		local st, p = P.CraftPlan(rs, 1, 75, function() return 1 end)
-		check(#st > 0 and (p == nil or p > 30), l.en .. ": o plano do 1 ao 75 anda (" .. tostring(p) .. ")")
+		-- o plano todo, com custo igual e as receitas de vendedor, vai do 1 ao 300
+		local st, p = P.CraftPlan(rs, 1, 300, function() return 1 end, nil, function(rc) return rc.sv == 1 end)
+		check(#st > 0 and p == nil, l.en .. ": o plano do 1 ao 300 (parou em " .. tostring(p) .. ")")
+		for _, x in ipairs(st) do
+			check(x.rc.min <= x.from, l.en .. ": " .. x.rc.n .. " só depois do skill de aprender")
+			check(x.rc.src == 0 or (x.rc.sv == 1 and ns.profRecipeItems[x.rc.src]), l.en .. ": " .. x.rc.n .. " se aprende")
+		end
 	end
 end
 
--- os treinos especiais: cada um com as duas facções e posição; os ranks que o treinador comum não ensina
+-- o skill de aprender e de onde (cmangos): o cliente dá 1 para quase tudo
+local function receita(linha, nome)
+	for _, r in ipairs(ns.profRecipes[linha]) do if r.n == nome then return r end end
+end
+check(receita(164, "Copper Chain Belt").min == 35 and receita(164, "Rough Sharpening Stone").min == 1
+	and receita(129, "Wool Bandage").min == 80 and receita(129, "Heavy Linen Bandage").min == 40,
+	"o skill de aprender do treinador")
+check(receita(164, "Copper Chain Belt").src == 0 and receita(129, "Mageweave Bandage").src ~= 0
+	and receita(129, "Mageweave Bandage").sv == 1, "do treinador, ou o manual à venda")
+for _, n in ipairs({ "Goblin Rocket Fuel Recipe", "Gordok Ogre Suit", "Icebane Bracers", "Onyxia Scale Cloak" }) do
+	for _, l in ipairs(P.LINES) do
+		local r = l.kind == "craft" and receita(l.id, n)
+		check(not r or (r.src ~= 0 and r.sv ~= 1), n .. " não é de treinador nem à venda")
+	end
+end
+-- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
+for _, r in pairs(ns.profReagents) do
+	if r[1] == "Medium Leather" or r[1] == "Thick Leather" or r[1] == "Dreamfoil" then
+		check(r[2] == 0, r[1] .. " não é de vendedor")
+	end
+end
+-- esfolar: só fera que se esfola
+for _, f in ipairs(ns.profSkin) do
+	check(f.n ~= "Wildthorn Stalker" and f.n ~= "Cat", "fera que não se esfola: " .. f.n)
+end
+-- pesca: as zonas iniciais das duas facções têm onde pescar
+for _, z in ipairs({ "Durotar", "Mulgore", "Tirisfal Glades", "Elwynn Forest", "Dun Morogh", "Teldrassil" }) do
+	check(#ns.profFish[z].p >= 4, "pesca em " .. z)
+end
+local fpH = P.FishPlan(ns.profFish, 1, 75, { fac = "H" })
+check(fpH[1].zone and not fpH[1].none, "pesca da Horda de 1 a 75")
+-- os treinadores: cada linha, cada facção, cada rank tem treinador ou treino especial
+for _, l in ipairs(P.LINES) do
+	for _, f in ipairs({ "A", "H" }) do
+		for _, r in ipairs(P.RANKS) do
+			local tem = ns.profSpecial[l.id] and ns.profSpecial[l.id][r.key] and ns.profSpecial[l.id][r.key][f]
+			for _, e in ipairs(ns.profTeachers[l.id] or {}) do
+				if e.f:find(f, 1, true) and e.cap >= r.cap then tem = true end
+			end
+			check(tem, l.en .. " " .. r.key .. " (" .. f .. "): alguém ensina")
+		end
+	end
+end
+local brikk
+for _, e in ipairs(ns.profTeachers[164]) do if e.id == 2836 and e.cap == 300 then brikk = true end end
+check(brikk, "Brikk Keencraft ensina o Artesão de Ferraria")
+
+-- os treinos especiais: cada um com as duas facções e posição; os ranks que nenhum treinador ensina
 for linha, rs in pairs(ns.profSpecial) do
 	check(P.BY_ID[linha], "treino especial de linha conhecida (" .. linha .. ")")
 	for rank, e in pairs(rs) do
-		check(e.k == "train" or e.k == "book" or e.k == "quest", "tipo do treino " .. linha .. "/" .. rank)
+		check(e.k == "book" or e.k == "quest", "tipo do treino " .. linha .. "/" .. rank)
 		check(e.k ~= "book" or (e.b and e.item), "o livro tem nome e item")
 		for _, f in ipairs({ "A", "H" }) do
 			local q = e[f]
@@ -175,13 +236,8 @@ for linha, rs in pairs(ns.profSpecial) do
 		end
 	end
 end
-check(ns.profSpecial[185].EXPERT.k == "book" and ns.profSpecial[129].ARTISAN.k == "quest"
-	and ns.profSpecial[356].ARTISAN.A.id == 12919 and ns.profSpecial[164].ARTISAN.H.id == 2836,
-	"Culinária pelo livro, Primeiros Socorros pela quest, Nat Pagle, Brikk Keencraft")
-for _, l in ipairs(P.LINES) do
-	if l.kind == "craft" and l.id ~= 129 then
-		check(ns.profSpecial[l.id] and ns.profSpecial[l.id].ARTISAN, l.en .. ": o Artesão não é no treinador comum")
-	end
-end
+check(ns.profSpecial[185].EXPERT.k == "book" and ns.profSpecial[185].ARTISAN.A.qn == "Clamlette Surprise"
+	and ns.profSpecial[129].ARTISAN.k == "quest" and ns.profSpecial[356].ARTISAN.A.id == 12919,
+	"Culinária: o livro e a quest do Dirge; Primeiros Socorros: Triage; Pesca: Nat Pagle")
 
 print(("ok: %d checks"):format(checks))
