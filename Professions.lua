@@ -271,8 +271,9 @@ function P.CraftPlan(recipes, from, to, cost, known, buyable, taught)
 		local t = min(s + P.CHUNK, to, best.g)
 		local n, parts = 0, {}
 		for k = s, t - 1 do
-			local q = 1 / P.Chance(best, k)
-			n, parts[#parts + 1] = n + q, { from = k, to = k + 1, n = q }
+			local p = P.Chance(best, k)
+			-- vezes até subir 1 ponto: geométrica, média 1/p e variância (1-p)/p² (para a margem dos lotes)
+			n, parts[#parts + 1] = n + 1 / p, { from = k, to = k + 1, n = 1 / p, v = (1 - p) / (p * p) }
 		end
 		local last = steps[#steps]
 		if last and last.rc == best then
@@ -293,8 +294,12 @@ end
 -- Lotes que cabem na bolsa (#149): o material de um passo inteiro (166 receitas = 1660 barras) não cabe, e o `collect`
 -- conta a bolsa. O passo se parte ponto a ponto (`parts`), juntando enquanto os reagentes e o que se cria num lote
 -- ocupam até `P.BAG_SLOTS` espaços (pilha do ProfData: `ps` do item feito, a 5ª do reagente; sem ela, 20 — a capa
--- não empilha: 71 capas não cabem). Cada lote: { from, to, n }.
+-- não empilha: 71 capas não cabem). Cada lote: { from, to, n, v }. As vezes do lote têm margem: média + MARGIN_SD
+-- desvios (a soma das geométricas de cada ponto) — com a média, faltava material em 1 lote de cada 3; o que sobra
+-- serve ao lote seguinte da mesma receita (o `collect` conta a bolsa).
 P.BAG_SLOTS = 16
+P.MARGIN_SD = 1
+local function vezes(n, v) return math.ceil(n + math.sqrt(v or 0) * P.MARGIN_SD - 1e-9) end
 function P.Slots(rc, n)
 	local slots = 0
 	for i = 1, #rc.r - 1, 2 do
@@ -307,14 +312,14 @@ end
 function P.Batches(step, maxSlots)
 	local out, cur = {}, nil
 	for _, p in ipairs(step.parts or { step }) do
-		if cur and P.Slots(step.rc, math.ceil(cur.n + p.n - 1e-9)) <= maxSlots then
-			cur.to, cur.n = p.to, cur.n + p.n
+		if cur and P.Slots(step.rc, vezes(cur.n + p.n, cur.v + (p.v or 0))) <= maxSlots then
+			cur.to, cur.n, cur.v = p.to, cur.n + p.n, cur.v + (p.v or 0)
 		else
-			cur = { from = p.from, to = p.to, n = p.n }
+			cur = { from = p.from, to = p.to, n = p.n, v = p.v or 0 }
 			out[#out + 1] = cur
 		end
 	end
-	for _, b in ipairs(out) do b.n = math.ceil(b.n - 1e-9) end
+	for _, b in ipairs(out) do b.n = vezes(b.n, b.v) end
 	return out
 end
 
@@ -383,7 +388,11 @@ function P.Body(id, itens)
 			add(("  talk %s##%d |goto %s %.2f,%.2f |complete knows(%d)"):format(clean(it.n), it.npc, it.zone, it.x,
 				it.y, it.spell))
 		elseif it.kind == "craft" then
+			-- sem o material de uma vez (`need`), o passo sai sozinho: o guia segue para o de juntar mais
 			add("step")
+			local so = ("  only skill(%d)<%d"):format(id, it.to)
+			for _, r in ipairs(it.need or {}) do so = so .. (" hasitem(%d,%d)"):format(r[1], r[2]) end
+			add(so)
 			if it.note then add("  note " .. clean(it.note)) end
 			add(("  craft %d× %s |complete skill(%d)>=%d"):format(it.n, clean(it.name), id, it.to))
 		end
@@ -715,30 +724,51 @@ function P:Build(id)
 				end
 				-- em lotes que cabem na bolsa: o material de cada lote, e criar até o skill do fim dele
 				local total = 0
-				for _, b in ipairs(P.Batches(st, P.BAG_SLOTS)) do
+				-- o item feito que não empilha (a capa): limpar a bolsa antes do lote seguinte
+				local naoEmpilha = st.rc.item and st.rc.item ~= 0 and (st.rc.ps or 20) < 20
+				-- o material de `vezes` criações, até o skill `ate` (`pre`: o aviso antes da nota da fonte)
+				local function materiais(ate, vezesN, pre)
 					local lista = {}
-					for item, n in pairs(P.Reagents({ rc = st.rc, n = b.n })) do lista[#lista + 1] = { item, n } end
+					for item, n in pairs(P.Reagents({ rc = st.rc, n = vezesN })) do lista[#lista + 1] = { item, n } end
 					table.sort(lista, function(a, c) return a[1] < c[1] end)
 					for _, e in ipairs(lista) do
 						local item, n = e[1], e[2]
 						local onde = P.Source(item, skills)
 						local r = ns.profReagents and ns.profReagents[item]
 						local nome = r and r[1] or ("item:" .. item)
+						local nota = onde == "gather" and L.PROF_MAT_GATHER or onde == "vendor" and L.PROF_MAT_VENDOR
+							or L.PROF_MAT_AH
+						if pre then nota = pre .. " " .. nota end
 						if onde == "gather" then
 							local kind, no = (r and r[3] or ""):match("^(%a+):([^:]+)")
 							local linha = kind == "m" and 186 or kind == "h" and 182 or nil
 							local z, lp = nil, nil
 							if linha then z, lp = lugarDoNo(linha, no) end
-							itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = b.to,
-								x = lp and lp.x, y = lp and lp.y, note = L.PROF_MAT_GATHER }
+							itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
+								x = lp and lp.x, y = lp and lp.y, note = nota }
 						else
-							itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome, to = b.to,
-								note = onde == "vendor" and L.PROF_MAT_VENDOR or L.PROF_MAT_AH }
+							itens[#itens + 1] = { kind = "buy", item = item, n = n, name = nome, to = ate, note = nota }
 						end
 					end
-					-- um ponto só que já passa da bolsa (perto do cinza, o item que não empilha): o aviso
-					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to,
-						note = P.Slots(st.rc, b.n) > P.BAG_SLOTS and L.PROF_CRAFT_FULL or nil }
+				end
+				local porVez = {}                                  -- o material de uma vez (o `only` do criar)
+				for i = 1, #st.rc.r - 1, 2 do porVez[#porVez + 1] = { st.rc.r[i], st.rc.r[i + 1] } end
+				for _, b in ipairs(P.Batches(st, P.BAG_SLOTS)) do
+					materiais(b.to, b.n)
+					-- o aviso do passo de criar: um ponto só que já passa da bolsa (perto do cinza, o item que não
+					-- empilha); o item que não empilha (limpar antes do lote seguinte)
+					local nota = P.Slots(st.rc, b.n) > P.BAG_SLOTS and L.PROF_CRAFT_FULL
+						or naoEmpilha and L.PROF_CRAFT_CLEAR or nil
+					itens[#itens + 1] = { kind = "craft", n = b.n, name = st.rc.n, to = b.to, need = porVez, note = nota }
+					-- a conta é de chance: acabou o material antes do fim do lote, o passo de criar sai (`hasitem`) e
+					-- o guia cai aqui — juntar mais (a margem do lote: MARGIN_SD desvios) e criar de novo; faltou de
+					-- novo, o lote seguinte cobre
+					if b.v > 0 then
+						local extra = math.max(1, math.ceil(math.sqrt(b.v) * P.MARGIN_SD - 1e-9))
+						materiais(b.to, extra, L.PROF_CRAFT_SHORT:format(b.to))
+						itens[#itens + 1] = { kind = "craft", n = extra, name = st.rc.n, to = b.to, need = porVez,
+							note = nota }
+					end
 					total = total + b.n
 				end
 				for item, n in pairs(P.Reagents({ rc = st.rc, n = total })) do

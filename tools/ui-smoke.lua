@@ -733,14 +733,20 @@ step("Professions", function()
 	assert(mestre and mestre.npc == 2836, "Ferraria 210/225: o Artesão com Brikk Keencraft")
 	skills[2], skills[3] = { name = "Blacksmithing", rank = 30, maxRank = 75 }, nil
 	local bs = P:Build(164)
-	local temCraft, ultimo = false, 30
+	local temCraft, ultimo, refaz = false, 30, false
+	local SHORT = ns.L.PROF_CRAFT_SHORT:format(0):match("^[^0]+")
 	for _, it in ipairs(bs.itens) do
 		if it.kind == "craft" then
 			temCraft = true
-			assert(it.to > ultimo, "Ferraria: as faixas não se sobrepõem (" .. it.to .. " depois de " .. ultimo .. ")")
-			ultimo = it.to
+			-- o de criar de novo (depois de juntar mais) repete o fim do lote; os outros, não se sobrepõem
+			assert(it.to > ultimo or (refaz and it.to == ultimo),
+				"Ferraria: as faixas não se sobrepõem (" .. it.to .. " depois de " .. ultimo .. ")")
+			assert(it.need and #it.need > 0, "o criar sai sem o material (need)")
+			ultimo, refaz = it.to, false
 		elseif it.kind == "buy" or it.kind == "collect" then
-			assert(it.to and it.to > ultimo, "o material vale só até o fim da faixa dele")
+			local junta = it.note and it.note:find(SHORT, 1, true)
+			assert(it.to and (it.to > ultimo or (junta and it.to == ultimo)), "o material vale só até o fim da faixa dele")
+			if junta then refaz = true end
 		end
 	end
 	assert(temCraft and ultimo == 300, "Ferraria: do 30 ao 300 (" .. ultimo .. ")")
@@ -785,10 +791,57 @@ step("Professions", function()
 		if it.kind == "learnrc" and it.npc == 11073 then annora = it end
 	end
 	assert(annora and annora.note:find(ns.L.PROF_INSIDE:format("Uldaman"), 1, true), "Annora: aprender dentro de Uldaman")
-	-- nenhum material passa da bolsa (16 espaços, pilha de 20)
-	for _, it in ipairs(bs.itens) do
-		if it.kind == "buy" or it.kind == "collect" then assert(it.n <= P.BAG_SLOTS * 20, it.name .. ": " .. it.n) end
+	-- os lotes e os avisos do passo de criar (o que o P:Build põe, não o texto à mão): cada lote cabe na bolsa, ou é
+	-- um ponto só e avisa (PROF_CRAFT_FULL); o item que não empilha avisa para limpar; a conta de chance, para juntar
+	local function receitaDe(linha, nome)
+		for _, r in ipairs(ns.profRecipes[linha]) do if r.n == nome then return r end end
 	end
+	local function lotes(linha, sk)
+		skills[3] = { name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
+		local cheio, limpa, curta = {}, 0, 0
+		for _, it in ipairs(P:Build(linha).itens) do
+			if it.kind == "craft" then
+				local rc = receitaDe(linha, it.name)
+				local nota = it.note or ""
+				assert(P.Slots(rc, it.n) <= P.BAG_SLOTS or nota:find(ns.L.PROF_CRAFT_FULL, 1, true),
+					it.name .. " até " .. it.to .. ": passa da bolsa sem aviso")
+				if nota:find(ns.L.PROF_CRAFT_FULL, 1, true) then cheio[it.to] = true end
+				if (rc.ps or 20) < 20 and not cheio[it.to] then
+					assert(nota:find(ns.L.PROF_CRAFT_CLEAR, 1, true), it.name .. ": não empilha, sem o aviso de limpar")
+					limpa = limpa + 1
+				end
+			elseif (it.kind == "buy" or it.kind == "collect") and (it.note or ""):find(SHORT, 1, true) then
+				curta = curta + 1
+			end
+		end
+		return cheio, limpa, curta
+	end
+	local cheio, limpa, curta = lotes(197, 250)
+	assert(cheio[295] and limpa > 0 and curta > 0, "Alfaiataria 250: Runecloth Cuffs no 295 avisa a bolsa cheia")
+	-- no guia: sem o material (a bolsa do cliente falso está vazia), o passo de criar sai e o guia cai no de juntar mais
+	local antes, antesStep = ns.currentGuide and ns.currentGuide.key, ns.char.currentStep
+	assert(P:Start(197), "a rota de Alfaiataria")
+	local g, idx = ns.currentGuide, nil
+	for i, st in ipairs(g.steps) do
+		local cria = false
+		for _, goal in ipairs(st.goals) do if goal.verb == "craft" then cria = true end end
+		local prox = g.steps[i + 1]
+		if cria and prox then
+			for _, goal in ipairs(prox.goals) do
+				if goal.verb == "note" and (goal.text or ""):find(SHORT, 1, true) then idx = idx or i end
+			end
+		end
+	end
+	assert(idx, "Alfaiataria: o passo de juntar mais depois do de criar")
+	assert(g.steps[idx].only and g.steps[idx].only:find("hasitem(", 1, true), "o criar pede o material (only hasitem)")
+	ns.char.hold, ns.char.currentStep = nil, idx
+	ns:CheckProgress()
+	assert(ns.char.currentStep == idx + 1, "sem material, o guia vai ao juntar mais (" .. ns.char.currentStep .. ")")
+	ns:CloseGuide(P.Key(197))
+	if antes then ns:LoadGuide(antes, true, true); ns.char.currentStep = antesStep end
+	local _, limpa2 = lotes(197, 75)
+	assert(limpa2 > 0, "Alfaiataria 75: a capa avisa para limpar a bolsa")
+	lotes(164, 1); lotes(165, 1); lotes(202, 1)
 	skills[3] = nil
 	-- a fonte do reagente pede o skill da parceira: Mineração 1 não funde Mithril
 	skills[4] = { name = "Mining", rank = 1, maxRank = 75 }

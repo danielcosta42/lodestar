@@ -72,13 +72,19 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Lotes** (`P.Batches`, `P.Slots`): o passo se parte ponto a ponto em lotes cujos reagentes e o que se cria
   ocupam até `BAG_SLOTS` (16) espaços da bolsa (pela pilha do ProfData) — o `collect`/`buy` conta a bolsa, e 1660
   barras ou 71 capas não cabem. Cada lote: material e criar até o skill do fim dele. Um ponto sozinho que já passa
-  (perto do cinza, o item que não empilha) fica inteiro, e o passo de criar avisa: venda ou desencante no caminho.
+  (perto do cinza, o item que não empilha) fica inteiro, e o passo de criar avisa: venda ou desencante no caminho; o
+  item que não empilha avisa para limpar a bolsa antes do lote seguinte.
+- **Conta de chance**: as vezes de um lote são média + `MARGIN_SD` (1) desvio (a soma das geométricas de cada
+  ponto, variância (1−p)/p²). Ainda assim pode faltar: o passo de criar tem `only … hasitem(reagente,qtd)` (o
+  material de uma vez) e sai sozinho quando acaba; o guia cai no passo de juntar mais (mais 1 desvio, "o material
+  acabou antes do N") e no de criar de novo. Faltou de novo: o lote seguinte cobre.
 - **Guia** (`P.Body`): aprender/treinar = `talk NPC##id |goto … |complete skill(id)>=1` / `skillmax(id)>=teto`; o
   circuito = passos `only skill(id)<fim` com `goto`, 3 voltas, e um passo final que espera no primeiro ponto
   (`goto … |complete skill(id)>=fim`); aprender a receita = `talk Treinador##id |goto … |complete knows(feitiço)`
   com `only skill(id)<fim`; comprar a receita = `buy 1 Receita##item |complete knows(feitiço)` (ler gasta o item);
-  material = `buy`/`collect` com `only skill(id)<fim do lote`; criar = `craft N× Receita |complete skill(id)>=fim do
-  lote`.
+  material = `buy`/`collect` com `only skill(id)<fim do lote`; criar = `only skill(id)<fim hasitem(…)…` +
+  `craft N× Receita |complete skill(id)>=fim do lote`; depois dele, juntar mais e criar de novo (só com a conta de
+  chance).
 
 ## Jogo
 
@@ -125,9 +131,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   ensine, o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
   especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
   fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
-  conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia.
+  conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia, a
+  margem do lote e a variância de cada ponto, o `only hasitem` do criar.
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
-  além da bolsa, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.
+  além da bolsa (cada lote cabe ou avisa; a capa avisa para limpar), sem material o guia sai do criar para o de
+  juntar mais, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes.

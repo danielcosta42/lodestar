@@ -155,6 +155,12 @@ local grande = P.Batches({ rc = lote.rc, parts = { { from = 1, to = 2, n = 100 }
 check(#grande == 2 and grande[1].n == 100, "o ponto que sozinho não cabe vai num lote só dele")
 local sem = P.Batches({ rc = lote.rc, from = 1, to = 5, n = 2.5 }, 16)
 check(#sem == 1 and sem[1].to == 5 and sem[1].n == 3, "passo sem parts: um lote")
+-- a margem: média + MARGIN_SD desvios (a soma das geométricas) — com a média, faltava material 1 vez em 3
+local mg = { rc = { r = { 104, 1 } }, parts = {} }
+for k = 1, 4 do mg.parts[k] = { from = k, to = k + 1, n = 2, v = 2 } end
+local mgl = P.Batches(mg, 16)
+check(#mgl == 1 and mgl[1].n == 11 and mgl[1].v == 8, "a margem do lote: 8 + √8 → 11")
+check(tp[1].parts[1].v == 0 and tp[1].parts[10].v > 0, "a variância de cada ponto: zero no laranja")
 local rg = P.Reagents({ rc = receitas[3], n = 7 })
 check(rg[100] == 14, "reagentes: vezes × quantidade")
 check(P.TrainNeeded(55, 75).key == "JOURNEYMAN" and P.TrainNeeded(40, 75) == nil and P.TrainNeeded(130, 225) == nil,
@@ -174,6 +180,9 @@ local body = P.Body(186, {
 check(body:find("buy 1 Schematic##6716 |complete knows(3922)", 1, true), "a receita comprada conclui ao aprender (ler gasta o item)")
 check(P.Body(164, { { kind = "craft", n = 30, name = "Cuffs", to = 295, note = "cheio" } }):find("note cheio\n  craft 30× Cuffs", 1, true),
 	"o aviso de bolsa cheia no passo de criar")
+check(P.Body(164, { { kind = "craft", n = 3, name = "Belt", to = 90, need = { { 2840, 6 }, { 2320, 2 } } } })
+	:find("only skill(164)<90 hasitem(2840,6) hasitem(2320,2)\n  craft 3× Belt", 1, true),
+	"o criar sai sozinho sem o material de uma vez")
 check(body:find("only skill(186)<40\n  note Aprenda\n  talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete knows(2661)", 1, true),
 	"aprender a receita no treinador")
 check(body:find("talk Trainer##5 |goto Orgrimmar 1.00,2.00 |complete skill(186)>=1", 1, true), "aprender")
