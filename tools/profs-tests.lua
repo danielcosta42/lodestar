@@ -274,7 +274,17 @@ for _, l in ipairs(P.LINES) do
 	end
 end
 check(ns.profReagents[11371][3] == "smelt:11370:230:14891", "a fundição de quest (Dark Iron): o skill e o feitiço")
-check(ns.profReagents[2840][3] == "smelt:2770:1", "a fundição do treinador: só o skill")
+check(ns.profReagents[2840][3] == "smelt:2770:1", "a fundição que vem com a Mineração (cobre): só o skill")
+-- a do treinador: o skill de aprender e o feitiço, que a rota ensina (quem ensina em ns.profSmelt)
+check(ns.profReagents[3860][3] == "smelt:3858:175:10097" and ns.profSmelt[10097].n == "Smelt Mithril"
+	and #ns.profSmelt[10097].t > 0 and not ns.profSmelt[14891], "a fundição do treinador: o feitiço e quem ensina")
+for sp, f in pairs(ns.profSmelt) do
+	local fa = {}
+	for _, x in ipairs(f.t) do
+		for _, e in ipairs(ns.profTeachers[186]) do if e.id == x then for c in e.f:gmatch("[AH]") do fa[c] = true end end end
+	end
+	check(fa.A and fa.H, f.n .. ": um treinador de Mineração nas duas facções")
+end
 check(ns.profReagents[3860][4] == 400 and ns.profReagents[3860][5] == 20, "o preço de venda e a pilha")
 local capa, bala
 for _, r in ipairs(ns.profRecipes[197]) do if r.n == "Woolen Cape" then capa = r end end
@@ -309,7 +319,7 @@ check(receita(164, "Girdle of the Dawn") and receita(164, "Girdle of the Dawn").
 check(#(receita(164, "Copper Chain Belt").t or {}) > 0 and receita(164, "Rough Sharpening Stone").a == 1,
 	"quem ensina a receita")
 -- a fonte do reagente diz o skill de coleta
-check(ns.profReagents[3860][3] == "smelt:3858:175" and ns.profReagents[2319][3] == "s:Medium Leather:100",
+check(ns.profReagents[3860][3] == "smelt:3858:175:10097" and ns.profReagents[2319][3] == "s:Medium Leather:100",
 	"o skill para fundir e esfolar")
 -- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
 for _, r in pairs(ns.profReagents) do

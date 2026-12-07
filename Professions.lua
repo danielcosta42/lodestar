@@ -538,7 +538,7 @@ function P.Source(item, skills)
 	if r and r[2] == 1 then return "vendor", venda > 0 and venda * 4 or 50 end
 	local valor = ah or (venda > 0 and venda * 4) or 100
 	if (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393))
-		or (kind == "smelt" and sabe(186) and (not sp or sabeReceita(sp))) then
+		or (kind == "smelt" and sabe(186) and (not sp or sabeReceita(sp) or (ns.profSmelt and ns.profSmelt[sp]))) then
 		-- até 10 prata: comprar sai melhor que ir colher (só o lugar muda; o custo é o mesmo, sem salto nos 10 prata)
 		local c = max(1, valor * P.GATHER_FACTOR)
 		if ah and ah <= 1000 then return "ah", c end
@@ -671,6 +671,25 @@ function P:Build(id)
 				local parceira = (kind == "m" or kind == "smelt") and 186 or kind == "s" and 393 or nil
 				local pt = parceira and ns.profLineTools and ns.profLineTools[parceira]
 				if pt then ferramenta(pt) end
+				-- a fundição do treinador que o jogador não sabe: aprender no treinador de Mineração mais perto
+				local fsp = kind == "smelt" and tonumber((r[3]):match("^smelt:%d+:%d+:(%d+)$"))
+				local fs = fsp and ns.profSmelt and ns.profSmelt[fsp]
+				if fs and not sabeAqui(fsp) then
+					local quem, f = {}, fac()
+					for _, e in ipairs(ns.profTeachers[186] or {}) do
+						for _, x in ipairs(fs.t) do
+							if x == e.id and e.f:find(f, 1, true) then quem[#quem + 1] = e end
+						end
+					end
+					local e = lugarDe(quem)
+					if e then
+						aprendeu[fsp] = true
+						itens[#itens + 1] = { kind = "learnrc", spell = fsp, n = e.n, npc = e.id, zone = e.zone, x = e.x,
+							y = e.y, to = ate, note = L.PROF_LEARN_SMELT:format(fs.n), sem = sem }
+						linhas[#linhas + 1] = { title = L.PROF_LEARN_T:format(fs.n),
+							sub = ("%s · %s"):format(e.n, ns.LocalizedZone(e.zone)), glyph = "treinador" }
+					end
+				end
 				local z, lp = nil, nil
 				if linha then z, lp = lugarDoNo(linha, no) end
 				itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
@@ -841,8 +860,6 @@ function P:Build(id)
 				function(rc) return #ensinam(id, rc) > 0 end, ferramentasOk)
 			for i, st in ipairs(steps) do
 				local mats = {}
-				-- a ferramenta que a receita pede, antes de aprender e juntar o material dela
-				for _, c in ipairs(st.rc.tl or {}) do ferramenta(c, st.from) end
 				-- a receita do treinador que o jogador ainda não sabe: aprender no treinador mais perto que a ensina,
 				-- e junto as próximas da faixa que ele ensina e o skill já deixa
 				if st.rc.src == 0 and not st.rc.a and not sabeAqui(st.rc.id) then
@@ -877,6 +894,9 @@ function P:Build(id)
 					linhas[#linhas + 1] = { title = L.PROF_RECIPE_T:format(ri.n),
 						sub = v and ("%s · %s"):format(v.n, ns.LocalizedZone(v.zone)) or "", glyph = "livro" }
 				end
+				-- a ferramenta que a receita pede, antes de juntar o material dela (a receita da ferramenta já foi na
+				-- visita ao treinador, se ele a ensina)
+				for _, c in ipairs(st.rc.tl or {}) do ferramenta(c, st.from) end
 				-- em lotes que cabem na bolsa: o material de cada lote, e criar até o skill do fim dele
 				local total = 0
 				-- o item feito que não empilha (a capa): limpar a bolsa antes do lote seguinte
@@ -949,7 +969,7 @@ end
 
 function P:Start(id)
 	local plan = self:Build(id)
-	if #plan.itens == 0 then ns:Print(L.PROF_NONE); return false end
+	if #plan.itens == 0 then ns:Print(L.PROF_ROUTE_NONE); return false end
 	local key = P.Key(id)
 	local g = ns.currentGuide
 	local prev = g and g.key

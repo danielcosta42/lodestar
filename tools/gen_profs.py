@@ -285,13 +285,18 @@ def main(argv):
             por_nome_receita.setdefault(m.group(1).lower(), iid)
     receitas = defaultdict(list)
     fundir = {}                        # barra -> minério (a fundição da Mineração)
+    fundir_treino = {}                 # a fundição do treinador -> quem ensina
     for r in sla:
         linha, sp = int(r["SkillLine"]), int(r["Spell"])
         if linha == MINING and sp in cria and reag.get(sp):
-            # o skill de fundir: o do treinador; a que vem com a Mineração, 1; a de quest (Dark Iron…), o amarelo do
-            # cliente, e o feitiço vai junto (o jogador tem de sabê-lo: nenhum treinador o ensina)
-            if sp in aprende or r["AcquireMethod"] == "1":
-                fundir.setdefault(cria[sp][0], (reag[sp][0], max(1, aprende.get(sp, 1)), 0))
+            # o skill de fundir: a que vem com a Mineração (só a do cobre), 1; a do treinador, o skill de aprender, e o
+            # feitiço vai junto (a rota a ensina: `ns.profSmelt`); a de quest (Dark Iron…), o amarelo do cliente, e o
+            # feitiço (o jogador tem de sabê-lo: nenhum treinador o ensina)
+            if r["AcquireMethod"] == "1":
+                fundir.setdefault(cria[sp][0], (reag[sp][0], 1, 0))
+            elif sp in aprende:
+                fundir.setdefault(cria[sp][0], (reag[sp][0], max(1, aprende[sp]), sp))
+                fundir_treino[sp] = quem_ensina[sp]
             else:
                 fundir.setdefault(cria[sp][0], (reag[sp][0], max(1, int(r["TrivialSkillLineRankLow"] or 1)), sp))
         if linha not in CRIACAO or sp in SOD or sp not in reag or sp in recarga:
@@ -425,6 +430,15 @@ def main(argv):
                 lines.append("\t\t{ %s, f = %s, cap = %d }," % (campos(e), lua_str(fac), cap))
                 n_prof += 1
         lines.append("\t},")
+    lines.append("}")
+    # a fundição que o treinador de Mineração ensina: o nome e quem (a rota de criação a ensina antes de fundir)
+    lines.append("-- ns.profSmelt[feitiço] = { n = nome, t = { treinadores } }")
+    lines.append("ns.profSmelt = {")
+    for sp in sorted(fundir_treino):
+        if any(v[2] == sp for v in fundir.values()):
+            t = sorted(e for e in fundir_treino[sp] if tem_lugar(e))
+            lines.append("\t[%d] = { n = %s, t = { %s } }," % (sp, lua_str(nome_feitico.get(sp) or "spell:%d" % sp),
+                                                               ", ".join(map(str, t))))
     lines.append("}")
     rew = {int(r["entry"]): (int(r["RewSpell"] or 0), int(r["RewSpellCast"] or 0)) for r in cm["quest_template"]}
     # os itens de receita à venda: o nome e quem vende (com posição e facção)

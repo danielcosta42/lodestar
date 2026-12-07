@@ -861,6 +861,14 @@ step("Professions", function()
 		end
 	end
 	assert(mesmaVisita(enc.itens, 7795, "Runed Silver Rod"), "Encantamento: o Runed Silver Rod na mesma visita ao treinador")
+	-- a ferramenta da primeira receita da visita também (o Truesilver Rod com o Enchant Cloak - Greater Defense)
+	for k, it in ipairs(enc.itens) do
+		if it.kind == "learnrc" and it.sem then
+			local a, d = enc.itens[k - 1], enc.itens[k + 1]
+			assert((a and a.kind == "learnrc" and a.npc == it.npc) or (d and d.kind == "learnrc" and d.npc == it.npc),
+				"Encantamento: a receita da ferramenta " .. it.spell .. " numa volta só ao treinador")
+		end
+	end
 	-- a receita que pede a ferramenta que não dá para ter no skill dela (o Runed Arcanite Rod só no 290, de item
 	-- que não se vende) fica fora do plano, por mais barata que seja
 	local barata = { id = 999001, n = "Teste Arcanite", item = 0, c = 1, min = 1, y = 300, g = 300, src = 0, a = 1,
@@ -894,6 +902,33 @@ step("Professions", function()
 	assert(mesmaVisita(P:Build(202).itens, 7430, "Arclight Spanner"),
 		"Engenharia: a Arclight Spanner na mesma visita ao treinador")
 	skills[1] = s1
+	-- a fundição do treinador que o jogador não sabe (só a do cobre vem com a Mineração): a rota a ensina no
+	-- treinador de Mineração antes do primeiro `collect` da barra; a de quest (Dark Iron), não
+	local s1, s2 = skills[1], skills[2]
+	skills[1], skills[2] = { name = "Mining", rank = 200, maxRank = 225 }, { name = "Blacksmithing", rank = 100, maxRank = 150 }
+	local P_sk = { [186] = { s = 200, m = 225 } }
+	assert(P.Source(3860, P_sk) == "gather" and P.Source(3860, { [186] = { s = 150, m = 150 } }) ~= "gather",
+		"o Mithril: a rota ensina a fundição com a Mineração 175")
+	assert(P.Source(11371, { [186] = { s = 250, m = 300 } }) ~= "gather", "a Dark Iron: só sabendo a fundição de quest")
+	local sabeF, fundiu = {}, 0
+	for _, it in ipairs(P:Build(164).itens) do
+		local fs = it.kind == "learnrc" and ns.profSmelt[it.spell]
+		if fs then
+			sabeF[it.spell] = true
+			assert(it.note == ns.L.PROF_LEARN_SMELT:format(fs.n), "a nota de aprender a fundição")
+			local ok = false
+			for _, x in ipairs(fs.t) do if x == it.npc then ok = true end end
+			assert(ok, fs.n .. ": num treinador que a ensina")
+		elseif it.kind == "collect" then
+			local sp = tonumber((ns.profReagents[it.item][3]):match("^smelt:%d+:%d+:(%d+)$"))
+			if sp and ns.profSmelt[sp] then
+				fundiu = fundiu + 1
+				assert(sabeF[sp], it.name .. ": fundir sem aprender " .. ns.profSmelt[sp].n)
+			end
+		end
+	end
+	assert(fundiu > 0, "Ferraria 100 com Mineração 200: fundir a barra do treinador")
+	skills[1], skills[2] = s1, s2
 	-- a coleta: a ferramenta logo depois de aprender (a pesca: equipar a vara)
 	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do
 		local pl = P:Build(c[1])
