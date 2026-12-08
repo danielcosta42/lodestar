@@ -399,7 +399,7 @@ function P.Body(id, itens)
 			so(it)
 			if it.note then add("  note " .. clean(it.note)) end
 			add(("  collect %d %s##%d%s"):format(it.n, clean(it.name), it.item,
-				it.zone and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
+				it.zone and it.x and (" |goto %s %.2f,%.2f"):format(it.zone, it.x, it.y) or ""))
 		elseif it.kind == "learnrc" then              -- aprender a receita no treinador
 			add("step")
 			so(it)
@@ -620,24 +620,24 @@ local function lugarDoNo(linha, nome)
 	end
 end
 
--- onde pescar o peixe (ns.profFishFor): a zona que o skill pesca sem escapar (o nível dela + 95, até 300) antes, o
--- continente depois, e a de mais chance por lançamento; fora a da facção inimiga; o ponto: um cardume de lá
+-- onde pescar o peixe (ns.profFishFor; o loot como no cmangos: a subzona com loot próprio troca o da zona, o cardume
+-- tem o dele): o lugar que a Pesca do jogador pesca sem escapar (o nível + 95, até 300) antes, o continente depois, e
+-- o de mais chance por lançamento (a lista vem da maior); fora a terra inicial da outra facção e a vila dela. O ponto,
+-- só o do cardume (na água aberta e na subzona, o mapa não diz onde: a nota diz) -> zona, ponto, nota
 local function lugarDaPesca(item, skill)
-	local cont, inimiga = sameCont(), P.ENEMY[fac()]
+	local cont, inimiga, f = sameCont(), P.ENEMY[fac()], fac()
 	local best, bk
 	for _, o in ipairs(ns.profFishFor and ns.profFishFor[item] or {}) do
-		local zf = ns.profFish and ns.profFish[o.z]
-		local req = zf and min(300, max(1, zf.r + 95)) or 1
-		local temPonto = zf and (zf.p or "") ~= ""
-		if not (inimiga and inimiga[o.z]) then
-			local k = (skill >= req and 8 or 0) + (cont(o.z) and 4 or 0)
-			if not bk or k > bk or (k == bk and o.p == best.p and temPonto and not best.ponto) then
-				best, bk = { z = o.z, p = o.p, ponto = temPonto and zf.p or nil }, k
-			end
+		if not (inimiga and inimiga[o.z]) and (not o.f or o.f == f) then
+			local k = (skill >= min(300, max(1, o.r + 95)) and 2 or 0) + (cont(o.z) and 1 or 0)
+			if not bk or k > bk then best, bk = o, k end
 		end
 	end
 	if not best then return end
-	return best.z, best.ponto and P.Loop(P.Decode(best.ponto), 1)[1]
+	local z = ns.LocalizedZone(best.z)
+	local nota = best.pool and L.PROF_FISH_POOL:format(best.pool, z) or best.sub and L.PROF_FISH_IN:format(best.sub, z)
+		or best.fora and L.PROF_FISH_ZONE_BUT:format(z, table.concat(best.fora, ", ")) or L.PROF_FISH_ZONE:format(z)
+	return best.z, best.pts and P.Loop(P.Decode(best.pts), 1)[1], nota
 end
 
 -- os treinadores da facção que ensinam a receita (ns.profTeachers ∩ rc.t)
@@ -842,7 +842,9 @@ function P:Build(id)
 				elseif linha then
 					z, lp = lugarDoNo(linha, no)
 				elseif kind == "f" then
-					z, lp = lugarDaPesca(item, skills[356] and skills[356].s or 0)
+					local nf
+					z, lp, nf = lugarDaPesca(item, skills[356] and skills[356].s or 0)
+					nota = nf and ((pre and (pre .. " ") or "") .. nf) or nota
 				end
 				itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
 					x = lp and lp.x, y = lp and lp.y, note = nota, ifless = ifless, sem = sem }

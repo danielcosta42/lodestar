@@ -1078,14 +1078,22 @@ step("Professions", function()
 				pescou = pescou + 1
 				assert(vara and vara < k, lado .. ": a vara antes de pescar " .. it.name)
 				assert(it.zone and not inimiga[it.zone], lado .. ": onde pescar " .. it.name .. " (" .. tostring(it.zone) .. ")")
-				assert(ns.profFish[it.zone] and (it.note or ""):find(ns.L.PROF_MAT_FISH, 1, true), it.name .. ": pesque")
-				-- a zona que a Pesca do jogador pesca sem escapar (o nível dela + 95, até 300)
-				assert(math.min(300, ns.profFish[it.zone].r + 95) <= pv, it.name .. ": " .. it.zone .. " pede mais que " .. pv)
-				local ok = false
-				for _, o in ipairs(ns.profFishFor[it.item]) do ok = ok or o.z == it.zone end
-				assert(ok, it.name .. " não sai em " .. it.zone)
+				-- o lugar da nota: o cardume (com o ponto), a subzona, ou a água aberta da zona (sem ponto)
+				local nota, esc = it.note or "", nil
+				for _, o in ipairs(ns.profFishFor[it.item]) do
+					if o.z == it.zone and (o.pool or o.sub) and nota:find(o.pool or o.sub, 1, true) then esc = esc or o end
+				end
+				for _, o in ipairs(ns.profFishFor[it.item]) do
+					if o.z == it.zone and not (o.pool or o.sub) then esc = esc or o end
+				end
+				assert(esc and nota:find(ns.LocalizedZone(it.zone), 1, true), it.name .. " não sai em " .. it.zone .. ": " .. nota)
+				assert((it.x ~= nil) == (esc.pts ~= nil), it.name .. ": o ponto só no cardume")
+				-- o lugar que a Pesca do jogador pesca sem escapar (o nível + 95, até 300); a vila dela ou nenhuma
+				assert(math.min(300, esc.r + 95) <= pv, it.name .. ": " .. it.zone .. " pede mais que " .. pv)
+				assert(not esc.f or esc.f == (lado == "Horde" and "H" or "A"), it.name .. ": a vila da outra facção")
 			end
 		end
+		assert(pcall(P.Body, 185, co.itens), lado .. ": o guia da Culinária com a Pesca " .. pv)
 		G.UnitFactionGroup = fgC
 		assert(pescou > 0, lado .. ": a Culinária com a Pesca " .. pv .. " pesca o peixe (" .. pescou .. ")")
 		-- sem a Pesca: o peixe cru não tem fonte (nem vendedor nem pesca)
@@ -1095,6 +1103,53 @@ step("Professions", function()
 			assert(not (r and r[3]:match("^f:") and it.kind == "collect"), "sem a Pesca, nada de pescar")
 		end
 	end
+	-- onde pescar (a Brilliant Smallfish, só neste lugar): o cardume (o ponto), a subzona, a zona longe das subzonas
+	-- sem ele, a zona inteira (sem ponto: a nota diz, e o guia sem |goto); a vila da Horda, nada para a Aliança
+	local ff = ns.profFishFor[6291]
+	skills[1] = { name = "Fishing", rank = 300, maxRank = 300 }
+	local L_ = ns.L
+	for _, c in ipairs({
+		{ { z = "Elwynn Forest", p = 85, r = -70, pool = "X School", pts = "8080" }, L_.PROF_FISH_POOL:format("X School", ns.LocalizedZone("Elwynn Forest")) },
+		{ { z = "Elwynn Forest", p = 59, r = -70, sub = "Y Sub" }, L_.PROF_FISH_IN:format("Y Sub", ns.LocalizedZone("Elwynn Forest")) },
+		{ { z = "Teldrassil", p = 59, r = -70, fora = { "Rut'theran Village", "W" } },
+			L_.PROF_FISH_ZONE_BUT:format(ns.LocalizedZone("Teldrassil"), "Rut'theran Village, W") },
+		{ { z = "Elwynn Forest", p = 59, r = -70 }, L_.PROF_FISH_ZONE:format(ns.LocalizedZone("Elwynn Forest")) },
+		{ { z = "Elwynn Forest", p = 59, r = -70, sub = "Z Sub", f = "H" }, L_.PROF_MAT_FISH },
+	}) do
+		ns.profFishFor[6291] = { c[1] }
+		local co = P:Build(185)
+		local achou
+		for _, it in ipairs(co.itens) do
+			if it.kind == "collect" and it.item == 6291 then
+				achou = true
+				assert((it.note or ""):sub(-#c[2]) == c[2], "Smallfish: " .. tostring(it.note) .. " ~= " .. c[2])
+				assert((it.x ~= nil) == (c[1].pts ~= nil), "Smallfish: o ponto só no cardume")
+			end
+		end
+		assert(achou, "Smallfish pescada")
+		local ok, body = pcall(P.Body, 185, co.itens)
+		assert(ok, "o guia com o peixe: " .. tostring(body))
+		local linha = body:match("collect %d+ Raw Brilliant Smallfish##6291[^\n]*")
+		assert(linha and (linha:find("|goto", 1, true) ~= nil) == (c[1].pts ~= nil), "o |goto só com o ponto: " .. tostring(linha))
+	end
+	-- o continente do jogador antes da chance; o skill antes do continente
+	local pwF, wF = ns.Travel.PlayerWorld, ns.Travel.World
+	ns.Travel.PlayerWorld = function() return { c = 1, x = 0, y = 0 } end
+	ns.Travel.World = function(z, x, y) return { c = z == "Teldrassil" and 1 or 0, x = x, y = y } end
+	local function ondePesca(pv, lista)
+		skills[1] = { name = "Fishing", rank = pv, maxRank = 300 }
+		ns.profFishFor[6291] = lista
+		for _, it in ipairs(P:Build(185).itens) do
+			if it.kind == "collect" and it.item == 6291 then return it.zone end
+		end
+	end
+	local zc = ondePesca(300, { { z = "Elwynn Forest", p = 85, r = -70 }, { z = "Teldrassil", p = 40, r = -70 } })
+	local zs = ondePesca(100, { { z = "Elwynn Forest", p = 85, r = -70 }, { z = "Teldrassil", p = 90, r = 55 } })
+	ns.Travel.PlayerWorld, ns.Travel.World = pwF, wF
+	assert(zc == "Teldrassil", "pescar no continente do jogador (" .. tostring(zc) .. ")")
+	assert(zs == "Elwynn Forest", "pescar onde o skill não deixa escapar, mesmo no outro continente (" .. tostring(zs) .. ")")
+	ns.profFishFor[6291] = ff
+	skills[1] = s1b
 	_G.UnitLevel = lvlF
 	assert(not ns:EvalCondition("knows(2661)"), "knows(): a receita que o jogador não sabe")
 	-- a receita à venda se compra uma vez, mesmo usada em duas faixas (Primeiros Socorros: Mageweave)

@@ -6,7 +6,7 @@ Fontes:
   (tools/build/forever/objects.json, coordenada do Forever) — pelo nome, então o nó novo do Forever com o nome de
   um conhecido entra também;
 - esfolar: as feras do banco do Forever (npcs.json) pelo nome (`FERAS`), comuns, com nível e onde nascem;
-- pesca: o nível de pesca de cada zona (`PESCA`, a tabela do jogo clássico) e os cardumes de lá;
+- pesca: o nível de pesca de cada zona (cmangos `skill_fishing_base_level`) e os cardumes de lá;
 - criação: SkillLineAbility, SpellReagents, SpellEffect e SpellName do cliente 1.60.1.71139 (wago.tools, em
   tools/build/): a receita, as cores (amarelo e cinza; o verde é o meio), os reagentes e o item feito;
 - de onde se aprende cada receita e com que skill (o cliente não traz: MinSkillLineRank vem 1): o treinador do
@@ -17,7 +17,8 @@ Fontes:
 - de onde vem cada reagente: vendedor (banco; o de estoque limitado no cmangos — Lhara, da Feira — não conta), o nó
   de coleta ou a fera (pelo nome), o pano (drop); esfolar: só a fera (Beast) com esfola no cmangos;
 - pesca: os cardumes e os NPCs de pesca da zona (pescador, fornecedor: à beira d'água); o peixe dos reagentes, a
-  chance por zona (fishing_loot_template do cmangos, sem o da estação).
+  chance por zona, subzona com loot próprio e cardume (fishing_loot_template e gameobject_loot_template do cmangos,
+  sem o da estação).
 
     python3 tools/gen_profs.py <pasta do QuestieDB> <pasta do pfQuest> <ClassicDB_*.sql.gz do cmangos>
 """
@@ -51,16 +52,10 @@ FERAS = ("Wolf", "Worg", "Boar", "Bear", "Grizzly", "Panther", "Tiger", "Lion", 
          "Thunderhawk", "Mastiff", "Hound", "Chimaera", "Ironfur", "Shardtooth", "Frostsaber",
          "Nightsaber", "Shadowcat", "Crawler", "Hippogryph", "Gryphon", "Strider", "Swoop", "Fleshripper")
 # a zona e o skill de pesca dela (o jogo clássico: o mínimo para não escapar é este + 95)
-PESCA = {
-    -70: ["Elwynn Forest", "Dun Morogh", "Teldrassil", "Durotar", "Mulgore", "Tirisfal Glades", "Stormwind City",
-          "Orgrimmar", "Darnassus", "Thunder Bluff", "Undercity", "Ironforge"],
-    -20: ["Westfall", "Loch Modan", "Darkshore", "Silverpine Forest", "The Barrens"],
-    55: ["Redridge Mountains", "Duskwood", "Wetlands", "Hillsbrad Foothills", "Ashenvale", "Stonetalon Mountains"],
-    130: ["Alterac Mountains", "Arathi Highlands", "Desolace", "Dustwallow Marsh", "Stranglethorn Vale",
-          "Swamp of Sorrows", "Thousand Needles"],
-    205: ["Azshara", "Felwood", "Feralas", "The Hinterlands", "Tanaris", "Un'Goro Crater", "Western Plaguelands"],
-    330: ["Deadwind Pass", "Eastern Plaguelands", "Moonglade", "Silithus", "Winterspring"],
-}
+# a subzona de pesca que é vila de uma facção (o loot dela é o do mar ou o próprio): a outra facção não vai pescar lá
+CIDADE = {"Southshore": "A", "Theramore Isle": "A", "Menethil Harbor": "A", "Feathermoon Stronghold": "A",
+          "Rut'theran Village": "A", "Shadowprey Village": "H", "Grom'gol Base Camp": "H", "Sen'jin Village": "H",
+          "Revantusk Village": "H", "Tor'kren Farm": "H"}
 # o que o nó dá (o minério e a pedra; a erva tem o nome do nó)
 MINERIO = {"Copper Vein": ["Copper Ore", "Rough Stone"], "Tin Vein": ["Tin Ore", "Coarse Stone"],
            "Silver Vein": ["Silver Ore"], "Iron Deposit": ["Iron Ore", "Heavy Stone"], "Gold Vein": ["Gold Ore"],
@@ -148,7 +143,8 @@ def main(argv):
     pasta, pfquest, dump = argv[0], argv[1], argv[2]
     cm = tabelas(dump, ["npc_trainer", "npc_trainer_template", "creature_template", "spell_template", "npc_vendor",
                         "npc_vendor_template", "quest_template", "creature", "game_event_creature",
-                        "fishing_loot_template", "reference_loot_template"])
+                        "fishing_loot_template", "reference_loot_template", "skill_fishing_base_level",
+                        "gameobject_template", "gameobject_loot_template"])
     ct = {int(r["Entry"]): r for r in cm["creature_template"]}
     objs = json.load(open(os.path.join(FOREVER, "objects.json"), encoding="utf-8"))
     npcs = json.load(open(os.path.join(FOREVER, "npcs.json"), encoding="utf-8"))
@@ -405,13 +401,22 @@ def main(argv):
         for npc in comuns(it):
             fs |= set((npcs.get(str(npc)) or {}).get("faction") or "") & {"A", "H"}
         return fs
-    # a pesca: a chance de cada peixe por lançamento em cada zona (fishing_loot_template, com as referências; no
-    # grupo, a chance sem número divide o que sobra; sem a de condição — o peixe da estação — e a de quest)
+    # a pesca: a chance de cada peixe por lançamento (fishing_loot_template, com as referências; no grupo, a chance
+    # sem número divide o que sobra; sem a de condição — o peixe da estação — e a de quest). Como no cmangos: a
+    # subzona com loot próprio troca o da zona (Rut'theran Village, em Teldrassil: só o do mar), e o nível de pesca
+    # (skill_fishing_base_level; sem escapar = nível + 95) é o da subzona, ou o da zona; o cardume (gameobject do tipo
+    # 25) tem o loot dele (o Oily Blackmouth School: o Oily Blackmouth)
     loot = defaultdict(list)
     for r in cm["fishing_loot_template"]:
         loot[("f", int(r["entry"]))].append(r)
     for r in cm["reference_loot_template"]:
         loot[("r", int(r["entry"]))].append(r)
+    # o peixe que tem linha com condição em algum lugar é da estação (Summer Bass, Winter Squid): fora, mesmo
+    # onde uma referência o lista sem ela
+    sazonal = {int(r["item"]) for rs in loot.values() for r in rs
+               if int(r["condition_id"] or 0) and int(r["mincountOrRef"]) >= 0}
+    for r in cm["gameobject_loot_template"]:
+        loot[("g", int(r["entry"]))].append(r)
 
     def chances(chave, mult, out, fundo=0):
         grupos = defaultdict(list)
@@ -428,21 +433,49 @@ def main(argv):
                     chances(("r", -int(r["mincountOrRef"])), mult * pr, out, fundo + 1)
                 else:
                     out[int(r["item"])] += mult * pr
-    req_pesca = {z: req for req, zs in PESCA.items() for z in zs}
-    # o peixe que tem linha com condição em algum lugar é da estação (Summer Bass, Winter Squid): fora, mesmo
-    # onde uma referência o lista sem ela
-    sazonal = {int(r["item"]) for rs in loot.values() for r in rs
-               if int(r["condition_id"] or 0) and int(r["mincountOrRef"]) >= 0}
-    peixe = defaultdict(list)          # item -> [(chance, zona)] das zonas de pesca onde ele sai em >= 15%
-    for a in csv_db2("AreaTable"):
-        z = a["AreaName_lang"]
-        if int(a["ParentAreaID"] or 0) or z not in req_pesca or ("f", int(a["ID"])) not in loot:
-            continue
+
+    def peixes(chave):                 # item -> chance, dos que saem em >= 15% (sem o da estação)
         out = defaultdict(float)
-        chances(("f", int(a["ID"])), 1.0, out)
-        for it, pr in out.items():
-            if pr >= PEIXE_MIN and it not in sazonal:
-                peixe[it].append((pr, z))
+        chances(chave, 1.0, out)
+        return {it: pr for it, pr in out.items() if pr >= PEIXE_MIN and it not in sazonal}
+    area = {int(a["ID"]): a for a in csv_db2("AreaTable")}
+    nivel_pesca = {int(r["entry"]): int(r["skill"]) for r in cm["skill_fishing_base_level"]}
+    pesca_zona = {}                    # zona -> (área, nível): sem pai, nos dois continentes (sem as instâncias)
+    for aid, a in area.items():
+        if (aid in nivel_pesca and ("f", aid) in loot and not int(a["ParentAreaID"] or 0)
+                and a["ContinentID"] in ("0", "1")):
+            pesca_zona[a["AreaName_lang"]] = (aid, nivel_pesca[aid])
+    subs = defaultdict(list)           # zona -> [(área, nome)] das subzonas com loot próprio
+    zona_de_area = {aid: z for z, (aid, _) in pesca_zona.items()}
+    for aid, a in area.items():
+        z = zona_de_area.get(int(a["ParentAreaID"] or 0))
+        if z and ("f", aid) in loot:
+            subs[z].append((aid, a["AreaName_lang"]))
+    peixe = defaultdict(list)          # item -> [{z, p, r, sub | fora | pool + pts, f}]
+    for z, (aid, nv) in sorted(pesca_zona.items()):
+        da_sub = {nome: peixes(("f", sid)) for sid, nome in subs[z]}
+        for it, pr in peixes(("f", aid)).items():
+            peixe[it].append({"z": z, "p": pr, "r": nv, "fora": sorted({n for n, ps in da_sub.items() if it not in ps})})
+        for sid, nome in sorted(subs[z], key=lambda t: t[1]):
+            for it, pr in da_sub[nome].items():
+                peixe[it].append({"z": z, "sub": nome, "p": pr, "r": nivel_pesca.get(sid, nv), "f": CIDADE.get(nome)})
+    # o cardume: o peixe do loot dele, nos pontos dele em cada zona (o banco do Forever)
+    peixe_cardume = defaultdict(dict)  # nome -> {item: chance}
+    for g in cm["gameobject_template"]:
+        if g["type"] == "25" and int(g["data1"] or 0):
+            for it, pr in peixes(("g", int(g["data1"]))).items():
+                peixe_cardume[g["name"]][it] = max(pr, peixe_cardume[g["name"]].get(it, 0))
+    pontos_cardume = defaultdict(lambda: defaultdict(list))
+    for o in objs.values():
+        if o.get("name") in peixe_cardume:
+            for zz, pts in (o.get("spawns") or {}).items():
+                if zona(zz) in pesca_zona:
+                    pontos_cardume[o["name"]][zona(zz)] += pts
+    for nome in sorted(peixe_cardume):
+        for z, pts in sorted(pontos_cardume[nome].items()):
+            if pontos(pts):
+                for it, pr in peixe_cardume[nome].items():
+                    peixe[it].append({"z": z, "pool": nome, "p": pr, "r": pesca_zona[z][1], "pts": pontos(pts)})
     for it in sorted(usados):
         e = itens.get(it) or {}
         nome = e.get(1) or ""
@@ -461,8 +494,8 @@ def main(argv):
             fonte = "cloth"
         elif nome in COURO_SKILL:
             fonte = "s:%s:%d" % (nome, COURO_SKILL[nome])
-        elif it in peixe:              # o skill: o de pescar sem escapar na zona mais fácil (o dela + 95; até 300)
-            fonte = "f:fish:%d" % min(min(300, max(1, req_pesca[z] + 95)) for _, z in peixe[it])
+        elif it in peixe and not vend:  # o skill: o de pescar sem escapar no lugar mais fácil (o nível + 95; até 300)
+            fonte = "f:fish:%d" % min(min(300, max(1, e["r"] + 95)) for e in peixe[it])
         reagentes[it] = (nome, vend or 0, fonte, venda.get(it, 0), max(1, pilha.get(it, 20)))
 
     def onde(npc, precisa=True):
@@ -504,17 +537,27 @@ def main(argv):
         lines.append("\t{ n = %s, lo = %d, hi = %d, z = { %s } }," % (lua_str(n), lo, hi, zs))
     lines.append("}")
     lines.append("ns.profFish = {")
-    for req, zs in sorted(PESCA.items()):
-        for z in zs:
-            lines.append("\t[%s] = { r = %d, p = %s }," % (lua_str(z), req, lua_str(pontos(cardumes.get(z, [])))))
+    for z, (_, req) in sorted(pesca_zona.items(), key=lambda t: (t[1][1], t[0])):
+        lines.append("\t[%s] = { r = %d, p = %s }," % (lua_str(z), req, lua_str(pontos(cardumes.get(z, [])))))
     lines.append("}")
     # onde pescar cada peixe dos reagentes: a zona e a chance por lançamento (%), da maior
-    lines.append("-- ns.profFishFor[item] = { { z = zona, p = chance % por lançamento }, ... } (os peixes dos reagentes)")
+    lines.append("-- ns.profFishFor[item] = { { z = zona, p = chance % por lançamento, r = nível de pesca, e: sub = a subzona"
+                 " (f: a facção dela) | fora = { as subzonas sem ele } | pool = o cardume, pts }, ... } (os peixes dos"
+                 " reagentes)")
     lines.append("ns.profFishFor = {")
+
+    def entrada(e):
+        x = "z = %s, p = %d, r = %d" % (lua_str(e["z"]), round(e["p"] * 100), e["r"])
+        if e.get("sub"):
+            x += ", sub = %s" % lua_str(e["sub"]) + (", f = %s" % lua_str(e["f"]) if e.get("f") else "")
+        elif e.get("pool"):
+            x += ", pool = %s, pts = %s" % (lua_str(e["pool"]), lua_str(e["pts"]))
+        elif e.get("fora"):
+            x += ", fora = { %s }" % ", ".join(lua_str(n) for n in e["fora"])
+        return "{ %s }" % x
     for it in sorted(i for i in reagentes if reagentes[i][2].startswith("f:")):
-        zs = sorted(peixe[it], key=lambda t: (-t[0], t[1]))
-        lines.append("\t[%d] = { %s }," % (it, ", ".join("{ z = %s, p = %d }" % (lua_str(z), round(pr * 100))
-                                                        for pr, z in zs)))
+        es = sorted(peixe[it], key=lambda e: (-round(e["p"] * 100), e["z"], e.get("sub") or "", e.get("pool") or ""))
+        lines.append("\t[%d] = { %s }," % (it, ", ".join(entrada(e) for e in es)))
     lines.append("}")
     lines.append("ns.profRecipes = {")
     for linha in sorted(receitas):
@@ -676,8 +719,8 @@ def main(argv):
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     print("ok: nós %d minério / %d erva, %d feras, %d zonas de pesca (%d com ponto), receitas %s, %d reagentes, "
-          "%d treinadores" % (len(nos[MINING]), len(nos[HERB]), len(feras), sum(len(z) for z in PESCA.values()),
-                              sum(1 for zs in PESCA.values() for z in zs if pontos(cardumes.get(z, []))),
+          "%d treinadores" % (len(nos[MINING]), len(nos[HERB]), len(feras), len(pesca_zona),
+                              sum(1 for z in pesca_zona if pontos(cardumes.get(z, []))),
                               {CRIACAO[k]: len(v) for k, v in receitas.items()}, len(reagentes), n_prof))
 
 

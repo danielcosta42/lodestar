@@ -365,14 +365,42 @@ check(ns.profReagents[6291][3] == "f:fish:25" and ns.profReagents[13889][3] == "
 	and ns.profReagents[8365][3] == "f:fish:225", "o skill de pescar o peixe")
 check(ns.profReagents[13756][3] == "" and ns.profReagents[13755][3] == "" and not ns.profFishFor[13756],
 	"Summer Bass e Winter Squid: da estação")
+-- o nível de pesca da zona (cmangos skill_fishing_base_level): as capitais −20, Moonglade 205, Burning Steppes 330
+check(ns.profFish["Stormwind City"].r == -20 and ns.profFish["Darnassus"].r == -20 and ns.profFish["Orgrimmar"].r == -20
+	and ns.profFish["Teldrassil"].r == -70 and ns.profFish["Moonglade"].r == 205 and ns.profFish["Burning Steppes"].r == 330
+	and not ns.profFish["Wailing Caverns"], "o nível de pesca das zonas (sem as instâncias)")
+check(ns.profReagents[6308][3] == "f:fish:75", "a Catfish: o 75 (as capitais são −20)")
+-- o loot como no cmangos: a subzona com loot próprio troca o da zona; o cardume tem o dele
+local function onde(it, z, campo, v)
+	for _, o in ipairs(ns.profFishFor[it] or {}) do
+		if o.z == z and (campo == nil and not o.sub and not o.pool or campo and o[campo] == v) then return o end
+	end
+end
+local tel = onde(6291, "Teldrassil")
+local foraRut = false
+for _, n in ipairs(tel and tel.fora or {}) do foraRut = foraRut or n == "Rut'theran Village" end
+check(foraRut and not onde(6291, "Teldrassil", "sub", "Rut'theran Village"), "a Smallfish em Teldrassil, longe de Rut'theran Village")
+check(not onde(8365, "Desolace", "sub", "Shadowprey Village") and onde(6362, "Desolace", "sub", "Shadowprey Village")
+	and onde(6362, "Desolace", "sub", "Shadowprey Village").f == "H", "Shadowprey Village: a Rockscale Cod, não a truta; vila da Horda")
+local cardume = onde(6358, "The Barrens", "pool", "Oily Blackmouth School")
+check(cardume and cardume.p == 85 and #(cardume.pts or "") >= 4 and not onde(6358, "The Barrens", "sub", "The Forgotten Pools"),
+	"o Oily Blackmouth: o cardume dele nos Barrens, não as Forgotten Pools")
+check(not onde(13760, "The Hinterlands", "sub", "Revantusk Village") and onde(6303, "Durotar", "sub", "Sen'jin Village") == nil,
+	"Revantusk Village (só o da estação) e Sen'jin Village (sem a Mackerel)")
+check(ns.profReagents[3857][3] == "" and not ns.profFishFor[3857], "o carvão é de vendedor, não de pescar")
 local elwynn = false
 for _, o in ipairs(ns.profFishFor[6291]) do elwynn = elwynn or o.z == "Elwynn Forest" end
 check(elwynn, "a Brilliant Smallfish sai em Elwynn")
 for it, l in pairs(ns.profFishFor) do
 	check((ns.profReagents[it][3]):match("^f:fish:%d+$"), it .. ": peixe com onde pescar")
+	local req = 300
 	for i, o in ipairs(l) do
+		req = math.min(req, math.max(1, o.r + 95))
 		check(ns.profFish[o.z] and o.p >= 15 and (i == 1 or l[i - 1].p >= o.p), it .. " em " .. o.z)
+		check((o.sub and 1 or 0) + (o.pool and 1 or 0) + (o.fora and 1 or 0) <= 1 and (not o.pool or #(o.pts or "") >= 4)
+			and (o.sub or o.r == ns.profFish[o.z].r) and (not o.f or o.sub), it .. ": o lugar em " .. o.z)
 	end
+	check(ns.profReagents[it][3] == "f:fish:" .. req, it .. ": o skill da fonte é o do lugar mais fácil")
 end
 -- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
 for _, r in pairs(ns.profReagents) do

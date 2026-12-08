@@ -21,12 +21,21 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Esfolar** (`ns.profSkin`): as criaturas do banco do Forever que o cmangos diz serem fera (`CreatureType` 1) com
   esfola (`SkinningLootId`); a nova do Forever (fora do cmangos), pelo fim do nome (`FERAS`). Comuns, com nível e ao
   menos 4 pontos.
-- **Pesca** (`ns.profFish[zona] = { r, p }`): o skill da zona (`PESCA`, tabela clássica; sem escapar = r + 95); os
-  pontos são os cardumes e os NPCs de pesca da zona (pescador, fornecedor, treinador: à beira d'água).
-- **O peixe dos reagentes** (`ns.profFishFor[item] = { { z, p }, … }`): a chance por lançamento (%) em cada zona de
-  pesca (`fishing_loot_template` do cmangos, pela zona do `AreaTable`, com as referências; no grupo, a linha sem
-  chance divide o que sobra), só a de ao menos 15% (`PEIXE_MIN`), da maior; fora o da estação (o peixe com linha de
-  condição em qualquer tabela — Summer Bass, Winter Squid —, mesmo onde uma referência o lista sem ela).
+- **Pesca** (`ns.profFish[zona] = { r, p }`): o nível de pesca da zona (cmangos `skill_fishing_base_level`; sem
+  escapar = r + 95: as iniciais −70, as capitais −20, Moonglade 205, Burning Steppes 330) — as zonas sem pai, nos
+  dois continentes, com loot de pesca (sem as instâncias); os pontos são os cardumes e os NPCs de pesca da zona
+  (pescador, fornecedor, treinador: à beira d'água).
+- **O peixe dos reagentes** (`ns.profFishFor[item] = { { z, p, r, sub | fora | pool + pts, f }, … }`): a chance por
+  lançamento (%) em cada lugar de pesca, como no cmangos — o `fishing_loot_template` da área (com as referências; no
+  grupo, a linha sem chance divide o que sobra), e a subzona com loot próprio troca o da zona (Rut'theran Village,
+  em Teldrassil: só o do mar; Shadowprey Village, em Desolace: a Rockscale Cod, não a truta; as Forgotten Pools, nos
+  Barrens: o Deviate Fish). Lugares: a água aberta da zona (`fora`: as subzonas dela com loot próprio sem o peixe), a
+  subzona (`sub`; `f`: a facção da vila, `CIDADE` — Southshore, Theramore, Shadowprey, Sen'jin…) e o cardume (`pool`:
+  o gameobject de tipo 25 com o loot dele — o Oily Blackmouth School, 85% Oily Blackmouth —; `pts`, os pontos dele na
+  zona, do banco do Forever). `r`: o nível de pesca do lugar (o da subzona, se ela tem; o da zona). Só os de ao
+  menos 15% (`PEIXE_MIN`), da maior chance; fora o da estação (o peixe com linha de condição em qualquer tabela —
+  Summer Bass, Winter Squid —, mesmo onde uma referência o lista sem ela) e o item de vendedor (o carvão, que a lava de
+  Un'Goro dá).
 - **Criação** (`ns.profRecipes[linha]`): SkillLineAbility, SpellReagents, SpellEffect (24) e SpellName do cliente —
   receita, cores (amarelo e cinza; o verde é o meio), reagentes, item feito (fora o que não existe no Forever e os
   feitiços do SoD, 400000–999999; os novos do Forever, de 1000000, entram). **De onde se aprende e com que skill** (o
@@ -54,8 +63,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   "m:nó:skill" / "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`),
   "smelt:minério:skill[:feitiço]" (só a do cobre vem com a Mineração, skill 1 e sem feitiço; a do treinador leva o
   skill de aprender e o feitiço; a de quest — Dark Iron, Azerothium, Heavy Thorium — o amarelo do cliente e o
-  feitiço), "f:fish:skill" (o peixe cru do `ns.profFishFor`: o skill de pescar sem escapar na zona mais fácil
-  dele, o nível dela + 95, até 300), ou "cloth" (`PANO`); venda e pilha do ItemSparse (`SellPrice`, `Stackable`). Entram também o que vai
+  feitiço), "f:fish:skill" (o peixe do `ns.profFishFor`: o skill de pescar sem escapar no lugar mais fácil
+  dele, o nível + 95, até 300), ou "cloth" (`PANO`); venda e pilha do ItemSparse (`SellPrice`, `Stackable`). Entram também o que vai
   na fundição das barras usadas, até o minério (a barra de estanho, o carvão, os minérios).
 - **Fundição** (`ns.profSmelt[barra] = { sp, n, r = { item, qtd, … }, c = quantas saem, t = { treinadores } | a = 1 |
   q = 1 }`): o feitiço, o que entra (SpellReagents: o bronze, cobre + estanho e saem 2; o aço, ferro + carvão) e de
@@ -156,9 +165,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele — o mesmo na AH até 10 prata
   (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó — a zona com mais pontos dele no continente do jogador
   (o outro só sem nenhuma aqui: o Leste tem muito mais pontos e ganharia sempre). O do peixe (a Culinária com a
-  Pesca, "pesque"), a vara antes (como a picareta) e a zona do `ns.profFishFor` que a Pesca do jogador pesca sem
-  escapar (o nível dela + 95, até 300), depois a do continente, depois a de mais chance; fora a terra inicial da
-  outra facção (`P.ENEMY`); o ponto, um cardume de lá (a zona sem cardume: só ela).
+  Pesca), a vara antes (como a picareta) e o lugar do `ns.profFishFor` que a Pesca do jogador pesca sem escapar (o
+  nível + 95, até 300), depois o do continente, depois o de mais chance; fora a terra inicial da outra facção
+  (`P.ENEMY`) e a vila dela (`f`). A nota diz o lugar — "pesque nos cardumes X (zona)", "pesque em subzona (zona)",
+  "pesque em zona, longe de: subzonas", "pesque em qualquer água de zona" — e o ponto é só o do cardume (na água
+  aberta e na subzona o mapa não diz onde: o passo vai sem `|goto`).
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
   — logo depois de um treino de rank, o do treino, se a ensina (o jogador está ali); e, logo depois do treino, mesmo
   com a primeira da faixa já sabida (ou à venda, ou que vem com a profissão), as que ele ensina e o skill deixa —
@@ -211,7 +222,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   página com uma margem só; o plano sem a receita cuja ferramenta não dá para ter, os passos da ferramenta (`sem`,
   criar até tê-la), cada categoria pedida com a ferramenta nos dados (vendedor nas duas facções ou receita na
   linha), o bastão, a chave, o martelo, a picareta, a faca e a vara (sem a Goblin Fishing Pole); a fundição com o
-  feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções); o item
+  feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções); o nível
+  de pesca do cmangos (as capitais −20, Moonglade, Burning Steppes; sem as instâncias), o peixe pela subzona (a
+  Smallfish longe de Rut'theran Village; Shadowprey Village com a Rockscale Cod, sem a truta, vila da Horda;
+  Revantusk e Sen'jin) e pelo cardume (o Oily Blackmouth School nos Barrens), o carvão de vendedor, cada lugar com um
+  tipo só, o nível da zona e o skill da fonte pelo lugar mais fácil; o item
   de receita do mesmo nome (o manual do Major Healing Potion no 275, o Lesser Arcane Elixir da Alquimia, as Radiant
   Gloves da Alfaiataria); o peixe cru com o skill de pescar (25, 225; até 300), onde sai (a Brilliant Smallfish em
   Elwynn; cada zona com cardume, ≥ 15%, da maior) e o da estação fora.
@@ -242,5 +257,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   o minério, o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
   com o martelo e a chave (aprender antes de criar; guardar uma das feitas), e a picareta, a faca e a vara (com
   "equipe") logo depois de aprender; a Culinária com a Pesca (300 e 100, as duas facções): o peixe que ela alcança
-  pescado, não comprado, a vara antes, a zona onde ele sai, que o skill pesca sem escapar e não é da outra facção,
-  com "pesque"; sem a Pesca, nada de pescar.
+  pescado, não comprado, a vara antes, o lugar onde ele sai (a nota diz qual), que o skill pesca sem escapar e não é
+  da outra facção nem vila dela, o ponto só no cardume e o guia montado; a nota e o `|goto` de cada lugar (cardume,
+  subzona, longe de, a zona inteira; a vila da Horda, nada para a Aliança), o continente antes da chance e o skill
+  antes do continente; sem a Pesca, nada de pescar.
