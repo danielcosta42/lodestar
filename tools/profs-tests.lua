@@ -232,8 +232,8 @@ for _, id in ipairs({ 186, 182 }) do
 end
 check(#ns.profSkin > 50, "feras para esfolar")
 local tiers = {}
-for _, f in pairs(ns.profFish) do if #f.p > 0 then tiers[f.r] = true end end
-check(tiers[-70] and tiers[-20] and tiers[55] and tiers[130], "cardumes nas zonas de cada nível de pesca")
+for _, f in pairs(ns.profFish) do if #P.FishPoints(f, "A") > 0 and #P.FishPoints(f, "H") > 0 then tiers[f.r] = true end end
+check(tiers[-70] and tiers[-20] and tiers[55] and tiers[130], "cardumes para as duas facções em cada nível de pesca")
 for _, l in ipairs(P.LINES) do
 	if l.kind == "craft" then
 		local rs = ns.profRecipes[l.id]
@@ -414,7 +414,20 @@ for _, f in ipairs(ns.profSkin) do
 end
 -- pesca: as zonas iniciais das duas facções têm onde pescar
 for _, z in ipairs({ "Durotar", "Mulgore", "Tirisfal Glades", "Elwynn Forest", "Dun Morogh", "Teldrassil" }) do
-	check(#ns.profFish[z].p >= 4, "pesca em " .. z)
+	check(#P.FishPoints(ns.profFish[z], P.ENEMY.A[z] and "H" or "A") >= 4, "pesca em " .. z)
+end
+-- o NPC de pesca de uma facção (a vila dela) só para ela, e só onde a zona não tem cardume: Shadowprey Village
+-- (Desolace) não é lugar da Aliança; Southshore (Hillsbrad, com os cardumes) fica de fora
+check(P.FishPoints(ns.profFish["Desolace"], "A") == "" and #P.FishPoints(ns.profFish["Desolace"], "H") >= 4
+	and not ns.profFish["Hillsbrad Foothills"].pA and #ns.profFish["Hillsbrad Foothills"].p >= 40, "os pontos de pesca da facção")
+for z, f in pairs(ns.profFish) do
+	check(not ((f.pA or f.pH) and #f.p > 0), z .. ": NPC da facção só sem cardume")
+end
+for _, fc in ipairs({ "A", "H" }) do
+	local outra = fc == "A" and "Desolace" or "Loch Modan"
+	for _, b in ipairs(P.FishPlan(ns.profFish, 1, 300, { fac = fc, sameCont = function(z) return z == outra end })) do
+		check(b.zone ~= outra and (b.none or #P.FishPoints(ns.profFish[b.zone], fc) > 0), fc .. ": a pesca na vila da outra facção")
+	end
 end
 local fpH = P.FishPlan(ns.profFish, 1, 75, { fac = "H" })
 check(fpH[1].zone and not fpH[1].none, "pesca da Horda de 1 a 75")

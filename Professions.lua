@@ -168,6 +168,10 @@ function P.SkinPlan(feras, from, to, opts)
 end
 
 -- Pesca: a zona de maior nível sem escapar peixe (nível dela + 95 até o skill; as de -70 sempre), com cardumes
+-- os pontos de pesca da zona que servem à facção `fc`: os cardumes e os NPCs neutros (p) e, sem cardume, os NPCs
+-- dela (pA/pH: a vila da outra facção — Shadowprey, Southshore — não)
+function P.FishPoints(f, fc) return (f.p or "") .. (fc and f["p" .. fc] or "") end
+
 function P.FishPlan(fish, from, to, opts)
 	opts = opts or {}
 	local out = {}
@@ -176,10 +180,11 @@ function P.FishPlan(fish, from, to, opts)
 		local a, b = cs[i], cs[i + 1]
 		local best, bz
 		for z, f in pairs(fish or {}) do
-			local ok = (f.r == -70 or f.r + 95 <= a) and count(f.p) > 0
+			local pts = P.FishPoints(f, opts.fac)
+			local ok = (f.r == -70 or f.r + 95 <= a) and count(pts) > 0
 				and not (opts.fac and P.ENEMY[opts.fac] and P.ENEMY[opts.fac][z])
 			if ok then
-				local k = { f.r, (opts.sameCont and opts.sameCont(z)) and 1 or 0, count(f.p) }
+				local k = { f.r, (opts.sameCont and opts.sameCont(z)) and 1 or 0, count(pts) }
 				if not best or k[1] > best[1] or (k[1] == best[1] and (k[2] > best[2]
 					or (k[2] == best[2] and (k[3] > best[3] or (k[3] == best[3] and z < bz))))) then
 					best, bz = k, z
@@ -621,16 +626,18 @@ local function lugarDoNo(linha, nome)
 end
 
 -- onde pescar o peixe (ns.profFishFor; o loot como no cmangos: a subzona com loot próprio troca o da zona, o cardume
--- tem o dele): o lugar que a Pesca do jogador pesca sem escapar (o nível + 95, até 300) antes, o continente depois, e
--- o de mais chance por lançamento (a lista vem da maior); fora a terra inicial da outra facção e a vila dela. O ponto,
+-- tem o dele): o lugar que a Pesca do jogador pesca sem escapar (o nível + 95; o teto de 300 só sem outro) antes, o
+-- continente depois, e o de mais chance por lançamento; fora a terra inicial da outra facção e a vila dela. O ponto,
 -- só o do cardume (na água aberta e na subzona, o mapa não diz onde: a nota diz) -> zona, ponto, nota
 local function lugarDaPesca(item, skill)
 	local cont, inimiga, f = sameCont(), P.ENEMY[fac()], fac()
 	local best, bk
 	for _, o in ipairs(ns.profFishFor and ns.profFishFor[item] or {}) do
 		if not (inimiga and inimiga[o.z]) and (not o.f or o.f == f) then
-			local k = (skill >= min(300, max(1, o.r + 95)) and 2 or 0) + (cont(o.z) and 1 or 0)
-			if not bk or k > bk then best, bk = o, k end
+			-- o teto de 300 só como último caso: o lugar de nível 330 (+95 = 425) não pesca no 300
+			local k = (skill >= o.r + 95 and 4 or 0) + (skill >= min(300, max(1, o.r + 95)) and 2 or 0)
+				+ (cont(o.z) and 1 or 0)
+			if not bk or k > bk or (k == bk and o.p > best.p) then best, bk = o, k end
 		end
 	end
 	if not best then return end
@@ -1012,7 +1019,7 @@ function P:Build(id)
 		elseif line.kind == "fish" then
 			for _, b in ipairs(plano) do
 				if b.zone then
-					local p = P.Loop(P.Decode(ns.profFish[b.zone].p), 3)
+					local p = P.Loop(P.Decode(P.FishPoints(ns.profFish[b.zone], fac())), 3)
 					itens[#itens + 1] = { kind = "loop", zone = b.zone, to = b.to, pts = p,
 						note = L.PROF_FISH_NOTE:format(b.to) }
 					linhas[#linhas + 1] = { title = ("%d–%d · %s"):format(b.from, b.to, ns.LocalizedZone(b.zone)),

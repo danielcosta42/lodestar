@@ -23,8 +23,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   menos 4 pontos.
 - **Pesca** (`ns.profFish[zona] = { r, p }`): o nível de pesca da zona (cmangos `skill_fishing_base_level`; sem
   escapar = r + 95: as iniciais −70, as capitais −20, Moonglade 205, Burning Steppes 330) — as zonas sem pai, nos
-  dois continentes, com loot de pesca (sem as instâncias); os pontos são os cardumes e os NPCs de pesca da zona
-  (pescador, fornecedor, treinador: à beira d'água).
+  dois continentes, com loot de pesca (sem as instâncias); os pontos (`p`) são os cardumes da zona e, só na zona sem cardume, os NPCs
+  de pesca (pescador, fornecedor, treinador: à beira d'água) — o neutro em `p`, o de uma facção em `pA`/`pH` (a vila
+  dela: Shadowprey, Thelsamar), que só servem a ela (`P.FishPoints(zona, facção)`, no plano e no circuito).
 - **O peixe dos reagentes** (`ns.profFishFor[item] = { { z, p, r, sub | fora | pool + pts, f }, … }`): a chance por
   lançamento (%) em cada lugar de pesca, como no cmangos — o `fishing_loot_template` da área (com as referências; no
   grupo, a linha sem chance divide o que sobra), e a subzona com loot próprio troca o da zona (Rut'theran Village,
@@ -99,8 +100,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   só se junta à de antes com os mesmos nós (o nó que libera no meio entra no circuito; o que fica cinza sai).
 - **Esfolar** (`P.SkinPlan`): o mesmo, com o skill pela fera (`P.SkinReq`) e só feras com a faixa toda até 3 níveis
   acima do jogador.
-- **Pesca** (`P.FishPlan`): por faixa, a zona de maior nível sem escapar peixe com ponto (as de −70 sempre), o mesmo
-  continente antes.
+- **Pesca** (`P.FishPlan`): por faixa, a zona de maior nível sem escapar peixe com ponto para a facção do jogador
+  (`P.FishPoints`; as de −70 sempre), o mesmo continente antes; fora a terra inicial da outra facção.
 - **Circuito** (`P.Loop`): os pontos em células de 4, as 12 mais cheias, vizinho mais perto + 2-opt.
 - **Criação** (`P.CraftPlan`): a cada 5 pontos, a receita aprendível de menor custo esperado por ponto ((custo +
   `CRAFT_COST`) ÷ chance, até o cinza dela; vezes = Σ 1/chance, guardadas ponto a ponto em `parts`). O `CRAFT_COST`
@@ -166,7 +167,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó — a zona com mais pontos dele no continente do jogador
   (o outro só sem nenhuma aqui: o Leste tem muito mais pontos e ganharia sempre). O do peixe (a Culinária com a
   Pesca), a vara antes (como a picareta) e o lugar do `ns.profFishFor` que a Pesca do jogador pesca sem escapar (o
-  nível + 95, até 300), depois o do continente, depois o de mais chance; fora a terra inicial da outra facção
+  nível + 95; o teto de 300 só sem outro lugar: o de nível 330 não pesca no 300 — a Bay of Storms perde para a
+  Jagged Reef), depois o do continente, depois o de mais chance; fora a terra inicial da outra facção
   (`P.ENEMY`) e a vila dela (`f`). A nota diz o lugar — "pesque nos cardumes X (zona)", "pesque em subzona (zona)",
   "pesque em zona, longe de: subzonas", "pesque em qualquer água de zona" — e o ponto é só o do cardume (na água
   aberta e na subzona o mapa não diz onde: o passo vai sem `|goto`).
@@ -225,8 +227,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções); o nível
   de pesca do cmangos (as capitais −20, Moonglade, Burning Steppes; sem as instâncias), o peixe pela subzona (a
   Smallfish longe de Rut'theran Village; Shadowprey Village com a Rockscale Cod, sem a truta, vila da Horda;
-  Revantusk e Sen'jin) e pelo cardume (o Oily Blackmouth School nos Barrens), o carvão de vendedor, cada lugar com um
-  tipo só, o nível da zona e o skill da fonte pelo lugar mais fácil; o item
+  Revantusk e Sen'jin) e pelo cardume (o Oily Blackmouth School nos Barrens), o carvão de vendedor, os pontos de pesca da facção (Shadowprey só
+  para a Horda; Hillsbrad pelos cardumes, sem Southshore; NPC de facção só na zona sem cardume; o plano de pesca das
+  duas facções nunca na vila da outra), cada lugar com um tipo só, o nível da zona e o skill da fonte pelo lugar mais fácil; o item
   de receita do mesmo nome (o manual do Major Healing Potion no 275, o Lesser Arcane Elixir da Alquimia, as Radiant
   Gloves da Alfaiataria); o peixe cru com o skill de pescar (25, 225; até 300), onde sai (a Brilliant Smallfish em
   Elwynn; cada zona com cardume, ≥ 15%, da maior) e o da estação fora.
@@ -259,5 +262,6 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   "equipe") logo depois de aprender; a Culinária com a Pesca (300 e 100, as duas facções): o peixe que ela alcança
   pescado, não comprado, a vara antes, o lugar onde ele sai (a nota diz qual), que o skill pesca sem escapar e não é
   da outra facção nem vila dela, o ponto só no cardume e o guia montado; a nota e o `|goto` de cada lugar (cardume,
-  subzona, longe de, a zona inteira; a vila da Horda, nada para a Aliança), o continente antes da chance e o skill
-  antes do continente; sem a Pesca, nada de pescar.
+  subzona, longe de, a zona inteira; a vila da Horda, nada para a Aliança), a maior chance (a lista em qualquer
+  ordem), o continente antes da chance, o skill antes do continente e o 330 só sem outro lugar; a rota de Pesca das
+  duas facções com pontos em cada circuito; sem a Pesca, nada de pescar.

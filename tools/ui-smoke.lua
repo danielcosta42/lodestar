@@ -1059,6 +1059,22 @@ step("Professions", function()
 	assert(pesca.itens[2] and pesca.itens[2].kind == "train", "Pesca 225: a quest de Artesão depois da vara")
 	-- a Culinária com a Pesca (a parceira): o peixe cru se pesca — a vara antes, a zona da facção —, não se compra
 	_G.UnitLevel = function() return 60 end
+	-- a rota de Pesca: cada circuito com pontos para a facção (o NPC de pesca da vila dela; o da outra, não)
+	for _, lado in ipairs({ "Alliance", "Horde" }) do
+		local fgP = G.UnitFactionGroup
+		G.UnitFactionGroup = function() return lado, lado end
+		skills[1] = { name = "Fishing", rank = 1, maxRank = 75 }
+		local loops = 0
+		for _, it in ipairs(P:Build(356).itens) do
+			if it.kind == "loop" then
+				loops = loops + 1
+				assert(#it.pts > 0, lado .. ": o circuito de pesca em " .. it.zone .. " sem ponto")
+			end
+		end
+		G.UnitFactionGroup = fgP
+		skills[1] = s1b
+		assert(loops > 0, lado .. ": a rota de Pesca")
+	end
 	for _, caso in ipairs({ { "Alliance", 300 }, { "Horde", 300 }, { "Alliance", 100 }, { "Horde", 100 } }) do
 		local lado, pv = caso[1], caso[2]
 		local fgC = G.UnitFactionGroup
@@ -1135,7 +1151,7 @@ step("Professions", function()
 	-- o continente do jogador antes da chance; o skill antes do continente
 	local pwF, wF = ns.Travel.PlayerWorld, ns.Travel.World
 	ns.Travel.PlayerWorld = function() return { c = 1, x = 0, y = 0 } end
-	ns.Travel.World = function(z, x, y) return { c = z == "Teldrassil" and 1 or 0, x = x, y = y } end
+	ns.Travel.World = function(z, x, y) return { c = (z == "Teldrassil" or z == "Darkshore") and 1 or 0, x = x, y = y } end
 	local function ondePesca(pv, lista)
 		skills[1] = { name = "Fishing", rank = pv, maxRank = 300 }
 		ns.profFishFor[6291] = lista
@@ -1145,7 +1161,13 @@ step("Professions", function()
 	end
 	local zc = ondePesca(300, { { z = "Elwynn Forest", p = 85, r = -70 }, { z = "Teldrassil", p = 40, r = -70 } })
 	local zs = ondePesca(100, { { z = "Elwynn Forest", p = 85, r = -70 }, { z = "Teldrassil", p = 90, r = 55 } })
+	-- a de mais chance (a lista em qualquer ordem); o lugar de nível 330 (não pesca no 300) só sem outro
+	local zp = ondePesca(300, { { z = "Darkshore", p = 40, r = -70 }, { z = "Teldrassil", p = 85, r = -70 } })
+	local z3 = ondePesca(300, { { z = "Teldrassil", p = 18, r = 330 }, { z = "Darkshore", p = 15, r = 205 } })
+	local z4 = ondePesca(300, { { z = "Teldrassil", p = 18, r = 330 } })
 	ns.Travel.PlayerWorld, ns.Travel.World = pwF, wF
+	assert(zp == "Teldrassil", "pescar onde o peixe sai mais (" .. tostring(zp) .. ")")
+	assert(z3 == "Darkshore" and z4 == "Teldrassil", "o 330 só sem outro lugar (" .. tostring(z3) .. ", " .. tostring(z4) .. ")")
 	assert(zc == "Teldrassil", "pescar no continente do jogador (" .. tostring(zc) .. ")")
 	assert(zs == "Elwynn Forest", "pescar onde o skill não deixa escapar, mesmo no outro continente (" .. tostring(zs) .. ")")
 	ns.profFishFor[6291] = ff

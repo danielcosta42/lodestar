@@ -177,12 +177,19 @@ def main(argv):
             for z, pts in (o.get("spawns") or {}).items():
                 if zona(z):
                     cardumes[zona(z)] += pts
-    # os NPCs de pesca (pescador, fornecedor, treinador): à beira d'água — onde a zona não tem cardume no banco
+    # os NPCs de pesca (pescador, fornecedor, treinador): à beira d'água — só onde a zona não tem cardume no banco; o
+    # de uma facção (a vila dela: Shadowprey, Southshore) só para ela ("A"/"H"; o neutro, "")
+    cardumes_pool = {z: list(v) for z, v in cardumes.items()}
+    pesca_npc = defaultdict(lambda: defaultdict(list))
     for v in npcs.values():
         if re.search(r"\bFish", v.get("subName") or ""):
+            lado = v.get("faction") if v.get("faction") in ("A", "H") else ""
             for z, pts in (v.get("spawns") or {}).items():
                 if zona(z):
-                    cardumes[zona(z)] += [p for p in pts if p[0] >= 0][:1]
+                    pesca_npc[zona(z)][lado] += [p for p in pts if p[0] >= 0][:1]
+    for z, por_lado in pesca_npc.items():
+        if not pontos(cardumes_pool.get(z, [])):
+            cardumes[z] += por_lado[""]
 
     # -- esfolar: as feras comuns, com nível
     feras = []
@@ -538,7 +545,11 @@ def main(argv):
     lines.append("}")
     lines.append("ns.profFish = {")
     for z, (_, req) in sorted(pesca_zona.items(), key=lambda t: (t[1][1], t[0])):
-        lines.append("\t[%s] = { r = %d, p = %s }," % (lua_str(z), req, lua_str(pontos(cardumes.get(z, [])))))
+        p = pontos(cardumes.get(z, []))
+        # sem cardume, os NPCs da facção: pA, pH (os pontos da zona para cada uma: p .. pA / p .. pH)
+        lados = "".join(", p%s = %s" % (f, lua_str(pontos(pesca_npc[z][f])))
+                        for f in ("A", "H") if not pontos(cardumes_pool.get(z, [])) and pontos(pesca_npc[z][f]))
+        lines.append("\t[%s] = { r = %d, p = %s%s }," % (lua_str(z), req, lua_str(p), lados))
     lines.append("}")
     # onde pescar cada peixe dos reagentes: a zona e a chance por lançamento (%), da maior
     lines.append("-- ns.profFishFor[item] = { { z = zona, p = chance % por lançamento, r = nível de pesca, e: sub = a subzona"
@@ -720,7 +731,7 @@ def main(argv):
         fh.write("\n".join(lines) + "\n")
     print("ok: nós %d minério / %d erva, %d feras, %d zonas de pesca (%d com ponto), receitas %s, %d reagentes, "
           "%d treinadores" % (len(nos[MINING]), len(nos[HERB]), len(feras), len(pesca_zona),
-                              sum(1 for z in pesca_zona if pontos(cardumes.get(z, []))),
+                              sum(1 for z in pesca_zona if pontos(cardumes.get(z, [])) or any(pesca_npc[z].values())),
                               {CRIACAO[k]: len(v) for k, v in receitas.items()}, len(reagentes), n_prof))
 
 
