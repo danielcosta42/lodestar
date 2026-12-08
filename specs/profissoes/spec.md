@@ -24,7 +24,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Pesca** (`ns.profFish[zona] = { r, p }`): o nível de pesca da zona (cmangos `skill_fishing_base_level`; sem
   escapar = r + 95: as iniciais −70, as capitais −20, Moonglade 205, Burning Steppes 330) — as zonas sem pai, nos
   dois continentes, com loot de pesca (sem as instâncias); os pontos (`p`) são os cardumes da zona e, só na zona sem cardume, os NPCs
-  de pesca (pescador, fornecedor, treinador: à beira d'água) — o neutro em `p`, o de uma facção em `pA`/`pH` (a vila
+  de pesca (pescador, fornecedor, treinador: à beira d'água; sem o de evento — o Fishing Promoter da Extravaganza, na
+  praça de Ironforge e Orgrimmar) — o neutro em `p`, o de uma facção em `pA`/`pH` (a vila
   dela: Shadowprey, Thelsamar), que só servem a ela (`P.FishPoints(zona, facção)`, no plano e no circuito).
 - **O peixe dos reagentes** (`ns.profFishFor[item] = { { z, p, r, sub | fora | pool + pts, f }, … }`): a chance por
   lançamento (%) em cada lugar de pesca, como no cmangos — o `fishing_loot_template` da área (com as referências; no
@@ -192,7 +193,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **No 300** (nada a subir): sem rota e sem passo de ferramenta (a página diz "já no 300").
 - **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali, sem o treino
   dessa faixa (que pode pedir um nível que o jogador não tem), e a página diz "suba de nível e reabra a rota".
-- **Página Profissões** (Central): à esquerda as 12, com skill/máximo; à direita a profissão, as combinações
+- **Página Profissões** (Central, entre Colecionáveis e Segredos — `order` 5.2): à esquerda as 12, com skill/máximo; à direita a profissão, as combinações
   (`P.COMBOS`, com o porquê; dourada se o jogador não tem a outra; sem nenhuma — Primeiros Socorros —, sem o título)
   e o plano (treinos, faixas com zona e nós/feras,
   receitas a comprar, criações com vezes e materiais); "Fazer a rota" → `P:Start`. Atualiza no
@@ -227,8 +228,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções); o nível
   de pesca do cmangos (as capitais −20, Moonglade, Burning Steppes; sem as instâncias), o peixe pela subzona (a
   Smallfish longe de Rut'theran Village; Shadowprey Village com a Rockscale Cod, sem a truta, vila da Horda;
-  Revantusk e Sen'jin) e pelo cardume (o Oily Blackmouth School nos Barrens), o carvão de vendedor, os pontos de pesca da facção (Shadowprey só
-  para a Horda; Hillsbrad pelos cardumes, sem Southshore; NPC de facção só na zona sem cardume; o plano de pesca das
+  Revantusk e Sen'jin) e pelo cardume (o Oily Blackmouth School nos Barrens), o carvão de vendedor, os pontos de pesca da facção (cada uma com onde
+  pescar em cada nível, fora da terra da outra; sem o Fishing Promoter; Shadowprey só para a Horda; Hillsbrad pelos cardumes, sem Southshore; NPC de facção só na zona sem cardume; o plano de pesca das
   duas facções nunca na vila da outra), cada lugar com um tipo só, o nível da zona e o skill da fonte pelo lugar mais fácil; o item
   de receita do mesmo nome (o manual do Major Healing Potion no 275, o Lesser Arcane Elixir da Alquimia, as Radiant
   Gloves da Alfaiataria); o peixe cru com o skill de pescar (25, 225; até 300), onde sai (a Brilliant Smallfish em
@@ -247,7 +248,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da
   página menor que a soma dos lotes, a página (Primeiros Socorros sem o título das combinações), o Thunder Ale de
-  vendedor só para a Aliança, o menu da Central acima do rodapé, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes;
+  vendedor só para a Aliança, o menu da Central acima do rodapé (Profissões entre
+  Colecionáveis e Segredos), a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes;
   as ferramentas: cada criar e cada circuito com a ferramenta antes (o martelo da Ferraria, que some com o que serve
   na bolsa; nenhum passo com ela na bolsa), o Runed Copper Rod criado antes do primeiro encantamento (o `only` some
   com o de prata) e o de prata depois (aprendido na mesma visita ao treinador, como a chave da Engenharia sem

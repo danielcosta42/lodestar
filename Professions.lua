@@ -1199,7 +1199,7 @@ end)
 --------------------------------------------------------------------------------
 -- a página Profissões
 --------------------------------------------------------------------------------
-local PAGE = { label = L.PROF_PAGE, glyph = "martelo", order = 5 }
+local PAGE = { label = L.PROF_PAGE, glyph = "martelo", order = 5.2 }
 local sel = 186
 
 function P:Select(id) sel = id end

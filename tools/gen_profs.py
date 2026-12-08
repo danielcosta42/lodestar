@@ -177,19 +177,6 @@ def main(argv):
             for z, pts in (o.get("spawns") or {}).items():
                 if zona(z):
                     cardumes[zona(z)] += pts
-    # os NPCs de pesca (pescador, fornecedor, treinador): à beira d'água — só onde a zona não tem cardume no banco; o
-    # de uma facção (a vila dela: Shadowprey, Southshore) só para ela ("A"/"H"; o neutro, "")
-    cardumes_pool = {z: list(v) for z, v in cardumes.items()}
-    pesca_npc = defaultdict(lambda: defaultdict(list))
-    for v in npcs.values():
-        if re.search(r"\bFish", v.get("subName") or ""):
-            lado = v.get("faction") if v.get("faction") in ("A", "H") else ""
-            for z, pts in (v.get("spawns") or {}).items():
-                if zona(z):
-                    pesca_npc[zona(z)][lado] += [p for p in pts if p[0] >= 0][:1]
-    for z, por_lado in pesca_npc.items():
-        if not pontos(cardumes_pool.get(z, [])):
-            cardumes[z] += por_lado[""]
 
     # -- esfolar: as feras comuns, com nível
     feras = []
@@ -302,6 +289,21 @@ def main(argv):
     for r in cm["creature"]:
         aparicoes[int(r["id"])].append(int(r["guid"]))
     de_evento = {e for e, gs in aparicoes.items() if all(g in no_evento for g in gs)}
+
+    # os NPCs de pesca (pescador, fornecedor, treinador): à beira d'água — só onde a zona não tem cardume no banco, e
+    # sem o de evento (o Fishing Promoter da Extravaganza, na praça de Ironforge e Orgrimmar); o de uma facção (a vila
+    # dela: Shadowprey, Thelsamar) só para ela ("A"/"H"; o neutro, "")
+    cardumes_pool = {z: list(v) for z, v in cardumes.items()}
+    pesca_npc = defaultdict(lambda: defaultdict(list))
+    for k, v in npcs.items():
+        if re.search(r"\bFish", v.get("subName") or "") and int(k) not in de_evento:
+            lado = v.get("faction") if v.get("faction") in ("A", "H") else ""
+            for z, pts in (v.get("spawns") or {}).items():
+                if zona(z):
+                    pesca_npc[zona(z)][lado] += [p for p in pts if p[0] >= 0][:1]
+    for z, por_lado in pesca_npc.items():
+        if not pontos(cardumes_pool.get(z, [])):
+            cardumes[z] += por_lado[""]
 
     def comuns(it):
         # os vendedores comuns do item: sem o do Mercado Negro, o de evento e o de estoque limitado dele

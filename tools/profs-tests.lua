@@ -231,9 +231,14 @@ for _, id in ipairs({ 186, 182 }) do
 	check(nodes2[1].s <= 1, "o primeiro nó é de skill 1 (" .. nodes2[1].n .. ")")
 end
 check(#ns.profSkin > 50, "feras para esfolar")
-local tiers = {}
-for _, f in pairs(ns.profFish) do if #P.FishPoints(f, "A") > 0 and #P.FishPoints(f, "H") > 0 then tiers[f.r] = true end end
-check(tiers[-70] and tiers[-20] and tiers[55] and tiers[130], "cardumes para as duas facções em cada nível de pesca")
+-- cada facção tem onde pescar em cada nível (fora da terra inicial da outra)
+for _, fc in ipairs({ "A", "H" }) do
+	local tiers = {}
+	for z, f in pairs(ns.profFish) do
+		if #P.FishPoints(f, fc) > 0 and not P.ENEMY[fc][z] then tiers[f.r] = true end
+	end
+	check(tiers[-70] and tiers[-20] and tiers[55] and tiers[130], fc .. ": onde pescar em cada nível de pesca")
+end
 for _, l in ipairs(P.LINES) do
 	if l.kind == "craft" then
 		local rs = ns.profRecipes[l.id]
@@ -423,6 +428,13 @@ check(P.FishPoints(ns.profFish["Desolace"], "A") == "" and #P.FishPoints(ns.prof
 for z, f in pairs(ns.profFish) do
 	check(not ((f.pA or f.pH) and #f.p > 0), z .. ": NPC da facção só sem cardume")
 end
+-- o NPC de evento (o Fishing Promoter da Extravaganza: Barrus na praça de Ironforge, Grinkle em Orgrimmar) não é ponto
+local function temPonto(s, x, y)
+	for _, q in ipairs(P.Decode(s)) do if math.abs(q[1] - x) < 0.5 and math.abs(q[2] - y) < 0.5 then return true end end
+end
+check(not temPonto(P.FishPoints(ns.profFish["Ironforge"], "A"), 28.2, 75.0)
+	and not temPonto(P.FishPoints(ns.profFish["Orgrimmar"], "H"), 53.2, 70.6)
+	and temPonto(P.FishPoints(ns.profFish["Ironforge"], "A"), 48.2, 6.7), "o Fishing Promoter não é ponto de pesca")
 for _, fc in ipairs({ "A", "H" }) do
 	local outra = fc == "A" and "Desolace" or "Loch Modan"
 	for _, b in ipairs(P.FishPlan(ns.profFish, 1, 300, { fac = fc, sameCont = function(z) return z == outra end })) do

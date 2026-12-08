@@ -3057,5 +3057,8 @@ step("menu da Central", function()
 		end
 	end
 	assert(vistos >= 15, "os itens do menu (" .. vistos .. ")")
+	-- Profissões entre Colecionáveis e Segredos (sem empate na ordem: a posição não depende do registro)
+	local function y(id) return -fr.navItems[id]._ptargs.TOPLEFT[4] end
+	assert(y("collections") < y("professions") and y("professions") < y("secrets"), "a ordem do menu: Profissões")
 end)
 io.write(("ok: interface montada no tema %s\n"):format(ns.UI.theme))
