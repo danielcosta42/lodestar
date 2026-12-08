@@ -685,10 +685,17 @@ def main(argv):
         "[%d] = %s" % (l, lua_str(c) if c == "pole" else str(c)) for l, c in sorted(da_linha.items())))
 
     lines.append("-- ns.profSpecial[linha][rank] = { k = \"book\"|\"quest\", b = livro, lvl = nível pedido (o do livro, o"
-                 " da quest), A = {...}, H = {...} }")
+                 " da quest), A = {...}, H = {...} } (a facção com treinador do rank, sem)")
     nivel_item = {int(r["ID"]): int(r["RequiredLevel"] or 0) for r in isp}
     nivel_quest = {int(r["entry"]): int(r["MinLevel"] or 0) for r in cm["quest_template"]}
     lines.append("ns.profSpecial = {")
+    teto_rank = {"EXPERT": 225, "ARTISAN": 300}
+
+    def treinador_ensina(linha, rank, fac):
+        # um treinador da facção (com posição) ensina o rank: o especial não vale para ela (o Katoom the Angler, da
+        # Horda, ensina o Artesão de Pesca; para a Aliança, a quest do Nat Pagle)
+        return any(teto_rank[rank] in ranks[linha].get(npc, ()) and onde(npc, False)
+                   and fac in ((npcs.get(str(npc)) or {}).get("faction") or "") for npc in teto[linha])
     for linha in sorted(ESPECIAIS):
         lines.append("\t[%d] = {" % linha)
         for rank, (k, v) in sorted(ESPECIAIS[linha].items()):
@@ -714,6 +721,8 @@ def main(argv):
                     por[fac] = dict(onde(npc), q=q, qn=qq[1])
             partes = []
             for fac in ("A", "H"):
+                if treinador_ensina(linha, rank, fac):
+                    continue
                 e = por[fac]
                 c = campos(e)
                 if e.get("q"):

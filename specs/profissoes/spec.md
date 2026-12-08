@@ -79,7 +79,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   especialização. Annora (Encantamento de Artesão) fica dentro de Uldaman: a entrada (`DENTRO`).
 - **Ranks sem treinador** (`ns.profSpecial[linha][rank]`, `ESPECIAIS`): o Especialista de Pesca, Culinária e
   Primeiros Socorros é um livro (os vendedores do banco, por facção); o Artesão deles é uma quest (Nat Pagle,
-  Clamlette Surprise, Triage) — o gerador confere no cmangos que a quest dá um rank da linha. `lvl`: o nível que o
+  Clamlette Surprise, Triage) — o gerador confere no cmangos que a quest dá um rank da linha. Por facção: a que tem
+  treinador do rank (com posição) fica sem o especial e treina com ele (o Katoom the Angler, em Revantusk, ensina o
+  Artesão de Pesca à Horda; a Aliança faz a quest do Nat Pagle). `lvl`: o nível que o
   livro (`RequiredLevel`; o de Pesca, 20; os outros, nenhum) ou a quest (`MinLevel`) pede.
 - **Receitas à venda** (`ns.profRecipeItems[item] = { n, v = { vendedores com posição e facção } }`): só os
   vendedores comuns (a mesma regra dos reagentes: a do Gingerbread Cookie, só no Véu de Inverno, não está à venda).
@@ -217,7 +219,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (Copper Chain Belt 35, Wool Bandage 80), receitas que não se aprendem fora, couro da Feira não é de vendedor,
   feras que não se esfolam fora, pesca nas zonas iniciais das duas facções, cada linha × facção × rank com quem
   ensine (pelo `rk`: o Drakk Stonehand só o Artesão, o teto é o maior rank), o nível dos livros e das quests de
-  Artesão, o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
+  Artesão, o especial só para a facção sem treinador do rank (o Katoom para a Horda), o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
   especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
   fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
   conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia, a
@@ -240,7 +242,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha e o plano não gasta depois — o Fine Leather
   Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca) e 225/225 sem o treino de
-  Artesão, a vara antes da quest de Artesão da Pesca, a receita logo depois do treino com o treinador dele (75, 150
+  Artesão, a vara antes da quest de Artesão da Pesca (a Horda, com o Katoom the Angler), a receita logo depois do treino com o treinador dele (75, 150
   e 225 das criações), cada treino com quem ensina o rank (as 12, as duas facções, do aprender ao 225, de quatro
   lugares num mapa falso; ninguém de dentro de instância ou da terra inicial da outra facção se alguém de fora ensina, salvo na visita do treino; a receita
   que o do treino ensina e o skill da faixa deixa, na visita do treino), o nível do livro (o de Pesca pede 20; os outros, não), o `need` só no meio da

@@ -1057,6 +1057,18 @@ step("Professions", function()
 	_G.UnitLevel = lvlF
 	ferrPrimeiro({ 356, 6256 }, pesca)
 	assert(pesca.itens[2] and pesca.itens[2].kind == "train", "Pesca 225: a quest de Artesão depois da vara")
+	-- a Horda treina o Artesão de Pesca com o Katoom the Angler (o treinador ensina: sem a quest do Nat Pagle)
+	local fgK = G.UnitFactionGroup
+	G.UnitFactionGroup = function() return "Horde", "Horda" end
+	_G.UnitLevel = function() return 60 end
+	skills[1] = { name = "Fishing", rank = 225, maxRank = 225 }
+	local pescaH = P:Build(356)
+	skills[1] = s1b
+	_G.UnitLevel = lvlF
+	G.UnitFactionGroup = fgK
+	local trH = pescaH.itens[2]
+	assert(trH and trH.kind == "train" and trH.npc == 14740 and not (trH.note or ""):find("Nat Pagle", 1, true),
+		"Pesca 225 da Horda: o Katoom the Angler (" .. tostring(trH and trH.n) .. ")")
 	-- a Culinária com a Pesca (a parceira): o peixe cru se pesca — a vara antes, a zona da facção —, não se compra
 	_G.UnitLevel = function() return 60 end
 	-- a rota de Pesca: cada circuito com pontos para a facção (o NPC de pesca da vila dela; o da outra, não)

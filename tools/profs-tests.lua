@@ -467,6 +467,24 @@ check(rkDe(165, 11097) == "300", "Drakk Stonehand: só o Artesão (" .. tostring
 check(rkDe(165, 4212) == "225", "Telonis: só o Especialista")
 check(rkDe(165, 5564) == "150", "Simon Tanner: só o Artífice")
 check(rkDe(164, 2836) == "75,150,225,300", "Brikk Keencraft: todos")
+-- o especial (livro, quest) só para a facção sem treinador do rank: o Katoom the Angler (Horda) ensina o Artesão de
+-- Pesca; a Aliança faz a quest do Nat Pagle
+check(rkDe(356, 14740) == "75,150,300" and not ns.profSpecial[356].ARTISAN.H and ns.profSpecial[356].ARTISAN.A,
+	"Artesão de Pesca: o Katoom para a Horda, o Nat Pagle para a Aliança")
+local tetoDe = { EXPERT = 225, ARTISAN = 300 }
+for linha, rs in pairs(ns.profSpecial) do
+	for rank, esp in pairs(rs) do
+		for _, f in ipairs({ "A", "H" }) do
+			if esp[f] then
+				for _, e in ipairs(ns.profTeachers[linha]) do
+					local ens = false
+					for _, c in ipairs(e.rk or {}) do ens = ens or c == tetoDe[rank] end
+					check(not (ens and e.f:find(f, 1, true)), linha .. " " .. rank .. " " .. f .. ": especial com " .. e.n .. " ensinando")
+				end
+			end
+		end
+	end
+end
 for linha, es in pairs(ns.profTeachers) do
 	for _, e in ipairs(es) do
 		local maior = 0
@@ -483,16 +501,18 @@ check(ns.profSpecial[185].EXPERT.lvl == 0 and ns.profSpecial[129].EXPERT.lvl == 
 check(ns.profSpecial[356].EXPERT.lvl == 20, "o livro de Pesca: nível 20")
 for _, l in ipairs({ 185, 129, 356 }) do check(ns.profSpecial[l].ARTISAN.lvl == 35, l .. ": a quest de Artesão no 35") end
 
--- os treinos especiais: cada um com as duas facções e posição; os ranks que nenhum treinador ensina
+-- os treinos especiais: os ranks que nenhum treinador da facção ensina, com posição (a facção com treinador, sem:
+-- a cobertura de cada rank está no laço dos treinadores acima)
 for linha, rs in pairs(ns.profSpecial) do
 	check(P.BY_ID[linha], "treino especial de linha conhecida (" .. linha .. ")")
 	for rank, e in pairs(rs) do
 		check(e.k == "book" or e.k == "quest", "tipo do treino " .. linha .. "/" .. rank)
 		check(e.k ~= "book" or (e.b and e.item), "o livro tem nome e item")
+		check(e.A or e.H, "o treino " .. linha .. "/" .. rank .. " de alguma facção")
 		for _, f in ipairs({ "A", "H" }) do
 			local q = e[f]
-			check(q and q.n and q.id and q.zone and q.x and q.y, "o treino " .. linha .. "/" .. rank .. " da facção " .. f)
-			check(e.k ~= "quest" or (q.q and q.qn), "a quest do treino " .. linha .. "/" .. rank)
+			check(not q or (q.n and q.id and q.zone and q.x and q.y), "o treino " .. linha .. "/" .. rank .. " da facção " .. f)
+			check(not q or e.k ~= "quest" or (q.q and q.qn), "a quest do treino " .. linha .. "/" .. rank)
 		end
 	end
 end
