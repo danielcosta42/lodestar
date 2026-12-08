@@ -428,6 +428,9 @@ local L = ns.L
 local UI = ns.UI
 
 local function fac() return UnitFactionGroup("player") == "Horde" and "H" or "A" end
+-- o reagente que um vendedor da facção do jogador vende (ns.profReagents[item][2]: 1 das duas; "A"/"H" de uma só —
+-- o Thunder Ale, só a Aliança)
+local function deVendedor(r) return r ~= nil and (r[2] == 1 or r[2] == fac()) end
 -- quantos o jogador tem (bolsa e equipado), lido na hora
 local function contar(item)
 	local f = (C_Item and C_Item.GetItemCount) or GetItemCount
@@ -541,7 +544,7 @@ function P.Source(item, skills)
 	local ah = precoAH(item)
 	local venda = r and r[4] or 0
 	if venda <= 0 then venda = select(11, ns.ItemInfo(item)) or 0 end
-	if r and r[2] == 1 then return "vendor", venda > 0 and venda * 4 or 50 end
+	if deVendedor(r) then return "vendor", venda > 0 and venda * 4 or 50 end
 	local valor = ah or (venda > 0 and venda * 4) or 100
 	local c
 	if kind == "smelt" then
@@ -696,7 +699,7 @@ function P:Build(id)
 			local it, k = f.r[i], f.r[i + 1]
 			local rr = ns.profReagents and ns.profReagents[it]
 			local tipo, no = ((rr and rr[3]) or ""):match("^(%a+):([^:]+)")
-			if rr and rr[2] == 1 then comprar[it] = (comprar[it] or 0) + vezesF * k
+			if deVendedor(rr) then comprar[it] = (comprar[it] or 0) + vezesF * k
 			elseif tipo == "m" then minas[#minas + 1] = { it, no }
 			else cadeia(it, vezesF * k, ensinar, comprar, minas) end
 		end

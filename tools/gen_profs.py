@@ -355,10 +355,20 @@ def main(argv):
             for nm in MINERIO.get(no, []):
                 item_nome.setdefault(nm, ("m", no, sk))
     reagentes = {}
+
+    def lados_venda(it):
+        # as facções que têm um vendedor do item (o neutro serve às duas; o Thunder Ale só a Aliança vende)
+        fs = set()
+        for npc in set((itens[it].get(14) or {}).values()):
+            fs |= set((npcs.get(str(npc)) or {}).get("faction") or "") & {"A", "H"}
+        return fs
     for it in sorted(usados):
         e = itens.get(it) or {}
         nome = e.get(1) or ""
         vend = a_venda(it)
+        if vend:
+            fs = lados_venda(it)
+            vend = 1 if fs != {"A"} and fs != {"H"} else fs.pop()
         fonte = ""
         # "tipo:o quê:skill" — o skill da coleta (nó, fundição, couro) que a parceira precisa ter
         if nome in item_nome:
@@ -370,7 +380,7 @@ def main(argv):
             fonte = "cloth"
         elif nome in COURO_SKILL:
             fonte = "s:%s:%d" % (nome, COURO_SKILL[nome])
-        reagentes[it] = (nome, 1 if vend else 0, fonte, venda.get(it, 0), max(1, pilha.get(it, 20)))
+        reagentes[it] = (nome, vend or 0, fonte, venda.get(it, 0), max(1, pilha.get(it, 20)))
 
     def onde(npc, precisa=True):
         v = npcs.get(str(npc)) or {}
@@ -565,11 +575,12 @@ def main(argv):
             lines.append("\t\t%s = { k = %s%s, %s }," % (rank, lua_str(k), extra, ", ".join(partes)))
         lines.append("\t},")
     lines.append("}")
-    lines.append("-- ns.profReagents[item] = { nome, vendedor (1/0), fonte (\"m:nó:skill\" minério, \"h:nó:skill\" erva,"
+    lines.append("-- ns.profReagents[item] = { nome, vendedor (1: das duas facções; \"A\"/\"H\": de uma; 0), fonte (\"m:nó:skill\" minério, \"h:nó:skill\" erva,"
                  " \"s:couro:skill\", \"smelt:minério:skill[:feitiço]\" barra, \"cloth\", \"\"), venda (cobre), pilha }")
     lines.append("ns.profReagents = {")
     for it, (n, v, f, pv, pl) in sorted(reagentes.items()):
-        lines.append("\t[%d] = { %s, %d, %s, %d, %d }," % (it, lua_str(n), v, lua_str(f), pv, pl))
+        lines.append("\t[%d] = { %s, %s, %s, %d, %d }," % (it, lua_str(n), lua_str(v) if isinstance(v, str) else v,
+                                                           lua_str(f), pv, pl))
     lines.append("}")
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")

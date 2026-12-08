@@ -330,6 +330,12 @@ check(#(receita(164, "Copper Chain Belt").t or {}) > 0 and receita(164, "Rough S
 -- a fonte do reagente diz o skill de coleta
 check(ns.profReagents[3860][3] == "smelt:3858:175:10097" and ns.profReagents[2319][3] == "s:Medium Leather:100",
 	"o skill para fundir e esfolar")
+-- o vendedor de uma facção só: o Thunder Ale e o Rhapsody Malt, só a Aliança vende; o carvão, as duas
+check(ns.profReagents[2686][2] == "A" and ns.profReagents[2894][2] == "A" and ns.profReagents[3857][2] == 1,
+	"o vendedor do reagente pela facção")
+for it, r in pairs(ns.profReagents) do
+	check(r[2] == 0 or r[2] == 1 or r[2] == "A" or r[2] == "H", it .. ": vendedor 0, 1, A ou H")
+end
 -- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
 for _, r in pairs(ns.profReagents) do
 	if r[1] == "Medium Leather" or r[1] == "Thick Leather" or r[1] == "Dreamfoil" then

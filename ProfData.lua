@@ -3110,7 +3110,7 @@ ns.profSpecial = {
 		EXPERT = { k = "book", b = "Expert Fishing - The Bass and You", item = 16083, lvl = 20, A = { n = "Old Man Heming", id = 2626, zone = "Stranglethorn Vale", x = 27.42, y = 77.16 }, H = { n = "Old Man Heming", id = 2626, zone = "Stranglethorn Vale", x = 27.42, y = 77.16 } },
 	},
 }
--- ns.profReagents[item] = { nome, vendedor (1/0), fonte ("m:nó:skill" minério, "h:nó:skill" erva, "s:couro:skill", "smelt:minério:skill[:feitiço]" barra, "cloth", ""), venda (cobre), pilha }
+-- ns.profReagents[item] = { nome, vendedor (1: das duas facções; "A"/"H": de uma; 0), fonte ("m:nó:skill" minério, "h:nó:skill" erva, "s:couro:skill", "smelt:minério:skill[:feitiço]" barra, "cloth", ""), venda (cobre), pilha }
 ns.profReagents = {
 	[159] = { "Refreshing Spring Water", 1, "", 1, 20 },
 	[723] = { "Goretusk Liver", 0, "", 15, 20 },
@@ -3171,7 +3171,7 @@ ns.profReagents = {
 	[2675] = { "Crawler Claw", 0, "", 11, 20 },
 	[2677] = { "Boar Ribs", 0, "", 15, 20 },
 	[2678] = { "Mild Spices", 1, "", 1, 20 },
-	[2686] = { "Thunder Ale", 1, "", 12, 10 },
+	[2686] = { "Thunder Ale", "A", "", 12, 10 },
 	[2692] = { "Hot Spices", 1, "", 10, 20 },
 	[2770] = { "Copper Ore", 0, "m:Copper Vein:1", 5, 20 },
 	[2771] = { "Tin Ore", 0, "m:Tin Vein:65", 25, 20 },
@@ -3186,7 +3186,7 @@ ns.profReagents = {
 	[2842] = { "Silver Bar", 0, "smelt:2775:75:2658", 100, 20 },
 	[2880] = { "Weak Flux", 1, "", 25, 10 },
 	[2886] = { "Crag Boar Rib", 0, "", 5, 20 },
-	[2894] = { "Rhapsody Malt", 1, "", 12, 10 },
+	[2894] = { "Rhapsody Malt", "A", "", 12, 10 },
 	[2924] = { "Crocolisk Meat", 0, "", 16, 20 },
 	[2934] = { "Ruined Leather Scraps", 0, "", 7, 20 },
 	[2996] = { "Bolt of Linen Cloth", 0, "", 40, 20 },

@@ -966,7 +966,9 @@ step("Professions", function()
 								if n.n == no and #(n.z[it.zone] or "") > 0 then tem = true end
 							end
 							assert(tem, it.name .. ": " .. it.zone .. " sem " .. no)
-						elseif rr[2] ~= 1 then minas(f.r[i]) end
+						elseif rr[2] ~= 1 and rr[2] ~= (UnitFactionGroup("player") == "Horde" and "H" or "A") then
+							minas(f.r[i])
+						end
 					end
 				end
 				minas(it.item)
@@ -1039,6 +1041,13 @@ step("Professions", function()
 		assert((c[1] == 356) == (it.note == ns.L.PROF_TOOL_POLE), c[1] .. ": a nota da vara")
 	end
 	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do ferrPrimeiro(c, P:Build(c[1])) end
+	-- o reagente que só a Aliança vende (Thunder Ale): de vendedor para a Aliança; para a Horda, não
+	assert(P.Source(2686, {}) == "vendor", "Thunder Ale: vendedor da Aliança")
+	local fgV = G.UnitFactionGroup
+	G.UnitFactionGroup = function() return "Horde", "Horda" end
+	local srcH = P.Source(2686, {})
+	G.UnitFactionGroup = fgV
+	assert(srcH ~= "vendor", "Thunder Ale: nenhum vendedor da Horda (" .. tostring(srcH) .. ")")
 	-- o Artesão da Pesca é a quest de pescar (Nat Pagle): a vara antes dela (Pesca 225/225 no 60)
 	local lvlF = _G.UnitLevel
 	_G.UnitLevel = function() return 60 end
