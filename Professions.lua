@@ -476,15 +476,18 @@ end
 ns.ProfSkill = P.Skill          -- as condições do guia: skill(id), skillmax(id)
 
 local function lugarDe(lista)
-	-- o NPC mais perto do jogador (no mesmo continente; senão, o primeiro; o de dentro de instância por último)
+	-- o NPC mais perto do jogador (no mesmo continente; senão, o primeiro; o de dentro de instância ou da terra
+	-- inicial da outra facção por último)
 	local T = ns.Travel
 	local from = T and T.PlayerWorld()
 	local best, bd
 	for _, e in ipairs(lista or {}) do
 		local w = T and T.World(e.zone, e.x, e.y)
 		local d = (w and from and w.c == from.c) and ((w.x - from.x) ^ 2 + (w.y - from.y) ^ 2) or 1e12
-		-- dentro de instância (Annora, em Uldaman, nível 37–47): só se ninguém de fora no continente serve
-		if e.inst then d = d + 1e11 end
+		-- dentro de instância (Annora, em Uldaman, nível 37–47) ou na terra inicial da outra facção (o neutro de
+		-- Mulgore, Twizwick, para a Aliança): só se ninguém mais no continente serve
+		local inimiga = P.ENEMY[fac()]
+		if e.inst or (inimiga and inimiga[e.zone]) then d = d + 1e11 end
 		if not best or d < bd then best, bd = e, d end
 	end
 	return best
@@ -1218,22 +1221,24 @@ PAGE.refresh = function(page, H)
 	for _, r in ipairs(page.crows) do r:Hide() end
 	for _, r in ipairs(page.prows) do r:Hide() end
 	y = 4
-	page.cLabel:ClearAllPoints(); page.cLabel:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 8, -y)
-	y = y + 22
-	local n = 0
-	for _, c in ipairs(P.COMBOS) do
-		if c[1] == sel or c[2] == sel then
-			n = n + 1
-			local outra = P.BY_ID[c[1] == sel and c[2] or c[1]]
-			local r = page.crows[n] or UI.ListRow(page.detail, 44); page.crows[n] = r
-			r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", page.detail, "RIGHT")
-			r:Set({ glyph = "estrela", tone = skills[outra.id] and "ok" or "gold", title = L["PROF_" .. outra.key],
-				sub = L["COMBO_" .. c[3]] })
-			r:Show()
-			y = y + 44
-		end
+	-- as combinações (Primeiros Socorros não tem: sem o título)
+	local combos = {}
+	for _, c in ipairs(P.COMBOS) do if c[1] == sel or c[2] == sel then combos[#combos + 1] = c end end
+	page.cLabel:SetShown(#combos > 0)
+	if #combos > 0 then
+		page.cLabel:ClearAllPoints(); page.cLabel:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 8, -y)
+		y = y + 22
 	end
-	y = y + 8
+	for n, c in ipairs(combos) do
+		local outra = P.BY_ID[c[1] == sel and c[2] or c[1]]
+		local r = page.crows[n] or UI.ListRow(page.detail, 44); page.crows[n] = r
+		r:ClearAllPoints(); r:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 0, -y); r:SetPoint("RIGHT", page.detail, "RIGHT")
+		r:Set({ glyph = "estrela", tone = skills[outra.id] and "ok" or "gold", title = L["PROF_" .. outra.key],
+			sub = L["COMBO_" .. c[3]] })
+		r:Show()
+		y = y + 44
+	end
+	if #combos > 0 then y = y + 8 end
 	page.pLabel:ClearAllPoints(); page.pLabel:SetPoint("TOPLEFT", page.detail, "TOPLEFT", 8, -y)
 	y = y + 22
 	for i, li in ipairs(plan.linhas) do

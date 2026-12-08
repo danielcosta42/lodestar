@@ -75,7 +75,14 @@ end
 function H:BuildNav()
 	frame.navItems = frame.navItems or {}
 	for _, it in pairs(frame.navItems) do it:Hide() end
+	-- o passo entre os itens: 34, ou menos para o último (32 de altura) caber acima do rodapé (Configurações e
+	-- Relatório: 68 a 12 do fundo), com 4 de folga
+	local n, seps = 0, 0
+	for _, def in ipairs(order) do
+		if not def.hidden then n = n + 1; if def.sep then seps = seps + 1 end end
+	end
 	local y = 64
+	local passo = n > 1 and math.min(34, math.floor((HGT - 12 - 68 - 4 - y - 12 * seps - 32) / (n - 1))) or 34
 	for i, def in ipairs(order) do
 		if not def.hidden then                       -- as escondidas (Configurações) moram no rodapé
 			if def.sep then y = y + 12 end
@@ -87,7 +94,7 @@ function H:BuildNav()
 			it:ClearAllPoints(); it:SetPoint("TOPLEFT", frame.nav, "TOPLEFT", 10, -y)
 			it:SetPoint("RIGHT", frame.nav, "RIGHT", -10, 0)
 			it:Show()
-			y = y + 34
+			y = y + passo
 			def._i = i
 		end
 	end

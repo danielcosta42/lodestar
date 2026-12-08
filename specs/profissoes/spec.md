@@ -125,7 +125,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Verbo** `craft` no Parser (texto + `|complete`).
 - **Treino**: o treinador mais perto (mesmo continente) da facção que ensina o rank (`rk` do `ns.profTeachers`); o
   livro ("compre e leia X") ou a quest ("faça a quest X") do `ns.profSpecial`; dentro de instância, "dentro de X" —
-  e só se ninguém de fora no continente ensina (a Annora, em Uldaman, nível 37–47: o Artesão de Encantamento);
+  e só se ninguém de fora no continente ensina (a Annora, em Uldaman, nível 37–47: o Artesão de Encantamento); o
+  mesmo para o neutro na terra inicial da outra facção (`P.ENEMY`: o Twizwick, em Mulgore, para a Aliança);
   nível abaixo do pedido (o do rank no treinador; o do livro ou da quest no especial), "(pede o nível N)". Sem ninguém nos dados: a linha da página diz (para aprender, cai na lista de
   serviços, `Trainers.lua`).
 - **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
@@ -161,9 +162,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Faixa sem lugar** (coleta, esfolar ou pesca sem zona para o nível do jogador): a rota para ali, sem o treino
   dessa faixa (que pode pedir um nível que o jogador não tem), e a página diz "suba de nível e reabra a rota".
 - **Página Profissões** (Central): à esquerda as 12, com skill/máximo; à direita a profissão, as combinações
-  (`P.COMBOS`, com o porquê; dourada se o jogador não tem a outra) e o plano (treinos, faixas com zona e nós/feras,
+  (`P.COMBOS`, com o porquê; dourada se o jogador não tem a outra; sem nenhuma — Primeiros Socorros —, sem o título)
+  e o plano (treinos, faixas com zona e nós/feras,
   receitas a comprar, criações com vezes e materiais); "Fazer a rota" → `P:Start`. Atualiza no
-  `SKILL_LINES_CHANGED`.
+  `SKILL_LINES_CHANGED`. No menu da Central, com a página nova, os itens se aproximam (passo até 34) para o último
+  caber acima do rodapé (Configurações e Relatório).
 - **Rota viva** (`P:Start`): o guia dinâmico "Profissoes/<inglês>", salvo em `ns.char.profRoutes` e re-registrado no
   `_INIT`; ao terminar volta ao guia de antes — a cadeia inteira, pulando rotas de profissão e a do diário. Abre do
   zero (passos e objetivos limpos). Nome da aba no idioma do jogador (`P.TitleOf`: Viewer, Central, toast). Com ela
@@ -198,13 +201,14 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha e o plano não gasta depois — o Fine Leather
   Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca) e 225/225 sem o treino de
   Artesão, a vara antes da quest de Artesão da Pesca, a receita logo depois do treino com o treinador dele (75, 150
-  e 225 das criações), cada treino com quem ensina o rank (as 12, as duas facções, do aprender ao 225, de três
-  lugares num mapa falso; ninguém de dentro de instância se alguém de fora ensina, salvo na visita do treino; a receita
+  e 225 das criações), cada treino com quem ensina o rank (as 12, as duas facções, do aprender ao 225, de quatro
+  lugares num mapa falso; ninguém de dentro de instância ou da terra inicial da outra facção se alguém de fora ensina, salvo na visita do treino; a receita
   que o do treino ensina e o skill da faixa deixa, na visita do treino), o nível do livro (o de Pesca pede 20; os outros, não), o `need` só no meio da
   receita, sem material o guia sai do criar para o de juntar mais, "a seguir" no material (o criar do lote), no criar
   (nem o juntar mais nem o criar de novo), no meio da receita (o criar do lote seguinte) e no juntar mais de dois
   reagentes (o do outro), o total da
-  página menor que a soma dos lotes, a página, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes;
+  página menor que a soma dos lotes, a página (Primeiros Socorros sem o título das combinações), o Thunder Ale de
+  vendedor só para a Aliança, o menu da Central acima do rodapé, a rota viva, o passo de espera, a cadeia de rotas e a volta ao guia de antes;
   as ferramentas: cada criar e cada circuito com a ferramenta antes (o martelo da Ferraria, que some com o que serve
   na bolsa; nenhum passo com ela na bolsa), o Runed Copper Rod criado antes do primeiro encantamento (o `only` some
   com o de prata) e o de prata depois (aprendido na mesma visita ao treinador, como a chave da Engenharia sem

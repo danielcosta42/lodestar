@@ -1260,14 +1260,14 @@ step("Professions", function()
 	skills[3] = s3t
 	assert(comEle > 0, "a receita logo depois do treino com o treinador dele")
 	-- cada treino com quem ensina o rank (o Drakk Stonehand só o de Artesão de Couraria; o Simon Tanner só o de
-	-- Artífice): as 12, as duas facções, do aprender ao 225, de três lugares (um mapa falso: o ponto na zona é o
+	-- Artífice): as 12, as duas facções, do aprender ao 225, de quatro lugares (um mapa falso: o ponto na zona é o
 	-- lugar, para o mais perto mudar com o jogador); o nível do livro, não o do rank
 	local salvaSk, fgT, lvlT, treinos, naVisita = {}, G.UnitFactionGroup, _G.UnitLevel, 0, 0
 	local pwT, wT = ns.Travel.PlayerWorld, ns.Travel.World
 	ns.Travel.World = function(_, x, y) return { c = 1, x = x, y = y } end
 	_G.UnitLevel = function() return 60 end
 	for i, v in ipairs(skills) do salvaSk[i] = v end
-	for _, onde in ipairs({ { 0, 0 }, { 100, 100 }, { 100, 0 } }) do
+	for _, onde in ipairs({ { 0, 0 }, { 100, 100 }, { 100, 0 }, { 59, 39 } }) do   -- (o último: junto do Twizwick)
 		ns.Travel.PlayerWorld = function() return { c = 1, x = onde[1], y = onde[2] } end
 		for _, fa in ipairs({ "Alliance", "Horde" }) do
 			G.UnitFactionGroup = function() return fa, fa end
@@ -1278,11 +1278,11 @@ step("Professions", function()
 					if sk > 0 then skills[1] = { name = l.en, rank = sk, maxRank = sk } end
 					-- (e a receita: com quem a ensina de fora da instância, se há — a Annora, dentro de Uldaman, por
 					-- último —; a que o treinador do treino ensina e o skill do começo da faixa deixa, na visita do treino)
-					local function teachers(pede)
+					local function teachers(pede)        -- (`dentro`: de instância ou da terra inicial da outra facção)
 						local fora, dentro = false, {}
 						for _, e in ipairs(ns.profTeachers[l.id] or {}) do
 							if e.f:find(fl, 1, true) and pede(e) then
-								if e.inst then dentro[e.id] = true else fora = true end
+								if e.inst or P.ENEMY[fl][e.zone] then dentro[e.id] = true else fora = true end
 							end
 						end
 						return fora, dentro
@@ -1311,7 +1311,7 @@ step("Professions", function()
 							end
 							assert(ok, fa .. " " .. l.en .. " " .. sk .. ": " .. it.n .. " não ensina o " .. it.cap)
 							local fora, dentro = teachers(daRank(it.cap))
-							assert(not (dentro[it.npc] and fora), l.en .. " " .. it.cap .. ": " .. it.n .. ", dentro de instância")
+							assert(not (dentro[it.npc] and fora), l.en .. " " .. it.cap .. ": " .. it.n .. ", dentro de instância ou na terra da outra facção")
 							visita = not especial and { npc = it.npc, n = it.n, de = math.max(sk, it.cap - 75, 1) } or nil
 							colado = true
 							treinos = treinos + 1
@@ -1319,7 +1319,7 @@ step("Professions", function()
 							local r = rcPor[it.spell]
 							local fora, dentro = teachers(ensinaRc(r))
 							assert(not (dentro[it.npc] and fora) or (colado and visita and visita.npc == it.npc),
-								l.en .. ": " .. r.n .. " com " .. it.n .. ", dentro de instância (fora da visita do treino)")
+								l.en .. ": " .. r.n .. " com " .. it.n .. ", dentro de instância ou na terra da outra facção (fora da visita do treino)")
 							if visita and r.min <= visita.de and ensinaRc(r)({ id = visita.npc }) then
 								assert(it.npc == visita.npc, fa .. " " .. l.en .. " " .. sk .. ": " .. r.n .. " com " .. it.n
 									.. ", não na visita do treino a " .. visita.n)
@@ -1410,6 +1410,12 @@ step("Professions", function()
 	assert(page and page.title:GetText() == ns.L.PROF_MINING and page.prows[1]:IsShown(), "a página de Mineração")
 	P:Select(171); ns.Hub:Show("professions")
 	assert(page.title:GetText() == ns.L.PROF_ALCHEMY, "a página de Alquimia (não aprendida)")
+	assert(page.cLabel:IsShown() and page.crows[1]:IsShown(), "Alquimia: combina com a Herborismo")
+	-- Primeiros Socorros não combina com nenhuma: sem o título "combina com"
+	P:Select(129); ns.Hub:Show("professions")
+	assert(not page.cLabel:IsShown() and not (page.crows[1] and page.crows[1]:IsShown()), "Primeiros Socorros: sem combinações")
+	P:Select(171); ns.Hub:Show("professions")
+	assert(page.cLabel:IsShown(), "o título das combinações volta")
 	-- a rota viva e a volta
 	local back, backStep = ns.currentGuide and ns.currentGuide.key, ns.char.currentStep
 	assert(P:Start(186), "a rota de Mineração não abriu")
@@ -2919,5 +2925,21 @@ end)
 step("tickers", function()
 	local upd = ns.eventFrame and ns.eventFrame:GetScript("OnUpdate")
 	for _ = 1, 5 do if upd then upd(ns.eventFrame, 1.1) end end
+end)
+-- o menu da Central cabe acima do rodapé (Configurações e Relatório): nenhum item por baixo dele
+step("menu da Central", function()
+	local fr = _G.LodestarHub
+	assert(fr and fr.navItems, "a Central montada")
+	local fa = fr.footer._ptargs.BOTTOMLEFT
+	local topoRodape = fr._h - fa[2] - fr.footer._h
+	local vistos = 0
+	for id, it in pairs(fr.navItems) do
+		if it:IsShown() then
+			local fundo = -it._ptargs.TOPLEFT[4] + it._h
+			assert(fundo <= topoRodape, id .. ": o item até " .. fundo .. ", o rodapé no " .. topoRodape)
+			vistos = vistos + 1
+		end
+	end
+	assert(vistos >= 15, "os itens do menu (" .. vistos .. ")")
 end)
 io.write(("ok: interface montada no tema %s\n"):format(ns.UI.theme))
