@@ -16,7 +16,8 @@ Fontes:
 - os treinadores de cada profissão e até que rank cada um ensina (cmangos), onde ficam (banco do Forever);
 - de onde vem cada reagente: vendedor (banco; o de estoque limitado no cmangos — Lhara, da Feira — não conta), o nó
   de coleta ou a fera (pelo nome), o pano (drop); esfolar: só a fera (Beast) com esfola no cmangos;
-- pesca: os cardumes e os NPCs de pesca da zona (pescador, fornecedor: à beira d'água).
+- pesca: os cardumes e os NPCs de pesca da zona (pescador, fornecedor: à beira d'água); o peixe dos reagentes, a
+  chance por zona (fishing_loot_template do cmangos, sem o da estação).
 
     python3 tools/gen_profs.py <pasta do QuestieDB> <pasta do pfQuest> <ClassicDB_*.sql.gz do cmangos>
 """
@@ -91,6 +92,8 @@ COURO_SKILL = {"Light Leather": 1, "Medium Leather": 100, "Heavy Leather": 150, 
                "Rugged Leather": 250}
 # o NPC dentro de instância (o banco não tem a posição): a entrada dela
 DENTRO = {11073: ("Badlands", 42.9, 13.6, "Uldaman")}
+PEIXE_MIN = 0.15                     # a chance mínima por lançamento para a zona contar como lugar do peixe
+LINHA_DO_ITEM = {129: {129, 2942}}   # a linha que o item de receita pede (o Forever dá 2942 aos Primeiros Socorros)
 RECEITA = re.compile(r"^(?:Plans|Recipe|Pattern|Formula|Schematic|Manual|Design): (.+)$")
 
 
@@ -144,7 +147,8 @@ def main(argv):
         sys.exit(__doc__)
     pasta, pfquest, dump = argv[0], argv[1], argv[2]
     cm = tabelas(dump, ["npc_trainer", "npc_trainer_template", "creature_template", "spell_template", "npc_vendor",
-                        "npc_vendor_template", "quest_template", "creature", "game_event_creature"])
+                        "npc_vendor_template", "quest_template", "creature", "game_event_creature",
+                        "fishing_loot_template", "reference_loot_template"])
     ct = {int(r["Entry"]): r for r in cm["creature_template"]}
     objs = json.load(open(os.path.join(FOREVER, "objects.json"), encoding="utf-8"))
     npcs = json.load(open(os.path.join(FOREVER, "npcs.json"), encoding="utf-8"))
@@ -304,11 +308,27 @@ def main(argv):
 
     def a_venda(it):
         return bool(comuns(it)) and (it in ilimitado or it not in vendido)
-    por_nome_receita = {}
+    por_nome_receita = defaultdict(list)
     for iid, it in itens.items():
         m = RECEITA.match(it.get(1) or "")
         if m and (it.get(14) or it.get(2) or it.get(3) or it.get(6)):
-            por_nome_receita.setdefault(m.group(1).lower(), iid)
+            por_nome_receita[m.group(1).lower()].append(iid)
+    linha_item = {int(r["ID"]): int(r["RequiredSkill"] or 0) for r in isp}
+
+    def item_da_receita(nomes, linha, hi):
+        # o nome repete entre linhas e versões (o "Major Healing Potion" da Alquimia e o manual dos Primeiros
+        # Socorros; o "Lesser Arcane Elixir" do Season of Discovery): o que existe no cliente, da linha (os manuais
+        # do Forever: 2942) e aprende antes do cinza; no empate, o primeiro
+        cands = []
+        for nm in nomes:
+            for iid in por_nome_receita.get(nm.lower(), ()):
+                if iid not in cands:
+                    cands.append(iid)
+        if not cands:
+            return None
+        return max(enumerate(cands), key=lambda t: (
+            t[1] in rank_item, linha_item.get(t[1]) in LINHA_DO_ITEM.get(linha, {linha}),
+            (rank_item.get(t[1]) or 0) < hi, -t[0]))[1]
     receitas = defaultdict(list)
     fundir = {}                        # barra -> minério (a fundição da Mineração)
     fundir_cadeia = {}                 # barra -> (feitiço, "a" com a Mineração | "t" treinador | "q" quest)
@@ -344,8 +364,7 @@ def main(argv):
         elif sp in aprende:
             mn, fonte = aprende[sp], 0
         else:
-            fonte = por_nome_receita.get(nome.lower()) or por_nome_receita.get(
-                ((itens.get(item) or {}).get(1) or "").lower())
+            fonte = item_da_receita([nome, (itens.get(item) or {}).get(1) or ""], linha, hi)
             if not fonte:
                 continue               # nem treinador nem item: especialização, quest, evento... fora
             mn = rank_item.get(fonte) or lo  # sem o skill no item: o amarelo (não promete antes)
@@ -386,6 +405,44 @@ def main(argv):
         for npc in comuns(it):
             fs |= set((npcs.get(str(npc)) or {}).get("faction") or "") & {"A", "H"}
         return fs
+    # a pesca: a chance de cada peixe por lançamento em cada zona (fishing_loot_template, com as referências; no
+    # grupo, a chance sem número divide o que sobra; sem a de condição — o peixe da estação — e a de quest)
+    loot = defaultdict(list)
+    for r in cm["fishing_loot_template"]:
+        loot[("f", int(r["entry"]))].append(r)
+    for r in cm["reference_loot_template"]:
+        loot[("r", int(r["entry"]))].append(r)
+
+    def chances(chave, mult, out, fundo=0):
+        grupos = defaultdict(list)
+        for r in loot.get(chave, ()) if fundo < 6 else ():
+            if not int(r["condition_id"] or 0) and float(r["ChanceOrQuestChance"]) >= 0:
+                grupos[int(r["groupid"])].append(r)
+        for g, rs in grupos.items():
+            com = sum(float(r["ChanceOrQuestChance"]) for r in rs)
+            sem = sum(1 for r in rs if float(r["ChanceOrQuestChance"]) == 0)
+            for r in rs:
+                c = float(r["ChanceOrQuestChance"])
+                pr = c / 100 if c > 0 or g == 0 else max(0.0, 100 - com) / 100 / sem
+                if int(r["mincountOrRef"]) < 0:
+                    chances(("r", -int(r["mincountOrRef"])), mult * pr, out, fundo + 1)
+                else:
+                    out[int(r["item"])] += mult * pr
+    req_pesca = {z: req for req, zs in PESCA.items() for z in zs}
+    # o peixe que tem linha com condição em algum lugar é da estação (Summer Bass, Winter Squid): fora, mesmo
+    # onde uma referência o lista sem ela
+    sazonal = {int(r["item"]) for rs in loot.values() for r in rs
+               if int(r["condition_id"] or 0) and int(r["mincountOrRef"]) >= 0}
+    peixe = defaultdict(list)          # item -> [(chance, zona)] das zonas de pesca onde ele sai em >= 15%
+    for a in csv_db2("AreaTable"):
+        z = a["AreaName_lang"]
+        if int(a["ParentAreaID"] or 0) or z not in req_pesca or ("f", int(a["ID"])) not in loot:
+            continue
+        out = defaultdict(float)
+        chances(("f", int(a["ID"])), 1.0, out)
+        for it, pr in out.items():
+            if pr >= PEIXE_MIN and it not in sazonal:
+                peixe[it].append((pr, z))
     for it in sorted(usados):
         e = itens.get(it) or {}
         nome = e.get(1) or ""
@@ -404,6 +461,8 @@ def main(argv):
             fonte = "cloth"
         elif nome in COURO_SKILL:
             fonte = "s:%s:%d" % (nome, COURO_SKILL[nome])
+        elif it in peixe:              # o skill: o de pescar sem escapar na zona mais fácil (o dela + 95; até 300)
+            fonte = "f:fish:%d" % min(min(300, max(1, req_pesca[z] + 95)) for _, z in peixe[it])
         reagentes[it] = (nome, vend or 0, fonte, venda.get(it, 0), max(1, pilha.get(it, 20)))
 
     def onde(npc, precisa=True):
@@ -448,6 +507,14 @@ def main(argv):
     for req, zs in sorted(PESCA.items()):
         for z in zs:
             lines.append("\t[%s] = { r = %d, p = %s }," % (lua_str(z), req, lua_str(pontos(cardumes.get(z, [])))))
+    lines.append("}")
+    # onde pescar cada peixe dos reagentes: a zona e a chance por lançamento (%), da maior
+    lines.append("-- ns.profFishFor[item] = { { z = zona, p = chance % por lançamento }, ... } (os peixes dos reagentes)")
+    lines.append("ns.profFishFor = {")
+    for it in sorted(i for i in reagentes if reagentes[i][2].startswith("f:")):
+        zs = sorted(peixe[it], key=lambda t: (-t[0], t[1]))
+        lines.append("\t[%d] = { %s }," % (it, ", ".join("{ z = %s, p = %d }" % (lua_str(z), round(pr * 100))
+                                                        for pr, z in zs)))
     lines.append("}")
     lines.append("ns.profRecipes = {")
     for linha in sorted(receitas):

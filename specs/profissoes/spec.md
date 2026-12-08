@@ -23,16 +23,27 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   menos 4 pontos.
 - **Pesca** (`ns.profFish[zona] = { r, p }`): o skill da zona (`PESCA`, tabela clássica; sem escapar = r + 95); os
   pontos são os cardumes e os NPCs de pesca da zona (pescador, fornecedor, treinador: à beira d'água).
+- **O peixe dos reagentes** (`ns.profFishFor[item] = { { z, p }, … }`): a chance por lançamento (%) em cada zona de
+  pesca (`fishing_loot_template` do cmangos, pela zona do `AreaTable`, com as referências; no grupo, a linha sem
+  chance divide o que sobra), só a de ao menos 15% (`PEIXE_MIN`), da maior; fora o da estação (o peixe com linha de
+  condição em qualquer tabela — Summer Bass, Winter Squid —, mesmo onde uma referência o lista sem ela).
 - **Criação** (`ns.profRecipes[linha]`): SkillLineAbility, SpellReagents, SpellEffect (24) e SpellName do cliente —
   receita, cores (amarelo e cinza; o verde é o meio), reagentes, item feito (fora o que não existe no Forever e os
   feitiços do SoD, 400000–999999; os novos do Forever, de 1000000, entram). **De onde se aprende e com que skill** (o
   `MinSkillLineRank` do cliente vem 1): `AcquireMethod` 1 = junto com a profissão (skill 1); o treinador do cmangos
   (`npc_trainer` e os modelos; o feitiço de ensinar aponta a receita pelo efeito 36 do `spell_template`) com o
   `reqskillvalue`; ou o item de receita do banco ("Plans: X"…, com fonte) com o `RequiredSkillRank` do ItemSparse
-  (sem ele, o amarelo). O resto (quest, evento, raide) fica de fora, e também: a receita com recarga (Mooncloth,
+  (sem ele, o amarelo). O nome repete entre linhas e versões: entre os itens com o nome da receita (ou do item
+  feito), o que tem skill no ItemSparse, da linha (`RequiredSkill`; os manuais de Primeiros Socorros do Forever pedem
+  a 2942, `LINHA_DO_ITEM`) e que se usa antes do cinza; no empate, o primeiro do banco — o "Manual: Major Healing
+  Potion" do Pexmit (275, à venda), não o "Recipe:" da Alquimia (290); o "Recipe: Lesser Arcane Elixir" da
+  Alquimia, não a fórmula de Encantamento; as Radiant Gloves da Alfaiataria do Forever pelo molde delas. O resto (quest, evento, raide) fica de fora, e também: a receita com recarga (Mooncloth,
   transmutações — `RecoveryTime`/`CategoryRecoveryTime` do cmangos), a dos treinadores de especialização (Goblin,
   Gnomo, Dragonscale, Elemental, Tribal, Armorsmith/Weaponsmith — pelo título; `ESPECIALIZACAO`). `sv = 1`: o item de
-  receita é vendido sem limite e não pede reputação (`MinFactionID` do ItemSparse); `a = 1`: vem com a profissão;
+  receita é vendido sem limite e não pede reputação (`MinFactionID` do ItemSparse) — por item: um vendedor comum
+  dele (o banco) e, se o cmangos o lista em algum vendedor, ao menos um sem limite; o que o cmangos só tem com
+  estoque limitado não é "à venda" nem com o vendedor novo do Forever, que o cmangos não conhece (o estoque dele não
+  se sabe: a rota não manda ir comprar o que pode não estar lá); `a = 1`: vem com a profissão;
   `t = { npcs }`: os treinadores (com posição no Forever) que a ensinam; `ps`: a pilha do item feito, quando não é 20
   (a capa, 1; a munição, 200).
 - **Reagentes** (`ns.profReagents[item] = { nome, vendedor, fonte, venda, pilha }`): vendedor = o banco tem um
@@ -43,7 +54,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   "m:nó:skill" / "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`),
   "smelt:minério:skill[:feitiço]" (só a do cobre vem com a Mineração, skill 1 e sem feitiço; a do treinador leva o
   skill de aprender e o feitiço; a de quest — Dark Iron, Azerothium, Heavy Thorium — o amarelo do cliente e o
-  feitiço), ou "cloth" (`PANO`); venda e pilha do ItemSparse (`SellPrice`, `Stackable`). Entram também o que vai
+  feitiço), "f:fish:skill" (o peixe cru do `ns.profFishFor`: o skill de pescar sem escapar na zona mais fácil
+  dele, o nível dela + 95, até 300), ou "cloth" (`PANO`); venda e pilha do ItemSparse (`SellPrice`, `Stackable`). Entram também o que vai
   na fundição das barras usadas, até o minério (a barra de estanho, o carvão, os minérios).
 - **Fundição** (`ns.profSmelt[barra] = { sp, n, r = { item, qtd, … }, c = quantas saem, t = { treinadores } | a = 1 |
   q = 1 }`): o feitiço, o que entra (SpellReagents: o bronze, cobre + estanho e saem 2; o aço, ferro + carvão) e de
@@ -134,7 +146,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   serviços, `Trainers.lua`).
 - **Material** (`P.Source`): vendedor (venda ×4) > coleta ou fundição se o jogador tem a parceira com o skill da
   fonte (a fundição: com a Mineração, do treinador ou, a de quest, sabida — e o que entra nela dá para colher,
-  fundir ou comprar no vendedor; até 10 prata na AH, compra). A barra fundida custa o que entra nela por barra que
+  fundir ou comprar no vendedor; até 10 prata na AH, compra; o peixe cru com a Pesca — "f:fish:skill"). A barra fundida custa o que entra nela por barra que
   sai (o aço: o ferro e o carvão); antes do material da receita, "aprender Smelt X" no treinador de Mineração da
   facção — a de cada barra dela e a das barras que entram (o estanho no bronze, o ferro no aço), numa visita ao que
   ensina todas (a Silvered Bronze Gauntlets: bronze, estanho e prata juntas) — e, antes do `collect` da barra,
@@ -143,7 +155,10 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   na Horda em Kalimdor, o bronze não vai a Durotar, que não tem estanho, nem a Westfall) > AH (Auctionator) > desconhecido. O custo segue o
   valor do item (a AH; sem ela, venda ×4): colher custa `GATHER_FACTOR` (metade) dele — o mesmo na AH até 10 prata
   (só o lugar muda, sem salto); o desconhecido, o dobro. O `collect` de minério/erva aponta o melhor ponto do nó — a zona com mais pontos dele no continente do jogador
-  (o outro só sem nenhuma aqui: o Leste tem muito mais pontos e ganharia sempre).
+  (o outro só sem nenhuma aqui: o Leste tem muito mais pontos e ganharia sempre). O do peixe (a Culinária com a
+  Pesca, "pesque"), a vara antes (como a picareta) e a zona do `ns.profFishFor` que a Pesca do jogador pesca sem
+  escapar (o nível dela + 95, até 300), depois a do continente, depois a de mais chance; fora a terra inicial da
+  outra facção (`P.ENEMY`); o ponto, um cardume de lá (a zona sem cardume: só ela).
 - **Receitas**: a do treinador que o jogador não sabe: "aprender X" no treinador mais perto da facção que a ensina
   — logo depois de um treino de rank, o do treino, se a ensina (o jogador está ali); e, logo depois do treino, mesmo
   com a primeira da faixa já sabida (ou à venda, ou que vem com a profissão), as que ele ensina e o skill deixa —
@@ -196,7 +211,10 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   página com uma margem só; o plano sem a receita cuja ferramenta não dá para ter, os passos da ferramenta (`sem`,
   criar até tê-la), cada categoria pedida com a ferramenta nos dados (vendedor nas duas facções ou receita na
   linha), o bastão, a chave, o martelo, a picareta, a faca e a vara (sem a Goblin Fishing Pole); a fundição com o
-  feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções).
+  feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções); o item
+  de receita do mesmo nome (o manual do Major Healing Potion no 275, o Lesser Arcane Elixir da Alquimia, as Radiant
+  Gloves da Alfaiataria); o peixe cru com o skill de pescar (25, 225; até 300), onde sai (a Brilliant Smallfish em
+  Elwynn; cada zona com cardume, ≥ 15%, da maior) e o da estação fora.
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
@@ -223,4 +241,6 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Alquimia), a Mineração no 300 sem rota, o custo do aço pelo ferro e o carvão, a barra custando
   o minério, o "a seguir" no aprender da Pesca mostrando a vara, a receita barata cuja ferramenta não dá para ter fora do plano, a Engenharia
   com o martelo e a chave (aprender antes de criar; guardar uma das feitas), e a picareta, a faca e a vara (com
-  "equipe") logo depois de aprender.
+  "equipe") logo depois de aprender; a Culinária com a Pesca (300 e 100, as duas facções): o peixe que ela alcança
+  pescado, não comprado, a vara antes, a zona onde ele sai, que o skill pesca sem escapar e não é da outra facção,
+  com "pesque"; sem a Pesca, nada de pescar.

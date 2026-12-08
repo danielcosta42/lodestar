@@ -1057,6 +1057,45 @@ step("Professions", function()
 	_G.UnitLevel = lvlF
 	ferrPrimeiro({ 356, 6256 }, pesca)
 	assert(pesca.itens[2] and pesca.itens[2].kind == "train", "Pesca 225: a quest de Artesão depois da vara")
+	-- a Culinária com a Pesca (a parceira): o peixe cru se pesca — a vara antes, a zona da facção —, não se compra
+	_G.UnitLevel = function() return 60 end
+	for _, caso in ipairs({ { "Alliance", 300 }, { "Horde", 300 }, { "Alliance", 100 }, { "Horde", 100 } }) do
+		local lado, pv = caso[1], caso[2]
+		local fgC = G.UnitFactionGroup
+		G.UnitFactionGroup = function() return lado, lado end
+		skills[1] = { name = "Fishing", rank = pv, maxRank = 300 }
+		local co = P:Build(185)
+		local inimiga = P.ENEMY[lado == "Horde" and "H" or "A"]
+		local pescou, vara = 0, nil
+		for k, it in ipairs(co.itens) do
+			local r = it.item and ns.profReagents[it.item]
+			local peixe = r and r[3]:match("^f:")
+			if it.kind == "buy" and it.item == 6256 then vara = vara or k end
+			-- o peixe que a Pesca do jogador alcança (o skill da fonte) não se compra
+			local req = peixe and tonumber(r[3]:match("(%d+)$"))
+			assert(not (peixe and it.kind == "buy" and req <= pv), lado .. ": " .. tostring(it.name) .. " comprado com a Pesca " .. pv)
+			if peixe and it.kind == "collect" then
+				pescou = pescou + 1
+				assert(vara and vara < k, lado .. ": a vara antes de pescar " .. it.name)
+				assert(it.zone and not inimiga[it.zone], lado .. ": onde pescar " .. it.name .. " (" .. tostring(it.zone) .. ")")
+				assert(ns.profFish[it.zone] and (it.note or ""):find(ns.L.PROF_MAT_FISH, 1, true), it.name .. ": pesque")
+				-- a zona que a Pesca do jogador pesca sem escapar (o nível dela + 95, até 300)
+				assert(math.min(300, ns.profFish[it.zone].r + 95) <= pv, it.name .. ": " .. it.zone .. " pede mais que " .. pv)
+				local ok = false
+				for _, o in ipairs(ns.profFishFor[it.item]) do ok = ok or o.z == it.zone end
+				assert(ok, it.name .. " não sai em " .. it.zone)
+			end
+		end
+		G.UnitFactionGroup = fgC
+		assert(pescou > 0, lado .. ": a Culinária com a Pesca " .. pv .. " pesca o peixe (" .. pescou .. ")")
+		-- sem a Pesca: o peixe cru não tem fonte (nem vendedor nem pesca)
+		skills[1] = s1b
+		for _, it in ipairs(P:Build(185).itens) do
+			local r = it.item and ns.profReagents[it.item]
+			assert(not (r and r[3]:match("^f:") and it.kind == "collect"), "sem a Pesca, nada de pescar")
+		end
+	end
+	_G.UnitLevel = lvlF
 	assert(not ns:EvalCondition("knows(2661)"), "knows(): a receita que o jogador não sabe")
 	-- a receita à venda se compra uma vez, mesmo usada em duas faixas (Primeiros Socorros: Mageweave)
 	skills[3] = { name = "First Aid", rank = 210, maxRank = 225 }

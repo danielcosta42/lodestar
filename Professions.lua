@@ -564,7 +564,8 @@ function P.Source(item, skills)
 			end
 			c = c and max(1, c / (f.c or 1))
 		end
-	elseif (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393)) then
+	elseif (kind == "m" and sabe(186)) or (kind == "h" and sabe(182)) or (kind == "s" and sabe(393))
+		or (kind == "f" and sabe(356)) then
 		c = max(1, valor * P.GATHER_FACTOR)
 	end
 	-- o 3º valor: dá para colher (ou fundir) — até 10 prata, comprar sai melhor que ir colher (só o lugar muda; o
@@ -617,6 +618,26 @@ local function lugarDoNo(linha, nome)
 			return best, lp
 		end
 	end
+end
+
+-- onde pescar o peixe (ns.profFishFor): a zona que o skill pesca sem escapar (o nível dela + 95, até 300) antes, o
+-- continente depois, e a de mais chance por lançamento; fora a da facção inimiga; o ponto: um cardume de lá
+local function lugarDaPesca(item, skill)
+	local cont, inimiga = sameCont(), P.ENEMY[fac()]
+	local best, bk
+	for _, o in ipairs(ns.profFishFor and ns.profFishFor[item] or {}) do
+		local zf = ns.profFish and ns.profFish[o.z]
+		local req = zf and min(300, max(1, zf.r + 95)) or 1
+		local temPonto = zf and (zf.p or "") ~= ""
+		if not (inimiga and inimiga[o.z]) then
+			local k = (skill >= req and 8 or 0) + (cont(o.z) and 4 or 0)
+			if not bk or k > bk or (k == bk and o.p == best.p and temPonto and not best.ponto) then
+				best, bk = { z = o.z, p = o.p, ponto = temPonto and zf.p or nil }, k
+			end
+		end
+	end
+	if not best then return end
+	return best.z, best.ponto and P.Loop(P.Decode(best.ponto), 1)[1]
 end
 
 -- os treinadores da facção que ensinam a receita (ns.profTeachers ∩ rc.t)
@@ -802,14 +823,15 @@ function P:Build(id)
 			local onde = P.Source(item, skills)
 			local r = ns.profReagents and ns.profReagents[item]
 			local nome = r and r[1] or ("item:" .. item)
-			local nota = onde == "gather" and L.PROF_MAT_GATHER or onde == "vendor" and L.PROF_MAT_VENDOR
-				or L.PROF_MAT_AH
+			local kind, no = (r and r[3] or ""):match("^(%a+):([^:]+)")
+			local nota = onde == "gather" and (kind == "f" and L.PROF_MAT_FISH or L.PROF_MAT_GATHER)
+				or onde == "vendor" and L.PROF_MAT_VENDOR or L.PROF_MAT_AH
 			if pre then nota = pre .. " " .. nota end
 			if onde == "gather" then
-				local kind, no = (r and r[3] or ""):match("^(%a+):([^:]+)")
 				local linha = kind == "m" and 186 or kind == "h" and 182 or nil
-				-- minerar (o minério, a barra) pede a picareta; esfolar, a faca
-				local parceira = (kind == "m" or kind == "smelt") and 186 or kind == "s" and 393 or nil
+				-- minerar (o minério, a barra) pede a picareta; esfolar, a faca; pescar, a vara
+				local parceira = (kind == "m" or kind == "smelt") and 186 or kind == "s" and 393
+					or kind == "f" and 356 or nil
 				local pt = parceira and ns.profLineTools and ns.profLineTools[parceira]
 				if pt then ferramenta(pt) end
 				local z, lp = nil, nil
@@ -819,6 +841,8 @@ function P:Build(id)
 					nota = nf or nota
 				elseif linha then
 					z, lp = lugarDoNo(linha, no)
+				elseif kind == "f" then
+					z, lp = lugarDaPesca(item, skills[356] and skills[356].s or 0)
 				end
 				itens[#itens + 1] = { kind = "collect", item = item, n = n, name = nome, zone = z, to = ate,
 					x = lp and lp.x, y = lp and lp.y, note = nota, ifless = ifless, sem = sem }

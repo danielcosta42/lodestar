@@ -352,6 +352,28 @@ for _, it in ipairs({ 3734, 3735, 5489, 12232, 12233 }) do
 		check(v.n ~= "Vendor-Tron 1000" and v.n ~= "Super-Seller 680", ns.profRecipeItems[it].n .. ": " .. v.n .. " (estoque limitado)")
 	end
 end
+-- o item de receita pelo nome: o da linha, com skill no ItemSparse, que dá para usar antes do amarelo — o manual do
+-- Forever (Pexmit) ganha do do jogo clássico que pede mais skill; o "Formula:" de Encantamento não conta
+check(receita(129, "Major Healing Potion").src == 255729 and receita(129, "Major Healing Potion").min == 275
+	and receita(129, "Major Healing Potion").sv == 1, "Major Healing Potion: o manual do Pexmit, no 275")
+check(receita(171, "Lesser Arcane Elixir") and receita(171, "Lesser Arcane Elixir").src == 250378,
+	"Lesser Arcane Elixir: a receita da Alquimia, não a fórmula")
+check(receita(164, "Radiant Gloves") and receita(197, "Radiant Gloves") and receita(197, "Radiant Gloves").src == 254106,
+	"as Radiant Gloves da Ferraria e as da Alfaiataria do Forever (o molde pelo nome, na linha certa)")
+-- o peixe cru: pesca (a zona e o skill de pescar sem escapar, até 300); o da estação não
+check(ns.profReagents[6291][3] == "f:fish:25" and ns.profReagents[13889][3] == "f:fish:300"
+	and ns.profReagents[8365][3] == "f:fish:225", "o skill de pescar o peixe")
+check(ns.profReagents[13756][3] == "" and ns.profReagents[13755][3] == "" and not ns.profFishFor[13756],
+	"Summer Bass e Winter Squid: da estação")
+local elwynn = false
+for _, o in ipairs(ns.profFishFor[6291]) do elwynn = elwynn or o.z == "Elwynn Forest" end
+check(elwynn, "a Brilliant Smallfish sai em Elwynn")
+for it, l in pairs(ns.profFishFor) do
+	check((ns.profReagents[it][3]):match("^f:fish:%d+$"), it .. ": peixe com onde pescar")
+	for i, o in ipairs(l) do
+		check(ns.profFish[o.z] and o.p >= 15 and (i == 1 or l[i - 1].p >= o.p), it .. " em " .. o.z)
+	end
+end
 -- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
 for _, r in pairs(ns.profReagents) do
 	if r[1] == "Medium Leather" or r[1] == "Thick Leather" or r[1] == "Dreamfoil" then
