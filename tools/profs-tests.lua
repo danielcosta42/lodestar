@@ -329,6 +329,9 @@ end
 check(not receita(197, "Mooncloth") and not receita(171, "Transmute: Arcanite"), "receita com recarga fora")
 check(not receita(202, "Inlaid Mithril Cylinder Plans") and not receita(202, "Goblin Mortar"), "receita de especialização fora")
 check(receita(164, "Girdle of the Dawn") and receita(164, "Girdle of the Dawn").sv ~= 1, "receita de reputação não é à venda")
+-- nem a que pede especialização (RequiredAbility: o Pattern: Storm Gauntlets, do Elemental Leatherworking)
+check(receita(165, "Storm Gauntlets") and receita(165, "Storm Gauntlets").sv ~= 1 and not ns.profRecipeItems[12703],
+	"receita de especialização não é à venda")
 -- a receita do treinador diz quem a ensina; a que vem com a profissão, não
 check(#(receita(164, "Copper Chain Belt").t or {}) > 0 and receita(164, "Rough Sharpening Stone").a == 1,
 	"quem ensina a receita")
@@ -440,6 +443,10 @@ for _, fc in ipairs({ "A", "H" }) do
 	for _, b in ipairs(P.FishPlan(ns.profFish, 1, 300, { fac = fc, sameCont = function(z) return z == outra end })) do
 		check(b.zone ~= outra and (b.none or #P.FishPoints(ns.profFish[b.zone], fc) > 0), fc .. ": a pesca na vila da outra facção")
 	end
+end
+-- a terra inicial da outra facção fica fora, mesmo com cardume neutro e no continente (o de Elwynn, para a Horda)
+for _, b in ipairs(P.FishPlan(ns.profFish, 1, 75, { fac = "H", sameCont = function(z) return z == "Elwynn Forest" end })) do
+	check(b.zone ~= "Elwynn Forest", "a pesca da Horda em Elwynn")
 end
 local fpH = P.FishPlan(ns.profFish, 1, 75, { fac = "H" })
 check(fpH[1].zone and not fpH[1].none, "pesca da Horda de 1 a 75")

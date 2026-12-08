@@ -268,6 +268,8 @@ def main(argv):
     vestir = {int(r["ID"]): int(r["InventoryType"] or 0) for r in isp}    # 0: não se equipa
     pilha = {int(r["ID"]): int(r["Stackable"] or 1) for r in isp}      # quantos cabem num espaço da bolsa
     de_reputacao = {int(r["ID"]) for r in isp if int(r["MinFactionID"] or 0) > 0}   # a receita pede reputação
+    # a receita pede uma especialização (RequiredAbility: o Pattern: Storm Gauntlets, só do Elemental Leatherworking)
+    de_especializacao = {int(r["ID"]) for r in isp if int(r["RequiredAbility"] or 0) > 0}
     vendido, ilimitado = set(), set()  # o cmangos: estoque limitado (Lhara, da Feira) não é "vendedor"
     limitado = set()                   # (item, vendedor) de estoque limitado (o Vendor-Tron 1000)
     modelo_vendedor = defaultdict(set)
@@ -379,7 +381,8 @@ def main(argv):
         for e in (quem_ensina.get(sp, ()) if not auto and not fonte else ()):
             teto[linha].setdefault(e, 0)          # quem só ensina receitas (teto 0: não serve para treinar rank)
         receitas[linha].append({"id": sp, "n": nome, "item": item, "c": n, "min": mn, "y": max(lo, mn), "g": hi,
-                                "src": fonte, "sv": 1 if fonte and a_venda(fonte) and fonte not in de_reputacao else 0,
+                                "src": fonte, "sv": 1 if fonte and a_venda(fonte) and fonte not in de_reputacao
+                                and fonte not in de_especializacao else 0,
                                 "a": auto, "t": quem_ensina.get(sp, set()) if not auto and not fonte else set(),
                                 "r": reag[sp], "tl": sorted(pede.get(sp, ()))})
 

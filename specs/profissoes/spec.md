@@ -51,7 +51,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Alquimia, não a fórmula de Encantamento; as Radiant Gloves da Alfaiataria do Forever pelo molde delas. O resto (quest, evento, raide) fica de fora, e também: a receita com recarga (Mooncloth,
   transmutações — `RecoveryTime`/`CategoryRecoveryTime` do cmangos), a dos treinadores de especialização (Goblin,
   Gnomo, Dragonscale, Elemental, Tribal, Armorsmith/Weaponsmith — pelo título; `ESPECIALIZACAO`). `sv = 1`: o item de
-  receita é vendido sem limite e não pede reputação (`MinFactionID` do ItemSparse) — por item: um vendedor comum
+  receita é vendido sem limite e não pede reputação (`MinFactionID` do ItemSparse) nem especialização
+  (`RequiredAbility`: o Pattern: Storm Gauntlets, do Elemental Leatherworking) — por item: um vendedor comum
   dele (o banco) e, se o cmangos o lista em algum vendedor, ao menos um sem limite; o que o cmangos só tem com
   estoque limitado não é "à venda" nem com o vendedor novo do Forever, que o cmangos não conhece (o estoque dele não
   se sabe: a rota não manda ir comprar o que pode não estar lá); `a = 1`: vem com a profissão;
@@ -220,7 +221,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   feras que não se esfolam fora, pesca nas zonas iniciais das duas facções, cada linha × facção × rank com quem
   ensine (pelo `rk`: o Drakk Stonehand só o Artesão, o teto é o maior rank), o nível dos livros e das quests de
   Artesão, o especial só para a facção sem treinador do rank (o Katoom para a Horda), o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
-  especialização e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
+  especialização (do treinador e o item com `RequiredAbility`) e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
   fundição de quest), o custo de criar, os lotes que cabem na bolsa (em todo plano real), a compra da receita que
   conclui com `knows()`, a pilha do item feito (capa e munição), as ervas com apóstrofo, o aviso de bolsa cheia, a
   margem do lote e a variância de cada ponto, o `only hasitem` do criar, o juntar mais com `not hasitem`, o total da
@@ -232,14 +233,15 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Smallfish longe de Rut'theran Village; Shadowprey Village com a Rockscale Cod, sem a truta, vila da Horda;
   Revantusk e Sen'jin) e pelo cardume (o Oily Blackmouth School nos Barrens), o carvão de vendedor, os pontos de pesca da facção (cada uma com onde
   pescar em cada nível, fora da terra da outra; sem o Fishing Promoter; Shadowprey só para a Horda; Hillsbrad pelos cardumes, sem Southshore; NPC de facção só na zona sem cardume; o plano de pesca das
-  duas facções nunca na vila da outra), cada lugar com um tipo só, o nível da zona e o skill da fonte pelo lugar mais fácil; o item
+  duas facções nunca na vila nem na terra inicial da outra), cada lugar com um tipo só, o nível da zona e o skill da fonte pelo lugar mais fácil; o item
   de receita do mesmo nome (o manual do Major Healing Potion no 275, o Lesser Arcane Elixir da Alquimia, as Radiant
   Gloves da Alfaiataria); o peixe cru com o skill de pescar (25, 225; até 300), onde sai (a Brilliant Smallfish em
   Elwynn; cada zona com cardume, ≥ 15%, da maior) e o da estação fora.
 - `tools/ui-smoke.lua` (claro e escuro): skill pelo id da API, pelo skillID e pelo nome, condições, o plano das 12,
   livro de Culinária, Artesão de Ferraria (Brikk Keencraft), faixas sem sobrepor e materiais por faixa, aprender cada
   receita antes de fazê-la, a receita à venda comprada uma vez (e concluída com `knows()`), o skill da parceira para
-  fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman", nenhum material
+  fundir, o custo pelo valor (sem piso, sem salto nos 10 prata com a AH), o `collect` de erva com o ponto do nó, Annora "dentro de Uldaman" (no aprender e no treino de
+  Artesão), nenhum material
   além da bolsa (cada lote cabe ou avisa; limpar só o que não empilha e o plano não gasta depois — o Fine Leather
   Belt da Couraria do 1), Esfolamento 255 no nível 18 só com o "sem lugar" (nem a faca) e 225/225 sem o treino de
   Artesão, a vara antes da quest de Artesão da Pesca (a Horda, com o Katoom the Angler), a receita logo depois do treino com o treinador dele (75, 150

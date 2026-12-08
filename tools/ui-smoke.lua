@@ -1215,6 +1215,17 @@ step("Professions", function()
 		if it.kind == "learnrc" and it.npc == 11073 then annora = it end
 	end
 	assert(annora and annora.note:find(ns.L.PROF_INSIDE:format("Uldaman"), 1, true), "Annora: aprender dentro de Uldaman")
+	-- e o treino de Artesão com ela (ninguém de fora ensina): "dentro de Uldaman" no passo do treino
+	skills[3] = { name = "Enchanting", rank = 225, maxRank = 225 }
+	local lvlA = _G.UnitLevel
+	_G.UnitLevel = function() return 60 end
+	local trA
+	for _, it in ipairs(P:Build(333).itens) do
+		if it.kind == "train" and it.npc == 11073 then trA = it end
+	end
+	_G.UnitLevel = lvlA
+	assert(trA and (trA.note or ""):find(ns.L.PROF_INSIDE:format("Uldaman"), 1, true), "Annora: o treino dentro de Uldaman")
+	skills[3] = { name = "Enchanting", rank = 250, maxRank = 300 }
 	-- os lotes e os avisos do passo de criar (o que o P:Build põe, não o texto à mão): cada lote cabe na bolsa, ou é
 	-- um ponto só e avisa (PROF_CRAFT_FULL); o item que não empilha avisa para limpar; a conta de chance, para juntar
 	local function receitaDe(linha, nome)
