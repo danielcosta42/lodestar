@@ -43,14 +43,15 @@ MINING, HERB, SKIN, FISH = 186, 182, 393, 356
 CRIACAO = {171: "Alchemy", 164: "Blacksmithing", 333: "Enchanting", 202: "Engineering", 165: "Leatherworking",
            197: "Tailoring", 185: "Cooking", 129: "First Aid"}
 SOD = range(400000, 1000000)  # feitiços do Season of Discovery: fora (os novos do Forever passam de 1000000)
-# a fera nova do Forever (fora do cmangos): pelo fim do nome (aranha não: dá seda, não couro)
+# a fera nova do Forever (fora do cmangos): pelo fim do nome. Fora os tipos que o cmangos não esfola: a aranha (dá
+# seda), o caranguejo (Crawler: 0 de 26 da família 8), a ave de carniça (Buzzard, Vulture, Condor, Swoop,
+# Fleshripper: 3 de 36 da família 7) e a coruja (Owl: 0 de 10 da família 26)
 FERAS = ("Wolf", "Worg", "Boar", "Bear", "Grizzly", "Panther", "Tiger", "Lion", "Lioness", "Lynx", "Cougar",
          "Leopard", "Jaguar", "Raptor", "Crocolisk", "Plainstrider", "Kodo", "Hyena", "Stag", "Ram", "Gorilla",
          "Silverback", "Thunder Lizard", "Thunderhead", "Basilisk", "Scorpid", "Turtle", "Tortoise", "Snapjaw",
-         "Bat", "Owl", "Wind Serpent", "Carrion Bird", "Vulture", "Buzzard", "Condor", "Devilsaur", "Stegodon",
-         "Diemetradon", "Ravasaur", "Pterrordax", "Threshadon", "Prowler", "Mountain Lion", "Zhevra",
-         "Thunderhawk", "Mastiff", "Hound", "Chimaera", "Ironfur", "Shardtooth", "Frostsaber",
-         "Nightsaber", "Shadowcat", "Crawler", "Hippogryph", "Gryphon", "Strider", "Swoop", "Fleshripper")
+         "Bat", "Wind Serpent", "Devilsaur", "Stegodon", "Diemetradon", "Ravasaur", "Pterrordax", "Threshadon",
+         "Prowler", "Mountain Lion", "Zhevra", "Thunderhawk", "Mastiff", "Hound", "Chimaera", "Ironfur",
+         "Shardtooth", "Frostsaber", "Nightsaber", "Shadowcat", "Hippogryph", "Gryphon", "Strider")
 # a zona e o skill de pesca dela (o jogo clássico: o mínimo para não escapar é este + 95)
 # a subzona de pesca que é vila de uma facção (o loot dela é o do mar ou o próprio): a outra facção não vai pescar lá
 CIDADE = {"Southshore": "A", "Theramore Isle": "A", "Menethil Harbor": "A", "Feathermoon Stronghold": "A",
@@ -180,6 +181,12 @@ def main(argv):
 
     # -- esfolar: as feras comuns, com nível
     feras = []
+    # a nova do Forever com o nome de uma fera do jogo clássico (o Sand Crawler, a Thunderhead Hippogryph): o
+    # cmangos diz se esfola
+    esfola_nome = defaultdict(bool)
+    for c in ct.values():
+        if c["CreatureType"] == "1":
+            esfola_nome[c["Name"]] |= bool(int(c["SkinningLootId"] or 0))
     for k, v in npcs.items():
         n = v.get("name") or ""
         lo, hi = int(v.get("minLevel") or 0), int(v.get("maxLevel") or 0)
@@ -192,6 +199,9 @@ def main(argv):
             # a que ninguém ataca: amiga de todos (o Gizelton Caravan Kodo, facção 35) ou imune ao jogador (o Khaz
             # Modan Ram, a Pygmy Cockatrice: UNIT_FLAG_IMMUNE_TO_PLAYER)
             if c["Faction"] == "35" or int(c["UnitFlags"] or 0) & 0x100:
+                continue
+        elif n in esfola_nome:
+            if not esfola_nome[n]:
                 continue
         elif not any(n == f or n.endswith(" " + f) for f in FERAS):
             continue
@@ -679,9 +689,10 @@ def main(argv):
         if not exata:
             sys.exit("ferramenta da categoria %d sem item no Forever" % c)
         ferramentas[c] = (exata[0], sat)
-    # a vara se equipa para pescar: a Goblin Fishing Pole (4598) não se equipa (é item de quest, empilha 10)
-    polos = sorted(i for i, n in nome_item.items() if i in itens and vestir.get(i) and (re.search(
-        r"Fishing Pole$", n or "") and not n.startswith("Monster") or n == "Nat Pagle's Extreme Angler FC-5000"))
+    # a vara: a arma da classe 2, subclasse 20 (Fishing Pole), que se equipa para pescar — fora a Goblin Fishing Pole
+    # (4598, item de quest que não se equipa), a Dwarven Fishing Pole (3567, uma arma de fogo) e a Primitive Fishing
+    # Pole (276203, uma arma de haste) pelo nome
+    polos = sorted(i for i, e in itens.items() if e.get(12) == 2 and e.get(13) == 20 and vestir.get(i))
     ferramentas["pole"] = (6256, polos)
     for c, (it, sat) in sorted(ferramentas.items(), key=lambda x: str(x[0])):
         sp = feito_por.get(it)

@@ -1041,6 +1041,15 @@ step("Professions", function()
 		assert((c[1] == 356) == (it.note == ns.L.PROF_TOOL_POLE), c[1] .. ": a nota da vara")
 	end
 	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do ferrPrimeiro(c, P:Build(c[1])) end
+	-- a Dwarven Fishing Pole (arma de fogo) e a Primitive Fishing Pole (arma de haste) na bolsa não pescam: a vara
+	-- continua; a Fishing Pole na bolsa, sim (sem a compra)
+	for _, x in ipairs({ 3567, 276203 }) do
+		G.FAKE_BAG = { [x] = 1 }
+		ferrPrimeiro({ 356, 6256 }, P:Build(356))
+	end
+	G.FAKE_BAG = { [6256] = 1 }
+	for _, it in ipairs(P:Build(356).itens) do assert(not (it.kind == "buy" and it.item == 6256), "com a vara: sem a compra") end
+	G.FAKE_BAG = nil
 	-- o reagente que só a Aliança vende (Thunder Ale): de vendedor para a Aliança; para a Horda, não
 	assert(P.Source(2686, {}) == "vendor", "Thunder Ale: vendedor da Aliança")
 	local fgV = G.UnitFactionGroup

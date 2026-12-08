@@ -429,10 +429,21 @@ local amigaDe = {}
 for _, f in ipairs(ns.profSkin) do
 	check(f.n ~= "Wildthorn Stalker" and f.n ~= "Cat", "fera que não se esfola: " .. f.n)
 	check(f.n ~= "Gizelton Caravan Kodo" and f.n ~= "Khaz Modan Ram" and f.n ~= "Pygmy Cockatrice", "fera que não se ataca: " .. f.n)
+	-- o caranguejo não se esfola (o Sand Crawler do Forever: o do cmangos não esfola); nem a ave de carniça e a
+	-- coruja novas do Forever (a clássica que esfola, a Giant Buzzard, fica)
+	check(f.n ~= "Crawler" and f.n:sub(-8) ~= " Crawler", "caranguejo não se esfola: " .. f.n)
+	check(f.n ~= "Low Plains Buzzard" and f.n ~= "High Plains Buzzard" and f.n ~= "Marsh Owl" and f.n ~= "Tainted Hyjal Owl",
+		"ave nova do Forever não se esfola: " .. f.n)
 	check(f.a == nil or f.a == "A" or f.a == "H", f.n .. ": a facção amiga")
 	amigaDe[f.n] = f.a
 end
 check(amigaDe["Trained Razorbeak"] == "A" and amigaDe["Razorbeak Skylord"] == "A", "os grifos Wildhammer: amigos da Aliança")
+-- a nova do Forever que esfola continua (pelo fim do nome e pelo nome da fera clássica)
+for _, n in ipairs({ "Coyote Prowler", "Plains Prowler", "Thunderhead Hippogryph", "Hungry Crocolisk" }) do
+	local tem = false
+	for _, f in ipairs(ns.profSkin) do tem = tem or f.n == n end
+	check(tem, "fera do Forever que esfola: " .. n)
+end
 for lv = 40, 60, 4 do
 	for _, b in ipairs(P.SkinPlan(ns.profSkin, 1, 300, { fac = "A", level = lv })) do
 		for _, ft in ipairs(b.fontes or {}) do
@@ -578,7 +589,14 @@ check(ns.profTools[373].item == 6218 and ns.profTools[373].sp == 7421 and ns.pro
 check(ns.profLineTools[186] == 165 and ns.profLineTools[393] == 166 and ns.profLineTools[356] == "pole"
 	and ns.profTools[165].item == 2901 and ns.profTools[166].item == 7005 and ns.profTools.pole.item == 6256,
 	"a coleta: picareta, faca e vara")
-for _, x in ipairs(ns.profTools.pole.sat) do check(x ~= 4598, "a Goblin Fishing Pole não se equipa: não é vara") end
+-- a vara é a que pesca: fora a Goblin Fishing Pole (não se equipa), a Dwarven Fishing Pole (arma de fogo) e a
+-- Primitive Fishing Pole (arma de haste do Forever)
+local varas = {}
+for _, x in ipairs(ns.profTools.pole.sat) do varas[x] = true end
+check(not varas[4598], "a Goblin Fishing Pole não se equipa: não é vara")
+check(not varas[3567] and not varas[276203], "a Dwarven e a Primitive Fishing Pole não pescam: não são vara")
+check(varas[6256] and varas[6365] and varas[6367] and varas[12225] and varas[19022] and varas[19970],
+	"as varas: a comum, a forte, a de ferro, a da família Blump, a do Nat Pagle e a de arcanita")
 local rodPede = 0
 for _, r in ipairs(ns.profRecipes[333]) do if r.tl and r.tl[1] == 373 then rodPede = rodPede + 1 end end
 check(rodPede > 10 and receita(164, "Copper Chain Belt").tl[1] == 162, "o encantamento pede o bastão; a ferraria, o martelo")

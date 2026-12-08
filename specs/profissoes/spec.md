@@ -19,7 +19,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - **Coleta** (`ns.profNodes[186|182]`): o skill de cada nó de minério e erva (pfQuest `meta.lua`; o nome sem o
   escape do Lua — `Khadgar\'s Whisker`); onde nascem, do banco do Forever, pelo nome. Pontos por zona em texto "xxyy" (base 36, ×10).
 - **Esfolar** (`ns.profSkin`): as criaturas do banco do Forever que o cmangos diz serem fera (`CreatureType` 1) com
-  esfola (`SkinningLootId`); a nova do Forever (fora do cmangos), pelo fim do nome (`FERAS`). Comuns, com nível e ao
+  esfola (`SkinningLootId`); a nova do Forever (fora do cmangos) com o nome de uma fera do jogo clássico, pelo que o
+  cmangos diz dessa (o Sand Crawler não esfola); a outra, pelo fim do nome (`FERAS`, fora os tipos que o cmangos não
+  esfola: aranha, caranguejo, ave de carniça, coruja). Comuns, com nível e ao
   menos 4 pontos; fora a que ninguém ataca (cmangos: facção 35, amiga de todos — o Gizelton Caravan Kodo —, ou
   `UnitFlags` imune ao jogador — o Khaz Modan Ram, a Pygmy Cockatrice); `a`: a facção de que ela é amiga (o banco do
   Forever: os grifos Wildhammer — Trained Razorbeak, Razorbeak Skylord — da Aliança), que não a esfola
@@ -94,8 +96,9 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   `ns.profTools[categoria] = { item, n, sat = { itens que servem }, sp = receita da linha que a cria, v =
   { vendedores } }` — o martelo, a picareta e a faca à venda; os bastões rúnicos, a Arclight Spanner, o Gyromatic
   Micro-Adjustor e a Philosopher's Stone criados. A coleta: `ns.profLineTools` (Mineração → picareta, Esfolar →
-  faca, Pesca → a vara, `"pole"`: o feitiço de pescar pede a vara equipada; só a que se equipa — a Goblin Fishing
-  Pole, `InventoryType` 0, não).
+  faca, Pesca → a vara, `"pole"`: o feitiço de pescar pede a vara equipada; a vara é a arma da classe 2, subclasse
+  20, que se equipa — a Goblin Fishing Pole, `InventoryType` 0, não; nem as de outro tipo com o nome: a Dwarven
+  Fishing Pole, arma de fogo, e a Primitive Fishing Pole, arma de haste).
 
 ## Núcleo (`Professions.lua`, topo; `tools/profs-tests.lua`)
 
@@ -221,7 +224,7 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - `lua5.1 tools/profs-tests.lua`: chance, faixas, circuito e espera, plano de criação (a barata, o cinza, receita de
   item, receita à venda), reagentes, treinos, texto do guia; dados reais: skill de aprender de receitas conhecidas
   (Copper Chain Belt 35, Wool Bandage 80), receitas que não se aprendem fora, couro da Feira não é de vendedor,
-  feras que não se esfolam e que não se atacam fora (a amiga
+  feras que não se esfolam (o caranguejo, as aves e corujas novas do Forever) e que não se atacam fora (a amiga
   de uma facção fora do plano dela: os grifos Wildhammer, para a Aliança, do 40 ao 60), pesca nas zonas iniciais das duas facções, cada linha × facção × rank com quem
   ensine (pelo `rk`: o Drakk Stonehand só o Artesão, o teto é o maior rank), o nível dos livros e das quests de
   Artesão, o especial só para a facção sem treinador do rank (o Katoom para a Horda), o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
@@ -231,7 +234,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   margem do lote e a variância de cada ponto, o `only hasitem` do criar, o juntar mais com `not hasitem`, o total da
   página com uma margem só; o plano sem a receita cuja ferramenta não dá para ter, os passos da ferramenta (`sem`,
   criar até tê-la), cada categoria pedida com a ferramenta nos dados (vendedor nas duas facções ou receita na
-  linha), o bastão, a chave, o martelo, a picareta, a faca e a vara (sem a Goblin Fishing Pole); a fundição com o
+  linha), o bastão, a chave, o martelo, a picareta, a faca e a vara (sem a Goblin, a Dwarven e a Primitive Fishing Pole; com uma delas na
+  bolsa, a rota ainda compra a vara); a fundição com o
   feitiço, o que entra (bronze, aço) nos reagentes e quem ensina (um treinador de Mineração nas duas facções); o nível
   de pesca do cmangos (as capitais −20, Moonglade, Burning Steppes; sem as instâncias), o peixe pela subzona (a
   Smallfish longe de Rut'theran Village; Shadowprey Village com a Rockscale Cod, sem a truta, vila da Horda;
