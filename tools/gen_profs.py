@@ -64,9 +64,6 @@ MINERIO = {"Copper Vein": ["Copper Ore", "Rough Stone"], "Tin Vein": ["Tin Ore",
            "Dark Iron Deposit": ["Dark Iron Ore"], "Small Thorium Vein": ["Thorium Ore", "Dense Stone"],
            "Rich Thorium Vein": ["Thorium Ore", "Dense Stone"], "Incendicite Mineral Vein": ["Incendicite Ore"],
            "Indurium Mineral Vein": ["Indurium Ore"], "Lesser Bloodstone Deposit": ["Lesser Bloodstone Ore"]}
-# o couro pelo nível da fera (o que ela mais dá)
-COURO = [(20, "Light Leather"), (30, "Medium Leather"), (40, "Heavy Leather"), (50, "Thick Leather"),
-         (99, "Rugged Leather")]
 PANO = {"Linen Cloth", "Wool Cloth", "Silk Cloth", "Mageweave Cloth", "Runecloth", "Felcloth"}
 # os ranks que nenhum treinador ensina (o jogo clássico): o Especialista é um livro (os vendedores do banco) e o
 # Artesão, uma quest (o cmangos confere: a quest dá o feitiço do rank). rank -> ("book", item) | ("quest", {facção: q})
@@ -83,7 +80,7 @@ MERCADO_NEGRO = re.compile(r"Black Market")
 # o treinador de especialização (Goblin, Gnomo, Dragonscale, Elemental, Tribal, Armorsmith, Weaponsmith...): só ensina
 # quem escolheu a especialização — fora
 ESPECIALIZACAO = re.compile(r"Dragonscale|Elemental|Tribal|Goblin|Gnome|Crafter|Weaponsmith|Armorsmith")
-# o couro e o skill de esfolar das feras que o dão (o nível de baixo da faixa do COURO)
+# o couro e o skill de esfolar das feras que o dão (o nível de baixo da faixa da fera que o dá)
 COURO_SKILL = {"Light Leather": 1, "Medium Leather": 100, "Heavy Leather": 150, "Thick Leather": 200,
                "Rugged Leather": 250}
 # o NPC dentro de instância (o banco não tem a posição): a entrada dela
@@ -689,9 +686,9 @@ def main(argv):
         if not exata:
             sys.exit("ferramenta da categoria %d sem item no Forever" % c)
         ferramentas[c] = (exata[0], sat)
-    # a vara: a arma da classe 2, subclasse 20 (Fishing Pole), que se equipa para pescar — fora a Goblin Fishing Pole
-    # (4598, item de quest que não se equipa), a Dwarven Fishing Pole (3567, uma arma de fogo) e a Primitive Fishing
-    # Pole (276203, uma arma de haste) pelo nome
+    # a vara: a arma da classe 2, subclasse 20 (Fishing Pole), que se equipa para pescar. O nome não basta: a Goblin
+    # Fishing Pole (4598) é item de quest que não se equipa, a Dwarven Fishing Pole (3567) é arma de fogo e a
+    # Primitive Fishing Pole (276203), arma de haste
     polos = sorted(i for i, e in itens.items() if e.get(12) == 2 and e.get(13) == 20 and vestir.get(i))
     ferramentas["pole"] = (6256, polos)
     for c, (it, sat) in sorted(ferramentas.items(), key=lambda x: str(x[0])):
