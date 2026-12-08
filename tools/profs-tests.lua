@@ -340,6 +340,18 @@ end
 for _, it in ipairs({ 248820, 248822, 249399, 249427 }) do
 	check(ns.profReagents[it] and ns.profReagents[it][2] == 0, it .. ": só o Mercado Negro vende")
 end
+-- o vendedor de evento (os do Véu de Inverno, Smokywood Pastures) não vende o ano todo: os temperos de festa e as
+-- receitas dele não são "de vendedor"
+check(ns.profReagents[17194][2] == 0 and ns.profReagents[17196][2] == 0, "Holiday Spices/Spirits: só no evento")
+for _, r in ipairs(ns.profRecipes[185]) do
+	if r.id == 21143 or r.id == 21144 then check(not r.sv, r.n .. ": a receita só no evento") end
+end
+-- o vendedor de estoque limitado do item (Vendor-Tron 1000, Super-Seller 680) não entra na lista de quem vende
+for _, it in ipairs({ 3734, 3735, 5489, 12232, 12233 }) do
+	for _, v in ipairs(ns.profRecipeItems[it].v) do
+		check(v.n ~= "Vendor-Tron 1000" and v.n ~= "Super-Seller 680", ns.profRecipeItems[it].n .. ": " .. v.n .. " (estoque limitado)")
+	end
+end
 -- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
 for _, r in pairs(ns.profReagents) do
 	if r[1] == "Medium Leather" or r[1] == "Thick Leather" or r[1] == "Dreamfoil" then

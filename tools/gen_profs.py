@@ -144,7 +144,7 @@ def main(argv):
         sys.exit(__doc__)
     pasta, pfquest, dump = argv[0], argv[1], argv[2]
     cm = tabelas(dump, ["npc_trainer", "npc_trainer_template", "creature_template", "spell_template", "npc_vendor",
-                        "npc_vendor_template", "quest_template"])
+                        "npc_vendor_template", "quest_template", "creature", "game_event_creature"])
     ct = {int(r["Entry"]): r for r in cm["creature_template"]}
     objs = json.load(open(os.path.join(FOREVER, "objects.json"), encoding="utf-8"))
     npcs = json.load(open(os.path.join(FOREVER, "npcs.json"), encoding="utf-8"))
@@ -275,15 +275,32 @@ def main(argv):
     pilha = {int(r["ID"]): int(r["Stackable"] or 1) for r in isp}      # quantos cabem num espaço da bolsa
     de_reputacao = {int(r["ID"]) for r in isp if int(r["MinFactionID"] or 0) > 0}   # a receita pede reputação
     vendido, ilimitado = set(), set()  # o cmangos: estoque limitado (Lhara, da Feira) não é "vendedor"
-    for r in cm["npc_vendor"] + cm["npc_vendor_template"]:
-        vendido.add(int(r["item"]))
-        if not int(r["maxcount"] or 0):
-            ilimitado.add(int(r["item"]))
+    limitado = set()                   # (item, vendedor) de estoque limitado (o Vendor-Tron 1000)
+    modelo_vendedor = defaultdict(set)
+    for e, c in ct.items():
+        if int(c["VendorTemplateId"] or 0):
+            modelo_vendedor[int(c["VendorTemplateId"])].add(e)
+    for tabela in ("npc_vendor", "npc_vendor_template"):
+        for r in cm[tabela]:
+            vendido.add(int(r["item"]))
+            if not int(r["maxcount"] or 0):
+                ilimitado.add(int(r["item"]))
+            else:
+                quem = {int(r["entry"])} if tabela == "npc_vendor" else modelo_vendedor[int(r["entry"])]
+                limitado |= {(int(r["item"]), e) for e in quem}
+    # quem só aparece num evento (todas as aparições no game_event_creature: o Véu de Inverno, a Feira) não vende o ano
+    # todo
+    no_evento = {int(r["guid"]) for r in cm["game_event_creature"] if int(r["event"]) > 0}
+    aparicoes = defaultdict(list)
+    for r in cm["creature"]:
+        aparicoes[int(r["id"])].append(int(r["guid"]))
+    de_evento = {e for e, gs in aparicoes.items() if all(g in no_evento for g in gs)}
 
     def comuns(it):
-        # os vendedores do item, sem o do Mercado Negro
+        # os vendedores comuns do item: sem o do Mercado Negro, o de evento e o de estoque limitado dele
         return sorted(v for v in set(((itens.get(it) or {}).get(14) or {}).values())
-                      if not MERCADO_NEGRO.search((npcs.get(str(v)) or {}).get("subName") or ""))
+                      if not MERCADO_NEGRO.search((npcs.get(str(v)) or {}).get("subName") or "")
+                      and int(v) not in de_evento and (it, int(v)) not in limitado)
 
     def a_venda(it):
         return bool(comuns(it)) and (it in ilimitado or it not in vendido)

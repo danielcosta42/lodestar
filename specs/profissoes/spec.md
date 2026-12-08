@@ -35,10 +35,11 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   receita é vendido sem limite e não pede reputação (`MinFactionID` do ItemSparse); `a = 1`: vem com a profissão;
   `t = { npcs }`: os treinadores (com posição no Forever) que a ensinam; `ps`: a pilha do item feito, quando não é 20
   (a capa, 1; a munição, 200).
-- **Reagentes** (`ns.profReagents[item] = { nome, vendedor, fonte, venda, pilha }`): vendedor = o banco tem vendedor
-  e o cmangos não o limita (o de estoque limitado, como a Lhara da Feira, não conta) — 1 se as duas facções têm um,
-  "A"/"H" se só uma (o Thunder Ale e o Rhapsody Malt, só a Aliança: para a Horda, AH), 0 sem — o agente do Mercado
-  Negro (Mister Graphed, em Riverglades: o Pristine Leather, a Torbernite) não conta como vendedor; fonte "tipo:o quê:skill" —
+- **Reagentes** (`ns.profReagents[item] = { nome, vendedor, fonte, venda, pilha }`): vendedor = o banco tem um
+  vendedor comum do item — não o de estoque limitado dele no cmangos (o Vendor-Tron 1000, a Lhara da Feira), não o que
+  só aparece num evento (todas as aparições no `game_event_creature`: os do Véu de Inverno), não o agente do Mercado
+  Negro (Mister Graphed, em Riverglades: o Pristine Leather, a Torbernite) —: 1 se as duas facções têm um, "A"/"H" se
+  só uma (o Thunder Ale e o Rhapsody Malt, só a Aliança: para a Horda, AH), 0 sem; fonte "tipo:o quê:skill" —
   "m:nó:skill" / "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`),
   "smelt:minério:skill[:feitiço]" (só a do cobre vem com a Mineração, skill 1 e sem feitiço; a do treinador leva o
   skill de aprender e o feitiço; a de quest — Dark Iron, Azerothium, Heavy Thorium — o amarelo do cliente e o
@@ -57,7 +58,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   Primeiros Socorros é um livro (os vendedores do banco, por facção); o Artesão deles é uma quest (Nat Pagle,
   Clamlette Surprise, Triage) — o gerador confere no cmangos que a quest dá um rank da linha. `lvl`: o nível que o
   livro (`RequiredLevel`; o de Pesca, 20; os outros, nenhum) ou a quest (`MinLevel`) pede.
-- **Receitas à venda** (`ns.profRecipeItems[item] = { n, v = { vendedores com posição e facção } }`).
+- **Receitas à venda** (`ns.profRecipeItems[item] = { n, v = { vendedores com posição e facção } }`): só os
+  vendedores comuns (a mesma regra dos reagentes: a do Gingerbread Cookie, só no Véu de Inverno, não está à venda).
 - **Ferramentas** (`TotemCategory` e `SpellTotems` do cliente): a receita guarda a categoria que pede (`tl`); um
   item serve à categoria do mesmo tipo cuja máscara está contida na dele (o Runed Silver Rod serve ao de cobre).
   `ns.profTools[categoria] = { item, n, sat = { itens que servem }, sp = receita da linha que a cria, v =
