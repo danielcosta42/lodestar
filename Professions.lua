@@ -158,7 +158,8 @@ function P.SkinPlan(feras, from, to, opts)
 	opts = opts or {}
 	local fontes, ex = {}, {}
 	for _, f in ipairs(feras or {}) do
-		if not opts.level or f.hi <= opts.level + 3 then
+		-- a fera amiga da facção do jogador (`a`: os grifos Wildhammer, para a Aliança) não se ataca
+		if (not opts.level or f.hi <= opts.level + 3) and not (opts.fac and f.a == opts.fac) then
 			local req = P.SkinReq(f.hi)
 			fontes[#fontes + 1] = { n = f.n, req = req, z = f.z, lo = f.lo, hi = f.hi }
 		end

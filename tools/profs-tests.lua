@@ -91,6 +91,13 @@ local espalhada = { { n = "Rabid Longtooth", lo = 8, hi = 48, z = { ["Feralas"] 
 local sp2 = P.SkinPlan(espalhada, 1, 300, { level = 10 })
 check(sp2[1].none, "a fera de nível 8–48 não entra para quem é 10")
 for _, b in ipairs(sp) do check(b.zone ~= "Badlands", "fera muito acima do nível do jogador fica de fora") end
+-- a fera amiga de uma facção (`a`) só a outra esfola
+local amigas = {
+	{ n = "Gryphon", lo = 2, hi = 3, a = "A", z = { ["Wetlands"] = enc({ { 1, 1 }, { 2, 2 }, { 3, 3 }, { 4, 4 }, { 5, 5 } }) } },
+	{ n = "Wolf", lo = 2, hi = 3, z = { ["Loch Modan"] = enc({ { 1, 1 }, { 2, 2 } }) } },
+}
+check(P.SkinPlan(amigas, 1, 50, { fac = "A", level = 10 })[1].zone == "Loch Modan"
+	and P.SkinPlan(amigas, 1, 50, { fac = "H", level = 10 })[1].zone == "Wetlands", "a fera amiga da facção fica de fora")
 
 -- ── pesca ───────────────────────────────────────────────────────────────────
 local fish = { ["Durotar"] = { r = -70, p = enc({ { 50, 50 } }) }, ["The Barrens"] = { r = -20, p = enc({ { 60, 60 } }) },
@@ -416,9 +423,22 @@ for _, r in pairs(ns.profReagents) do
 		check(r[2] == 0, r[1] .. " não é de vendedor")
 	end
 end
--- esfolar: só fera que se esfola
+-- esfolar: só fera que se esfola, e que se ataca (fora a amiga de todos e a imune ao jogador; a amiga de uma
+-- facção marcada: os grifos Wildhammer, da Aliança)
+local amigaDe = {}
 for _, f in ipairs(ns.profSkin) do
 	check(f.n ~= "Wildthorn Stalker" and f.n ~= "Cat", "fera que não se esfola: " .. f.n)
+	check(f.n ~= "Gizelton Caravan Kodo" and f.n ~= "Khaz Modan Ram" and f.n ~= "Pygmy Cockatrice", "fera que não se ataca: " .. f.n)
+	check(f.a == nil or f.a == "A" or f.a == "H", f.n .. ": a facção amiga")
+	amigaDe[f.n] = f.a
+end
+check(amigaDe["Trained Razorbeak"] == "A" and amigaDe["Razorbeak Skylord"] == "A", "os grifos Wildhammer: amigos da Aliança")
+for lv = 40, 60, 4 do
+	for _, b in ipairs(P.SkinPlan(ns.profSkin, 1, 300, { fac = "A", level = lv })) do
+		for _, ft in ipairs(b.fontes or {}) do
+			check(ft.f.n ~= "Trained Razorbeak" and ft.f.n ~= "Razorbeak Skylord", "Aliança no " .. lv .. ": esfolar " .. ft.f.n)
+		end
+	end
 end
 -- pesca: as zonas iniciais das duas facções têm onde pescar
 for _, z in ipairs({ "Durotar", "Mulgore", "Tirisfal Glades", "Elwynn Forest", "Dun Morogh", "Teldrassil" }) do

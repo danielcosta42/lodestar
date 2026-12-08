@@ -189,11 +189,16 @@ def main(argv):
         if c is not None:              # do jogo clássico: o cmangos diz se é fera e se esfola
             if c["CreatureType"] != "1" or not int(c["SkinningLootId"] or 0):
                 continue
+            # a que ninguém ataca: amiga de todos (o Gizelton Caravan Kodo, facção 35) ou imune ao jogador (o Khaz
+            # Modan Ram, a Pygmy Cockatrice: UNIT_FLAG_IMMUNE_TO_PLAYER)
+            if c["Faction"] == "35" or int(c["UnitFlags"] or 0) & 0x100:
+                continue
         elif not any(n == f or n.endswith(" " + f) for f in FERAS):
             continue
         z = {zona(zz): pts for zz, pts in (v.get("spawns") or {}).items() if zona(zz)}
         if sum(len(p) for p in z.values()) >= 4:
-            feras.append((n, lo, hi, z))
+            # a amiga de uma facção (o banco do Forever: os grifos Wildhammer, amigos da Aliança) só a outra esfola
+            feras.append((n, lo, hi, z, v.get("faction") if v.get("faction") in ("A", "H") else None))
 
     # -- criação
     nome_feitico = {int(r["ID"]): r["Name_lang"] for r in csv_db2("SpellName")}
@@ -544,9 +549,10 @@ def main(argv):
         lines.append("\t},")
     lines.append("}")
     lines.append("ns.profSkin = {")
-    for n, lo, hi, z in sorted(feras, key=lambda f: (f[1], f[0])):
+    for n, lo, hi, z, amiga in sorted(feras, key=lambda f: (f[1], f[0], f[4] or "")):
         zs = ", ".join("[%s] = %s" % (lua_str(zz), lua_str(pontos(p))) for zz, p in sorted(z.items()) if pontos(p))
-        lines.append("\t{ n = %s, lo = %d, hi = %d, z = { %s } }," % (lua_str(n), lo, hi, zs))
+        lines.append("\t{ n = %s, lo = %d, hi = %d, z = { %s }%s }," % (lua_str(n), lo, hi, zs,
+                                                                     ", a = %s" % lua_str(amiga) if amiga else ""))
     lines.append("}")
     lines.append("ns.profFish = {")
     for z, (_, req) in sorted(pesca_zona.items(), key=lambda t: (t[1][1], t[0])):

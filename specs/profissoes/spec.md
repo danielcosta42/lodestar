@@ -20,7 +20,10 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   escape do Lua — `Khadgar\'s Whisker`); onde nascem, do banco do Forever, pelo nome. Pontos por zona em texto "xxyy" (base 36, ×10).
 - **Esfolar** (`ns.profSkin`): as criaturas do banco do Forever que o cmangos diz serem fera (`CreatureType` 1) com
   esfola (`SkinningLootId`); a nova do Forever (fora do cmangos), pelo fim do nome (`FERAS`). Comuns, com nível e ao
-  menos 4 pontos.
+  menos 4 pontos; fora a que ninguém ataca (cmangos: facção 35, amiga de todos — o Gizelton Caravan Kodo —, ou
+  `UnitFlags` imune ao jogador — o Khaz Modan Ram, a Pygmy Cockatrice); `a`: a facção de que ela é amiga (o banco do
+  Forever: os grifos Wildhammer — Trained Razorbeak, Razorbeak Skylord — da Aliança), que não a esfola
+  (`P.SkinPlan`).
 - **Pesca** (`ns.profFish[zona] = { r, p }`): o nível de pesca da zona (cmangos `skill_fishing_base_level`; sem
   escapar = r + 95: as iniciais −70, as capitais −20, Moonglade 205, Burning Steppes 330) — as zonas sem pai, nos
   dois continentes, com loot de pesca (sem as instâncias); os pontos (`p`) são os cardumes da zona e, só na zona sem cardume, os NPCs
@@ -218,7 +221,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
 - `lua5.1 tools/profs-tests.lua`: chance, faixas, circuito e espera, plano de criação (a barata, o cinza, receita de
   item, receita à venda), reagentes, treinos, texto do guia; dados reais: skill de aprender de receitas conhecidas
   (Copper Chain Belt 35, Wool Bandage 80), receitas que não se aprendem fora, couro da Feira não é de vendedor,
-  feras que não se esfolam fora, pesca nas zonas iniciais das duas facções, cada linha × facção × rank com quem
+  feras que não se esfolam e que não se atacam fora (a amiga
+  de uma facção fora do plano dela: os grifos Wildhammer, para a Aliança, do 40 ao 60), pesca nas zonas iniciais das duas facções, cada linha × facção × rank com quem
   ensine (pelo `rk`: o Drakk Stonehand só o Artesão, o teto é o maior rank), o nível dos livros e das quests de
   Artesão, o especial só para a facção sem treinador do rank (o Katoom para a Horda), o plano de 1 a 300 de cada criação (a Alfaiataria até 295: dali, só drop), receitas com recarga, de
   especialização (do treinador e o item com `RequiredAbility`) e de reputação fora, quem ensina cada receita, o skill da fonte do reagente (e o feitiço da
