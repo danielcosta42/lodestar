@@ -81,6 +81,8 @@ ESPECIAIS = {
 LINHAS = {MINING: "Mining", HERB: "Herbalism", SKIN: "Skinning", FISH: "Fishing", **CRIACAO}
 # o feitiço de rank pelo skill pedido no treinador -> o teto que ele dá
 RANK_TETO = {0: 75, 1: 75, 50: 150, 125: 225, 200: 300}
+# o agente do Mercado Negro (Mister Graphed, em Riverglades) não é vendedor comum: o Pristine Leather só ele vende
+MERCADO_NEGRO = re.compile(r"Black Market")
 # o treinador de especialização (Goblin, Gnomo, Dragonscale, Elemental, Tribal, Armorsmith, Weaponsmith...): só ensina
 # quem escolheu a especialização — fora
 ESPECIALIZACAO = re.compile(r"Dragonscale|Elemental|Tribal|Goblin|Gnome|Crafter|Weaponsmith|Armorsmith")
@@ -278,8 +280,13 @@ def main(argv):
         if not int(r["maxcount"] or 0):
             ilimitado.add(int(r["item"]))
 
+    def comuns(it):
+        # os vendedores do item, sem o do Mercado Negro
+        return sorted(v for v in set(((itens.get(it) or {}).get(14) or {}).values())
+                      if not MERCADO_NEGRO.search((npcs.get(str(v)) or {}).get("subName") or ""))
+
     def a_venda(it):
-        return bool((itens.get(it) or {}).get(14)) and (it in ilimitado or it not in vendido)
+        return bool(comuns(it)) and (it in ilimitado or it not in vendido)
     por_nome_receita = {}
     for iid, it in itens.items():
         m = RECEITA.match(it.get(1) or "")
@@ -359,7 +366,7 @@ def main(argv):
     def lados_venda(it):
         # as facções que têm um vendedor do item (o neutro serve às duas; o Thunder Ale só a Aliança vende)
         fs = set()
-        for npc in set((itens[it].get(14) or {}).values()):
+        for npc in comuns(it):
             fs |= set((npcs.get(str(npc)) or {}).get("faction") or "") & {"A", "H"}
         return fs
     for it in sorted(usados):
@@ -479,7 +486,7 @@ def main(argv):
     lines.append("ns.profRecipeItems = {")
     for it in sorted({rc["src"] for rs in receitas.values() for rc in rs if rc["sv"]}):
         vs = []
-        for npc in sorted(set((itens[it].get(14) or {}).values())):
+        for npc in comuns(it):
             fac = (npcs.get(str(npc)) or {}).get("faction") or ""
             e = onde(npc, False)
             if e and fac in ("A", "H", "AH"):
@@ -495,7 +502,7 @@ def main(argv):
         vs = []
         if not a_venda(it):
             return vs
-        for npc in sorted(set((itens[it].get(14) or {}).values())):
+        for npc in comuns(it):
             fac = (npcs.get(str(npc)) or {}).get("faction") or ""
             e = onde(npc, False)
             if e and fac in ("A", "H", "AH"):

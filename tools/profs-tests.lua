@@ -336,6 +336,10 @@ check(ns.profReagents[2686][2] == "A" and ns.profReagents[2894][2] == "A" and ns
 for it, r in pairs(ns.profReagents) do
 	check(r[2] == 0 or r[2] == 1 or r[2] == "A" or r[2] == "H", it .. ": vendedor 0, 1, A ou H")
 end
+-- o agente do Mercado Negro (Mister Graphed) não é vendedor comum: o que só ele vende não é "de vendedor"
+for _, it in ipairs({ 248820, 248822, 249399, 249427 }) do
+	check(ns.profReagents[it] and ns.profReagents[it][2] == 0, it .. ": só o Mercado Negro vende")
+end
 -- o vendedor de estoque limitado (Lhara, da Feira) não faz o couro "de vendedor"
 for _, r in pairs(ns.profReagents) do
 	if r[1] == "Medium Leather" or r[1] == "Thick Leather" or r[1] == "Dreamfoil" then

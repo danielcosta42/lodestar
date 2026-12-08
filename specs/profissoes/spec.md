@@ -37,7 +37,8 @@ jogo clássico 1.12; `tools/cmangos.py` lê o dump) — o que o cliente não tra
   (a capa, 1; a munição, 200).
 - **Reagentes** (`ns.profReagents[item] = { nome, vendedor, fonte, venda, pilha }`): vendedor = o banco tem vendedor
   e o cmangos não o limita (o de estoque limitado, como a Lhara da Feira, não conta) — 1 se as duas facções têm um,
-  "A"/"H" se só uma (o Thunder Ale e o Rhapsody Malt, só a Aliança: para a Horda, AH), 0 sem; fonte "tipo:o quê:skill" —
+  "A"/"H" se só uma (o Thunder Ale e o Rhapsody Malt, só a Aliança: para a Horda, AH), 0 sem — o agente do Mercado
+  Negro (Mister Graphed, em Riverglades: o Pristine Leather, a Torbernite) não conta como vendedor; fonte "tipo:o quê:skill" —
   "m:nó:skill" / "h:nó:skill" (o nó de menor skill que o dá; `MINERIO`), "s:couro:skill" (`COURO_SKILL`),
   "smelt:minério:skill[:feitiço]" (só a do cobre vem com a Mineração, skill 1 e sem feitiço; a do treinador leva o
   skill de aprender e o feitiço; a de quest — Dark Iron, Azerothium, Heavy Thorium — o amarelo do cliente e o
