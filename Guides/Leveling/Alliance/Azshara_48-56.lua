@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Azshara (48-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Un'Goro Crater (50-55)",
-	rev = "01a46d49",
+	rev = "6c875ea7",
 }, [[
 step
   ding 47
@@ -240,6 +240,14 @@ step
   collect Fel Mote##235471 |q 86926/2 |goto Azshara 61.46,25.1
   collect 5 Satyrweed##235470 |q 86926 |goto Azshara 59.61,22.78 |tip {dropsfrom}Satyrweed Bramble
 step
+  only haveq(86925)
+  click Legashi Cauldron##506307
+  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
+step
+  only haveq(86926)
+  click Legashi Cauldron##506307
+  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
+step
   only haveq(86777)
   talk Korsa##236770
   turnin Master Feardred##86777 |goto Azshara 63.01,21.43
@@ -258,14 +266,6 @@ step
   only haveq(3601)
   talk Kim'jael##8420
   turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
-step
-  only haveq(86925)
-  click Legashi Cauldron##506307
-  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
-step
-  only haveq(86926)
-  click Legashi Cauldron##506307
-  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
 step
   only completed(3601)
   talk Kim'jael##8420
@@ -360,6 +360,18 @@ step
   note Acquire an Ichor of Undeath for Ogtinc in Azshara. Ogtinc resides atop the cliffs northeast the Ruins of Eldarath.
   collect Ichor of Undeath##7972 |q 8256 |goto Azshara 17.27,70.71 |tip {dropsfrom}Highborne Apparition, Highborne Lichling, Lingering Highborne
 step
+  only Rogue completed(8234) haveq(8235)
+  talk Archmage Xylem##8379
+  turnin Encoded Fragments##8235 |goto Azshara 29.25,40.21
+step
+  only Mage haveq(8251)
+  talk Archmage Xylem##8379
+  turnin Magic Dust##8251 |goto Azshara 29.25,40.21
+step
+  only Mage completed(8251) level>=50
+  talk Archmage Xylem##8379
+  accept The Siren's Coral##8252 |goto Azshara 29.25,40.21
+step
   talk Commander Truesong##239822
   accept Preserving Eldarath##88809 |goto Azshara 11.81,78.36
 step
@@ -373,18 +385,6 @@ step
   only completed(89228,91610) level>=56
   talk Berdun Cliffbrew##240482
   accept Deadliest Catch##89015 |goto Azshara 12.6,77.36
-step
-  only Rogue completed(8234) haveq(8235)
-  talk Archmage Xylem##8379
-  turnin Encoded Fragments##8235 |goto Azshara 29.25,40.21
-step
-  only Mage haveq(8251)
-  talk Archmage Xylem##8379
-  turnin Magic Dust##8251 |goto Azshara 29.25,40.21
-step
-  only Mage completed(8251) level>=50
-  talk Archmage Xylem##8379
-  accept The Siren's Coral##8252 |goto Azshara 29.25,40.21
 step
   only Priest completed(8254) haveq(8256)
   talk Ogtinc##8405

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Arathi Highlands (31-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (33-40)",
-	rev = "6098e9fc",
+	rev = "25f89489",
 }, [[
 step
   ding 30
@@ -412,6 +412,11 @@ step
   talk King Magni Bronzebeard##2784
   turnin A King's Tribute##700 |goto Ironforge 39.09,56.2 |tip {turninat}Ironforge
 step
+  only haveq(697)
+  note Take the Sealed Letter to Archmage Malin in the Mage Quarter of Stormwind.
+  talk Archmage Malin##2708
+  turnin Malin's Request##697 |goto Stormwind City 50.5,87.47 |tip {turninat}Stormwind City
+step
   only haveq(669)
   note Take the Sample Elven Gem to Fleet Master Seahorn in Booty Bay.
   talk Fleet Master Seahorn##2487
@@ -437,11 +442,6 @@ step
   only haveq(667)
   talk Shakes O'Breen##2610
   turnin Death From Below##667 |goto Arathi Highlands 32.28,81.38
-step
-  only haveq(697)
-  note Take the Sealed Letter to Archmage Malin in the Mage Quarter of Stormwind.
-  talk Archmage Malin##2708
-  turnin Malin's Request##697 |goto Stormwind City 50.5,87.47 |tip {turninat}Stormwind City
 step
   note {travel}Desolace
   goto Desolace 60.86,61.86

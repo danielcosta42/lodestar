@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "8409640d",
+	rev = "97fcf01b",
 }, [[
 step
   ding 52
@@ -17,19 +17,6 @@ step
   only not NightElf not Gnome not Skyborne Paladin
   talk Lord Grayson Shadowbreaker##928
   accept Chillwind Point##8415 |goto Stormwind City 48.43,50.22
-step
-  note {fp}Bibilfaz Featherwhistle
-  goto Western Plaguelands 42.92,85.06 |tip {vendor}
-step
-  talk Janice Felstone##10778
-  accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
-step
-  note The ramblings of the ghostly woman indicated that she needed a package delivered. She claimed that it was where her horse was. As to where the horse is or where the package was to be delivered - the ghost remains incomprehensible.
-  click Janice's Parcel##175894
-  turnin Better Late Than Never##5021 |goto Western Plaguelands 38.73,55.24
-step
-  click Janice's Parcel##175894
-  accept Better Late Than Never##5022 |goto Western Plaguelands 38.73,55.24
 step
   only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
   note Seek out Commander Ashlam Valorfist. His base camp is located at Chillwind Camp, north of the Alterac Mountains.
@@ -47,6 +34,19 @@ step
   only not NightElf not Gnome not Skyborne Paladin
   talk Commander Ashlam Valorfist##10838
   accept Dispelling Evil##8414 |goto Western Plaguelands 42.7,84.03
+step
+  note {fp}Bibilfaz Featherwhistle
+  goto Western Plaguelands 42.92,85.06 |tip {vendor}
+step
+  talk Janice Felstone##10778
+  accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
+step
+  note The ramblings of the ghostly woman indicated that she needed a package delivered. She claimed that it was where her horse was. As to where the horse is or where the package was to be delivered - the ghost remains incomprehensible.
+  click Janice's Parcel##175894
+  turnin Better Late Than Never##5021 |goto Western Plaguelands 38.73,55.24
+step
+  click Janice's Parcel##175894
+  accept Better Late Than Never##5022 |goto Western Plaguelands 38.73,55.24
 step
   talk Mulgris Deepriver##10739
   accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
@@ -197,18 +197,18 @@ step
   talk Chromie##10667
   accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
 step
-  talk Mulgris Deepriver##10739
-  turnin The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
-step
-  talk Mulgris Deepriver##10739
-  accept Glyphed Oaken Branch##4986 |goto Western Plaguelands 53.73,64.66
-step
   note Bring the Filled Writhing Haunt Bottle to High Priestess MacDonnell at Chillwind Camp, Western Plaguelands.
   talk High Priestess MacDonnell##11053
   turnin Return to Chillwind Camp##5223 |goto Western Plaguelands 42.97,84.5
 step
   talk Commander Ashlam Valorfist##10838
   accept All Along the Watchtowers##5097 |goto Western Plaguelands 42.7,84.03
+step
+  talk Mulgris Deepriver##10739
+  turnin The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
+step
+  talk Mulgris Deepriver##10739
+  accept Glyphed Oaken Branch##4986 |goto Western Plaguelands 53.73,64.66
 step
   only haveq(4971)
   note Use the Temporal Displacer near one of Andorhal's silos and uncover Temporal Parasites.

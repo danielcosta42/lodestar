@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (29-32)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (30-33)",
-	rev = "ccf98276",
+	rev = "27281b41",
 }, [[
 step
   ding 28
@@ -18,6 +18,17 @@ step
   talk Lord Grayson Shadowbreaker##928
   accept The Shamed Lieutenant##98219 |goto Stormwind City 48.43,50.22
 step
+  only completed(98191)
+  note Speak to Lieutenant Farren Orinelle in Southshore in Hillsbrad Foothills.
+  talk Lieutenant Farren Orinelle##2228
+  turnin The Shamed Lieutenant##98219 |goto Hillsbrad Foothills 51.46,58.39
+step
+  talk Brewmeister Bilger##2705
+  accept Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
+step
+  talk Lieutenant Farren Orinelle##2228
+  accept Down the Coast##536 |goto Hillsbrad Foothills 51.46,58.39
+step
   note {fp}Darla Harris
   goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
 step
@@ -29,17 +40,6 @@ step
 step
   talk Captain McManus##251493
   turnin Hillsbrad's Hoard##98059 |goto Hillsbrad Foothills 46.43,50.2
-step
-  only completed(98191)
-  note Speak to Lieutenant Farren Orinelle in Southshore in Hillsbrad Foothills.
-  talk Lieutenant Farren Orinelle##2228
-  turnin The Shamed Lieutenant##98219 |goto Hillsbrad Foothills 51.46,58.39
-step
-  talk Brewmeister Bilger##2705
-  accept Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
-step
-  talk Lieutenant Farren Orinelle##2228
-  accept Down the Coast##536 |goto Hillsbrad Foothills 51.46,58.39
 step
   note Kill 10 Torn Fin Tidehunters and 10 Torn Fin Oracles for Lieutenant Farren Orinelle in Southshore.
   kill Torn Fin Oracle##2376 |q 536/2 |goto Hillsbrad Foothills 43.95,68.65

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Badlands (37-42)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Riverglades (39-43)",
-	rev = "465053e8",
+	rev = "ee7b0778",
 }, [[
 step
   ding 36
@@ -176,12 +176,12 @@ step
   note Bring 5 Bracers of Rock Binding to Lotwil Veriatus in the Badlands.
   collect 5 Bracers of Rock Binding##4628 |q 712 |goto Badlands 5.48,82.27 |tip {dropsfrom}Greater Rock Elemental
 step
+  talk Lotwil Veriatus##2921
+  turnin Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
+step
   only haveq(782)
   talk Gorn##1068
   turnin Broken Alliances##782 |goto Badlands 2.91,45.6
-step
-  talk Lotwil Veriatus##2921
-  turnin Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
 step
   only completed(713)
   talk Lotwil Veriatus##2921

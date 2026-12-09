@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Un'Goro Crater (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Blasted Lands (50-55)",
-	rev = "5ee74189",
+	rev = "65dc4626",
 }, [[
 step
   ding 49
@@ -257,6 +257,14 @@ step
   note Krakle in Un'Goro Crater wants you to find the hottest area of Fire Plume Ridge.
   click Fire Plume Ridge Hot Spot##148503 |q 974 |goto Un'Goro Crater 49.69,45.64
 step
+  only haveq(974)
+  talk Krakle##10302
+  turnin Finding the Source##974 |goto Un'Goro Crater 30.93,50.44
+step
+  only completed(974) level>=51
+  talk Krakle##10302
+  accept The New Springs##980 |goto Un'Goro Crater 30.93,50.44
+step
   only completed(4492) level>=50
   talk Ringo##9999
   accept A Little Help From My Friends##4491 |goto Un'Goro Crater 51.9,49.85
@@ -271,14 +279,6 @@ step
 step
   talk Spraggle Frock##9997
   turnin Beware of Pterrordax##4501 |goto Un'Goro Crater 43.62,8.5
-step
-  only haveq(974)
-  talk Krakle##10302
-  turnin Finding the Source##974 |goto Un'Goro Crater 30.93,50.44
-step
-  only completed(974) level>=51
-  talk Krakle##10302
-  accept The New Springs##980 |goto Un'Goro Crater 30.93,50.44
 step
   note Bring 2 Un'Goro Gorilla Pelts, 2 Un'Goro Stomper Pelts, and 2 Un'Goro Thunderer Pelts to Torwa Pathfinder at the entrance of Un'Goro Crater.
   collect 2 Un'Goro Gorilla Pelt##11478 |q 4289 |goto Un'Goro Crater 67.66,16.62 |tip {dropsfrom}Un'Goro Gorilla

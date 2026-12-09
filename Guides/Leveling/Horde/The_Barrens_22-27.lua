@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "3d05969c",
+	rev = "f5b6568b",
 }, [[
 step
   ding 21
@@ -155,17 +155,6 @@ step
   talk Gann Stonespire##3341
   turnin Revenge of Gann##849 |goto The Barrens 45.89,77
 step
-  talk Korran##3428
-  turnin Egg Hunt##868 |goto The Barrens 51.07,29.63
-step
-  only completed(6981)
-  talk Falla Sagewind##8418
-  accept In Nightmares##3369 |goto The Barrens 48.18,32.78
-step
-  only completed(1062)
-  talk Seereth Stonebreak##4049
-  accept Shredding Machines##1068 |goto The Barrens 35.26,27.88
-step
   only completed(5052)
   talk Mangletooth##3430
   turnin Betrayal from Within##879 |goto The Barrens 44.55,59.26
@@ -177,6 +166,29 @@ step
   only completed(913)
   talk Jorn Skyseer##3387
   accept Mahren Skyseer##874 |goto The Barrens 44.86,59.14
+step
+  only level>=25
+  talk Tatternack Steelforge##3433
+  accept A New Ore Sample##1153 |goto The Barrens 45.1,57.68
+step
+  talk Jorn Skyseer##3387
+  accept Melor Sends Word##1130 |goto The Barrens 44.86,59.14
+step
+  only completed(5052)
+  note Bring Lok's Skull to Thork at the Crossroads in the Barrens.
+  talk Thork##3429
+  turnin Betrayal from Within##906 |goto The Barrens 51.5,30.87
+step
+  talk Korran##3428
+  turnin Egg Hunt##868 |goto The Barrens 51.07,29.63
+step
+  only completed(6981)
+  talk Falla Sagewind##8418
+  accept In Nightmares##3369 |goto The Barrens 48.18,32.78
+step
+  only completed(1062)
+  talk Seereth Stonebreak##4049
+  accept Shredding Machines##1068 |goto The Barrens 35.26,27.88
 step
   only completed(913)
   note Speak with Mahren Skyseer.
@@ -199,11 +211,6 @@ step
   talk Sputtervalve##3442
   accept Further Instructions##1095 |goto The Barrens 62.98,37.22
 step
-  only completed(5052)
-  note Bring Lok's Skull to Thork at the Crossroads in the Barrens.
-  talk Thork##3429
-  turnin Betrayal from Within##906 |goto The Barrens 51.5,30.87
-step
   only Rogue completed(2458) level>=24
   talk Taskmaster Fizzule##7233
   accept Mission: Possible But Not Probable##2478 |goto The Barrens 55.44,5.56
@@ -212,12 +219,9 @@ step
   note Steal Silixiz's Tower Key from Foreman Silixiz, then kill two Mutated Venture Co. Drones, two Venture Co. Patrollers, and two Venture Co. Lookouts.
   kill Mutated Venture Co. Drone##7310 |q 2478 |goto The Barrens 54.72,5.75
 step
-  only level>=25
-  talk Tatternack Steelforge##3433
-  accept A New Ore Sample##1153 |goto The Barrens 45.1,57.68
-step
-  talk Jorn Skyseer##3387
-  accept Melor Sends Word##1130 |goto The Barrens 44.86,59.14
+  only Rogue completed(2458) haveq(2478)
+  talk Shenthul##3401
+  turnin Mission: Possible But Not Probable##2478 |goto Orgrimmar 43.05,53.74 |tip {turninat}Orgrimmar
 step
   talk Feegly the Exiled##3421
   accept The Tear of the Moons##857 |goto The Barrens 48.97,86.31
@@ -253,10 +257,6 @@ step
   only completed(1062)
   talk Seereth Stonebreak##4049
   turnin Shredding Machines##1068 |goto The Barrens 35.26,27.88
-step
-  only Rogue completed(2458) haveq(2478)
-  talk Shenthul##3401
-  turnin Mission: Possible But Not Probable##2478 |goto Orgrimmar 43.05,53.74 |tip {turninat}Orgrimmar
 step
   only not Orc not Tauren not Skyborne Mage completed(1944) level>=26
   talk Deino##5885

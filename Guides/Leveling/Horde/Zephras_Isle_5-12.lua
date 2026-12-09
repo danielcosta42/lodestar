@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Zephras Isle (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "d721aa8a",
+	rev = "26505cd8",
 }, [[
 step
   only level>=1
@@ -152,17 +152,6 @@ step
   note Destroy the Cirrusfly Queen in Thendal Grove.
   kill Cirrusfly Queen##251404 |q 92463 |goto Zephras Isle 48.41,28.53
 step
-  talk Hanaa Nightwind##252095
-  accept Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
-step
-  note Slay 6 Al'Aketh Brutes, 4 Al'Aketh Neophytes, and Malduko Cloudcrush in Thendal Grove.
-  kill Al'Aketh Neophyte##251448 |q 92544/2 |goto Zephras Isle 36.82,33.09
-  kill Al'Aketh Brute##251145 |q 92544/1 |goto Zephras Isle 36.82,33.13
-  kill Malduko Cloudcrush##256935 |q 92544 |goto Zephras Isle 36.05,33.53
-step
-  talk Hanaa Nightwind##252095
-  turnin Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
-step
   only haveq(92463)
   talk Elatrell Featherlight##251368
   turnin The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
@@ -191,6 +180,17 @@ step
 step
   talk Valreaa Valewind##257551
   accept Aggressive Encroachment##92473 |goto Zephras Isle 42.41,25.17
+step
+  talk Hanaa Nightwind##252095
+  accept Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
+step
+  note Slay 6 Al'Aketh Brutes, 4 Al'Aketh Neophytes, and Malduko Cloudcrush in Thendal Grove.
+  kill Al'Aketh Neophyte##251448 |q 92544/2 |goto Zephras Isle 36.82,33.09
+  kill Al'Aketh Brute##251145 |q 92544/1 |goto Zephras Isle 36.82,33.13
+  kill Malduko Cloudcrush##256935 |q 92544 |goto Zephras Isle 36.05,33.53
+step
+  talk Hanaa Nightwind##252095
+  turnin Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
 step
   only Shaman not completed(1516) not completed(1519) not haveq(1516) not haveq(1519)
   note Bring a Signet of Akir to Windshaper Boro.

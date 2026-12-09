@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "ad2abe1f",
+	rev = "eaf69006",
 }, [[
 step
   ding 20
@@ -346,6 +346,10 @@ step
   talk Maseara Autumnmoon##221269
   turnin Shared Fury##98418 |goto Ashenvale 86.24,45.86
 step
+  only haveq(86757)
+  talk Shandrina##3955
+  turnin Slowing the Orc Advance##86757 |goto Ashenvale 49.48,67.09
+step
   only haveq(1022)
   note Go to the Howling Vale and study the Tome of Mel'Thandris, then return to Sentinel Melyria Frostshadow at Forest Song.
   click Tome of Mel'Thandris##19027 |q 1022 |goto Ashenvale 50.49,39.13
@@ -364,10 +368,6 @@ step
   only completed(1022) level>=25
   talk Sentinel Melyria Frostshadow##3880
   accept Velinde Starsong##1037 |goto Ashenvale 22.23,52.98
-step
-  only haveq(86757)
-  talk Shandrina##3955
-  turnin Slowing the Orc Advance##86757 |goto Ashenvale 49.48,67.09
 step
   only level>=26
   talk Illiyana##3901

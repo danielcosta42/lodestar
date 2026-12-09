@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Barrens (14-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "8b33ee19",
+	rev = "a9230feb",
 }, [[
 step
   ding 13
@@ -173,11 +173,6 @@ step
   talk Falla Sagewind##8418
   accept In Nightmares##3370 |goto The Barrens 48.18,32.78
 step
-  only haveq(1483)
-  note Speak with Ziz Fizziks in Windshear Crag.
-  talk Ziz Fizziks##4201
-  turnin Ziz Fizziks##1483 |goto Stonetalon Mountains 58.99,62.6 |tip {turninat}Stonetalon Mountains
-step
   only haveq(1069)
   note Bring 15 Deepmoss Eggs to Mebok Mizzyrix in Ratchet.
   collect 15 Deepmoss Egg##5570 |q 1069 |goto Stonetalon Mountains 61.39,56.74 |tip {dropsfrom}Deepmoss Eggs
@@ -202,6 +197,11 @@ step
   note Speak with Dendrite Starblaze in the village of Nighthaven, Moonglade.
   talk Dendrite Starblaze##11802
   turnin The Great Cat Spirit##98393 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
+step
+  only haveq(1483)
+  note Speak with Ziz Fizziks in Windshear Crag.
+  talk Ziz Fizziks##4201
+  turnin Ziz Fizziks##1483 |goto Stonetalon Mountains 58.99,62.6 |tip {turninat}Stonetalon Mountains
 step
   note {travel}Stonetalon Mountains
   goto Stonetalon Mountains 59.9,66.85

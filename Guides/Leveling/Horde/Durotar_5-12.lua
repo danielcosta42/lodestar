@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Durotar (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "68debab5",
+	rev = "09ada382",
 }, [[
 step
   only level>=1
@@ -644,10 +644,6 @@ step
   talk Swart##3173
   accept Call of Fire##98517 |goto Durotar 54.42,42.59
 step
-  note Follow the western road from Razor Hill to the Barrens over a bridge.
-  talk Kargal Battlescar##3337
-  turnin Conscript of the Horde##840 |goto The Barrens 62.26,19.38 |tip {turninat}The Barrens
-step
   note Bring a sign of Kron's fate to Misha Tor'kren at the farmstead northwest of Razor Hill.
   collect Kron's Amulet##4891 |q 816 |goto Durotar 34.14,46.04 |tip {dropsfrom}Dreadmaw Crocolisk, Corrupted Dreadmaw Crocolisk
 step
@@ -743,6 +739,11 @@ step
   talk Thotar##3171
   accept Training the Beast##6081 |goto Durotar 51.85,43.49
 step
+  only not Tauren not Skyborne Hunter not Undead
+  note Speak with Ormak Grimshot in Orgrimmar.
+  talk Ormak Grimshot##3352
+  turnin Training the Beast##6081 |goto Orgrimmar 66.05,18.53 |tip {turninat}Orgrimmar
+step
   note Take this eye to Neeru Fireblade.
   talk Neeru Fireblade##3216
   turnin Burning Shadows##832 |goto Orgrimmar 49.47,50.59 |tip {turninat}Orgrimmar
@@ -792,11 +793,6 @@ step
   note Deliver Admiral Proudmoore's Orders to Nazgrel in Thrall's chamber in Orgrimmar.
   talk Nazgrel##3230
   turnin The Admiral's Orders##831 |goto Orgrimmar 32.3,35.75 |tip {turninat}Orgrimmar
-step
-  only not Tauren not Skyborne Hunter not Undead
-  note Speak with Ormak Grimshot in Orgrimmar.
-  talk Ormak Grimshot##3352
-  turnin Training the Beast##6081 |goto Orgrimmar 66.05,18.53 |tip {turninat}Orgrimmar
 step
   talk Rhinag##3190
   turnin Need for a Cure##812 |goto Durotar 41.54,18.6
@@ -872,6 +868,10 @@ step
   note Report to Sessaria Skystride or Aarnor Galestrike on Zephras Isle to continue your training as a Shaman.
   talk Sessaria Skystride##252382
   turnin Call of Fire##98517 |goto Zephras Isle 58.31,78.51 |tip {turninat}Zephras Isle
+step
+  note Follow the western road from Razor Hill to the Barrens over a bridge.
+  talk Kargal Battlescar##3337
+  turnin Conscript of the Horde##840 |goto The Barrens 62.26,19.38 |tip {turninat}The Barrens
 step
   only Shaman not completed(1522) not completed(1523) not completed(2984) not haveq(1522) not haveq(1523) not haveq(2984)
   note Find Kranal Fiss in the Barrens.

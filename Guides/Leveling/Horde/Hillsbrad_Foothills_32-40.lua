@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "5fc66717",
+	rev = "9b3dca7e",
 }, [[
 step
   ding 31
@@ -188,15 +188,15 @@ step
   click Syndicate Footlocker##656157
   turnin A Way In##96783 |goto Arathi Highlands 32.29,26.57 |tip {turninat}Arathi Highlands
 step
-  talk Magus Wordeen Voidglare##2410
-  turnin Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
-step
   note Kill 8 Boulderfist Ogres and 10 Boulderfist Enforcers, then find Drum Fel in the Hammerfall outpost in Arathi Highlands.
   kill Boulderfist Ogre##2562 |q 676/1 |goto Arathi Highlands 35.7,45.27
   kill Boulderfist Enforcer##2564 |q 676 |goto Arathi Highlands 32.39,44.74
 step
   talk Drum Fel##2771
   turnin The Hammer May Fall##676 |goto Arathi Highlands 74.24,33.92 |tip {turninat}Arathi Highlands
+step
+  talk Magus Wordeen Voidglare##2410
+  turnin Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
 step
   talk Magus Wordeen Voidglare##2410
   turnin Key to the City##93680 |goto Hillsbrad Foothills 61.6,20.85

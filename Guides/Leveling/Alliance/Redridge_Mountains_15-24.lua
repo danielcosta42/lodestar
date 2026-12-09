@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Redridge Mountains (15-24)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "a03c6b3e",
+	rev = "1a3c59c8",
 }, [[
 step
   ding 14
@@ -326,6 +326,11 @@ step
   talk Magistrate Solomon##344
   turnin WANTED: Lieutenant Fangore##180 |goto Redridge Mountains 24.9,44.45
 step
+  only haveq(118)
+  note Take Verner's Note to Smith Argus in Goldshire.
+  talk Smith Argus##514
+  turnin The Price of Shoes##118 |goto Elwynn Forest 41.71,65.54 |tip {turninat}Elwynn Forest
+step
   only haveq(120)
   note Magistrate Solomon has given you a report which must be delivered to General Marcus Jonathan in Stormwind. The judge wants you to return to him as soon as the delivery has been made.
   talk General Marcus Jonathan##466
@@ -410,15 +415,24 @@ step
   talk Gakin the Darkbinder##6122
   turnin The Binding##65603 |goto Stormwind City 39.22,85.23 |tip {turninat}Stormwind City
 step
-  only haveq(118)
-  note Take Verner's Note to Smith Argus in Goldshire.
-  talk Smith Argus##514
-  turnin The Price of Shoes##118 |goto Elwynn Forest 41.71,65.54 |tip {turninat}Elwynn Forest
-step
   only haveq(178)
   note Bring the Faded Shadowhide Pendant to Theocritus the Mage.
   talk Theocritus##313
   turnin Theocritus' Retrieval##178 |goto Elwynn Forest 65.22,69.71 |tip {turninat}Elwynn Forest
+step
+  only haveq(121) not Rogue
+  note Take General Marcus Jonathan's letter of response to Magistrate Solomon in Lakeshire.
+  talk Magistrate Solomon##344
+  turnin Messenger to Stormwind##121 |goto Redridge Mountains 24.9,44.45
+step
+  only completed(121) not Rogue
+  talk Magistrate Solomon##344
+  accept Messenger to Westfall##143 |goto Redridge Mountains 24.9,44.45
+step
+  only Dwarf Priest not completed(5641) not completed(5647) not haveq(5641) not haveq(5647) haveq(5645)
+  note Speak to High Priest Rohan in Ironforge.
+  talk High Priest Rohan##11406
+  turnin A Lack of Fear##5645 |goto Ironforge 24.73,8.16 |tip {turninat}Ironforge
 step
   only haveq(161)
   note Chief Engineer Hinderweir wants you to take the strange smelling powder to Ashlan Stonesmirk, the explosives expert in Dun Modr.
@@ -486,11 +500,6 @@ step
   talk Vyrin Swiftwind##1156
   turnin Vyrin's Revenge##531 |goto Loch Modan 81.73,64.14 |tip {turninat}Loch Modan
 step
-  only Dwarf Priest not completed(5641) not completed(5647) not haveq(5641) not haveq(5647) haveq(5645)
-  note Speak to High Priest Rohan in Ironforge.
-  talk High Priest Rohan##11406
-  turnin A Lack of Fear##5645 |goto Ironforge 24.73,8.16 |tip {turninat}Ironforge
-step
   only Warrior level>=20
   talk Kelv Sternhammer##5113
   accept Yorus Barleybrew##1698 |goto Ironforge 70.34,90.65
@@ -534,6 +543,15 @@ step
   talk Gryan Stoutmantle##234
   accept Messenger to Westfall##144 |goto Westfall 56.33,47.52
 step
+  only completed(65) haveq(135) not Warrior
+  note Take Wiley's Note to Mathias Shaw in Stormwind.
+  talk Master Mathias Shaw##332
+  turnin The Defias Brotherhood##135 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
+step
+  only completed(65) completed(135) not Warrior
+  talk Master Mathias Shaw##332
+  accept The Defias Brotherhood##141 |goto Stormwind City 78.31,70.74
+step
   only haveq(455)
   note Traverse Dun Algaz.
   kill Dragonmaw Scout##2103 |q 455/1 |goto Wetlands 47.89,77.19
@@ -543,6 +561,11 @@ step
   talk Valstag Ironjaw##2086
   turnin The Algaz Gauntlet##455 |goto Wetlands 10.1,56.9 |tip {turninat}Wetlands
 step
+  only Warrior haveq(1702)
+  note Bring the Cask of Scalder to Furen Longbeard.
+  talk Furen Longbeard##5413
+  turnin The Shieldsmith##1702 |goto Stormwind City 64.62,37.23 |tip {turninat}Stormwind City
+step
   only completed(65) haveq(135)
   note Take Wiley's Note to Mathias Shaw in Stormwind.
   talk Master Mathias Shaw##332
@@ -551,11 +574,6 @@ step
   only completed(65) completed(135)
   talk Master Mathias Shaw##332
   accept The Defias Brotherhood##141 |goto Stormwind City 78.31,70.74
-step
-  only Warrior haveq(1702)
-  note Bring the Cask of Scalder to Furen Longbeard.
-  talk Furen Longbeard##5413
-  turnin The Shieldsmith##1702 |goto Stormwind City 64.62,37.23 |tip {turninat}Stormwind City
 step
   only haveq(144)
   note Return to Magistrate Solomon with Gryan Stoutmantle's response.

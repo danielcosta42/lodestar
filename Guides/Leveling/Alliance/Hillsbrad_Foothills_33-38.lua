@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (33-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dustwallow Marsh (35-38)",
-	rev = "8412c73b",
+	rev = "3db5cecc",
 }, [[
 step
   ding 31
@@ -58,6 +58,10 @@ step
   note Bring the Head of Baron Vardus to Magistrate Maleb in Southshore.
   collect Head of Baron Vardus##3626 |q 523 |goto Alterac Mountains 56.28,26.7 |tip {dropsfrom}Baron Vardus
 step
+  note Report to the Image of Archmage Modera near the City of Dalaran.
+  talk Image of Archmage Modera##269127
+  turnin An Alarming Request##92432 |goto Silverpine Forest 68.62,45.13 |tip {turninat}Silverpine Forest
+step
   talk Magistrate Henry Maleb##2276
   turnin Syndicate Assassins##505 |goto Hillsbrad Foothills 48.14,59.11
 step
@@ -74,10 +78,6 @@ step
   note Find Quae and Kinelory near the Go'Shek Farm in the Arathi Highlands.
   talk Quae##2712
   turnin Hints of a New Plague?##659 |goto Arathi Highlands 60.18,53.85 |tip {turninat}Arathi Highlands
-step
-  note Report to the Image of Archmage Modera near the City of Dalaran.
-  talk Image of Archmage Modera##269127
-  turnin An Alarming Request##92432 |goto Silverpine Forest 68.62,45.13 |tip {turninat}Silverpine Forest
 step
   note Visit Nixxrax Fillamug in the Salty Sailor Tavern in Booty Bay in Stranglethorn.
   talk Nixxrax Fillamug##2832

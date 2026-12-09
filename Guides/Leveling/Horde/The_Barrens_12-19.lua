@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "a7840631",
+	rev = "d5567ce7",
 }, [[
 step
   ding 11
@@ -38,6 +38,11 @@ step
   note Speak with Sergra Darkthorn at the Crossroads.
   talk Sergra Darkthorn##3338
   turnin Sergra Darkthorn##860 |goto The Barrens 52.23,31.01
+step
+  only Shaman not completed(1523) not completed(2983) not completed(2984) not haveq(1523) not haveq(2983) not haveq(2984)
+  note Find Kranal Fiss in the Barrens.
+  talk Kranal Fiss##5907
+  turnin Call of Fire##1522 |goto The Barrens 56.03,19.89
 step
   only not Orc not Undead not Troll
   note Speak with Tonga Runetotem at the Crossroads.
@@ -105,14 +110,18 @@ step
   kill Razormane Thornweaver##3268 |q 871/2 |goto The Barrens 55.11,26.59
   kill Razormane Hunter##3265 |q 871 |goto The Barrens 57.81,24.44
 step
-  only Shaman not completed(1523) not completed(2983) not completed(2984) not haveq(1523) not haveq(2983) not haveq(2984)
-  note Find Kranal Fiss in the Barrens.
-  talk Kranal Fiss##5907
-  turnin Call of Fire##1522 |goto The Barrens 56.03,19.89
-step
   only Shaman not completed(97243) not haveq(97243)
   talk Kranal Fiss##5907
   accept Call of Fire##1524 |goto The Barrens 56.03,19.89
+step
+  only Shaman not completed(97243) not haveq(97243)
+  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
+  talk Telf Joolam##5900
+  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
+step
+  only Shaman not completed(97243) not haveq(97243)
+  talk Telf Joolam##5900
+  accept Call of Fire##1525 |goto Durotar 38.55,58.96
 step
   only completed(829)
   note Speak with Ak'Zeloth in the Barrens.
@@ -183,6 +192,15 @@ step
   note Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet.
   collect 5 Handful of Complicated Parts##277331 |q 97253 |goto The Barrens 62.28,46.21 |tip {dropsfrom}Pile of Complicated Parts
 step
+  talk Gazlowe##3391
+  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
+step
+  talk Wrenix the Wretched##7161
+  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
+  talk Gazlowe##3391
+  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
+step
   collect Chen's Empty Keg##3238 |goto The Barrens 55.7,27.3 |tip Loot the quest item here — it starts the quest.
   accept Chen's Empty Keg##819 |goto The Barrens 55.7,27.3
 step
@@ -210,15 +228,6 @@ step
   note Find someone who knows about Chen's Empty Keg.
   talk Brewmaster Drohn##3292
   turnin Chen's Empty Keg##819 |goto The Barrens 62.26,38.39
-step
-  talk Gazlowe##3391
-  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
-step
-  talk Wrenix the Wretched##7161
-  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
-step
-  talk Gazlowe##3391
-  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
 step
   talk Brewmaster Drohn##3292
   accept Chen's Empty Keg##821 |goto The Barrens 62.26,38.39
@@ -652,9 +661,6 @@ step
   note Find and slay a Thunderhawk, return its wings to Jorn Skyseer at Camp Taurajo.
   collect Thunderhawk Wings##5164 |q 913 |goto The Barrens 46.76,50.95 |tip {dropsfrom}Thunderhawk Hatchling, Thunderhawk Cloudscraper, Greater Thunderhawk
 step
-  note Find Mankrik's wife and then return to him in the Crossroads.
-  talk Beaten Corpse##10668 |q 4921 |goto The Barrens 49.33,50.32
-step
   talk Mangletooth##3430
   turnin Tribes at War##878 |goto The Barrens 44.55,59.26
 step
@@ -663,6 +669,9 @@ step
 step
   talk Mangletooth##3430
   accept Blood Shards of Agamaggan##5052 |goto The Barrens 44.55,59.26
+step
+  note Find Mankrik's wife and then return to him in the Crossroads.
+  talk Beaten Corpse##10668 |q 4921 |goto The Barrens 49.33,50.32
 step
   talk Mankrik##3432
   turnin Consumed by Hatred##899 |goto The Barrens 51.95,31.58
@@ -679,11 +688,11 @@ step
   note Bring a Blood Shard to Mangletooth in Camp Taurajo in the Barrens.
   collect Blood Shard##5075 |q 5052 |goto The Barrens 44.47,52.32 |tip {dropsfrom}Bristleback Hunter, Bristleback Water Seeker, Bristleback Thornweaver
 step
-  note Slay quilboars and collect 4 of Olgra's Adornments for Mankrik's memorial.
-  collect 4 Olgra's Adornments##277277 |q 95774 |goto The Barrens 48.52,52.14 |tip {dropsfrom}Razormane Raider
-step
   talk Mangletooth##3430
   turnin Blood Shards of Agamaggan##5052 |goto The Barrens 44.55,59.26
+step
+  note Slay quilboars and collect 4 of Olgra's Adornments for Mankrik's memorial.
+  collect 4 Olgra's Adornments##277277 |q 95774 |goto The Barrens 48.52,52.14 |tip {dropsfrom}Razormane Raider
 step
   note Slay Serena Bloodfeather and return her head to Darsok Swiftdagger at the Crossroads.
   collect Serena's Head##5067 |q 876 |goto The Barrens 39.16,12.17 |tip {dropsfrom}Serena Bloodfeather
@@ -739,15 +748,6 @@ step
   note Speak with Nara Wildmane.
   talk Nara Wildmane##5770
   turnin Nara Wildmane##1490 |goto Thunder Bluff 75.65,31.61 |tip {turninat}Thunder Bluff
-step
-  only Shaman not completed(97243) not haveq(97243)
-  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
-  talk Telf Joolam##5900
-  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
-step
-  only Shaman not completed(97243) not haveq(97243)
-  talk Telf Joolam##5900
-  accept Call of Fire##1525 |goto Durotar 38.55,58.96
 step
   only Warrior not completed(1819) not haveq(1819)
   note Bring 5 Singed Scales to Uzzek at Far Watch Post in the Barrens.
@@ -815,6 +815,34 @@ step
   only Warrior
   talk Thun'grim Firegaze##5878
   turnin Forged Steel##1503 |goto The Barrens 57.23,30.34
+step
+  only not Undead not Tauren not Skyborne
+  note Buy a wind rider to Orgrimmar from the wind rider master Devrak, then bring Zargh's Meats to Gryshka in Orgrimmar.
+  talk Innkeeper Gryshka##6929
+  turnin Ride to Orgrimmar##6384 |goto Orgrimmar 54.1,68.41 |tip {turninat}Orgrimmar
+step
+  only not Undead not Tauren not Skyborne
+  talk Innkeeper Gryshka##6929
+  accept Doras the Wind Rider Master##6385 |goto Orgrimmar 54.1,68.41
+step
+  talk Thatog##268701
+  accept Meal Appeal##97246 |goto Orgrimmar 55.66,72.14
+step
+  only not Undead not Tauren not Skyborne
+  note Bring Gryshka's Letter to Doras in Orgrimmar.
+  talk Doras##3310
+  turnin Doras the Wind Rider Master##6385 |goto Orgrimmar 45.12,63.89 |tip {turninat}Orgrimmar
+step
+  only not Undead not Tauren not Skyborne
+  talk Doras##3310
+  accept Return to the Crossroads.##6386 |goto Orgrimmar 45.12,63.89
+step
+  note Visit Borstan's Firepit and tell him Thatog wants you to deliver Migi's lunch to him personally.
+  talk Borstan##3368
+  turnin Meal Appeal##97246 |goto Orgrimmar 57.2,53.32 |tip {turninat}Orgrimmar
+step
+  talk Borstan##3368
+  accept Favorite Food##97249 |goto Orgrimmar 57.2,53.32
 step
   only not Undead not Tauren not Skyborne Rogue
   talk Therzok##6446
@@ -888,34 +916,6 @@ step
   talk Thrall##4949
   turnin Hidden Enemies##5730 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
 step
-  only not Undead not Tauren not Skyborne
-  note Buy a wind rider to Orgrimmar from the wind rider master Devrak, then bring Zargh's Meats to Gryshka in Orgrimmar.
-  talk Innkeeper Gryshka##6929
-  turnin Ride to Orgrimmar##6384 |goto Orgrimmar 54.1,68.41 |tip {turninat}Orgrimmar
-step
-  only not Undead not Tauren not Skyborne
-  talk Innkeeper Gryshka##6929
-  accept Doras the Wind Rider Master##6385 |goto Orgrimmar 54.1,68.41
-step
-  talk Thatog##268701
-  accept Meal Appeal##97246 |goto Orgrimmar 55.66,72.14
-step
-  only not Undead not Tauren not Skyborne
-  note Bring Gryshka's Letter to Doras in Orgrimmar.
-  talk Doras##3310
-  turnin Doras the Wind Rider Master##6385 |goto Orgrimmar 45.12,63.89 |tip {turninat}Orgrimmar
-step
-  only not Undead not Tauren not Skyborne
-  talk Doras##3310
-  accept Return to the Crossroads.##6386 |goto Orgrimmar 45.12,63.89
-step
-  note Visit Borstan's Firepit and tell him Thatog wants you to deliver Migi's lunch to him personally.
-  talk Borstan##3368
-  turnin Meal Appeal##97246 |goto Orgrimmar 57.2,53.32 |tip {turninat}Orgrimmar
-step
-  talk Borstan##3368
-  accept Favorite Food##97249 |goto Orgrimmar 57.2,53.32
-step
   note Bring Migi's Lunch to him behind Grommash Hold.
   talk Migi##268682
   turnin Favorite Food##97249 |goto Orgrimmar 36.54,29.09 |tip {turninat}Orgrimmar
@@ -929,11 +929,6 @@ step
   talk Thra##268684
   turnin Rocks to Rests##97326 |goto Orgrimmar 36.54,28.49 |tip {turninat}Orgrimmar
 step
-  only not Undead not Tauren not Skyborne
-  note Buy a wind rider to the Crossroads from the wind rider master Doras, then bring Gryshka's Letter to Zargh at the Crossroads.
-  talk Zargh##3489
-  turnin Return to the Crossroads.##6386 |goto The Barrens 52.62,29.84
-step
   note Speak with Seereth Stonebreak in the Stonetalon Mountains.
   talk Seereth Stonebreak##4049
   turnin The Spirits of Stonetalon##1061 |goto The Barrens 35.26,27.88
@@ -941,9 +936,10 @@ step
   talk Seereth Stonebreak##4049
   accept Goblin Invaders##1062 |goto The Barrens 35.26,27.88
 step
-  note Deliver Darsok's letter to Jin'Zil within his cave in Malaka'Jin, in Stonetalon.
-  talk Witch Doctor Jin'Zil##3995
-  turnin Letter to Jin'Zil##1060 |goto Stonetalon Mountains 74.54,97.94 |tip {turninat}Stonetalon Mountains
+  only not Undead not Tauren not Skyborne
+  note Buy a wind rider to the Crossroads from the wind rider master Doras, then bring Gryshka's Letter to Zargh at the Crossroads.
+  talk Zargh##3489
+  turnin Return to the Crossroads.##6386 |goto The Barrens 52.62,29.84
 step
   only Rogue
   note Travel to Ratchet and speak with Wrenix the Wretched.
@@ -975,6 +971,10 @@ step
   only Tauren Druid completed(6127) haveq(6129)
   talk Dendrite Starblaze##11802
   turnin Curing the Sick##6129 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
+step
+  note Deliver Darsok's letter to Jin'Zil within his cave in Malaka'Jin, in Stonetalon.
+  talk Witch Doctor Jin'Zil##3995
+  turnin Letter to Jin'Zil##1060 |goto Stonetalon Mountains 74.54,97.94 |tip {turninat}Stonetalon Mountains
 step
   talk Apothecary Zamah##3419
   turnin Serpentbloom##962 |goto Thunder Bluff 22.81,20.89 |tip {turninat}Thunder Bluff

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "af4f080f",
+	rev = "6e6e573f",
 }, [[
 step
   ding 53
@@ -197,11 +197,6 @@ step
   talk Impsy##14470
   turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
 step
-  only not Warlock
-  note Travel through Timbermaw Hold and exit into Winterspring. Speak with Salfa, who stands guard outside the entrance to Timbermaw Hold.
-  talk Salfa##11556
-  turnin Speak to Salfa##8465 |goto Winterspring 27.73,34.5 |tip {turninat}Winterspring
-step
   talk Maybess Riverbreeze##9529
   turnin Cleansing Felwood##4102 |goto Felwood 46.75,83.13
 step
@@ -292,15 +287,15 @@ step
   note Collect 9 samples of Un'Goro Ash from the fire elementals around the volcano in Un'Goro Crater, and return them to Liv Rizzlefix in Ratchet.
   collect 9 Un'Goro Ash##11829 |q 4502 |goto Un'Goro Crater 55.1,48.83 |tip {dropsfrom}Scorching Elemental, Living Blaze, Blazing Invader
 step
-  talk Liv Rizzlefix##8496
-  turnin Volcanic Activity##4502 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
-step
   note Take the Corrupt Moon Well Water to Islen Waterseer in the Barrens.
   talk Islen Waterseer##5901
   turnin Seeking Spiritual Aid##5158 |goto The Barrens 65.83,43.78 |tip {turninat}The Barrens
 step
   talk Islen Waterseer##5901
   accept Cleansed Water Returns to Felwood##5159 |goto The Barrens 65.83,43.78
+step
+  talk Liv Rizzlefix##8496
+  turnin Volcanic Activity##4502 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
 step
   talk Gishah##256384 |tip Buy Advertising License Application: it starts the quest.
   accept Sign Me Up!##95819 |goto The Barrens 49.38,29.41

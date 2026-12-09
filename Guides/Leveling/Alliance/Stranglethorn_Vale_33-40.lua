@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "dc634bcd",
+	rev = "2312831b",
 }, [[
 step
   ding 32
@@ -82,15 +82,15 @@ step
   talk Lieutenant Doren##469
   accept Bookie Herod##200 |goto Stranglethorn Vale 38.04,3.01
 step
+  note Find Bookie Herod's Records.
+  click Bookie Herod's Records##287
+  turnin Bookie Herod##200 |goto Stranglethorn Vale 43.67,9.37
+step
   note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Panthers.
   kill Panther##736 |q 191 |goto Stranglethorn Vale 30.4,12.4
 step
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##191 |goto Stranglethorn Vale 35.55,10.55
-step
-  note Find Bookie Herod's Records.
-  click Bookie Herod's Records##287
-  turnin Bookie Herod##200 |goto Stranglethorn Vale 43.67,9.37
 step
   click Thoroughly Scavenged Supplies##661516
   accept Anything of Value##97328 |goto Stranglethorn Vale 31.47,12.88

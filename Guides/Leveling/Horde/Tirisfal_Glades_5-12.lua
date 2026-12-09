@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silverpine Forest (11-20)",
-	rev = "da71a14c",
+	rev = "bfb13e25",
 }, [[
 step
   only Undead level>=1
@@ -329,10 +329,6 @@ step
   note Follow the road east out of Deathknell to find the town of Brill. Report to Shari Stilwell to continue your training.
   talk Shari Stilwell##246152 |q 91209 |goto Tirisfal Glades 60.22,52.66
 step
-  only not Troll not Skyborne
-  talk Eleanor Shackleton##265812
-  turnin Sticks and Bones##86784 |goto Tirisfal Glades 57.28,55.49
-step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96661)
   note Speak with William Pickman in Brill to learn to become a cook.
   talk William Pickman##265944 |q 96658 |goto Tirisfal Glades 61.75,51.44
@@ -369,6 +365,10 @@ step
 step
   talk Gretchen Dedmar##1521
   accept The Chill of Death##375 |goto Tirisfal Glades 61.89,52.73
+step
+  only not Troll not Skyborne
+  talk Eleanor Shackleton##265812
+  turnin Sticks and Bones##86784 |goto Tirisfal Glades 57.28,55.49
 step
   note Bring five Duskbat Pelts and some Coarse Thread to Gretchen Dedmar in Brill.
   talk Abigail Shiel##2118

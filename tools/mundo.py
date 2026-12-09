@@ -63,34 +63,81 @@ ANDA, VOA = 7.0, 32.0          # jardas/s (TravelData: WALK_SPEED, FLIGHT_SPEED)
 VOO_FATOR = 1.3                # a rota do grifo não é a reta
 VOO_PARADA = 20                # s: falar com o mestre de voo, decolar, pousar
 CIDADES = {"Orgrimmar", "Thunder Bluff", "Undercity", "Stormwind City", "Ironforge", "Darnassus"}
-CIDADE = 200                   # jardas: entrar ou sair de uma capital
-_NOS = []
+CIDADE = 200                   # jardas a pé: entrar ou sair de uma capital (portão, elevador)
+FRONTEIRA = 200                # e passar de uma zona a outra (passo de serra, túnel de Timbermaw, Dun Algaz)
+VOO_REDE = 5                   # nós ligados por voo, ao menos, para contar como rede
+_NOS = []                      # (id, ponto, facção, nome)
 
 
 def _voos():
+    """Os mestres de voo do TravelData que voam para a rede: o nó sem voo (o "Generic, World target") e o que só voa
+    entre as torres de Eastern Plaguelands ficam de fora (componente com menos de VOO_REDE nós)."""
     src = open(os.path.join(HERE, "..", "TravelData.lua"), encoding="utf-8").read()
-    for m in re.finditer(r'\[\d+\] = \{ n = "[^"]*", c = (\d+), x = (-?[\d.]+), y = (-?[\d.]+), f = "(\w+)"', src):
-        _NOS.append(((int(m.group(1)), float(m.group(2)), float(m.group(3))), m.group(4)))
+    liga, de = {}, None
+    for ln in src[src.index("\tflights = {"):src.index("\tships = {")].splitlines():
+        m = re.match(r"^\t\t\[(\d+)\] = \{", ln)
+        if m:
+            de = int(m.group(1))
+            continue
+        m = re.match(r"^\t\t\t\[(\d+)\] = \{", ln)
+        if m and de is not None:
+            liga.setdefault(de, set()).add(int(m.group(1)))
+            liga.setdefault(int(m.group(1)), set()).add(de)
+    rede, vistos = set(), set()
+    for n in sorted(liga):
+        if n in vistos:
+            continue
+        comp, pilha = set(), [n]
+        while pilha:
+            x = pilha.pop()
+            if x not in comp:
+                comp.add(x)
+                pilha += liga[x] - comp
+        vistos |= comp
+        if len(comp) >= VOO_REDE:
+            rede |= comp
+    for m in re.finditer(r'\[(\d+)\] = \{ n = "([^"]*)", c = (\d+), x = (-?[\d.]+), y = (-?[\d.]+), f = "(\w+)"', src):
+        if int(m.group(1)) in rede:
+            _NOS.append((int(m.group(1)), (int(m.group(3)), float(m.group(4)), float(m.group(5))), m.group(6),
+                         m.group(2)))
     if not _NOS:
         raise RuntimeError("TravelData.lua sem mestres de voo")
 
 
-def _no(p, faccao):
+def nos(faccao=None):
+    """{id: nome} dos mestres de voo que a facção usa."""
     if not _NOS:
         _voos()
-    return min(((dist(p, n), n) for n, f in _NOS if (not faccao or faccao[0] in f) and dist(p, n) is not None),
-               default=(None, None))
+    return {i: n for i, _, f, n in _NOS if not faccao or faccao[0] in f}
 
 
-def trecho(a, za, b, zb, faccao=None):
-    """Jardas de caminhada de `a` a `b` (None entre continentes): a pé ou de voo, o que for mais rápido, mais
-    CIDADE por capital em que se entra ou de que se sai."""
+def no_de_voo(p, faccao, ate=300):
+    """O id do mestre de voo da facção a até `ate` jardas do ponto, ou None."""
+    d, i = _no(p, faccao)
+    return i if d is not None and d <= ate else None
+
+
+def _no(p, faccao, voos=None):
+    if not _NOS:
+        _voos()
+    return min(((dist(p, pt), i) for i, pt, f, _ in _NOS if (not faccao or faccao[0] in f) and
+                (voos is None or i in voos) and dist(p, pt) is not None), default=(None, None))
+
+
+def _pt(i):
+    return next(pt for j, pt, _, _ in _NOS if j == i)
+
+
+def trecho(a, za, b, zb, faccao=None, voos=None):
+    """Jardas de caminhada de `a` a `b` (None entre continentes): a pé — mais FRONTEIRA se muda de zona e CIDADE por
+    capital em que entra ou de que sai — ou de voo entre os mestres que o jogador conhece (`voos`, ids; None: todos),
+    o que for mais rápido."""
     d = dist(a, b)
     if d is None:
         return None
-    (da, na), (db, nb) = _no(a, faccao), _no(b, faccao)
-    if na and nb and na != nb:
-        d = min(d, da + db + (dist(na, nb) * VOO_FATOR / VOA + VOO_PARADA) * ANDA)
     if za != zb:
-        d += CIDADE * ((za in CIDADES) + (zb in CIDADES))
+        d += FRONTEIRA + CIDADE * ((za in CIDADES) + (zb in CIDADES))
+    (da, na), (db, nb) = _no(a, faccao, voos), _no(b, faccao, voos)
+    if na is not None and nb is not None and na != nb:
+        d = min(d, da + db + (dist(_pt(na), _pt(nb)) * VOO_FATOR / VOA + VOO_PARADA) * ANDA)
     return d

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "b0b04130",
+	rev = "682a4916",
 }, [[
 step
   ding 55
@@ -178,6 +178,11 @@ step
   click Mound of Dirt##177675
   turnin Hameya's Plea##6024 |goto Eastern Plaguelands 23.58,73.79
 step
+  only completed(5542) completed(5543) completed(5544)
+  note Travel to island of Caer Darrow, in the south-central region of the Plaguelands, and look for any clues as to the whereabouts of the painting.
+  talk Artist Renfray##11936
+  turnin Of Love and Family##5846 |goto Western Plaguelands 65.77,75.37 |tip {turninat}Western Plaguelands
+step
   only haveq(9124)
   talk Huntsman Leopold##16132
   turnin Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
@@ -202,11 +207,6 @@ step
   note Return to Magistrate Marduke in Caer Darrow. Show him the Soulbound Keepsake.
   talk Magistrate Marduke##11286
   turnin Soulbound Keepsake##5465 |goto Western Plaguelands 70.57,74.11 |tip {turninat}Western Plaguelands
-step
-  only completed(5542) completed(5543) completed(5544)
-  note Travel to island of Caer Darrow, in the south-central region of the Plaguelands, and look for any clues as to the whereabouts of the painting.
-  talk Artist Renfray##11936
-  turnin Of Love and Family##5846 |goto Western Plaguelands 65.77,75.37 |tip {turninat}Western Plaguelands
 step
   only completed(5848)
   note Travel to Uther's Tomb, located in the southern Plaguelands. Show Myranda the Hag Tirion's Gift.

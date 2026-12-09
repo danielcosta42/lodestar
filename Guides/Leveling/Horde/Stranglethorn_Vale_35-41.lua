@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "b133c007",
+	rev = "a11a11a8",
 }, [[
 step
   ding 34
@@ -360,14 +360,6 @@ step
   note Bring pages 25, 26, and 27 of Nesingwary's The Green Hills of Stranglethorn to Barnil Stonepot in order to complete Chapter IV.
   collect Green Hills of Stranglethorn - Page 25##2749 |q 342 |goto Stranglethorn Vale 34.04,16.78 |tip {dropsfrom}Bloodscalp Warrior, Bloodscalp Scout, Bloodscalp Hunter
 step
-  note Bring 5 Snapjaw Crocolisks Skins to Drizzlik in Booty Bay.
-  collect 5 Snapjaw Crocolisk Skin##4104 |q 577 |goto Stranglethorn Vale 40.74,22.18 |tip {dropsfrom}Snapjaw Crocolisk
-step
-  only haveq(193)
-  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to bring him the Fang of Bhag'thera.
-  kill Bhag'thera##728 |q 193 |goto Stranglethorn Vale 49.4,24 |elite
-  collect Fang of Bhag'thera##3876 |q 193 |goto Stranglethorn Vale 49.4,24
-step
   talk Kin'weelay##2519
   turnin The Gurubashi Legends of Old##95748 |goto Stranglethorn Vale 32.27,27.71
 step
@@ -376,6 +368,14 @@ step
 step
   talk Kin'weelay##2519
   accept Locating the Lost City##95770 |goto Stranglethorn Vale 32.27,27.71
+step
+  note Bring 5 Snapjaw Crocolisks Skins to Drizzlik in Booty Bay.
+  collect 5 Snapjaw Crocolisk Skin##4104 |q 577 |goto Stranglethorn Vale 40.74,22.18 |tip {dropsfrom}Snapjaw Crocolisk
+step
+  only haveq(193)
+  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to bring him the Fang of Bhag'thera.
+  kill Bhag'thera##728 |q 193 |goto Stranglethorn Vale 49.4,24 |elite
+  collect Fang of Bhag'thera##3876 |q 193 |goto Stranglethorn Vale 49.4,24
 step
   only haveq(193)
   talk Sir S. J. Erlgadin##718

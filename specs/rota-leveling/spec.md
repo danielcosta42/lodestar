@@ -93,23 +93,31 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
   - **Auditoria** (`tools/route_audit.py`).
     - **Quem anda:** a cadeia `next` de cada raça × classe — as 28 combinações do jogo clássico, mais a Skyborne
       com todas as classes da facção. O guia que nenhuma cadeia alcança (Alterac Mountains e Mulgore de nível 60)
-      é andado por todo perfil da facção, do `ding` da entrada.
+      é andado por todo perfil da facção, do `ding` da entrada, conhecendo todos os voos.
     - **Como anda:** avalia o `only` como o Guide.lua e pula o passo que o jogo pularia.
+      - Conhece o voo da capital da raça (a Skyborne, nenhum) e aprende o do passo `{fp}`.
+      - A entrega com o objetivo só na nota, a quem deu a quest, faz a quest ali (Mapping the Way Forward se
+        explora em Shaper's Terrace e se entrega em Ironforge). A outro NPC ("Speak with Senani…"), a nota é a
+        própria entrega.
     - **Como mede:** em jardas de caminhada (`tools/mundo.py`).
       - A coordenada de mundo sai dos retângulos do UiMapAssignment do build pinado, baixado se faltar. Sem ele, é
         erro, não medida vazia.
-      - O trecho conta a pé ou de voo, o que for mais rápido, pelos mestres de voo do TravelData.
-      - Somam-se 200 jd por capital em que se entra ou de que se sai (portão, elevador).
+      - O trecho conta a pé ou de voo, o que for mais rápido, entre os mestres que o perfil conhece. Só contam os
+        mestres da rede ligada (5 nós ou mais) do TravelData.
+      - A pé, somam-se 200 jd por troca de zona e 200 por capital em que se entra ou de que se sai (portão,
+        elevador).
     - **PASSA**: entrega pronta que a rota adia passando por quem a recebe. Vale quando:
       - parar lá custa até 300 jd;
       - depois a rota se afasta 400 jd ou mais;
-      - e entregar ali encurta a rota em 100 jd ou mais. A conta é contra o que a entrega custa onde está: a ida e
-        a volta da visita, sem a seguinte no mesmo NPC que vai junto.
+      - e entregar ali encurta a rota em 100 jd ou mais. A conta é contra o que a visita custa onde está: a ida e
+        a volta do vilarejo (os passos de só entregar ou só aceitar a até 150 jd do NPC).
     - **FICA**: a PASSA que não dá para antecipar, com o porquê:
-      - lá um perfil andaria mais, perderia uma entrega ou pegaria quest abaixo do nível;
-      - a rota volta lá depois de qualquer jeito;
+      - lá um perfil andaria mais, perderia uma entrega ou um aceite, ou pegaria quest abaixo do nível;
+      - a rota volta lá depois (o ganho máximo, em jd, vai no porquê);
       - é o caminho de quest com tempo ou de escolta;
-      - um passo entre lá e aqui depende dela.
+      - um passo entre lá e aqui depende dela, ou ela leva um aceite que pede uma entrega que fica entre lá e aqui;
+      - o passo vizinho que só um perfil não simulado anda (o `only` de outra quest de classe) ficaria mais longe
+        dela que o dos simulados.
     - **ORDEM**: entrega antes de um passo que ainda faz a quest.
     - **SEMNPC**: accept/turnin sem `talk`/`click` nem o item que começa a quest.
     - **LONGE**: NPC/objeto a mais de 60 jd do `|goto`, ou sem spawn na zona.
@@ -121,39 +129,49 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     - A entrega a objeto ganha o `click <objeto>##id` (o Control Console de The Samophlange).
     - O ponto de voo vai onde a rota de todos passa mais perto dele: o primeiro lugar com desvio até 100 jd acima
       do mínimo. O `only` de nível ou de quest conta como de todos; o de classe ou raça, não.
-    - Se todo lugar de todos fica a mais de 1500 jd e um passo de alguns passa pelo mestre, o voo vai nesse passo,
-      com a condição dele.
+    - Se todo lugar de todos fica a mais de 1500 jd, o voo vai no passo de alguns que passa pelo mestre, com a
+      condição dele. Sem medida de desvio, no primeiro passo de todos que passa lá, sem condição.
     - Antes, o de Camp Taurajo ia no passo de uma quest só de Tauren, e o orc ia lá e voltava.
   - **Passada final do generate_all** (`route_audit.polir`): guia a guia, uma entrega de cada vez, auditando de
     novo depois de cada uma.
-    - A PASSA vai para antes do ponto onde a rota passa. Se esse ponto é de um passo de objetivos com vários pontos,
-      o passo se parte em dois.
-    - A seguinte no mesmo NPC, logo depois, vai junto se só pede a entrega. A cópia que sobra depois sai.
+    - Primeiro a PASSA. Depois, com a mesma prova, a entrega que custa um desvio de até 1500 jd num ponto de antes
+      e poupa mais que isso onde está (The Ashenvale Hunt, em Splintertree, antes de Ordanus, ali do lado).
+    - A entrega vai para antes do ponto onde a rota passa. Se esse ponto é de um passo de objetivos com vários
+      pontos, o passo se parte em dois.
+    - Vai a visita inteira: os passos de só entregar ou só aceitar do mesmo vilarejo; o aceite de quest com tempo
+      ou escolta fica. Senão, a entrega e a seguinte no mesmo NPC, se só pede a entrega. A cópia que sobra sai.
+    - Não vai o aceite cujo pré-requisito (`preSingle`/`preGroup` ou `completed()`) é entregue entre lá e aqui.
     - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais, perde uma entrega ou um aceite, ou
       pega quest abaixo do nível — e algum encurta 100 jd ou mais.
-    - Se os que piorariam são todos de uma classe ou raça, vai uma cópia `not <ela>`. A original fica para eles;
-      quem fez a cópia acha a original feita (`IsQuestComplete`).
+    - Se os que piorariam são todos de uma classe ou raça, e ela tem passo próprio no trecho, vai uma cópia
+      `not <ela>`. A original fica para eles; quem fez a cópia acha a original feita (`IsQuestComplete`).
     - Nada entra entre o aceite e a entrega de quest com tempo (Apothecary Zamah), nem entre o aceite e o passo de
       uma escolta.
     - A `rev` é recalculada.
-  - **A primeira versão** (9f6d331) também antecipava no roteador, pela reta e sem simular. A rota de 826 pares
-    guia × perfil ficou mais longa:
-    - Felwood (Horda): +3715 jd, com a entrega de Islen, na Barrens, entre Winterspring e Un'Goro.
-    - Barrens: Jin'Zil entrou no voo da Crossroads a Thunder Bluff.
-    - Mulgore, Tirisfal e Dun Morogh: entregas em capital no meio do campo.
-    - A revisão tirou isso do roteador e passou a validar cada mudança andando todos os perfis.
-  - **Resultado** (90 guias de leveling, 28 perfis mais os dos guias fora da cadeia):
-    - Antes: PASSA 47, SEMNPC 188 e FICA 4. Depois: 0, 0 e 6 FICA.
-    - 42 entregas antecipadas; 4 com cópia `not <classe/raça>`.
-    - Rota somada de todos os perfis: −614 mil jd (−0,7%). Nenhum par guia × perfil ficou mais de 100 jd mais longo
-      que antes. Os que mais cresceram foram Searing Gorge (Horda), +98 jd, e Silithus (Horda), +49 jd: o ponto de
-      voo foi descoberto mais cedo.
-    - As 6 FICA:
-      - 4 em que a rota volta lá de qualquer jeito: Western Plaguelands 5066, Desolace 1365, Mount Hyjal 92017 e
-        Zephras Isle (Horda) 98024.
-      - 2 em que um perfil andaria mais: Ashenvale 1134 (o guerreiro humano, +1567 jd) e Durotar 96825 (o
-        guerreiro orc, +188 jd).
-    - `guide_integrity` foi de 1257 a 1258 ocorrências, todas LOW/MED: um JUMP a mais.
+  - **As versões de antes.**
+    - A primeira (9f6d331) também antecipava no roteador, pela reta e sem simular: a rota de 826 pares guia ×
+      perfil ficou mais longa (Felwood da Horda +3715 jd, com a entrega de Islen, na Barrens, entre Winterspring e
+      Un'Goro).
+    - A segunda (1f3f39e) já simulava, mas supunha todo voo conhecido: The Ashenvale Hunt ia para Splintertree com
+      cópia `not Warrior`, por um voo que o jogador não tem. A rota de 70 pares ficou mais longa (Stonetalon +2773
+      jd para o caçador tauren).
+  - **Resultado** (90 guias de leveling, 28 perfis mais os dos guias fora da cadeia; antes e depois pela mesma
+    auditoria):
+    - Antes: PASSA 55, SEMNPC 188, ATOA 1 e FICA 58. Depois: 0, 0, 0 e 54 FICA.
+    - 82 entregas antecipadas; 3 com cópia `not <classe>`: Zalazane em Durotar (o caçador volta a Sen'jin pelo
+      Hunter's Path), Messenger to Stormwind e The Defias Brotherhood em Redridge (o ladino e o guerreiro têm
+      quest de classe no trecho).
+    - Rota somada de todos os perfis: −1,53 milhão de jd (−1,6%). Nenhum par guia × perfil ficou mais de 100 jd
+      mais longo; 1036 de 2207 encurtaram mais de 100 jd. O que mais cresceu foi Searing Gorge (Horda), +98 jd:
+      o ponto de voo foi descoberto mais cedo.
+    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−6615 jd), Stonetalon (−6332), Winterspring da
+      Horda (−4429), Felwood da Aliança (−3136) e Barrens 22-27 (−3128).
+    - As 54 FICA: 33 em que um perfil andaria mais; 17 em que a rota volta lá depois; 2 pelo vizinho não simulado;
+      1 no caminho de quest com tempo (Hamuul Runetotem, dentro da 853); 1 por um aceite que pede uma entrega do
+      trecho (Key to the City, em Hillsbrad).
+    - Harpy Lieutenants, do feedback, fica para o tauren: ele sai do norte para Camp Taurajo pegar Journey to the
+      Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 115 jd a mais.
+    - `guide_integrity` segue com 1257 ocorrências, todas LOW/MED.
   - **Fica para #152** (já era assim antes):
     - A Barrens começa mandando de volta à capital para quest que o guia anterior podia ter dado ali.
     - Call of Earth do Shaman vai na variante da outra raça.

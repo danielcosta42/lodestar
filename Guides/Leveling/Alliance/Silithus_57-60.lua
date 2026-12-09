@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "f0516d69",
+	rev = "b77831e9",
 }, [[
 step
   ding 55
@@ -219,9 +219,6 @@ step
   collect Hive'Zora Rubbing##20454 |q 8309/2 |goto Silithus 37.27,62.5 |tip {dropsfrom}Hive'Zora Glyphed Crystal
   collect Hive'Regal Rubbing##20456 |q 8309 |goto Kalimdor - the continent map 44.4,86.1 |tip {dropsfrom}Hive'Regal Glyphed Crystal
 step
-  note Hermit Ortell wants you to bring him 10 Encrypted Twilight Texts
-  collect 10 Encrypted Twilight Text##20404 |q 8323 |goto Silithus 26.31,37.02 |tip {dropsfrom}Twilight Avenger, Twilight Geolord, Twilight Stonecaller
-step
   only haveq(8309)
   talk Rutgar Glyphshaper##15170
   turnin Glyph Chasing##8309 |goto Silithus 41.28,88.45
@@ -234,13 +231,16 @@ step
   talk Rutgar Glyphshaper##15170
   accept Unraveling the Mystery##8314 |goto Silithus 41.28,88.45
 step
-  talk Hermit Ortell##15194
-  turnin True Believers##8323 |goto Silithus 67.19,69.76
+  note Hermit Ortell wants you to bring him 10 Encrypted Twilight Texts
+  collect 10 Encrypted Twilight Text##20404 |q 8323 |goto Silithus 26.31,37.02 |tip {dropsfrom}Twilight Avenger, Twilight Geolord, Twilight Stonecaller
 step
   only haveq(8314)
   note Rutgar Glyphshaper at Bronzebeard's Encampment wants you to deliver the Glyphed Crystal Prism to Geologist Larksbane at the Cenarion Hold in Silithus.
   talk Geologist Larksbane##15183
   turnin Unraveling the Mystery##8314 |goto Silithus 49.67,37.46
+step
+  talk Hermit Ortell##15194
+  turnin True Believers##8323 |goto Silithus 67.19,69.76
 step
   only haveq(8306)
   note Commander Mar'alith at Cenarion Hold in Silithus wants you to find his beloved Natalia. The information that you gathered points to Hive'Regal in the south as being the area in which you may find Mistress Natalia Mar'alith.

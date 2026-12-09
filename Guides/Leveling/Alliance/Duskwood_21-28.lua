@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "f3c492b2",
+	rev = "90cad01a",
 }, [[
 step
   ding 20
@@ -145,7 +145,6 @@ step
   note Bring 10 Ghoul Fangs, 10 Skeleton Fingers and 5 Vials of Spider Venom to Madame Eva in Darkshire.
   collect 10 Ghoul Fang##1129 |q 101/1 |goto Duskwood 23.81,39.21 |tip {dropsfrom}Flesh Eater, Rotted One, Bone Chewer
   collect 5 Vial of Spider Venom##1130 |q 101/2 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
-  collect 10 Skeleton Finger##2378 |q 101 |goto Duskwood 80.57,70.2 |tip {dropsfrom}Skeletal Warrior, Skeletal Horror, Skeletal Mage
 step
   note Go to Sven's Farm and find what was buried behind the old stump.
   click Mound of loose dirt##59
@@ -153,6 +152,9 @@ step
 step
   click Mound of loose dirt##59
   accept Sven's Camp##230 |goto Duskwood 49.85,77.71
+step
+  note Bring 10 Ghoul Fangs, 10 Skeleton Fingers and 5 Vials of Spider Venom to Madame Eva in Darkshire.
+  collect 10 Skeleton Finger##2378 |q 101 |goto Duskwood 80.57,70.2 |tip {dropsfrom}Skeletal Warrior, Skeletal Horror, Skeletal Mage
 step
   talk Madame Eva##265
   turnin The Totem of Infliction##101 |goto Duskwood 75.79,45.32
@@ -181,19 +183,19 @@ step
   talk Madame Eva##265
   accept Deliver the Thread##157 |goto Duskwood 75.79,45.32
 step
-  note Bring the Ghost Hair Thread to Abercrombie, in his shack north of the Raven Hill Cemetery.
-  talk Abercrombie##289
-  turnin Deliver the Thread##157 |goto Duskwood 28.11,31.46
-step
-  talk Abercrombie##289
-  accept Zombie Juice##158 |goto Duskwood 28.11,31.46
-step
   note Bring the Book from Sven's Farm to Sven.
   talk Sven Yorgen##311
   turnin Sven's Camp##230 |goto Duskwood 7.78,34.07
 step
   talk Sven Yorgen##311
   accept The Shadowy Figure##262 |goto Duskwood 7.78,34.07
+step
+  note Bring the Ghost Hair Thread to Abercrombie, in his shack north of the Raven Hill Cemetery.
+  talk Abercrombie##289
+  turnin Deliver the Thread##157 |goto Duskwood 28.11,31.46
+step
+  talk Abercrombie##289
+  accept Zombie Juice##158 |goto Duskwood 28.11,31.46
 step
   note Speak with Tavernkeep Smitts.
   talk Tavernkeep Smitts##273
@@ -260,9 +262,6 @@ step
   note Gather 7 Ghoul Ribs and bring them to Abercrombie at his shack.
   collect 7 Ghoul Rib##884 |q 133 |goto Duskwood 23.81,39.21 |tip {dropsfrom}Flesh Eater, Bone Chewer, Plague Spreader
 step
-  talk Abercrombie##289
-  turnin Ghoulish Effigy##133 |goto Duskwood 28.11,31.46
-step
   talk Sven Yorgen##311
   accept Proving Your Worth##323 |goto Duskwood 7.78,34.07
 step
@@ -273,6 +272,9 @@ step
 step
   talk Sven Yorgen##311
   turnin Proving Your Worth##323 |goto Duskwood 7.78,34.07
+step
+  talk Abercrombie##289
+  turnin Ghoulish Effigy##133 |goto Duskwood 28.11,31.46
 step
   only level>=22
   talk Madame Eva##265

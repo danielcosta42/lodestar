@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Western Plaguelands (53-60)",
-	rev = "9c6c097d",
+	rev = "3578b7da",
 }, [[
 step
   ding 53
@@ -361,12 +361,12 @@ step
   note Escort Arei to safety, then speak with Kayneth Stillwind in Forest Song, in eastern Ashenvale.
   goto Felwood 49.42,14.54 |tip Help Arei get to Safety
 step
+  talk Kayneth Stillwind##3848
+  turnin Ancient Spirit##4261 |goto Ashenvale 85.24,44.71 |tip {turninat}Ashenvale
+step
   note Take the Corrupt Moon Well Water to Islen Waterseer in the Barrens.
   talk Islen Waterseer##5901
   turnin Seeking Spiritual Aid##5158 |goto The Barrens 65.83,43.78 |tip {turninat}The Barrens
-step
-  talk Kayneth Stillwind##3848
-  turnin Ancient Spirit##4261 |goto Ashenvale 85.24,44.71 |tip {turninat}Ashenvale
 step
   note {travel}Western Plaguelands
   goto Western Plaguelands 38.4,54.05

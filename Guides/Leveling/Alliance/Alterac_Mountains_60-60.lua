@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Alterac Mountains (60-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "22954fb3",
+	rev = "eab5865d",
 }, [[
 step
   ding 57
@@ -29,10 +29,6 @@ step
 step
   talk Curator Thorius##8256
   accept Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74
-step
-  note Find Interesting Landmarks in Shaper's Terrace and fill out the explorer's map at each.
-  talk Curator Thorius##8256
-  turnin Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74 |tip {turninat}Ironforge
 step
   only Rogue
   note Speak with Lord Jorach Ravenholdt in Ravenholdt Manor.
@@ -79,4 +75,8 @@ step
   only haveq(95924)
   talk Curator Thorius##8256
   turnin Panic at the Digsite##95924 |goto Ironforge 71.5,15.74 |tip {turninat}Ironforge
+step
+  note Find Interesting Landmarks in Shaper's Terrace and fill out the explorer's map at each.
+  talk Curator Thorius##8256
+  turnin Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74 |tip {turninat}Ironforge
 ]])

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (28-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (32-40)",
-	rev = "20909ddd",
+	rev = "e38134a4",
 }, [[
 step
   ding 27
@@ -440,6 +440,11 @@ step
   talk Prate Cloudseer##5905
   turnin Call of Air##1531 |goto Thousand Needles 53.54,42.65
 step
+  only Warlock haveq(2996)
+  note Speak to Strahad Farsan in Ratchet.
+  talk Strahad Farsan##6251
+  turnin Seeking Strahad##2996 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
+step
   only haveq(1146)
   note Deliver Belgrom's Sealed Note to Moktar Krin in Thousand Needles.
   talk Moktar Krin##4483
@@ -506,11 +511,6 @@ step
   only Warrior haveq(1719)
   talk Klannoc Macleod##6236
   turnin The Affray##1719 |goto The Barrens 68.62,49.16 |tip {turninat}The Barrens
-step
-  only Warlock haveq(2996)
-  note Speak to Strahad Farsan in Ratchet.
-  talk Strahad Farsan##6251
-  turnin Seeking Strahad##2996 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
 step
   only Warlock not completed(4736) not completed(4738) not completed(4739) not haveq(4736) not haveq(4738) not haveq(4739) haveq(4737)
   note Speak to Menara Voidrender in the Barrens.

@@ -2514,8 +2514,12 @@ class Router:
                 j = next(k for d, k in lugar if d <= melhor + VOO_FOLGA)
                 cond = None
             elif perto:
-                j = perto[0]
-                cond = steps[j][1]
+                comuns = [k for k in perto if not de_alguns(k)]
+                if melhor is None and comuns:    # sem medida de desvio: no primeiro passo de todos que passa lá
+                    j, cond = comuns[0], None
+                else:                            # todo lugar de todos fica longe: no de alguns que passa lá
+                    j = next((k for k in perto if de_alguns(k)), perto[0])
+                    cond = steps[j][1]
             else:
                 j = None
             if j is not None:

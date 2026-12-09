@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "69576529",
+	rev = "92b931da",
 }, [[
 step
   ding 11
@@ -396,17 +396,17 @@ step
   talk Prospector Stormpike##1356
   accept Powder to Ironband##302 |goto Ironforge 74.64,11.74
 step
-  only not Human not NightElf not Skyborne
-  note Buy a gryphon to Thelsamar from the gryphon master Gryth Thurden, then bring the Honorary Picks to Brock Stoneseeker in Thelsamar.
-  talk Brock Stoneseeker##1681
-  turnin Return to Brock##6392 |goto Loch Modan 37.02,47.81
-step
   note Speak with Jern Hornhelm in Thelsamar.
   talk Jern Hornhelm##1105
   turnin Powder to Ironband##302 |goto Loch Modan 37.24,47.38
 step
   talk Jern Hornhelm##1105
   accept Resupplying the Excavation##273 |goto Loch Modan 37.24,47.38
+step
+  only not Human not NightElf not Skyborne
+  note Buy a gryphon to Thelsamar from the gryphon master Gryth Thurden, then bring the Honorary Picks to Brock Stoneseeker in Thelsamar.
+  talk Brock Stoneseeker##1681
+  turnin Return to Brock##6392 |goto Loch Modan 37.02,47.81
 step
   note Find Bingles Blastenheimer in Loch Modan.
   talk Bingles Blastenheimer##6577
@@ -420,6 +420,9 @@ step
   collect Bingles' Blastencapper##7376 |q 2038/4 |goto Loch Modan 54.21,26.6 |tip {dropsfrom}Bingles's Blastencapper
   collect Bingles' Hammer##7346 |q 2038/3 |goto Loch Modan 51.78,24.09 |tip {dropsfrom}Bingles's Toolbucket
   collect Bingles' Screwdriver##7345 |q 2038 |goto Loch Modan 48.38,20.51 |tip {dropsfrom}Bingles's Toolbucket
+step
+  talk Bingles Blastenheimer##6577
+  turnin Bingles' Missing Supplies##2038 |goto Loch Modan 63.56,47.92
 step
   note Speak with Huldar.
   goto Loch Modan 51.16,68.96 |tip Find Huldar, Miran, and Saean
@@ -442,9 +445,6 @@ step
 step
   talk Prospector Ironband##1344
   turnin Protecting the Shipment##309 |goto Loch Modan 65.93,65.62
-step
-  talk Bingles Blastenheimer##6577
-  turnin Bingles' Missing Supplies##2038 |goto Loch Modan 63.56,47.92
 step
   only Dwarf Shaman completed(94465)
   note Bring the Torch of Eternal Flame to Bruegs Kindleborn in Dun Morogh.

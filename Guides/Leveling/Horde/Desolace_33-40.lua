@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Desolace (33-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Dustwallow Marsh (35-44)",
-	rev = "e02dce47",
+	rev = "fef1b6ac",
 }, [[
 step
   ding 32
@@ -81,10 +81,6 @@ step
   only completed(1431)
   note Return the Burning Gem and 15 Infused Burning Gems to Maurin Bonesplitter in Desolace.
   collect 15 Infused Burning Gem##6435 |q 1435 |goto Desolace 55.95,27.4 |tip {dropsfrom}Burning Blade Augur, Burning Blade Reaver, Burning Blade Adept
-step
-  only not Undead
-  talk Smeed Scrabblescrew##11596
-  turnin Bodyguard for Hire##5821 |goto Desolace 60.86,61.86
 step
   talk Azore Aldamort##11863
   accept Sceptre of Light##5741 |goto Desolace 38.88,27.16
@@ -308,9 +304,6 @@ step
   note Escort Melizza Brimbuzzle, then speak with Hornizz Brimbuzzle at the Kodo Graveyard in Desolace.
   goto Desolace 40.15,61.58 |tip Melizza Brimbuzzle escorted to safety
 step
-  talk Bibbly F'utzbuckle##11438
-  accept Bone Collector##5501 |goto Desolace 62.33,38.99
-step
   only haveq(6132)
   talk Hornizz Brimbuzzle##6019
   turnin Get Me Out of Here!##6132 |goto Desolace 47.83,61.83
@@ -318,6 +311,9 @@ step
   only haveq(6134)
   talk Hornizz Brimbuzzle##6019
   turnin Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
+step
+  talk Bibbly F'utzbuckle##11438
+  accept Bone Collector##5501 |goto Desolace 62.33,38.99
 step
   note Bring 10 Kodo Bones from the Kodo Graveyard to Bibbly F'utzbuckle at Kormek's Hut.
   collect 10 Kodo Bone##13703 |q 5501 |goto Desolace 53.26,61.24 |tip {dropsfrom}Kodo Bones
