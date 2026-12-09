@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (41-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Feralas (43-48)",
-	rev = "e8688b03",
+	rev = "1e26d507",
 }, [[
 step
   ding 40
@@ -40,6 +40,9 @@ step
   only completed(1188)
   talk Shreev##4708
   accept Safety First##1189 |goto Tanaris 50.96,27.24
+step
+  note {fp}Bera Stonehammer
+  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   only level>=40
   talk Chief Engineer Bilgewhizzle##7407
@@ -157,9 +160,6 @@ step
 step
   note Bring the head of Caliph Scorpidsting to Chief Engineer Bilgewhizzle in Gadgetzan.
   collect Caliph Scorpidsting's Head##8723 |q 2781 |goto Tanaris 61.77,38.17 |tip {dropsfrom}Caliph Scorpidsting
-step
-  note {fp}Bera Stonehammer
-  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   talk Chief Engineer Bilgewhizzle##7407
   turnin WANTED: Caliph Scorpidsting##2781 |goto Tanaris 52.46,28.51

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "28e18dc2",
+	rev = "dc634bcd",
 }, [[
 step
   ding 32
@@ -131,9 +131,6 @@ step
   talk Gnaz Blunderflame##2687
   accept Reduce, Reuse, Reconcile##97420 |goto Stranglethorn Vale 50.98,35.21
 step
-  note {fp}Gyll
-  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
-step
   talk Wharfmaster Lozgil##4631
   turnin Anything of Value##97328 |goto Stranglethorn Vale 26.35,73.56
 step
@@ -143,6 +140,9 @@ step
   only completed(1040)
   talk Caravaneer Ruzzgot##3945
   accept The Caravan Road##1041 |goto Stranglethorn Vale 27.37,74.08
+step
+  note {fp}Gyll
+  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
 step
   talk Drizzlik##2495
   accept Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
@@ -306,9 +306,6 @@ step
   collect The Third Troll Legend##2007 |q 207/3 |goto Stranglethorn Vale 22.95,12.02 |tip {dropsfrom}Fall of Gurubashi
   collect The Fourth Troll Legend##2008 |q 207 |goto Stranglethorn Vale 24.7,8.93 |tip {dropsfrom}The Emperor's Tomb
 step
-  talk Ajeck Rouack##717
-  turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
-step
   note Bring 5 Snapjaw Crocolisks Skins to Drizzlik in Booty Bay.
   collect 5 Snapjaw Crocolisk Skin##4104 |q 577 |goto Stranglethorn Vale 40.74,22.18 |tip {dropsfrom}Snapjaw Crocolisk
 step
@@ -368,6 +365,9 @@ step
   note Bring an Elder Crocolisk Skin to Drizzlik in Booty Bay.
   kill Elder Saltwater Crocolisk##2635 |q 628 |goto Stranglethorn Vale 29.83,25.48 |elite
   collect Elder Crocolisk Skin##4105 |q 628 |goto Stranglethorn Vale 29.83,25.48
+step
+  talk Ajeck Rouack##717
+  turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55

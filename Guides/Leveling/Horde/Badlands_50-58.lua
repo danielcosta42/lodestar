@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Badlands (50-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Blasted Lands (50-55)",
-	rev = "ed35024f",
+	rev = "5f9f3ad7",
 }, [[
 step
   ding 49
@@ -13,6 +13,9 @@ step
   only completed(692)
   talk Theldurin the Lost##2785
   accept Summoning the Princess##656 |goto Badlands 51.22,76.78
+step
+  note {fp}Gorrik
+  goto Badlands 3.99,44.78 |tip {vendor}
 step
   only completed(782) level>=50
   talk Gorn##1068
@@ -28,9 +31,6 @@ step
   only completed(782) haveq(793)
   talk Gorn##1068
   turnin Broken Alliances##793 |goto Badlands 2.91,45.6
-step
-  note {fp}Gorrik
-  goto Badlands 3.99,44.78 |tip {vendor}
 step
   talk Thal'trak Proudtusk##9082
   accept Dreadmaul Rock##3821 |goto Badlands 3.36,48.06
@@ -77,16 +77,6 @@ step
   talk Apothecary Zinge##5204
   accept Vivian Lagrave and the Darkstone Tablet##4769 |goto Undercity 50.14,67.97
 step
-  only haveq(4769)
-  note Speak with Shadowmage Vivian Lagrave.
-  talk Shadowmage Vivian Lagrave##9078
-  turnin Vivian Lagrave and the Darkstone Tablet##4769 |goto Badlands 2.9,47.76
-step
-  only haveq(4133)
-  note Speak with Shadowmaster Vivian Lagrave in Kargath.
-  talk Shadowmage Vivian Lagrave##9078
-  turnin Vivian Lagrave##4133 |goto Badlands 2.9,47.76
-step
   note Venture forth to the Burning Steppes and find out what became of Sha'ni Proudtusk.
   talk Sha'ni Proudtusk##9136
   turnin Dreadmaul Rock##3821 |goto Burning Steppes 79.95,45.4 |tip {turninat}Burning Steppes
@@ -115,6 +105,16 @@ step
   only completed(4061) level>=52
   talk Hierophant Theodora Mulvadania##9079
   accept The Rise of the Machines##4062 |goto Badlands 3.02,47.81
+step
+  only haveq(4133)
+  note Speak with Shadowmaster Vivian Lagrave in Kargath.
+  talk Shadowmage Vivian Lagrave##9078
+  turnin Vivian Lagrave##4133 |goto Badlands 2.9,47.76
+step
+  only haveq(4769)
+  note Speak with Shadowmage Vivian Lagrave.
+  talk Shadowmage Vivian Lagrave##9078
+  turnin Vivian Lagrave and the Darkstone Tablet##4769 |goto Badlands 2.9,47.76
 step
   only haveq(4062)
   note Take the Elemental Shard Sample to Lotwil Veriatus.

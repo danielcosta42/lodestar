@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "04d999e4",
+	rev = "ad2abe1f",
 }, [[
 step
   ding 20
@@ -259,10 +259,6 @@ step
   talk Shael'dryn##3916
   accept Raene's Cleansing##1029 |goto Ashenvale 53.54,46.22
 step
-  note Return to Raene Wolfrunner in Astranaar.
-  talk Raene Wolfrunner##3691
-  turnin Raene's Cleansing##1029 |goto Ashenvale 36.62,49.58
-step
   only completed(967)
   talk Delgren the Purifier##3663
   turnin The Tower of Althalaxx##1140 |goto Ashenvale 26.2,38.7
@@ -270,6 +266,10 @@ step
   only completed(967)
   talk Delgren the Purifier##3663
   accept The Tower of Althalaxx##1167 |goto Ashenvale 26.2,38.7
+step
+  note Return to Raene Wolfrunner in Astranaar.
+  talk Raene Wolfrunner##3691
+  turnin Raene's Cleansing##1029 |goto Ashenvale 36.62,49.58
 step
   talk Raene Wolfrunner##3691
   accept Raene's Cleansing##1030 |goto Ashenvale 36.62,49.58

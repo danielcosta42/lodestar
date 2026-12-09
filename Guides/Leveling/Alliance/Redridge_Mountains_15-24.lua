@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Redridge Mountains (15-24)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "ed1f1258",
+	rev = "a03c6b3e",
 }, [[
 step
   ding 14
@@ -42,9 +42,6 @@ step
   talk Foreman Oslow##341
   accept The Lost Tools##125 |goto Redridge Mountains 27.05,48.64
 step
-  note {fp}Ariena Stormfeather
-  goto Redridge Mountains 25.5,59.41 |tip {vendor}
-step
   talk Shawn##8965
   accept Hilary's Necklace##3741 |goto Redridge Mountains 24.23,53.64
 step
@@ -53,6 +50,9 @@ step
 step
   talk Hilary##8962
   turnin Hilary's Necklace##3741 |goto Redridge Mountains 24.15,53.63
+step
+  note {fp}Ariena Stormfeather
+  goto Redridge Mountains 25.5,59.41 |tip {vendor}
 step
   only haveq(125)
   note Foreman Oslow of Lakeshire wants you to retrieve his toolbox from the bottom of Lake Everstill.
@@ -83,10 +83,6 @@ step
 step
   talk Guard Parker##464
   accept Encroaching Gnolls##244 |goto Redridge Mountains 10.37,71.26
-step
-  note Speak with the Redridge Herbalist, Martie Jainrose.
-  talk Martie Jainrose##342
-  turnin Visit the Herbalist##130 |goto Redridge Mountains 16.77,46.33
 step
   note Report to Deputy Feldon.
   talk Deputy Feldon##1070
@@ -120,6 +116,10 @@ step
   only haveq(92)
   talk Chef Breanna##343
   turnin Redridge Goulash##92 |goto Redridge Mountains 17.59,43.84
+step
+  note Speak with the Redridge Herbalist, Martie Jainrose.
+  talk Martie Jainrose##342
+  turnin Visit the Herbalist##130 |goto Redridge Mountains 16.77,46.33
 step
   talk Martie Jainrose##342
   accept Delivering Daffodils##131 |goto Redridge Mountains 16.77,46.33
@@ -326,21 +326,6 @@ step
   talk Magistrate Solomon##344
   turnin WANTED: Lieutenant Fangore##180 |goto Redridge Mountains 24.9,44.45
 step
-  only haveq(178)
-  note Bring the Faded Shadowhide Pendant to Theocritus the Mage.
-  talk Theocritus##313
-  turnin Theocritus' Retrieval##178 |goto Elwynn Forest 65.22,69.71 |tip {turninat}Elwynn Forest
-step
-  only haveq(118) not Priest not Rogue
-  note Take Verner's Note to Smith Argus in Goldshire.
-  talk Smith Argus##514
-  turnin The Price of Shoes##118 |goto Elwynn Forest 41.71,65.54 |tip {turninat}Elwynn Forest
-step
-  only haveq(118)
-  note Take Verner's Note to Smith Argus in Goldshire.
-  talk Smith Argus##514
-  turnin The Price of Shoes##118 |goto Elwynn Forest 41.71,65.54 |tip {turninat}Elwynn Forest
-step
   only haveq(120)
   note Magistrate Solomon has given you a report which must be delivered to General Marcus Jonathan in Stormwind. The judge wants you to return to him as soon as the delivery has been made.
   talk General Marcus Jonathan##466
@@ -425,10 +410,15 @@ step
   talk Gakin the Darkbinder##6122
   turnin The Binding##65603 |goto Stormwind City 39.22,85.23 |tip {turninat}Stormwind City
 step
-  only Dwarf Priest not completed(5641) not completed(5647) not haveq(5641) not haveq(5647) haveq(5645)
-  note Speak to High Priest Rohan in Ironforge.
-  talk High Priest Rohan##11406
-  turnin A Lack of Fear##5645 |goto Ironforge 24.73,8.16 |tip {turninat}Ironforge
+  only haveq(118)
+  note Take Verner's Note to Smith Argus in Goldshire.
+  talk Smith Argus##514
+  turnin The Price of Shoes##118 |goto Elwynn Forest 41.71,65.54 |tip {turninat}Elwynn Forest
+step
+  only haveq(178)
+  note Bring the Faded Shadowhide Pendant to Theocritus the Mage.
+  talk Theocritus##313
+  turnin Theocritus' Retrieval##178 |goto Elwynn Forest 65.22,69.71 |tip {turninat}Elwynn Forest
 step
   only haveq(161)
   note Chief Engineer Hinderweir wants you to take the strange smelling powder to Ashlan Stonesmirk, the explosives expert in Dun Modr.
@@ -496,6 +486,11 @@ step
   talk Vyrin Swiftwind##1156
   turnin Vyrin's Revenge##531 |goto Loch Modan 81.73,64.14 |tip {turninat}Loch Modan
 step
+  only Dwarf Priest not completed(5641) not completed(5647) not haveq(5641) not haveq(5647) haveq(5645)
+  note Speak to High Priest Rohan in Ironforge.
+  talk High Priest Rohan##11406
+  turnin A Lack of Fear##5645 |goto Ironforge 24.73,8.16 |tip {turninat}Ironforge
+step
   only Warrior level>=20
   talk Kelv Sternhammer##5113
   accept Yorus Barleybrew##1698 |goto Ironforge 70.34,90.65
@@ -539,16 +534,6 @@ step
   talk Gryan Stoutmantle##234
   accept Messenger to Westfall##144 |goto Westfall 56.33,47.52
 step
-  only completed(65) haveq(135)
-  note Take Wiley's Note to Mathias Shaw in Stormwind.
-  talk Master Mathias Shaw##332
-  turnin The Defias Brotherhood##135 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
-step
-  only Warrior haveq(1702)
-  note Bring the Cask of Scalder to Furen Longbeard.
-  talk Furen Longbeard##5413
-  turnin The Shieldsmith##1702 |goto Stormwind City 64.62,37.23 |tip {turninat}Stormwind City
-step
   only haveq(455)
   note Traverse Dun Algaz.
   kill Dragonmaw Scout##2103 |q 455/1 |goto Wetlands 47.89,77.19
@@ -558,9 +543,19 @@ step
   talk Valstag Ironjaw##2086
   turnin The Algaz Gauntlet##455 |goto Wetlands 10.1,56.9 |tip {turninat}Wetlands
 step
+  only completed(65) haveq(135)
+  note Take Wiley's Note to Mathias Shaw in Stormwind.
+  talk Master Mathias Shaw##332
+  turnin The Defias Brotherhood##135 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
+step
   only completed(65) completed(135)
   talk Master Mathias Shaw##332
   accept The Defias Brotherhood##141 |goto Stormwind City 78.31,70.74
+step
+  only Warrior haveq(1702)
+  note Bring the Cask of Scalder to Furen Longbeard.
+  talk Furen Longbeard##5413
+  turnin The Shieldsmith##1702 |goto Stormwind City 64.62,37.23 |tip {turninat}Stormwind City
 step
   only haveq(144)
   note Return to Magistrate Solomon with Gryan Stoutmantle's response.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Badlands (37-43)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Riverglades (38-44)",
-	rev = "cf9e63b6",
+	rev = "bf5e92df",
 }, [[
 step
   ding 36
@@ -80,12 +80,12 @@ step
   note Bring 3 Large Stone Slabs to Lotwil Veriatus in the Badlands.
   collect 3 Large Stone Slab##4627 |q 711 |goto Badlands 40.51,78.29 |tip {dropsfrom}Rock Elemental
 step
+  talk Lotwil Veriatus##2921
+  turnin Study of the Elements: Rock##711 |goto Badlands 25.95,44.87
+step
   only completed(1106)
   talk Martek the Exiled##4618
   turnin Indurium##1108 |goto Badlands 42.22,52.69
-step
-  talk Lotwil Veriatus##2921
-  turnin Study of the Elements: Rock##711 |goto Badlands 25.95,44.87
 step
   talk Rigglefuzz##2817
   accept Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
@@ -133,30 +133,16 @@ step
 step
   note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
   collect 8 Unstudied Artifact##278402 |q 97617/1 |goto Badlands 53.33,32.7 |tip {dropsfrom}Shadowforge Tunneler, Shadowforge Darkweaver, Stonevault Bonesnapper
+  collect Explorers' League Mining Helmet##278403 |q 97617/2 |goto Badlands 53.07,34.48 |tip {dropsfrom}Explorers' League Supplies
+  collect Pristine Mattock##278404 |q 97617 |goto Badlands 49.24,68.36
+step
+  talk Sigrun Ironhew##2860
+  turnin Mirages##718 |goto Badlands 53.8,43.3
 step
   only haveq(723)
   note Take Hammertoe's Amulet to Prospector Ryedol in the Badlands.
   talk Prospector Ryedol##2910
   turnin Prospect of Faith##723 |goto Badlands 53.42,43.39
-step
-  talk Sigrun Ironhew##2860
-  turnin Mirages##718 |goto Badlands 53.8,43.3
-step
-  note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
-  collect Explorers' League Mining Helmet##278403 |q 97617/2 |goto Badlands 53.07,34.48 |tip {dropsfrom}Explorers' League Supplies
-step
-  only haveq(2418)
-  talk Rigglefuzz##2817
-  turnin Power Stones##2418 |goto Badlands 42.39,52.93
-step
-  talk Rigglefuzz##2817
-  turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
-step
-  talk Theldurin the Lost##2785
-  turnin Solution to Doom##709 |goto Badlands 51.22,76.78
-step
-  note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
-  collect Pristine Mattock##278404 |q 97617 |goto Badlands 49.24,68.36
 step
   only completed(723)
   talk Prospector Ryedol##2910
@@ -169,7 +155,17 @@ step
   collect Scrap Metal##4630 |q 733 |goto Badlands 62.52,68.44 |tip {dropsfrom}Dustbelcher Ogre, Dustbelcher Brute, Dustbelcher Wyrmhunter
 step
   talk Theldurin the Lost##2785
+  turnin Solution to Doom##709 |goto Badlands 51.22,76.78
+step
+  talk Theldurin the Lost##2785
   accept To Ironforge for Yagyin's Digest##727 |goto Badlands 51.22,76.78
+step
+  talk Rigglefuzz##2817
+  turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
+step
+  only haveq(2418)
+  talk Rigglefuzz##2817
+  turnin Power Stones##2418 |goto Badlands 42.39,52.93
 step
   talk Sigrun Ironhew##2860
   turnin Scrounging##733 |goto Badlands 53.8,43.3

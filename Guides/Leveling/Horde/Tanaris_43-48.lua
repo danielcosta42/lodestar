@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (43-48)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Feralas (43-50)",
-	rev = "4d4c56ea",
+	rev = "7d7970ed",
 }, [[
 step
   ding 41
@@ -26,6 +26,9 @@ step
   talk Tazzik##260857
   accept Coming to Collect##95312 |goto Tanaris 67.35,23.98
 step
+  note {fp}Bulkrek Ragefist
+  goto Tanaris 51.6,25.44 |tip {vendor}
+step
   only completed(95296)
   note Speak with Fizbuz Mithril in Gadgetzan.
   talk Fizbuz Mithril##220984
@@ -38,9 +41,6 @@ step
   only completed(1188)
   talk Shreev##4708
   accept Safety First##1189 |goto Tanaris 50.96,27.24
-step
-  note {fp}Bulkrek Ragefist
-  goto Tanaris 51.6,25.44 |tip {vendor}
 step
   talk Chief Engineer Bilgewhizzle##7407
   accept Wastewander Justice##1690 |goto Tanaris 52.46,28.51

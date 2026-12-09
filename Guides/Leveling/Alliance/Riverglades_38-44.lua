@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Riverglades (38-44)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (43-50)",
-	rev = "bd5bafbc",
+	rev = "c6b4fc2b",
 }, [[
 step
   ding 37
@@ -89,22 +89,6 @@ step
   note Gather 4 Jumbo Crawfish Shells, 4 pieces of Fresh Manure, and 8 Mudfin Murloc Heads for Halligan Turner.
   collect 4 Jumbo Crawfish Shell##266157 |q 94842/1 |goto Riverglades 47.79,56.59 |tip {dropsfrom}Jumbo Crawfish
   collect Fresh Manure##266156 |q 94842/2 |goto Riverglades 45.16,80.14
-step
-  only haveq(95315)
-  note Deliver Captain Nials' Correspondence to Demar Brant at Farholde Keep along the southeastern coast in the Riverglades.
-  talk Demar Brant##257558
-  turnin The Riverglades Report##95315 |goto Riverglades 66.67,81.01
-step
-  note Deliver Frazzlespark's Crate to Knight Commander Demar Brant in Farholde Keep.
-  talk Demar Brant##257558
-  turnin Frazzlespark's Crate##95059 |goto Riverglades 66.67,81.01
-step
-  only haveq(94929)
-  note Bring the Shipment to Demar Brant at Farholde Keep in the Riverglades.
-  talk Demar Brant##257558
-  turnin Deliver the Second Shipment##94929 |goto Riverglades 66.67,81.01
-step
-  note Gather 4 Jumbo Crawfish Shells, 4 pieces of Fresh Manure, and 8 Mudfin Murloc Heads for Halligan Turner.
   collect 8 Mudfin Murloc Head##267266 |q 94842 |goto Riverglades 72.38,67.75 |tip {dropsfrom}Murloc Tideskimmer, Mudfin Oracle, Mudfin Warrior
 step
   only hasitem(266427)
@@ -187,6 +171,20 @@ step
   talk Demar Brant##257558
   turnin Field Marshal's Log##94885 |goto Riverglades 66.67,81.01
 step
+  only haveq(94929)
+  note Bring the Shipment to Demar Brant at Farholde Keep in the Riverglades.
+  talk Demar Brant##257558
+  turnin Deliver the Second Shipment##94929 |goto Riverglades 66.67,81.01
+step
+  note Deliver Frazzlespark's Crate to Knight Commander Demar Brant in Farholde Keep.
+  talk Demar Brant##257558
+  turnin Frazzlespark's Crate##95059 |goto Riverglades 66.67,81.01
+step
+  only haveq(95315)
+  note Deliver Captain Nials' Correspondence to Demar Brant at Farholde Keep along the southeastern coast in the Riverglades.
+  talk Demar Brant##257558
+  turnin The Riverglades Report##95315 |goto Riverglades 66.67,81.01
+step
   talk Demar Brant##257558
   accept My Kingdom for a Horse##94613 |goto Riverglades 66.67,81.01
 step
@@ -223,11 +221,6 @@ step
   only completed(96081)
   talk Brother Lowley##263613
   accept Clerical Quarantine##96083 |goto Riverglades 65.55,78.97
-step
-  only completed(96081)
-  note Speak to Sister Rowland at the chapel in Farholde Keep.
-  talk Sister Rowland##262031
-  turnin Clerical Quarantine##96083 |goto Riverglades 61.82,83.08
 step
   note Go to Wheeler's Grange to inquire about the missing horses.
   talk Benjy Wheeler##258317
@@ -360,6 +353,11 @@ step
 step
   note Kill the coyote known as Sootfur, and bring its pelt back to Benjy Wheeler.
   collect Sootfur's Pelt##265738 |q 94617 |goto Riverglades 54.52,85.53 |tip {dropsfrom}Sootfur
+step
+  only completed(96081)
+  note Speak to Sister Rowland at the chapel in Farholde Keep.
+  talk Sister Rowland##262031
+  turnin Clerical Quarantine##96083 |goto Riverglades 61.82,83.08
 step
   talk Sister Rowland##262031
   accept Bats in the Belfry##95603 |goto Riverglades 61.82,83.08
@@ -648,20 +646,12 @@ step
 step
   note Gather 3 Crawler Spittle, Fresh Chum, Goblin Degreaser, and Expired Poison for Innkeeper Zizplink in Powderfuse Port.
   collect 3 Crawler Spittle##271650 |q 95988/1 |goto Riverglades 86.16,34.12 |tip {dropsfrom}Shore Crawler
-step
-  talk Argo Brinewhistle##260231
-  turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
-step
-  note Gather 3 Crawler Spittle, Fresh Chum, Goblin Degreaser, and Expired Poison for Innkeeper Zizplink in Powderfuse Port.
   talk Kor'gar##260565
   buy Goblin Degreaser##271653 |q 95988/3 |goto Riverglades 77.62,50.92
   talk Krikshank##260560
   buy Expired Poison##271654 |q 95988/4 |goto Riverglades 76.8,51.14
   talk Gritta Chumwater##260487
   buy Fresh Chum##271657 |q 95988 |goto Riverglades 78.4,54.98
-step
-  talk Innkeeper Zizplink##255894
-  turnin Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
 step
   note Kill 10 Eastsea Buccaneers and 10 Eastsea Musketeers along the Eastwind Shore, north of Powderfuse Port.
   kill Eastsea Musketeer##257910 |q 95119/2 |goto Riverglades 86.34,36.95
@@ -673,8 +663,14 @@ step
   talk Wharfmaster Whizzbuzz##259961
   turnin Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
 step
+  talk Argo Brinewhistle##260231
+  turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
+step
   talk Friz Frazzlespark##255897
   turnin Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
+step
+  talk Innkeeper Zizplink##255894
+  turnin Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
 step
   talk Innkeeper Zizplink##255894
   accept Drink Up!##95957 |goto Riverglades 78.77,53.98

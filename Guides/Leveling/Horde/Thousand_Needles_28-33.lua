@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (28-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (32-40)",
-	rev = "baf1ca7d",
+	rev = "20909ddd",
 }, [[
 step
   ding 27
@@ -38,11 +38,6 @@ step
   talk Arch Druid Hamuul Runetotem##5769
   turnin In Nightmares##3369 |goto Thunder Bluff 78.62,28.56 |tip {turninat}Thunder Bluff
 step
-  only haveq(5881)
-  note Maggran wishes you to deliver a letter to Grish Longrunner at the Great Lift in the Barrens.
-  talk Grish Longrunner##12576
-  turnin Calling in the Reserves##5881 |goto Thousand Needles 31.86,21.66
-step
   talk Dorn Plainstalker##2986
   accept Test of Faith##1149 |goto Thousand Needles 53.95,41.49
 step
@@ -59,12 +54,13 @@ step
   note Escort Lakota Windsong from the Darkcloud Pinnacle, and then talk to Thalia Amberhide at Freewind Post.
   goto Thousand Needles 30.93,37.12 |tip Escort Lakota Windsong from the Darkcloud Pinnacle.
 step
+  only haveq(5881)
+  note Maggran wishes you to deliver a letter to Grish Longrunner at the Great Lift in the Barrens.
+  talk Grish Longrunner##12576
+  turnin Calling in the Reserves##5881 |goto Thousand Needles 31.86,21.66
+step
   talk Brave Moonhorn##10079
   accept Message to Freewind Post##4542 |goto Thousand Needles 32.24,22.17
-step
-  note Warn Kanati Greycloud at Whitereach Post of the plot to kill him.
-  talk Kanati Greycloud##10638
-  turnin Assassination Plot##4881 |goto Thousand Needles 21.25,32.06
 step
   talk Pao'ka Swiftmountain##10427
   accept Homeward Bound##4770 |goto Thousand Needles 17.89,40.57
@@ -72,16 +68,13 @@ step
   note Escort Pao'ka Swiftmountain from Highperch, and then talk to Motega Firemane in Whitereach Post.
   goto Thousand Needles 15.15,32.65 |tip Escort Pao'ka from Highperch
 step
-  talk Motega Firemane##10428
-  turnin Homeward Bound##4770 |goto Thousand Needles 21.54,32.35
+  note {fp}Nyse
+  goto Thousand Needles 45.14,49.11 |tip {vendor}
 step
   only completed(1195)
   note Deliver the Filled Etched Phial to Rau Cliffrunner at the Freewind Post.
   talk Rau Cliffrunner##4722
   turnin The Sacred Flame##1196 |goto Thousand Needles 46.14,51.71
-step
-  note {fp}Nyse
-  goto Thousand Needles 45.14,49.11 |tip {vendor}
 step
   note Bring the Urgent Message to Cliffwatcher Longhorn at Freewind Post.
   talk Cliffwatcher Longhorn##10537
@@ -133,9 +126,16 @@ step
   kill Galak Windchaser##4096 |q 4841/3 |goto Thousand Needles 44.44,38.41
   kill Galak Wrangler##4093 |q 4841 |goto Thousand Needles 43.65,39.34
 step
+  talk Motega Firemane##10428
+  turnin Homeward Bound##4770 |goto Thousand Needles 21.54,32.35
+step
   note Report your findings to Motega Firemane.
   talk Motega Firemane##10428
   turnin Serpent Wild##4865 |goto Thousand Needles 21.54,32.35
+step
+  note Warn Kanati Greycloud at Whitereach Post of the plot to kill him.
+  talk Kanati Greycloud##10638
+  turnin Assassination Plot##4881 |goto Thousand Needles 21.25,32.06
 step
   talk Motega Firemane##10428
   accept Sacred Fire##5062 |goto Thousand Needles 21.54,32.35
@@ -307,9 +307,6 @@ step
   talk Kravel Koalbeard##4452
   accept Wharfmaster Dizzywig##1111 |goto Thousand Needles 77.79,77.27
 step
-  talk Magatha Grimtotem##4046
-  turnin Sacred Fire##5062 |goto Thunder Bluff 69.85,30.91 |tip {turninat}Thunder Bluff
-step
   note Use the Toxin Extractor to gather 5 Gloomrise Toxin Samples from the Gnawed Corpses at Gloomrise.
   collect 5 Gloomrise Toxin Sample##273001 |q 96241 |goto Mulgore 33.78,10.27 |tip {dropsfrom}Gnawed Corpse
 step
@@ -443,11 +440,6 @@ step
   talk Prate Cloudseer##5905
   turnin Call of Air##1531 |goto Thousand Needles 53.54,42.65
 step
-  only Warlock haveq(2996)
-  note Speak to Strahad Farsan in Ratchet.
-  talk Strahad Farsan##6251
-  turnin Seeking Strahad##2996 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
-step
   only haveq(1146)
   note Deliver Belgrom's Sealed Note to Moktar Krin in Thousand Needles.
   talk Moktar Krin##4483
@@ -482,6 +474,9 @@ step
   turnin The Swarm Grows##1147 |goto Thousand Needles 67.58,63.94
 step
   talk Magatha Grimtotem##4046
+  turnin Sacred Fire##5062 |goto Thunder Bluff 69.85,30.91 |tip {turninat}Thunder Bluff
+step
+  talk Magatha Grimtotem##4046
   accept Arikara##5088 |goto Thunder Bluff 69.85,30.91
 step
   only completed(1067)
@@ -511,6 +506,11 @@ step
   only Warrior haveq(1719)
   talk Klannoc Macleod##6236
   turnin The Affray##1719 |goto The Barrens 68.62,49.16 |tip {turninat}The Barrens
+step
+  only Warlock haveq(2996)
+  note Speak to Strahad Farsan in Ratchet.
+  talk Strahad Farsan##6251
+  turnin Seeking Strahad##2996 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
 step
   only Warlock not completed(4736) not completed(4738) not completed(4739) not haveq(4736) not haveq(4738) not haveq(4739) haveq(4737)
   note Speak to Menara Voidrender in the Barrens.

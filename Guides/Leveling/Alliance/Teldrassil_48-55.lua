@@ -5,12 +5,11 @@ ns:RegisterGuide("Leveling/Alliance/Teldrassil (48-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Tanaris (50-54)",
-	rev = "4ca34029",
+	rev = "d4b4acd0",
 }, [[
 step
   ding 43
 step
-  only haveq(2939)
   note {fp}Vesprystus
   goto Teldrassil 58.4,94.02 |tip {vendor}
 step

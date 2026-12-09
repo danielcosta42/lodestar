@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Blasted Lands (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Burning Steppes (52-54)",
-	rev = "7c9e76c6",
+	rev = "4f943035",
 }, [[
 step
   ding 48
@@ -25,9 +25,6 @@ step
   talk Bloodmage Lynnore##7506
   accept Vulture's Vigor##2603 |goto Blasted Lands 50.64,14.3
 step
-  note {fp}Alexandra Constantine
-  goto Blasted Lands 65.54,24.34 |tip {vendor}
-step
   note Bring three Blasted Boar Lungs, two Scorpok Pincers, and one Basilisk Brain to Bloodmage Drazial.
   collect Scorpok Pincer##8393 |q 2583/2 |goto Blasted Lands 47.8,22.4 |tip {dropsfrom}Scorpok Stinger, Clack the Reaver
   collect Blasted Boar Lung##8392 |q 2583/1 |goto Blasted Lands 58.22,30.36 |tip {dropsfrom}Ashmane Boar, Helboar, Grunter
@@ -39,24 +36,11 @@ step
 step
   note Bring ten Vulture Gizzards and two Snickerfang Jowls to Bloodmage Lynnore.
   collect Vulture Gizzard##8396 |q 2603/1 |goto Blasted Lands 57.6,28.4 |tip {dropsfrom}Black Slayer, Bonepicker
-step
-  talk Bloodmage Lynnore##7506
-  turnin The Basilisk's Bite##2601 |goto Blasted Lands 50.64,14.3
-step
-  talk Bloodmage Drazial##7505
-  turnin A Boar's Vitality##2583 |goto Blasted Lands 50.55,14.2
-step
-  note Bring ten Vulture Gizzards and two Snickerfang Jowls to Bloodmage Lynnore.
   collect Snickerfang Jowl##8391 |q 2603 |goto Blasted Lands 46.67,20.94 |tip {dropsfrom}Starving Snickerfang, Snickerfang Hyena, Ravage
 step
   note Bring three Snickerfang Jowls, two Blasted Boar Lungs, and one Scorpok Pincer to Bloodmage Drazial.
   collect Snickerfang Jowl##8391 |q 2581/1 |goto Blasted Lands 46.67,20.94 |tip {dropsfrom}Starving Snickerfang, Snickerfang Hyena, Ravage
   collect Scorpok Pincer##8393 |q 2581/3 |goto Blasted Lands 47.8,22.4 |tip {dropsfrom}Scorpok Stinger, Clack the Reaver
-step
-  talk Bloodmage Lynnore##7506
-  turnin Vulture's Vigor##2603 |goto Blasted Lands 50.64,14.3
-step
-  note Bring three Snickerfang Jowls, two Blasted Boar Lungs, and one Scorpok Pincer to Bloodmage Drazial.
   collect Blasted Boar Lung##8392 |q 2581 |goto Blasted Lands 58.22,30.36 |tip {dropsfrom}Ashmane Boar, Helboar, Grunter
 step
   note Bring three Scorpok Pincers, two Vulture Gizzards, and one Blasted Boar Lung to Bloodmage Drazial.
@@ -68,10 +52,22 @@ step
   turnin Snickerfang Jowls##2581 |goto Blasted Lands 50.55,14.2
 step
   talk Bloodmage Drazial##7505
+  turnin A Boar's Vitality##2583 |goto Blasted Lands 50.55,14.2
+step
+  talk Bloodmage Drazial##7505
   turnin The Decisive Striker##2585 |goto Blasted Lands 50.55,14.2
+step
+  talk Bloodmage Lynnore##7506
+  turnin The Basilisk's Bite##2601 |goto Blasted Lands 50.64,14.3
+step
+  talk Bloodmage Lynnore##7506
+  turnin Vulture's Vigor##2603 |goto Blasted Lands 50.64,14.3
 step
   talk Bernie Heisten##3546
   accept Deflective Surface##87295 |goto Blasted Lands 63.51,17.01
+step
+  note {fp}Alexandra Constantine
+  goto Blasted Lands 65.54,24.34 |tip {vendor}
 step
   note Bring 10 Redstone Basilisk Scales to Bernie Heisten.
   collect 10 Redstone Basilisk Scale##280181 |q 87295 |goto Blasted Lands 60.94,27.83 |tip {dropsfrom}Redstone Basilisk, Redstone Crystalhide

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (13-26)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (12-18)",
-	rev = "61bbcc4b",
+	rev = "be44788e",
 }, [[
 step
   ding 12
@@ -22,10 +22,6 @@ step
   note Bring 10 Linen Cloth to Stephanie Turner in Stormwind.
   collect 10 Linen Cloth##2589 |q 1644 |goto Stormwind City 63.84,72.21 |tip {dropsfrom}humanoids
 step
-  only Human Paladin completed(1643) haveq(1644)
-  talk Stephanie Turner##6174
-  turnin The Tome of Divinity##1644 |goto Stormwind City 63.84,72.21 |tip {turninat}Stormwind City
-step
   only Dwarf Paladin completed(1647) level>=12
   talk John Turner##6175
   accept The Tome of Divinity##1648 |goto Ironforge 23.34,61.86
@@ -33,10 +29,6 @@ step
   only Dwarf Paladin completed(1647) haveq(1648)
   note Bring 10 Linen Cloth to John Turner in Ironforge.
   collect 10 Linen Cloth##2589 |q 1648 |goto Ironforge 23.34,61.86 |tip {dropsfrom}humanoids
-step
-  only Dwarf Paladin completed(1647) haveq(1648)
-  talk John Turner##6175
-  turnin The Tome of Divinity##1648 |goto Ironforge 23.34,61.86 |tip {turninat}Ironforge
 step
   only level>=12
   talk Rudra Amberstill##1265
@@ -163,6 +155,10 @@ step
   talk High Priest Rohan##11406
   accept Arcane Feedback##5677 |goto Ironforge 24.73,8.16
 step
+  only Dwarf Paladin completed(1647) haveq(1648)
+  talk John Turner##6175
+  turnin The Tome of Divinity##1648 |goto Ironforge 23.34,61.86 |tip {turninat}Ironforge
+step
   only Dwarf Paladin completed(1647) completed(1648)
   talk John Turner##6175
   accept The Tome of Divinity##1778 |goto Ironforge 23.34,61.86
@@ -185,19 +181,13 @@ step
   talk Muiredon Battleforge##6178
   accept The Tome of Divinity##1783 |goto Ironforge 23.54,8.3
 step
-  only haveq(2041) not Rogue
-  note Speak with Shoni the Shilent in Stormwind.
-  talk Shoni the Shilent##6579
-  turnin Speak with Shoni##2041 |goto Stormwind City 62.63,34.11 |tip {turninat}Stormwind City
+  only Human Paladin completed(1643) haveq(1644)
+  talk Stephanie Turner##6174
+  turnin The Tome of Divinity##1644 |goto Stormwind City 63.84,72.21 |tip {turninat}Stormwind City
 step
   only Human Paladin completed(1643) completed(1644)
   talk Stephanie Turner##6174
   accept The Tome of Divinity##1780 |goto Stormwind City 63.84,72.21
-step
-  only haveq(2041)
-  note Speak with Shoni the Shilent in Stormwind.
-  talk Shoni the Shilent##6579
-  turnin Speak with Shoni##2041 |goto Stormwind City 62.63,34.11 |tip {turninat}Stormwind City
 step
   only Rogue haveq(2298)
   note Travel to Stormwind and seek out Renzik "The Shiv."
@@ -212,11 +202,6 @@ step
   note Speak with Jennea Cannon in Stormwind.
   talk Jennea Cannon##5497
   turnin Report to Jennea##1919 |goto Stormwind City 49.56,85.8 |tip {turninat}Stormwind City
-step
-  only Human Priest not completed(5676) not completed(5678) not haveq(5676) not haveq(5678) haveq(5677) not Mage not Paladin not Rogue
-  note Speak to High Priestess Laurena in Stormwind.
-  talk High Priestess Laurena##376
-  turnin Arcane Feedback##5677 |goto Stormwind City 49.53,44.6 |tip {turninat}Stormwind City
 step
   only Warlock not completed(1716) not haveq(1716) haveq(1717)
   note Report to Gakin the Darkbinder in the Mage Quarter of Stormwind.
@@ -249,6 +234,11 @@ step
   note Speak to High Priestess Laurena in Stormwind.
   talk High Priestess Laurena##376
   turnin Arcane Feedback##5677 |goto Stormwind City 49.53,44.6 |tip {turninat}Stormwind City
+step
+  only haveq(2041)
+  note Speak with Shoni the Shilent in Stormwind.
+  talk Shoni the Shilent##6579
+  turnin Speak with Shoni##2041 |goto Stormwind City 62.63,34.11 |tip {turninat}Stormwind City
 step
   only Rogue haveq(2360)
   note Travel to Westfall and find Agent Kearnen for your debriefing.
@@ -284,10 +274,6 @@ step
   only not NightElf not Gnome not Skyborne Paladin completed(1649) completed(1651) level>=20
   talk Daphne Stilwell##6182
   accept The Tome of Valor##1652 |goto Westfall 41.69,89.24
-step
-  only Rogue haveq(2359)
-  talk Master Mathias Shaw##332
-  turnin Klaven's Tower##2359 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
 step
   only haveq(2927)
   note Speak with Ozzie Togglevolt in Kharanos.
@@ -360,6 +346,10 @@ step
   note Speak to Tiza Battleforge in Ironforge.
   talk Tiza Battleforge##6179
   turnin The Tome of Divinity##1785 |goto Ironforge 27.63,12.18 |tip {turninat}Ironforge
+step
+  only Rogue haveq(2359)
+  talk Master Mathias Shaw##332
+  turnin Klaven's Tower##2359 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
 step
   only not NightElf not Gnome not Skyborne Paladin completed(1649) haveq(1652)
   note Speak to Duthorian Rall in Stormwind.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "cc394d68",
+	rev = "af4f080f",
 }, [[
 step
   ding 53
@@ -84,13 +84,13 @@ step
   talk Captured Arko'narin##11016
   turnin A Strange Red Key##5202 |goto Felwood 36.21,55.47
 step
+  note {fp}Brakkar
+  goto Felwood 34.44,53.96 |tip {vendor}
+step
   only not completed(86611) not haveq(86611)
   note Take the Stag Lord's Bauble to someone in Bloodvenom Post who may know about it.
   talk Winna Hazzard##9996
   turnin Stag Lord's Bauble##86612 |goto Felwood 34.21,52.34
-step
-  note {fp}Brakkar
-  goto Felwood 34.44,53.96 |tip {vendor}
 step
   talk Dreka'Sur##9620
   accept A Husband's Last Battle##6162 |goto Felwood 34.8,52.73
@@ -197,6 +197,11 @@ step
   talk Impsy##14470
   turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
 step
+  only not Warlock
+  note Travel through Timbermaw Hold and exit into Winterspring. Speak with Salfa, who stands guard outside the entrance to Timbermaw Hold.
+  talk Salfa##11556
+  turnin Speak to Salfa##8465 |goto Winterspring 27.73,34.5 |tip {turninat}Winterspring
+step
   talk Maybess Riverbreeze##9529
   turnin Cleansing Felwood##4102 |goto Felwood 46.75,83.13
 step
@@ -279,10 +284,6 @@ step
   kill Ragged Owlbeast##7450 |q 4521/2 |goto Winterspring 44.76,38.29
   kill Raging Owlbeast##7451 |q 4521 |goto Winterspring 59.83,31.69
 step
-  note Take the Corrupt Moon Well Water to Islen Waterseer in the Barrens.
-  talk Islen Waterseer##5901
-  turnin Seeking Spiritual Aid##5158 |goto The Barrens 65.83,43.78 |tip {turninat}The Barrens
-step
   only Druid
   note Speak with Torwa Pathfinder in Un'Goro Crater.
   talk Torwa Pathfinder##9619
@@ -293,6 +294,10 @@ step
 step
   talk Liv Rizzlefix##8496
   turnin Volcanic Activity##4502 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
+step
+  note Take the Corrupt Moon Well Water to Islen Waterseer in the Barrens.
+  talk Islen Waterseer##5901
+  turnin Seeking Spiritual Aid##5158 |goto The Barrens 65.83,43.78 |tip {turninat}The Barrens
 step
   talk Islen Waterseer##5901
   accept Cleansed Water Returns to Felwood##5159 |goto The Barrens 65.83,43.78
@@ -327,15 +332,15 @@ step
   talk Arch Druid Hamuul Runetotem##5769
   accept Rabine Saturna##1123 |goto Thunder Bluff 78.62,28.56
 step
-  note Take the Purified Moon Well Water to Greta Mosshoof in Felwood.
-  talk Greta Mosshoof##10922
-  turnin Cleansed Water Returns to Felwood##5159 |goto Felwood 51.21,82.11
-step
   talk Trull Failbane##10306
   turnin Wild Guardians##4521 |goto Felwood 34.73,52.79
 step
   talk Trull Failbane##10306
   accept Wild Guardians##4741 |goto Felwood 34.73,52.79
+step
+  note Take the Purified Moon Well Water to Greta Mosshoof in Felwood.
+  talk Greta Mosshoof##10922
+  turnin Cleansed Water Returns to Felwood##5159 |goto Felwood 51.21,82.11
 step
   talk Greta Mosshoof##10922
   accept Dousing the Flames of Protection##5165 |goto Felwood 51.21,82.11

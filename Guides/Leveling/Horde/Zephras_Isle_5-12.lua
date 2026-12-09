@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Zephras Isle (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "f758e2e3",
+	rev = "d721aa8a",
 }, [[
 step
   only level>=1
@@ -152,18 +152,6 @@ step
   note Destroy the Cirrusfly Queen in Thendal Grove.
   kill Cirrusfly Queen##251404 |q 92463 |goto Zephras Isle 48.41,28.53
 step
-  only Skyborne
-  talk Ventaari Brightwish##251487
-  turnin The Gift of Skysight##92598 |goto Zephras Isle 42.61,24.38
-step
-  note Bring word of the Al'Aketh to Rorian the Dayseeker in Thendal Grove.
-  talk Rorian the Dayseeker##251361
-  turnin Return to Rorian##92469 |goto Zephras Isle 42.05,23.49
-step
-  only haveq(92463)
-  talk Elatrell Featherlight##251368
-  turnin The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
-step
   talk Hanaa Nightwind##252095
   accept Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
 step
@@ -174,6 +162,18 @@ step
 step
   talk Hanaa Nightwind##252095
   turnin Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
+step
+  only haveq(92463)
+  talk Elatrell Featherlight##251368
+  turnin The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
+step
+  note Bring word of the Al'Aketh to Rorian the Dayseeker in Thendal Grove.
+  talk Rorian the Dayseeker##251361
+  turnin Return to Rorian##92469 |goto Zephras Isle 42.05,23.49
+step
+  only Skyborne
+  talk Ventaari Brightwish##251487
+  turnin The Gift of Skysight##92598 |goto Zephras Isle 42.61,24.38
 step
   only Shaman not completed(1516) not completed(1519) not haveq(1516) not haveq(1519)
   talk Windshaper Boro##251374
@@ -399,24 +399,22 @@ step
 step
   note Collect 3 Small Eggs and 8 Strider Meat from creatures found throughout the Shen'dar Highlands.
   collect 3 Small Egg##6889 |q 92553/1 |goto Zephras Isle 35.62,53.65 |tip {dropsfrom}Hippogryph Protector, Hippogryph Youth, Galestrider
+  collect 8 Strider Meat##5469 |q 92553 |goto Zephras Isle 42.47,45.75 |tip {dropsfrom}Galestrider
 step
-  talk Constable Aonda##251523
-  turnin A Last Request##93927 |goto Zephras Isle 45.67,45.5
-step
-  talk Constable Aonda##251523
-  turnin Havoc in the Highlands##92550 |goto Zephras Isle 45.67,45.5
+  note Collect 8 Hippogryph Down feathers in the Shen'dar Highlands.
+  collect 8 Hippogryph Down##263493 |q 93951 |goto Zephras Isle 36.02,54.29
 step
   talk Teeri Wellwind##251906
   turnin Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
 step
-  note Collect 3 Small Eggs and 8 Strider Meat from creatures found throughout the Shen'dar Highlands.
-  collect 8 Strider Meat##5469 |q 92553 |goto Zephras Isle 42.47,45.75 |tip {dropsfrom}Galestrider
+  talk Constable Aonda##251523
+  turnin Havoc in the Highlands##92550 |goto Zephras Isle 45.67,45.5
 step
   talk Zerril Softbreeze##251905
   turnin Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
 step
-  note Collect 8 Hippogryph Down feathers in the Shen'dar Highlands.
-  collect 8 Hippogryph Down##263493 |q 93951 |goto Zephras Isle 36.02,54.29
+  talk Constable Aonda##251523
+  turnin A Last Request##93927 |goto Zephras Isle 45.67,45.5
 step
   talk Taleen Shimmerthread##251991
   turnin A Little Beauty##93951 |goto Zephras Isle 44.88,44.18

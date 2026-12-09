@@ -5,13 +5,16 @@ ns:RegisterGuide("Leveling/Alliance/Un'Goro Crater (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Blasted Lands (50-55)",
-	rev = "e4ff1a12",
+	rev = "5ee74189",
 }, [[
 step
   ding 49
 step
   talk Arch Druid Fandral Staghelm##3516
   accept Un'Goro Soil##3764 |goto Darnassus 34.81,9.26
+step
+  note {fp}Gryfe
+  goto Un'Goro Crater 45.23,5.83 |tip {vendor}
 step
   only level>=49
   talk Spark Nilminer##9272
@@ -49,9 +52,6 @@ step
   only haveq(4503)
   talk Shizzle##9998
   turnin Shizzle's Flyer##4503 |goto Un'Goro Crater 44.23,11.59
-step
-  note {fp}Gryfe
-  goto Un'Goro Crater 45.23,5.83 |tip {vendor}
 step
   talk Hol'anyee Marshal##9271
   accept Alien Ecology##3883 |goto Un'Goro Crater 43.89,7.24
@@ -223,12 +223,6 @@ step
 step
   note Kill 10 Pterrordax and 15 Frenzied Pterrordax, then speak to Spraggle Frock at Marshal's Refuge.
   kill Frenzied Pterrordax##9167 |q 4501/2 |goto Un'Goro Crater 32.4,42
-step
-  only haveq(4492)
-  talk Ringo##9999
-  turnin Lost!##4492 |goto Un'Goro Crater 51.9,49.85
-step
-  note Kill 10 Pterrordax and 15 Frenzied Pterrordax, then speak to Spraggle Frock at Marshal's Refuge.
   kill Pterrordax##9166 |q 4501 |goto Un'Goro Crater 56.2,88.2
 step
   talk Torwa Pathfinder##9619
@@ -254,6 +248,10 @@ step
 step
   talk Torwa Pathfinder##9619
   turnin Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
+step
+  only haveq(4492)
+  talk Ringo##9999
+  turnin Lost!##4492 |goto Un'Goro Crater 51.9,49.85
 step
   only haveq(974)
   note Krakle in Un'Goro Crater wants you to find the hottest area of Fire Plume Ridge.

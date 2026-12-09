@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "5564cf4b",
+	rev = "8409640d",
 }, [[
 step
   ding 52
@@ -18,15 +18,8 @@ step
   talk Lord Grayson Shadowbreaker##928
   accept Chillwind Point##8415 |goto Stormwind City 48.43,50.22
 step
-  only not NightElf not Gnome not Skyborne Paladin
-  note Speak to Commander Ashlam Valorfist at Chillwind Camp.
-  talk Commander Ashlam Valorfist##10838
-  turnin Chillwind Point##8415 |goto Western Plaguelands 42.7,84.03
-step
-  only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
-  note Seek out Commander Ashlam Valorfist. His base camp is located at Chillwind Camp, north of the Alterac Mountains.
-  talk Commander Ashlam Valorfist##10838
-  turnin A Call to Arms: The Plaguelands!##5066 |goto Western Plaguelands 42.7,84.03
+  note {fp}Bibilfaz Featherwhistle
+  goto Western Plaguelands 42.92,85.06 |tip {vendor}
 step
   talk Janice Felstone##10778
   accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
@@ -38,8 +31,15 @@ step
   click Janice's Parcel##175894
   accept Better Late Than Never##5022 |goto Western Plaguelands 38.73,55.24
 step
-  note {fp}Bibilfaz Featherwhistle
-  goto Western Plaguelands 42.92,85.06 |tip {vendor}
+  only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
+  note Seek out Commander Ashlam Valorfist. His base camp is located at Chillwind Camp, north of the Alterac Mountains.
+  talk Commander Ashlam Valorfist##10838
+  turnin A Call to Arms: The Plaguelands!##5066 |goto Western Plaguelands 42.7,84.03
+step
+  only not NightElf not Gnome not Skyborne Paladin
+  note Speak to Commander Ashlam Valorfist at Chillwind Camp.
+  talk Commander Ashlam Valorfist##10838
+  turnin Chillwind Point##8415 |goto Western Plaguelands 42.7,84.03
 step
   talk Commander Ashlam Valorfist##10838
   accept Clear the Way##5092 |goto Western Plaguelands 42.7,84.03

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (50-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Azshara (48-56)",
-	rev = "68630a88",
+	rev = "f65ef16b",
 }, [[
 step
   ding 49
@@ -42,11 +42,11 @@ step
   talk Torta##6015
   turnin Tooga's Quest##1560 |goto Tanaris 66.58,25.67
 step
-  note {fp}Bera Stonehammer
-  goto Tanaris 51.01,29.34 |tip {vendor}
-step
   talk Tran'rek##7876
   accept Thistleshrub Valley##3362 |goto Tanaris 51.57,26.76
+step
+  note {fp}Bera Stonehammer
+  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   only completed(3380,3445)
   talk Marvon Rivetseeker##7771

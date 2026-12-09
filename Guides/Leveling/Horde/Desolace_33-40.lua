@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Desolace (33-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Dustwallow Marsh (35-44)",
-	rev = "c66f82aa",
+	rev = "e02dce47",
 }, [[
 step
   ding 32
@@ -86,10 +86,6 @@ step
   talk Smeed Scrabblescrew##11596
   turnin Bodyguard for Hire##5821 |goto Desolace 60.86,61.86
 step
-  only not Undead
-  talk Felgur Twocuts##5395
-  turnin Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
-step
   talk Azore Aldamort##11863
   accept Sceptre of Light##5741 |goto Desolace 38.88,27.16
 step
@@ -135,14 +131,14 @@ step
   note Maintain your reputation with the Magram, and bring 3 Broken Tears to Warug in the Magram Village.
   collect 3 Broken Tears##6083 |q 1369 |goto Desolace 39.65,93.3 |tip {dropsfrom}Tear of Theradras
 step
-  note {fp}Thalon
-  goto Desolace 21.6,74.13 |tip {vendor}
-step
   talk Aka'rai##268705
   accept Hate the Hatefury##97265 |goto Desolace 25.32,67.05
 step
   talk Mai'Lahii##12031
   accept Clam Bait##6142 |goto Desolace 22.64,71.97
+step
+  note {fp}Thalon
+  goto Desolace 21.6,74.13 |tip {vendor}
 step
   only level>=32
   talk Drulzegar Skraghook##12340
@@ -312,16 +308,16 @@ step
   note Escort Melizza Brimbuzzle, then speak with Hornizz Brimbuzzle at the Kodo Graveyard in Desolace.
   goto Desolace 40.15,61.58 |tip Melizza Brimbuzzle escorted to safety
 step
-  only haveq(6134)
-  talk Hornizz Brimbuzzle##6019
-  turnin Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
+  talk Bibbly F'utzbuckle##11438
+  accept Bone Collector##5501 |goto Desolace 62.33,38.99
 step
   only haveq(6132)
   talk Hornizz Brimbuzzle##6019
   turnin Get Me Out of Here!##6132 |goto Desolace 47.83,61.83
 step
-  talk Bibbly F'utzbuckle##11438
-  accept Bone Collector##5501 |goto Desolace 62.33,38.99
+  only haveq(6134)
+  talk Hornizz Brimbuzzle##6019
+  turnin Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
 step
   note Bring 10 Kodo Bones from the Kodo Graveyard to Bibbly F'utzbuckle at Kormek's Hut.
   collect 10 Kodo Bone##13703 |q 5501 |goto Desolace 53.26,61.24 |tip {dropsfrom}Kodo Bones
@@ -349,10 +345,6 @@ step
   note Acquire 5 Carved Centaur Totems by slaying centaur of any clan throughout Desolace, then return them to Gurda Wildmane at Ghost Walker Post.
   collect 5 Carved Centaur Totem##254432 |q 93225 |goto Desolace 69.35,46.87 |tip {dropsfrom}Kolkar Centaur, Kolkar Scout, Kolkar Mauler
 step
-  only not completed(93224) not haveq(93224)
-  talk Gurda Wildmane##5412
-  turnin Carved Centaur Totems##93225 |goto Desolace 56.29,59.68
-step
   only haveq(1488)
   note Slay Lord Azrethoc and Jugkar Grim'rod and return to Takata Steelblade in Desolace.
   kill Lord Azrethoc##5760 |q 1488/1 |goto Desolace 56.95,75.74 |elite
@@ -361,6 +353,10 @@ step
   only haveq(1488)
   talk Takata Steelblade##5641
   turnin The Corrupter##1488 |goto Desolace 52.57,54.39
+step
+  only not completed(93224) not haveq(93224)
+  talk Gurda Wildmane##5412
+  turnin Carved Centaur Totems##93225 |goto Desolace 56.29,59.68
 step
   only completed(92847) level>=35
   talk Orgrul##253136

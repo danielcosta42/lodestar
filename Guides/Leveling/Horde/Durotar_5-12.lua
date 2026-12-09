@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Durotar (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "a8905b74",
+	rev = "68debab5",
 }, [[
 step
   only level>=1
@@ -384,9 +384,6 @@ step
   note Cook Torka in Razor Hill wants you to collect 8 Prickly Pear Fruit from the Razormane Grounds west of town.
   collect 8 Prickly Pear Fruit##275718 |q 96825 |goto Durotar 47.05,49.84
 step
-  talk Cook Torka##3191
-  turnin This Fruit Could Bite Back##96825 |goto Durotar 51.11,42.45
-step
   note Gar'Thok of Razor Hill wants you to retrieve 3 Gnomish Tools from the wreckage off the coast.
   collect 3 Gnomish Tools##4863 |q 825 |goto Durotar 63.81,53.01 |tip {dropsfrom}Gnomish Toolbox
 step
@@ -447,9 +444,6 @@ step
   note Furl Scornbrow in the Razor Hill watchtower wants 8 Canvas Scraps.
   collect 8 Canvas Scraps##4870 |q 791 |goto Durotar 49.89,80.03 |tip {dropsfrom}Kolkar Drudge, Kolkar Outrunner, Kul Tiras Sailor
 step
-  talk Lar Prowltusk##3140
-  turnin Thwarting Kolkar Aggression##786 |goto Durotar 54.44,74.35
-step
   note Retrieve Minshina's skull from the circle of power on the Echo Isles.
   collect Minshina's Skull##4864 |q 808 |goto Durotar 67.45,87.81 |tip {dropsfrom}Imprisoned Darkspear
 step
@@ -464,6 +458,9 @@ step
 step
   note Bring Eggs of the Bloodtalon Matriarch to Xar'Ti in Sen'jin Village.
   collect Bloodtalon Matriarch Eggs##277128 |q 97223 |goto Durotar 68.81,71.78 |tip {dropsfrom}Bloodtalon Matriarch
+step
+  talk Lar Prowltusk##3140
+  turnin Thwarting Kolkar Aggression##786 |goto Durotar 54.44,74.35
 step
   talk Master Gadrin##3188
   turnin Minshina's Skull##808 |goto Durotar 55.95,74.72
@@ -483,6 +480,7 @@ step
   note Defeat Zalazane.
   kill Hexed Troll##3207 |q 826 |goto Durotar 67.7,83.67
 step
+  only not Hunter
   talk Master Gadrin##3188
   turnin Zalazane##826 |goto Durotar 55.95,74.72
 step
@@ -507,6 +505,9 @@ step
   note Speak to Tai'jin in Durotar.
   talk Tai'jin##3706
   turnin In Favor of Spirituality##5649 |goto Durotar 54.26,42.93
+step
+  talk Cook Torka##3191
+  turnin This Fruit Could Bite Back##96825 |goto Durotar 51.11,42.45
 step
   only Troll Priest
   talk Tai'jin##3706
@@ -538,9 +539,6 @@ step
   collect Broken Bone Trident##286010 |q 99049/3 |goto Durotar 60.11,44.8 |tip {dropsfrom}Weapon Piece
   collect Banner Scrap##286011 |q 99049 |goto Durotar 60.08,42.45 |tip {dropsfrom}Strange Debris
 step
-  talk Orgnil Soulscar##3142
-  turnin Threat from Below##99049 |goto Durotar 52.24,43.15
-step
   note Kill 4 Razormane Quilboars, 4 Razormane Scouts, 4 Razormane Dustrunners and 4 Razormane Battleguards for Gar'Thok at Razor Hill.
   kill Razormane Quilboar##3111 |q 837/1 |goto Durotar 47.6,48.6
   kill Razormane Scout##3112 |q 837/2 |goto Durotar 47.4,49.4
@@ -549,6 +547,9 @@ step
 step
   talk Gar'Thok##3139
   turnin Encroachment##837 |goto Durotar 51.95,43.5
+step
+  talk Orgnil Soulscar##3142
+  turnin Threat from Below##99049 |goto Durotar 52.24,43.15
 step
   talk Orgnil Soulscar##3142
   accept Threat from Below##99051 |goto Durotar 52.24,43.15
@@ -686,9 +687,8 @@ step
   talk Margoz##3208
   accept Neeru Fireblade##829 |goto Durotar 56.41,20.04
 step
-  only haveq(99052)
-  talk Orgnil Soulscar##3142
-  turnin Threat from Below##99052 |goto Durotar 52.24,43.15
+  talk Master Gadrin##3188
+  turnin Zalazane##826 |goto Durotar 55.95,74.72
 step
   only not Undead not Tauren not Skyborne Hunter not completed(6068) not completed(6070) not haveq(6068) not haveq(6070)
   talk Kali Remik##11814
@@ -698,6 +698,10 @@ step
   note Speak with Thotar at Razor Hill.
   talk Thotar##3171
   turnin The Hunter's Path##6069 |goto Durotar 51.85,43.49
+step
+  only haveq(99052)
+  talk Orgnil Soulscar##3142
+  turnin Threat from Below##99052 |goto Durotar 52.24,43.15
 step
   only not Undead not Tauren not Skyborne Hunter
   talk Thotar##3171
@@ -859,11 +863,6 @@ step
   talk Yaw Sharpmane##3065
   turnin The Hunter's Path##6067 |goto Mulgore 46.93,59.65 |tip {turninat}Mulgore
 step
-  only Shaman not completed(1522) not completed(1523) not completed(2984) not haveq(1522) not haveq(1523) not haveq(2984)
-  note Find Kranal Fiss in the Barrens.
-  talk Kranal Fiss##5907
-  turnin Call of Fire##2983 |goto The Barrens 56.03,19.89 |tip {turninat}The Barrens
-step
   only Shaman not completed(1518) not completed(92468) not completed(94375) not haveq(1518) not haveq(92468) not haveq(94375)
   note Bring the Rough Quartz to Seer Ravenfeather in Camp Narache.
   talk Seer Ravenfeather##5888
@@ -873,6 +872,11 @@ step
   note Report to Sessaria Skystride or Aarnor Galestrike on Zephras Isle to continue your training as a Shaman.
   talk Sessaria Skystride##252382
   turnin Call of Fire##98517 |goto Zephras Isle 58.31,78.51 |tip {turninat}Zephras Isle
+step
+  only Shaman not completed(1522) not completed(1523) not completed(2984) not haveq(1522) not haveq(1523) not haveq(2984)
+  note Find Kranal Fiss in the Barrens.
+  talk Kranal Fiss##5907
+  turnin Call of Fire##2983 |goto The Barrens 56.03,19.89 |tip {turninat}The Barrens
 step
   note {travel}The Barrens
   goto The Barrens 51.44,30.15

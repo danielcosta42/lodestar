@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Dustwallow Marsh (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (37-41)",
-	rev = "c3f6fdfe",
+	rev = "570d6e40",
 }, [[
 step
   ding 34
@@ -53,15 +53,8 @@ step
   note Escort "Stinky" Ignatz, then speak with Mebok Mizzyrix in Ratchet.
   goto Dustwallow Marsh 48.87,24.58 |tip Help Stinky find Bogbean Leaves
 step
-  note Bring the Spy's Report to Nazeer Bloodpike in Brackenwall Village.
-  talk Nazeer Bloodpike##4791
-  turnin The Lost Report##1238 |goto Dustwallow Marsh 35.21,30.66
-step
   note Bring 40 Unpopped Darkmist Eyes to "Swamp Eye" Jarl at the Swamplight Manor.
   collect 40 Unpopped Darkmist Eye##5884 |q 1206 |goto Dustwallow Marsh 32.32,22.29 |tip {dropsfrom}Darkmist Spider, Darkmist Lurker, Darkmist Recluse
-step
-  talk Mudcrush Durtfeet##4503
-  turnin Hungry!##1177 |goto Dustwallow Marsh 35.15,38.26
 step
   click Black Shield##20992
   accept The Black Shield##1251 |goto Dustwallow Marsh 29.63,48.62
@@ -71,6 +64,13 @@ step
 step
   click Theramore Guard Badge##21042
   accept Lieutenant Paval Reethe##1269 |goto Dustwallow Marsh 29.83,48.24
+step
+  talk Mudcrush Durtfeet##4503
+  turnin Hungry!##1177 |goto Dustwallow Marsh 35.15,38.26
+step
+  note Bring the Spy's Report to Nazeer Bloodpike in Brackenwall Village.
+  talk Nazeer Bloodpike##4791
+  turnin The Lost Report##1238 |goto Dustwallow Marsh 35.21,30.66
 step
   note Bring the Blackened Iron Shield to Krog in Brackenwall Village.
   talk Krog##4926

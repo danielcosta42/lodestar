@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (4-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "d2d6ab6a",
+	rev = "27fecee3",
 }, [[
 step
   only level>=1
@@ -411,12 +411,6 @@ step
   note Kill 6 Ice Claw Bears, 8 Elder Crag Boars, and 8 Snow Leopards, and then return to Rejold Barleybrew in Brewnall Village.
   kill Ice Claw Bear##1196 |q 319/1 |goto Dun Morogh 35.9,46.93
   kill Elder Crag Boar##1127 |q 319/2 |goto Dun Morogh 40.46,47.22
-step
-  note In the basement of the Thunderbrew Distillery in Kharanos, replace a barrel of Thunder Ale with a Barrel of Barleybrew Scalder.
-  click Unguarded Thunder Ale Barrel##270
-  turnin Bitter Rivals##310 |goto Dun Morogh 47.72,52.7
-step
-  note Kill 6 Ice Claw Bears, 8 Elder Crag Boars, and 8 Snow Leopards, and then return to Rejold Barleybrew in Brewnall Village.
   kill Snow Leopard##1201 |q 319 |goto Dun Morogh 48.29,56.53
 step
   talk Rejold Barleybrew##1374
@@ -440,8 +434,9 @@ step
   note Slay Frosthowl and collect the Sack of Fish for Gretta Ganter in Brewnall Village.
   collect Sack of Fish##280426 |q 98326 |goto Dun Morogh 39.33,48.79 |tip {dropsfrom}Frosthowl
 step
-  talk Mountaineer Gretchen##271546
-  turnin Secure the Mountain##98319 |goto Dun Morogh 44.1,57.07
+  note In the basement of the Thunderbrew Distillery in Kharanos, replace a barrel of Thunder Ale with a Barrel of Barleybrew Scalder.
+  click Unguarded Thunder Ale Barrel##270
+  turnin Bitter Rivals##310 |goto Dun Morogh 47.72,52.7
 step
   note Give the cask of Evershine to Pilot Bellowfiz at Steelgrill's Depot.
   talk Pilot Bellowfiz##1378
@@ -481,6 +476,9 @@ step
 step
   note Explore Frostmane Hold, and kill 5 Frostmane Headhunters for Senir Whitebeard in Kharanos.
   kill Frostmane Headhunter##1123 |q 287 |goto Dun Morogh 23.42,51.4
+step
+  talk Mountaineer Gretchen##271546
+  turnin Secure the Mountain##98319 |goto Dun Morogh 44.1,57.07
 step
   talk Mountaineer Gretchen##271546
   accept Secure the Mountain##98323 |goto Dun Morogh 44.1,57.07
@@ -679,11 +677,6 @@ step
   talk Grif Wildheart##1231
   accept Training the Beast##6086 |goto Dun Morogh 45.81,53.04
 step
-  only not Hunter
-  note Deliver Senir's report to Senator Barin Redstone in Ironforge.
-  talk Senator Barin Redstone##1274
-  turnin The Reports##291 |goto Ironforge 39.55,57.49 |tip {turninat}Ironforge
-step
   only Gnome Priest not completed(94821) not completed(94822) not completed(94823) not completed(94824) not completed(94825) not completed(94826) not haveq(94821) not haveq(94822) not haveq(94823) not haveq(94824) not haveq(94825) not haveq(94826)
   talk High Priestess Mims##258785
   accept Confounding Flash##94817 |goto Dun Morogh 55.05,22.38
@@ -691,25 +684,6 @@ step
   only Gnome Priest not completed(94821) not completed(94822) not completed(94823) not completed(94824) not completed(94825) not completed(94826) not haveq(94821) not haveq(94822) not haveq(94823) not haveq(94824) not haveq(94825) not haveq(94826)
   talk High Priestess Mims##258785
   turnin Confounding Flash##94817 |goto Dun Morogh 55.05,22.38
-step
-  note Deliver Senir's report to Senator Barin Redstone in Ironforge.
-  talk Senator Barin Redstone##1274
-  turnin The Reports##291 |goto Ironforge 39.55,57.49 |tip {turninat}Ironforge
-step
-  only Dwarf Hunter
-  note Speak with Belia Thundergranite in Ironforge.
-  talk Belia Thundergranite##10090
-  turnin Training the Beast##6086 |goto Ironforge 70.86,85.83 |tip {turninat}Ironforge
-step
-  only Warrior not completed(1639) not completed(1683) not haveq(1639) not haveq(1683)
-  note Speak with Muren Stormpike.
-  talk Muren Stormpike##6114
-  turnin Muren Stormpike##1679 |goto Ironforge 70.77,90.27 |tip {turninat}Ironforge
-step
-  only Rogue
-  note Speak with Hulfdan Blackbeard in Ironforge.
-  talk Hulfdan Blackbeard##5165
-  turnin Road to Salvation##2218 |goto Ironforge 51.96,14.84 |tip {turninat}Ironforge
 step
   talk Pilot Hammerfoot##1960
   accept The Lost Pilot##419 |goto Dun Morogh 83.89,39.19
@@ -743,11 +717,25 @@ step
   talk Bruegs Kindleborn##257597
   accept Call of Fire##94465 |goto Dun Morogh 87.94,44.8
 step
+  only Warrior not completed(1639) not completed(1683) not haveq(1639) not haveq(1683)
+  note Speak with Muren Stormpike.
+  talk Muren Stormpike##6114
+  turnin Muren Stormpike##1679 |goto Ironforge 70.77,90.27 |tip {turninat}Ironforge
+step
+  only Dwarf Hunter
+  note Speak with Belia Thundergranite in Ironforge.
+  talk Belia Thundergranite##10090
+  turnin Training the Beast##6086 |goto Ironforge 70.86,85.83 |tip {turninat}Ironforge
+step
   click Misplaced Packages##660964
   accept Your Package Has Arrived##97263 |goto Ironforge 72.29,48.63
 step
   talk Jemma Quikswitch##11028
   accept Data Hoarders##95041 |goto Ironforge 67.66,44.21
+step
+  note Deliver Senir's report to Senator Barin Redstone in Ironforge.
+  talk Senator Barin Redstone##1274
+  turnin The Reports##291 |goto Ironforge 39.55,57.49 |tip {turninat}Ironforge
 step
   note Deliver Eldrun's misplaced package.
   talk Eldrun Stormbreaker##258098
@@ -756,6 +744,11 @@ step
   only Warlock not completed(1688) not haveq(1688)
   talk Lago Blackwrench##6120
   accept The Slaughtered Lamb##1715 |goto Ironforge 47.63,9.26
+step
+  only Rogue
+  note Speak with Hulfdan Blackbeard in Ironforge.
+  talk Hulfdan Blackbeard##5165
+  turnin Road to Salvation##2218 |goto Ironforge 51.96,14.84 |tip {turninat}Ironforge
 step
   only Rogue
   talk Hulfdan Blackbeard##5165
@@ -798,20 +791,20 @@ step
   talk Bink##5144
   turnin Mage-tastic Gizmonitor##1880 |goto Ironforge 27.25,8.3 |tip {turninat}Ironforge
 step
-  only Human Priest not completed(94773) not completed(94774) not completed(94775) not completed(94777) not completed(94778) not completed(94779) not haveq(94773) not haveq(94774) not haveq(94775) not haveq(94777) not haveq(94778) not haveq(94779)
-  note Speak to High Priestess Laurena in Stormwind.
-  talk High Priestess Laurena##376
-  turnin Divine Grace##94776 |goto Stormwind City 49.53,44.6 |tip {turninat}Stormwind City
+  only Warlock not completed(1688) not haveq(1688)
+  note Report to Gakin the Darkbinder in the Mage Quarter of Stormwind.
+  talk Gakin the Darkbinder##6122
+  turnin The Slaughtered Lamb##1715 |goto Stormwind City 39.22,85.23 |tip {turninat}Stormwind City
 step
   only Dwarf Priest not completed(5634) not completed(5635) not completed(5636) not completed(5638) not completed(5639) not completed(5640) not haveq(5634) not haveq(5635) not haveq(5636) not haveq(5638) not haveq(5639) not haveq(5640)
   note Speak to High Priestess Laurena in Stormwind.
   talk High Priestess Laurena##376
   turnin Desperate Prayer##5637 |goto Stormwind City 49.53,44.6 |tip {turninat}Stormwind City
 step
-  only Warlock not completed(1688) not haveq(1688)
-  note Report to Gakin the Darkbinder in the Mage Quarter of Stormwind.
-  talk Gakin the Darkbinder##6122
-  turnin The Slaughtered Lamb##1715 |goto Stormwind City 39.22,85.23 |tip {turninat}Stormwind City
+  only Human Priest not completed(94773) not completed(94774) not completed(94775) not completed(94777) not completed(94778) not completed(94779) not haveq(94773) not haveq(94774) not haveq(94775) not haveq(94777) not haveq(94778) not haveq(94779)
+  note Speak to High Priestess Laurena in Stormwind.
+  talk High Priestess Laurena##376
+  turnin Divine Grace##94776 |goto Stormwind City 49.53,44.6 |tip {turninat}Stormwind City
 step
   only Shaman
   note Bring the Torch of the Dormant Flame to Braldir Ashmantle in Loch Modan.

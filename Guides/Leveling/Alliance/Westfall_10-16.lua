@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Westfall (10-16)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dun Morogh (13-26)",
-	rev = "488dbe7f",
+	rev = "be79fa34",
 }, [[
 step
   ding 9
@@ -38,6 +38,9 @@ step
   only level>=9
   talk Gryan Stoutmantle##234
   accept The People's Militia##12 |goto Westfall 56.33,47.52
+step
+  note {fp}Thor
+  goto Westfall 56.55,52.64 |tip {vendor}
 step
   only level>=9
   talk Alba Fairmoon##253092
@@ -95,9 +98,6 @@ step
   only completed(12)
   talk Gryan Stoutmantle##234
   accept The People's Militia##13 |goto Westfall 56.33,47.52
-step
-  note {fp}Thor
-  goto Westfall 56.55,52.64 |tip {vendor}
 step
   talk Captain Danuvin##821
   accept Patrolling Westfall##102 |goto Westfall 56.42,47.62
@@ -165,9 +165,6 @@ step
   talk Ozwin Ironsprocket##253395
   turnin Harvesting the Harvesters##92909 |goto Westfall 51.53,32.31
 step
-  talk Farmer Saldean##233
-  turnin The Killing Fields##9 |goto Westfall 56.04,31.23
-step
   only haveq(92745)
   note Slay 4 Kobold Diggers in the Jangolode Mine and 6 Riverpaw Miners in the Gold Coast Quarry.
   kill Kobold Digger##1236 |q 92745/1 |goto Westfall 45.32,20.46
@@ -175,6 +172,9 @@ step
 step
   talk Verna Furlbrow##238
   turnin Poor Old Blanchy##151 |goto Westfall 59.92,19.42
+step
+  talk Farmer Saldean##233
+  turnin The Killing Fields##9 |goto Westfall 56.04,31.23
 step
   talk Scout Galiaan##878
   turnin Red Leather Bandanas##153 |goto Westfall 53.98,52.98
@@ -295,6 +295,10 @@ step
   talk Osric Strang##1323
   turnin Continue to Stormwind##6281 |goto Stormwind City 77.17,60.99 |tip {turninat}Stormwind City
 step
+  only Human
+  talk Osric Strang##1323
+  accept Dungar Longdrink##6261 |goto Stormwind City 77.17,60.99
+step
   only haveq(92748)
   note Travel to the Dwarven District in Stormwind and find an engineer who can help.
   talk Sprite Jumpsprocket##11026
@@ -327,10 +331,6 @@ step
 step
   talk Elaine Trias##483
   turnin Gatehouse Goods##97222 |goto Stormwind City 66.56,73.37 |tip {turninat}Stormwind City
-step
-  only Human
-  talk Osric Strang##1323
-  accept Dungar Longdrink##6261 |goto Stormwind City 77.17,60.99
 step
   only Human
   note Bring Osric's Crate to Dungar Longdrink the gryphon master.

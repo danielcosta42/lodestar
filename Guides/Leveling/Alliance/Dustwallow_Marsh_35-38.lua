@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (35-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Thousand Needles (30-41)",
-	rev = "23eac2ff",
+	rev = "63a9276f",
 }, [[
 step
   ding 34
@@ -13,9 +13,6 @@ step
   only Warlock completed(1805,1804)
   talk Strahad Farsan##6251
   accept The Binding##1795 |goto The Barrens 62.63,35.5
-step
-  note {fp}Baldruc
-  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
 step
   talk Fiora Longears##4456
   accept Highperch Venom##1135 |goto Dustwallow Marsh 66.46,45.15
@@ -31,16 +28,15 @@ step
   talk Captain Garran Vimes##4944
   turnin They Call Him Smiling Jim##1282 |goto Dustwallow Marsh 68.21,48.62
 step
+  note {fp}Baldruc
+  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
+step
   only completed(1264)
   note Search Sentry Point for any sign of Private Hendel.
   goto Dustwallow Marsh 59.92,40.9 |tip Sentry Point explored
 step
   talk "Swamp Eye" Jarl##4792
   accept Soothing Spices##1218 |goto Dustwallow Marsh 55.44,26.27
-step
-  only completed(1264)
-  talk Archmage Tervosh##4967
-  turnin The Missing Diplomat##1265 |goto Dustwallow Marsh 66.42,49.26
 step
   note Bring 3 Soothing Spices to "Swamp Eye" Jarl in Dustwallow Marsh.
   talk Helenia Olden##4897
@@ -74,6 +70,10 @@ step
   note Bring the Blackened Iron Shield to Captain Garran Vimes in Theramore.
   talk Captain Garran Vimes##4944
   turnin The Black Shield##1253 |goto Dustwallow Marsh 68.21,48.62
+step
+  only completed(1264)
+  talk Archmage Tervosh##4967
+  turnin The Missing Diplomat##1265 |goto Dustwallow Marsh 66.42,49.26
 step
   note Report about the suspicious prints at the Shady Rest Inn to Captain Garran Vimes in Theramore.
   talk Captain Garran Vimes##4944

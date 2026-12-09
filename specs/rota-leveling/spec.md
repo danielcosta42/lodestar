@@ -90,46 +90,75 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
 
 - **R9 A rota como o jogador a anda (#151).** O feedback veio da Barrens: o guia passava pela Crossroads com
   Harpy Lieutenants pronta e só mandava entregar na volta de Camp Taurajo, e havia passo de entrega sem NPC.
-  - **Auditoria** (`tools/route_audit.py`). Anda a cadeia `next` de cada raça × classe: as 28 combinações do
-    jogo clássico, mais a Skyborne com todas as classes da facção. Avalia o `only` como o Guide.lua e pula o
-    passo que o jogo pularia. Mede em jardas de mundo (`tools/mundo.py`, retângulos do UiMapAssignment):
-    - **PASSA**: entrega pronta que a rota adia passando por quem a recebe. Parar lá custa até 300 jd, e depois
-      a rota se afasta 400 jd ou mais antes de voltar.
-    - **FICA**: a PASSA que não dá para antecipar, com o porquê. Pode ser um perfil que pagaria mais de 300 jd
-      ou que ainda não a tem pronta. Pode ser o caminho de uma quest com tempo ou de uma escolta. Pode ser um
-      passo dela no mesmo NPC que leva a rota de volta lá de qualquer jeito.
+  - **Auditoria** (`tools/route_audit.py`).
+    - **Quem anda:** a cadeia `next` de cada raça × classe — as 28 combinações do jogo clássico, mais a Skyborne
+      com todas as classes da facção. O guia que nenhuma cadeia alcança (Alterac Mountains e Mulgore de nível 60)
+      é andado por todo perfil da facção, do `ding` da entrada.
+    - **Como anda:** avalia o `only` como o Guide.lua e pula o passo que o jogo pularia.
+    - **Como mede:** em jardas de caminhada (`tools/mundo.py`).
+      - A coordenada de mundo sai dos retângulos do UiMapAssignment do build pinado, baixado se faltar. Sem ele, é
+        erro, não medida vazia.
+      - O trecho conta a pé ou de voo, o que for mais rápido, pelos mestres de voo do TravelData.
+      - Somam-se 200 jd por capital em que se entra ou de que se sai (portão, elevador).
+    - **PASSA**: entrega pronta que a rota adia passando por quem a recebe. Vale quando:
+      - parar lá custa até 300 jd;
+      - depois a rota se afasta 400 jd ou mais;
+      - e entregar ali encurta a rota em 100 jd ou mais. A conta é contra o que a entrega custa onde está: a ida e
+        a volta da visita, sem a seguinte no mesmo NPC que vai junto.
+    - **FICA**: a PASSA que não dá para antecipar, com o porquê:
+      - lá um perfil andaria mais, perderia uma entrega ou pegaria quest abaixo do nível;
+      - a rota volta lá depois de qualquer jeito;
+      - é o caminho de quest com tempo ou de escolta;
+      - um passo entre lá e aqui depende dela.
     - **ORDEM**: entrega antes de um passo que ainda faz a quest.
     - **SEMNPC**: accept/turnin sem `talk`/`click` nem o item que começa a quest.
     - **LONGE**: NPC/objeto a mais de 60 jd do `|goto`, ou sem spawn na zona.
     - **ATOA**: passo só de ir (voo, viagem; não o `goto` de explorar ou de escolta) com ida e volta de mais de
       1500 jd.
+    - **SEMMAPA**: `goto` em zona sem mapa de mundo.
     - Sai com 1 se houver algo além de FICA.
   - **Roteador.**
     - A entrega a objeto ganha o `click <objeto>##id` (o Control Console de The Samophlange).
-    - O ponto de voo vai num passo que todo jogador faz. O de Camp Taurajo ia no passo de uma quest opcional, e
-      quem não a tinha ia lá e voltava.
-    - `_entrega_no_caminho` põe a entrega pronta no primeiro trecho que passa por quem a recebe, antes de um
-      passo ou partindo em dois um passo de objetivos com vários pontos.
-    - O desvio tem de caber para todo jogador que vê a entrega, faça ele ou não os passos opcionais em volta.
-      Se só não cabe para uma classe ou raça, vai uma cópia com `not <ela>`.
-    - Nada entra entre o aceite e a entrega de uma quest com tempo (Apothecary Zamah), nem entre o aceite e o
-      passo de uma escolta.
-  - **Passada final do generate_all** (`route_audit.polir`), com a rota de cada perfil.
-    - A entrega que todo perfil que a faz pode fazer no trecho vai para lá. Se a de um perfil não cabe e todos os
-      perfis assim têm a mesma classe ou raça, vai uma cópia que a deixa de fora.
-    - A seguinte no mesmo NPC vai junto se só pede a entrega. A cópia que sobra depois da original sai.
+    - O ponto de voo vai onde a rota de todos passa mais perto dele: o primeiro lugar com desvio até 100 jd acima
+      do mínimo. O `only` de nível ou de quest conta como de todos; o de classe ou raça, não.
+    - Se todo lugar de todos fica a mais de 1500 jd e um passo de alguns passa pelo mestre, o voo vai nesse passo,
+      com a condição dele.
+    - Antes, o de Camp Taurajo ia no passo de uma quest só de Tauren, e o orc ia lá e voltava.
+  - **Passada final do generate_all** (`route_audit.polir`): guia a guia, uma entrega de cada vez, auditando de
+    novo depois de cada uma.
+    - A PASSA vai para antes do ponto onde a rota passa. Se esse ponto é de um passo de objetivos com vários pontos,
+      o passo se parte em dois.
+    - A seguinte no mesmo NPC, logo depois, vai junto se só pede a entrega. A cópia que sobra depois sai.
+    - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais, perde uma entrega ou um aceite, ou
+      pega quest abaixo do nível — e algum encurta 100 jd ou mais.
+    - Se os que piorariam são todos de uma classe ou raça, vai uma cópia `not <ela>`. A original fica para eles;
+      quem fez a cópia acha a original feita (`IsQuestComplete`).
+    - Nada entra entre o aceite e a entrega de quest com tempo (Apothecary Zamah), nem entre o aceite e o passo de
+      uma escolta.
     - A `rev` é recalculada.
-    - 24 entregas ficam com cópia: quem a fez antes acha a original feita (`IsQuestComplete`) e o passo anda
-      sozinho.
-  - **Resultado** (90 guias de leveling, 28 perfis):
-    - Antes: PASSA 200, SEMNPC 165, ATOA 1 (o voo de Camp Taurajo) e FICA 22.
-    - Depois: 0, 0, 0 e 12 FICA:
-      - 5 por conflito de perfil: Ashenvale 1134, Loch Modan 97234 e 353, Wetlands 303 e 88756.
-      - 5 no caminho de quest com tempo ou escolta: na Barrens, Hamuul Runetotem e Letter to Jin'Zil (duas)
-        durante a Apothecary Zamah; em Mount Hyjal, 93833 e 95107 na escolta Open Season.
-      - 2 com a seguinte no mesmo NPC: Breaking the Code em Silithus, Aliança e Horda. Unraveling the Mystery
-        pede o nível 58 e as duas entregues.
-    - `guide_integrity` foi de 1257 a 1253 ocorrências, só LOW/MED.
+  - **A primeira versão** (9f6d331) também antecipava no roteador, pela reta e sem simular. A rota de 826 pares
+    guia × perfil ficou mais longa:
+    - Felwood (Horda): +3715 jd, com a entrega de Islen, na Barrens, entre Winterspring e Un'Goro.
+    - Barrens: Jin'Zil entrou no voo da Crossroads a Thunder Bluff.
+    - Mulgore, Tirisfal e Dun Morogh: entregas em capital no meio do campo.
+    - A revisão tirou isso do roteador e passou a validar cada mudança andando todos os perfis.
+  - **Resultado** (90 guias de leveling, 28 perfis mais os dos guias fora da cadeia):
+    - Antes: PASSA 47, SEMNPC 188 e FICA 4. Depois: 0, 0 e 6 FICA.
+    - 42 entregas antecipadas; 4 com cópia `not <classe/raça>`.
+    - Rota somada de todos os perfis: −614 mil jd (−0,7%). Nenhum par guia × perfil ficou mais de 100 jd mais longo
+      que antes. Os que mais cresceram foram Searing Gorge (Horda), +98 jd, e Silithus (Horda), +49 jd: o ponto de
+      voo foi descoberto mais cedo.
+    - As 6 FICA:
+      - 4 em que a rota volta lá de qualquer jeito: Western Plaguelands 5066, Desolace 1365, Mount Hyjal 92017 e
+        Zephras Isle (Horda) 98024.
+      - 2 em que um perfil andaria mais: Ashenvale 1134 (o guerreiro humano, +1567 jd) e Durotar 96825 (o
+        guerreiro orc, +188 jd).
+    - `guide_integrity` foi de 1257 a 1258 ocorrências, todas LOW/MED: um JUMP a mais.
+  - **Fica para #152** (já era assim antes):
+    - A Barrens começa mandando de volta à capital para quest que o guia anterior podia ter dado ali.
+    - Call of Earth do Shaman vai na variante da outra raça.
+    - O chifre do Chen's Empty Keg é uma ida ao sul só para ele.
+    - Há aceites fora do caminho.
 
 ## Critérios de aceite
 

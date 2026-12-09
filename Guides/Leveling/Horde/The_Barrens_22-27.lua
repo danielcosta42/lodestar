@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "8e3d3b58",
+	rev = "3d05969c",
 }, [[
 step
   ding 21
@@ -43,22 +43,22 @@ step
   kill Lakota'mani##3474 |goto The Barrens 47.41,51.29 |tip Loot the quest item here — it starts the quest.
   accept Lakota'mani##883 |goto The Barrens 47.41,51.29
 step
-  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
-  talk Jorn Skyseer##3387
-  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
+  note {fp}Omusa Thunderhorn
+  goto The Barrens 44.45,59.15 |tip {vendor}
 step
   only level>=23
   talk Grunt Logmar##5911
   accept Wrongly Blamed, Justly Corrected##97250 |goto The Barrens 44.62,59.27
-step
-  note {fp}Omusa Thunderhorn
-  goto The Barrens 44.45,59.15 |tip {vendor}
 step
   kill Owatanka##3473 |goto The Barrens 49.2,61.6 |tip Loot the quest item here — it starts the quest.
   accept Owatanka##884 |goto The Barrens 49.2,61.6
 step
   talk Tatternack Steelforge##3433
   accept Weapons of Choice##893 |goto The Barrens 45.1,57.68
+step
+  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
+  talk Jorn Skyseer##3387
+  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
 step
   note Bring Owatanka's Tailspike to Jorn at Camp Taurajo.
   talk Jorn Skyseer##3387
@@ -113,9 +113,6 @@ step
   note Gann Stonespire wants you to kill 15 Bael'dun Excavators and 5 Bael'dun Foremen.
   kill Bael'dun Excavator##3374 |q 843 |goto The Barrens 47.61,85.33
 step
-  talk Gann Stonespire##3341
-  turnin Gann's Reclamation##843 |goto The Barrens 45.89,77
-step
   note Bring Washte Pawne's Feather to Jorn Skyseer at Camp Taurajo.
   talk Jorn Skyseer##3387
   turnin Washte Pawne##885 |goto The Barrens 44.86,59.14
@@ -130,6 +127,9 @@ step
   only completed(5052)
   talk Mangletooth##3430
   accept Betrayal from Within##879 |goto The Barrens 44.55,59.26
+step
+  talk Gann Stonespire##3341
+  turnin Gann's Reclamation##843 |goto The Barrens 45.89,77
 step
   talk Gann Stonespire##3341
   accept Revenge of Gann##846 |goto The Barrens 45.89,77
@@ -155,10 +155,6 @@ step
   talk Gann Stonespire##3341
   turnin Revenge of Gann##849 |goto The Barrens 45.89,77
 step
-  only completed(5052)
-  talk Mangletooth##3430
-  turnin Betrayal from Within##879 |goto The Barrens 44.55,59.26
-step
   talk Korran##3428
   turnin Egg Hunt##868 |goto The Barrens 51.07,29.63
 step
@@ -169,6 +165,10 @@ step
   only completed(1062)
   talk Seereth Stonebreak##4049
   accept Shredding Machines##1068 |goto The Barrens 35.26,27.88
+step
+  only completed(5052)
+  talk Mangletooth##3430
+  turnin Betrayal from Within##879 |goto The Barrens 44.55,59.26
 step
   only completed(5052)
   talk Mangletooth##3430

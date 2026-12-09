@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Hinterlands (43-51)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Searing Gorge (48-50)",
-	rev = "19996e9e",
+	rev = "32242e2b",
 }, [[
 step
   ding 41
@@ -19,6 +19,9 @@ step
   talk Master Mathias Shaw##332
   turnin Shaw Needs To Know##95264 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
 step
+  note {fp}Guthrum Thunderfist
+  goto The Hinterlands 11.07,46.15 |tip {vendor}
+step
   only completed(1448)
   note Speak with High Thane Falstad Wildhammer at Aerie Peak in the Hinterlands.
   talk Falstad Wildhammer##5635
@@ -27,9 +30,6 @@ step
   only completed(1448)
   talk Falstad Wildhammer##5635
   accept Gryphon Master Talonaxe##1450 |goto The Hinterlands 11.81,46.76
-step
-  note {fp}Guthrum Thunderfist
-  goto The Hinterlands 11.07,46.15 |tip {vendor}
 step
   talk Fraggar Thundermantle##7884
   accept Troll Necklace Bounty##2880 |goto The Hinterlands 14.83,44.57

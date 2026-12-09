@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Azshara (48-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Un'Goro Crater (50-55)",
-	rev = "a2ad04f4",
+	rev = "01a46d49",
 }, [[
 step
   ding 47
@@ -14,13 +14,13 @@ step
   talk Sentinel Dalia Sunblade##8396
   accept Sisters In Duty##98096 |goto Darnassus 39.65,89.54
 step
+  note {fp}Jarrodenus
+  goto Azshara 11.9,77.59 |tip {vendor}
+step
   only completed(98067)
   note Seek out Commander Truesong at Talrendis Point in Azshara for information about Keldara Sunblade's whereabouts.
   talk Commander Truesong##239822
   turnin Sisters In Duty##98096 |goto Azshara 11.81,78.36
-step
-  note {fp}Jarrodenus
-  goto Azshara 11.9,77.59 |tip {vendor}
 step
   talk Loh'atu##11548
   accept Spiritual Unrest##5535 |goto Azshara 11.37,78.17
@@ -238,18 +238,7 @@ step
   only haveq(86926)
   note Bring 5 Satyrweed and a Fel Mote to the Legashi Cauldron in the Legashi Encampment.
   collect Fel Mote##235471 |q 86926/2 |goto Azshara 61.46,25.1
-step
-  only haveq(86925)
-  click Legashi Cauldron##506307
-  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
-step
-  only haveq(86926)
-  note Bring 5 Satyrweed and a Fel Mote to the Legashi Cauldron in the Legashi Encampment.
   collect 5 Satyrweed##235470 |q 86926 |goto Azshara 59.61,22.78 |tip {dropsfrom}Satyrweed Bramble
-step
-  only haveq(86926)
-  click Legashi Cauldron##506307
-  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
 step
   only haveq(86777)
   talk Korsa##236770
@@ -269,6 +258,14 @@ step
   only haveq(3601)
   talk Kim'jael##8420
   turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
+step
+  only haveq(86925)
+  click Legashi Cauldron##506307
+  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
+step
+  only haveq(86926)
+  click Legashi Cauldron##506307
+  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
 step
   only completed(3601)
   talk Kim'jael##8420

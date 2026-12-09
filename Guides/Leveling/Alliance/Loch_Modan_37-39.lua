@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (37-39)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (35-42)",
-	rev = "ba434d70",
+	rev = "7daf0396",
 }, [[
 step
   ding 31
@@ -17,16 +17,15 @@ step
   talk Norric Lochthane##258043
   accept Call of Water##94495 |goto Loch Modan 41.77,19.05
 step
+  note {fp}Thorgrum Borrelson
+  goto Loch Modan 33.94,50.95 |tip {vendor}
+step
   note Speak with Prospector Ironband at Ironband's Excavation Site in Loch Modan.
   talk Prospector Ironband##1344
   turnin Ironband Wants You!##707 |goto Loch Modan 65.93,65.62
 step
   talk Prospector Ironband##1344
   accept Find Agmond##738 |goto Loch Modan 65.93,65.62
-step
-  only level>=36
-  note {fp}Thorgrum Borrelson
-  goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   only level>=36
   talk Ghak Healtouch##1470
@@ -77,11 +76,6 @@ step
   talk Hervdana Saegrund##258203
   accept Call of Water##94501 |goto Wetlands 65.76,76.52
 step
-  only Shaman completed(94494)
-  note Bring the Vial of Purest Water to Norric Lochthane in Loch Modan.
-  talk Norric Lochthane##258043
-  turnin Call of Water##94501 |goto Loch Modan 41.77,19.05
-step
   only haveq(2500)
   note Acquire the reagents Ghak Healtouch needs from the Badlands, then return to him in Thelsamar.
   collect Buzzard Gizzard##7847 |q 2500/1 |goto Badlands 57.46,28.59 |tip {dropsfrom}Starving Buzzard, Buzzard, Giant Buzzard
@@ -95,6 +89,11 @@ step
   only completed(2500) level>=38
   talk Ghak Healtouch##1470
   accept Uldaman Reagent Run##17 |goto Loch Modan 37.07,49.38
+step
+  only Shaman completed(94494)
+  note Bring the Vial of Purest Water to Norric Lochthane in Loch Modan.
+  talk Norric Lochthane##258043
+  turnin Call of Water##94501 |goto Loch Modan 41.77,19.05
 step
   only Shaman completed(94494)
   talk Norric Lochthane##258043

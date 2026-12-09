@@ -5,23 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Riverglades (39-43)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (40-45)",
-	rev = "43b00d48",
+	rev = "51a3a644",
 }, [[
 step
   ding 38
 step
   talk Mirelle Tremayne##5819
   accept Armory of Sunnyglade##97884 |goto Undercity 61.64,28.95
-step
-  only haveq(95143)
-  note Find Tan'jani at Rog'mar in the Riverglades.
-  talk Tan'jani##263190
-  turnin Finding Tan'jani##95143 |goto Riverglades 58.13,45.32
-step
-  only haveq(95141)
-  note Report to Krom'rosh at the Rog'mar outpost in the Riverglades.
-  talk Krom'rosh##256418
-  turnin Report to Rog'mar##95141 |goto Riverglades 59.39,45.63
 step
   talk Sleebo Fizzlespout##263367
   accept Gaseous Gold##96063 |goto Riverglades 68.15,48.57
@@ -58,6 +48,16 @@ step
   note Deliver Frazzlespark's Crate to Krom'rosh at Rog'mar.
   talk Krom'rosh##256418
   turnin Frazzlespark's Crate##95062 |goto Riverglades 59.39,45.63
+step
+  only haveq(95141)
+  note Report to Krom'rosh at the Rog'mar outpost in the Riverglades.
+  talk Krom'rosh##256418
+  turnin Report to Rog'mar##95141 |goto Riverglades 59.39,45.63
+step
+  only haveq(95143)
+  note Find Tan'jani at Rog'mar in the Riverglades.
+  talk Tan'jani##263190
+  turnin Finding Tan'jani##95143 |goto Riverglades 58.13,45.32
 step
   note Bring the Gnawed Skull to Neza Bloodsnout at Rog'mar.
   talk Neza Bloodsnout##258031
@@ -210,9 +210,6 @@ step
   note Gather 6 Prized Lion Hides for Neza Bloodsnout at Rog'mar.
   collect 6 Prized Lion Hide##266888 |q 96109 |goto Riverglades 58.98,53.56 |tip {dropsfrom}Wildplains Patriarch, Wildplains Huntress
 step
-  talk Neza Bloodsnout##258031
-  turnin A Hunter's Quiver##96109 |goto Riverglades 60.46,47.86
-step
   note Defeat 8 Twilight Raiders and 8 Twilight Neophytes within Sunnyglade for Tran'gul in Rog'mar.
   kill Twilight Raider##256952 |q 94672/1 |goto Riverglades 49.21,48.78
   kill Twilight Neophyte##256798 |q 94672/3 |goto Riverglades 47.83,47.48
@@ -226,6 +223,9 @@ step
 step
   talk Tran'gul##256710
   turnin Twilight Missives##94680 |goto Riverglades 59.51,43.96
+step
+  talk Neza Bloodsnout##258031
+  turnin A Hunter's Quiver##96109 |goto Riverglades 60.46,47.86
 step
   only not completed(94678) not haveq(94678)
   talk Neza Bloodsnout##258031
@@ -332,26 +332,6 @@ step
   kill Snargl##255906 |q 94533 |goto Riverglades 16,73.2 |elite
   collect Snargl's Snout##265357 |q 94533 |goto Riverglades 16,73.2
 step
-  only haveq(95992)
-  talk Tan'jani##263190
-  turnin WANTED: Ghostmaw##95992 |goto Riverglades 58.13,45.32
-step
-  only haveq(95418)
-  note Deliver the head of Chogg to Tran'gul in Rog'mar.
-  talk Tran'gul##256710
-  turnin Spread the Word##95418 |goto Riverglades 59.51,43.96
-step
-  talk Kreza Darkthorn##256657
-  turnin Bristle Hills Bandits##94535 |goto Riverglades 59.92,45.97
-step
-  only not completed(94679) not haveq(94679) haveq(94533)
-  talk Neza Bloodsnout##258031
-  turnin Snargl's Snout##94533 |goto Riverglades 60.46,47.86
-step
-  only not completed(94678) not haveq(94678)
-  talk Neza Bloodsnout##258031
-  turnin Gnoll Infestation##94532 |goto Riverglades 60.46,47.86
-step
   click Painted Hide##629761
   accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
 step
@@ -425,6 +405,26 @@ step
 step
   note Return 10 Young Paletusks to Na'zok's farm near Bolder'ok.
   talk Young Paletusk##258331 |q 95163 |goto Riverglades 56.06,71.53
+step
+  only not completed(94678) not haveq(94678)
+  talk Neza Bloodsnout##258031
+  turnin Gnoll Infestation##94532 |goto Riverglades 60.46,47.86
+step
+  only not completed(94679) not haveq(94679) haveq(94533)
+  talk Neza Bloodsnout##258031
+  turnin Snargl's Snout##94533 |goto Riverglades 60.46,47.86
+step
+  talk Kreza Darkthorn##256657
+  turnin Bristle Hills Bandits##94535 |goto Riverglades 59.92,45.97
+step
+  only haveq(95418)
+  note Deliver the head of Chogg to Tran'gul in Rog'mar.
+  talk Tran'gul##256710
+  turnin Spread the Word##95418 |goto Riverglades 59.51,43.96
+step
+  only haveq(95992)
+  talk Tan'jani##263190
+  turnin WANTED: Ghostmaw##95992 |goto Riverglades 58.13,45.32
 step
   only completed(95418)
   talk Tran'gul##256710
@@ -635,6 +635,10 @@ step
   talk Krom'rosh##256418
   turnin Clugfist's Decree##95428 |goto Riverglades 59.39,45.63
 step
+  only completed(95428)
+  talk Krom'rosh##256418
+  accept The Wayward Warrior##94744 |goto Riverglades 59.39,45.63
+step
   only haveq(94734)
   note Gather 8 Sweetberry and 12 Riverweed for Gobam.
   collect 12 Riverweed##265806 |q 94734 |goto Riverglades 51.64,52.77
@@ -663,10 +667,6 @@ step
   only haveq(94965)
   talk Jezap Jinglesprocket##257062
   turnin Bloodmaster's Ring##94965 |goto Riverglades 65.59,21.32
-step
-  only completed(95428)
-  talk Krom'rosh##256418
-  accept The Wayward Warrior##94744 |goto Riverglades 59.39,45.63
 step
   talk Wharfmaster Whizzbuzz##259961
   accept Unchecked Expansion##95122 |goto Riverglades 79.45,52.71

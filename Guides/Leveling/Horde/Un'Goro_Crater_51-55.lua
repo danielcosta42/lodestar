@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Un'Goro Crater (51-55)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Azshara (52-56)",
-	rev = "1b152a61",
+	rev = "1277239f",
 }, [[
 step
   ding 50
@@ -224,11 +224,6 @@ step
 step
   note Kill 10 Pterrordax and 15 Frenzied Pterrordax, then speak to Spraggle Frock at Marshal's Refuge.
   kill Frenzied Pterrordax##9167 |q 4501/2 |goto Un'Goro Crater 32.4,42
-step
-  talk Ringo##9999
-  turnin Lost!##4492 |goto Un'Goro Crater 51.9,49.85
-step
-  note Kill 10 Pterrordax and 15 Frenzied Pterrordax, then speak to Spraggle Frock at Marshal's Refuge.
   kill Pterrordax##9166 |q 4501 |goto Un'Goro Crater 56.2,88.2
 step
   talk Torwa Pathfinder##9619
@@ -251,6 +246,9 @@ step
 step
   talk Torwa Pathfinder##9619
   turnin Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
+step
+  talk Ringo##9999
+  turnin Lost!##4492 |goto Un'Goro Crater 51.9,49.85
 step
   only haveq(974)
   note Krakle in Un'Goro Crater wants you to find the hottest area of Fire Plume Ridge.

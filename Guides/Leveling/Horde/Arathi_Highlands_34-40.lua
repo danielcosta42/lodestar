@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Arathi Highlands (34-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (35-41)",
-	rev = "acade9f6",
+	rev = "805fe423",
 }, [[
 step
   ding 31
@@ -135,6 +135,9 @@ step
   talk Gor'mul##2792
   turnin Guile of the Raptor##702 |goto Arathi Highlands 72.64,33.93
 step
+  talk Gor'mul##2792
+  accept Guile of the Raptor##847 |goto Arathi Highlands 72.64,33.93
+step
   talk Drum Fel##2771
   accept Call to Arms##678 |goto Arathi Highlands 74.24,33.92
 step
@@ -147,9 +150,6 @@ step
 step
   click Iridescent Shards##2701
   turnin The Princess Trapped##642 |goto Arathi Highlands 84.31,30.95
-step
-  talk Gor'mul##2792
-  accept Guile of the Raptor##847 |goto Arathi Highlands 72.64,33.93
 step
   click Iridescent Shards##2701
   accept Stones of Binding##651 |goto Arathi Highlands 84.31,30.95
@@ -401,10 +401,6 @@ step
   talk Genavie Callow##4486
   accept To Steal From Thieves##1164 |goto Undercity 63.83,49.45
 step
-  only Rogue completed(96783)
-  talk Myrokos Silentform##13085
-  turnin The Syndicate Sting##96786 |goto Alterac Mountains 84.93,80.38 |tip {turninat}Alterac Mountains
-step
   note Bring Kenata, Fardel, and Marcel Dabyrie's Heads to Genavie Callow in Undercity.
   collect Kenata's Head##5830 |q 1164/1 |goto Arathi Highlands 56.38,36.09 |tip {dropsfrom}Kenata Dabyrie
   collect Fardel's Head##5831 |q 1164/3 |goto Arathi Highlands 56.55,38.7 |tip {dropsfrom}Fardel Dabyrie
@@ -412,6 +408,10 @@ step
 step
   talk Genavie Callow##4486
   turnin To Steal From Thieves##1164 |goto Undercity 63.83,49.45 |tip {turninat}Undercity
+step
+  only Rogue completed(96783)
+  talk Myrokos Silentform##13085
+  turnin The Syndicate Sting##96786 |goto Alterac Mountains 84.93,80.38 |tip {turninat}Alterac Mountains
 step
   only haveq(669)
   note Take the Sample Elven Gem to Fleet Master Seahorn in Booty Bay.

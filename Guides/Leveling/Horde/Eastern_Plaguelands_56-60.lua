@@ -5,17 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Eastern Plaguelands (56-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Winterspring (54-60)",
-	rev = "8f60662c",
+	rev = "fa1b88ea",
 }, [[
 step
   ding 55
 step
   talk Lady Sylvanas Windrunner##10181
   accept The Champion of the Banshee Queen##5961 |goto Undercity 58.05,91.79
-step
-  note Speak with Nathanos Blightcaller in the Eastern Plaguelands. He is said to have taken up residence at the Marris Stead.
-  talk Nathanos Blightcaller##11878
-  turnin The Champion of the Banshee Queen##5961 |goto Eastern Plaguelands 22.23,63.51
 step
   talk Pamela Redpath##10926
   accept Pamela's Doll##5149 |goto Eastern Plaguelands 31.15,77.98
@@ -31,6 +27,10 @@ step
 step
   talk Pamela Redpath##10926
   accept Uncle Carlin##5241 |goto Eastern Plaguelands 31.15,77.98
+step
+  note Speak with Nathanos Blightcaller in the Eastern Plaguelands. He is said to have taken up residence at the Marris Stead.
+  talk Nathanos Blightcaller##11878
+  turnin The Champion of the Banshee Queen##5961 |goto Eastern Plaguelands 22.23,63.51
 step
   talk Augustus the Touched##12384
   accept Augustus' Receipt Book##6164 |goto Eastern Plaguelands 11.36,26.37
@@ -161,11 +161,6 @@ step
   talk Leonid Barthalomew the Revered##11036
   accept Betina Bigglezink##5531 |goto Eastern Plaguelands 71.89,48.29
 step
-  only completed(5522) haveq(5531)
-  note Bring the Frozen Eggs to Betina Bigglezink.
-  talk Betina Bigglezink##11035
-  turnin Betina Bigglezink##5531 |goto Eastern Plaguelands 71.66,49.94
-step
   only level>=55
   talk Huntsman Leopold##16132
   accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
@@ -188,6 +183,11 @@ step
   goto Eastern Plaguelands 49.25,18.2 |q 9665/3
   goto Eastern Plaguelands 18.16,25.06 |q 9665/4
   goto Eastern Plaguelands 34.09,64.1 |q 9665
+step
+  only completed(5522) haveq(5531)
+  note Bring the Frozen Eggs to Betina Bigglezink.
+  talk Betina Bigglezink##11035
+  turnin Betina Bigglezink##5531 |goto Eastern Plaguelands 71.66,49.94
 step
   only haveq(9665)
   talk Emmisary Gormok##17072

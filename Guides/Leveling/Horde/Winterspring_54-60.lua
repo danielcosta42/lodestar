@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "f4823ec8",
+	rev = "61fd1fd3",
 }, [[
 step
   ding 53
@@ -14,12 +14,12 @@ step
   talk Donova Snowden##9298
   accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
 step
+  note {fp}Yugrek
+  goto Winterspring 60.47,36.3 |tip {vendor}
+step
   only completed(4808)
   talk Felnok Steelspring##10468
   accept Chillwind Horns##4809 |goto Winterspring 61.63,38.61
-step
-  note {fp}Yugrek
-  goto Winterspring 60.47,36.3 |tip {vendor}
 step
   talk Harlo Wigglesworth##11755
   accept A Strange One##6605 |goto Winterspring 61.12,38.43
@@ -214,17 +214,13 @@ step
   note Collect 4 Frostmaul Shards for Witch Doctor Mau'ari in Everlook.
   collect 4 Frostmaul Shards##12334 |q 969 |goto Winterspring 61.84,67.99
 step
-  only haveq(97490)
-  talk Umaron Stragarelm##11757
-  turnin Halt the Hail##97490 |goto Winterspring 61.86,38.23
+  only haveq(5056)
+  note Storm Shadowhoof at Everlook in Winterspring wants you to defeat Shy-Rotam.
+  kill Shy-Rotam##10737 |q 5056 |goto Winterspring 49.81,9.8 |elite
 step
   only haveq(969)
   talk Witch Doctor Mau'ari##10307
   turnin Luck Be With You##969 |goto Winterspring 61.92,38.3
-step
-  only haveq(5056)
-  note Storm Shadowhoof at Everlook in Winterspring wants you to defeat Shy-Rotam.
-  kill Shy-Rotam##10737 |q 5056 |goto Winterspring 49.81,9.8 |elite
 step
   only haveq(5056)
   talk Storm Shadowhoof##10303
@@ -233,6 +229,10 @@ step
   only haveq(92859)
   talk Evie Whirlbrew##11188
   turnin Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
+step
+  only haveq(97490)
+  talk Umaron Stragarelm##11757
+  turnin Halt the Hail##97490 |goto Winterspring 61.86,38.23
 step
   only completed(969) level>=55
   talk Witch Doctor Mau'ari##10307

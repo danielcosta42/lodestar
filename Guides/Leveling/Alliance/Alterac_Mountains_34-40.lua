@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Alterac Mountains (34-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (33-40)",
-	rev = "b8239fbd",
+	rev = "e392a626",
 }, [[
 step
   ding 31
@@ -100,9 +100,6 @@ step
   note Bring 7 Alterac Signet Rings to Magistrate Maleb in Southshore.
   collect 7 Alterac Signet Ring##3505 |q 512 |goto Alterac Mountains 60.76,43.88 |tip {dropsfrom}Syndicate Spy, Syndicate Sentry, Syndicate Wizard
 step
-  talk Magistrate Henry Maleb##2276
-  turnin Noble Deaths##512 |goto Hillsbrad Foothills 48.14,59.11 |tip {turninat}Hillsbrad Foothills
-step
   only haveq(98313)
   note Bring the Whelgar Relic Package to Historian Karnik in Ironforge.
   talk Historian Karnik##2916
@@ -172,6 +169,9 @@ step
   only Warrior completed(1791) haveq(1792)
   talk Bath'rah the Windwatcher##6176
   turnin Whirlwind Weapon##1792 |goto Alterac Mountains 80.5,66.92
+step
+  talk Magistrate Henry Maleb##2276
+  turnin Noble Deaths##512 |goto Hillsbrad Foothills 48.14,59.11 |tip {turninat}Hillsbrad Foothills
 step
   note Bring the Decrypted Letter to Magistrate Maleb in Southshore.
   talk Magistrate Henry Maleb##2276

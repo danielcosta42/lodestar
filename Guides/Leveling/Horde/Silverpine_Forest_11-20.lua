@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "0960dc0c",
+	rev = "25c4a59f",
 }, [[
 step
   ding 10
@@ -274,16 +274,16 @@ step
   use A Talking Head##3317 |tip It starts the quest.
   accept Resting in Pieces##460
 step
-  only haveq(460)
-  note Bring Alaric's Head to his grave.
-  click Shallow Grave##1599
-  turnin Resting in Pieces##460 |goto Silverpine Forest 67.87,24.85
-step
   talk Apothecary Renferrel##1937
   turnin Rot Hide Ichor##443 |goto Silverpine Forest 42.8,40.86
 step
   talk Apothecary Renferrel##1937
   accept Rot Hide Origins##444 |goto Silverpine Forest 42.8,40.86
+step
+  only haveq(460)
+  note Bring Alaric's Head to his grave.
+  click Shallow Grave##1599
+  turnin Resting in Pieces##460 |goto Silverpine Forest 67.87,24.85
 step
   only completed(460)
   click Shallow Grave##1599
@@ -634,10 +634,6 @@ step
   talk Anastasia Hartwell##4568
   accept Gathering Materials##1961 |goto Undercity 85.14,10.03
 step
-  note Bring Deliah's Ring to Raleigh.
-  talk Raleigh Andrean##2050
-  turnin Raleigh and the Undercity##441 |goto Undercity 62.01,42.75 |tip {turninat}Undercity
-step
   only not Tauren not Skyborne Mage
   note Bring 10 Linen Cloth and 6 Dalaran Mana Gems to Josef Gregorian.
   collect 10 Linen Cloth##2589 |q 1961/1 |tip {dropsfrom}humanoids
@@ -654,6 +650,10 @@ step
   only not Orc not Tauren not Skyborne Mage
   talk Josef Gregorian##4576
   turnin Spellfire Robes##1962 |goto Undercity 70.76,30.69 |tip {turninat}Undercity
+step
+  note Bring Deliah's Ring to Raleigh.
+  talk Raleigh Andrean##2050
+  turnin Raleigh and the Undercity##441 |goto Undercity 62.01,42.75 |tip {turninat}Undercity
 step
   talk Raleigh Andrean##2050
   accept A Husband's Revenge##530 |goto Undercity 62.01,42.75

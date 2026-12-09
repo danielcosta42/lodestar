@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Zephras Isle (5-12)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "913e593a",
+	rev = "e344da04",
 }, [[
 step
   only level>=1
@@ -152,18 +152,6 @@ step
   note Destroy the Cirrusfly Queen in Thendal Grove.
   kill Cirrusfly Queen##251404 |q 92463 |goto Zephras Isle 48.41,28.53
 step
-  only Skyborne haveq(92597)
-  talk Falorne Fallwind##251371
-  turnin Reading the Leylines##92597 |goto Zephras Isle 43.33,24.92
-step
-  note Bring word of the Al'Aketh to Rorian the Dayseeker in Thendal Grove.
-  talk Rorian the Dayseeker##251361
-  turnin Return to Rorian##92469 |goto Zephras Isle 42.05,23.49
-step
-  only haveq(92463)
-  talk Elatrell Featherlight##251368
-  turnin The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
-step
   talk Hanaa Nightwind##252095
   accept Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
 step
@@ -174,6 +162,18 @@ step
 step
   talk Hanaa Nightwind##252095
   turnin Al'Aketh Thugs##92544 |goto Zephras Isle 38.31,30.18
+step
+  only haveq(92463)
+  talk Elatrell Featherlight##251368
+  turnin The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
+step
+  note Bring word of the Al'Aketh to Rorian the Dayseeker in Thendal Grove.
+  talk Rorian the Dayseeker##251361
+  turnin Return to Rorian##92469 |goto Zephras Isle 42.05,23.49
+step
+  only Skyborne haveq(92597)
+  talk Falorne Fallwind##251371
+  turnin Reading the Leylines##92597 |goto Zephras Isle 43.33,24.92
 step
   talk Rorian the Dayseeker##251361
   accept Aetheen of the Gales##92471 |goto Zephras Isle 42.05,23.49
@@ -377,28 +377,26 @@ step
 step
   note Collect 3 Small Eggs and 8 Strider Meat from creatures found throughout the Shen'dar Highlands.
   collect 3 Small Egg##6889 |q 92553/1 |goto Zephras Isle 35.62,53.65 |tip {dropsfrom}Hippogryph Protector, Hippogryph Youth, Galestrider
+  collect 8 Strider Meat##5469 |q 92553 |goto Zephras Isle 42.47,45.75 |tip {dropsfrom}Galestrider
+step
+  note Collect 8 Hippogryph Down feathers in the Shen'dar Highlands.
+  collect 8 Hippogryph Down##263493 |q 93951 |goto Zephras Isle 36.02,54.29
+step
+  talk Teeri Wellwind##251906
+  turnin Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
 step
   talk Constable Aonda##251523
-  turnin A Last Request##93927 |goto Zephras Isle 45.67,45.5
+  turnin Havoc in the Highlands##92550 |goto Zephras Isle 45.67,45.5
 step
   only Skyborne
   talk Danarii Bellowveil##252172
   turnin Stolen Supplies##92551 |goto Zephras Isle 45.24,45.18
 step
-  talk Constable Aonda##251523
-  turnin Havoc in the Highlands##92550 |goto Zephras Isle 45.67,45.5
-step
-  talk Teeri Wellwind##251906
-  turnin Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
-step
-  note Collect 3 Small Eggs and 8 Strider Meat from creatures found throughout the Shen'dar Highlands.
-  collect 8 Strider Meat##5469 |q 92553 |goto Zephras Isle 42.47,45.75 |tip {dropsfrom}Galestrider
-step
   talk Zerril Softbreeze##251905
   turnin Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
 step
-  note Collect 8 Hippogryph Down feathers in the Shen'dar Highlands.
-  collect 8 Hippogryph Down##263493 |q 93951 |goto Zephras Isle 36.02,54.29
+  talk Constable Aonda##251523
+  turnin A Last Request##93927 |goto Zephras Isle 45.67,45.5
 step
   talk Taleen Shimmerthread##251991
   turnin A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
@@ -539,10 +537,6 @@ step
   talk Aamelia Windfield##252800
   accept Deliver the News##92703 |goto Zephras Isle 46.7,81.95
 step
-  note Speak with Alvarion Windfield in Valanaar.
-  talk Alvarion Windfield##252448
-  turnin Deliver the News##92703 |goto Zephras Isle 62.1,73.34
-step
   only Skyborne
   talk Fillion Flamebreeze##253285
   turnin The Missing Scholar##92850 |goto Zephras Isle 66.22,79.93
@@ -610,6 +604,10 @@ step
   only not Dwarf not Gnome not Human not NightElf
   talk Valennia Stormfist##252383
   accept Tower Defense##93320 |goto Zephras Isle 66.14,76.67
+step
+  note Speak with Alvarion Windfield in Valanaar.
+  talk Alvarion Windfield##252448
+  turnin Deliver the News##92703 |goto Zephras Isle 62.1,73.34
 step
   only Skyborne Warrior
   talk Seena Skybreaker##252377
@@ -867,23 +865,6 @@ step
   note Use the Taming Rod to tame a Vuldren Alpha in the Gustberry Lowlands. Practice your skills, then return the Taming Rod to Quel'ana Quickgale in Valanaar.
   use Vuldren Alpha##250874 |q 94013 |goto Zephras Isle 53.94,75.77 |tip {useit}
 step
-  only Skyborne Hunter not completed(6063) not haveq(6063)
-  talk Quel'ana Quickgale##252389
-  turnin Taming the Beast##94013 |goto Zephras Isle 59.56,72.63
-step
-  only Skyborne Hunter
-  note Report to Quel'ana Quickgale in Valanaar.
-  talk Quel'ana Quickgale##252389
-  turnin Taming the Beast##94007 |goto Zephras Isle 59.56,72.63
-step
-  only Skyborne Warrior
-  talk Seena Skybreaker##252377
-  turnin The Skybreaker Bulwark##94003 |goto Zephras Isle 59.89,72.87
-step
-  only Skyborne Druid not Hunter not Warrior
-  talk Urs'endris##255853
-  turnin Strength and Mercy##94638 |goto Zephras Isle 69.81,61.71
-step
   only not Dwarf not Gnome not Human not NightElf
   note Deliver the glowing crystal to Talanaanis Shadowsong in Valanaar.
   talk Talaanis Shadowsong##252476
@@ -934,6 +915,19 @@ step
   only not Dwarf not Gnome not Human not NightElf
   talk Valennia Stormfist##252383
   accept Prepare for Battle##93065 |goto Zephras Isle 66.14,76.67
+step
+  only Skyborne Warrior
+  talk Seena Skybreaker##252377
+  turnin The Skybreaker Bulwark##94003 |goto Zephras Isle 59.89,72.87
+step
+  only Skyborne Hunter
+  note Report to Quel'ana Quickgale in Valanaar.
+  talk Quel'ana Quickgale##252389
+  turnin Taming the Beast##94007 |goto Zephras Isle 59.56,72.63
+step
+  only Skyborne Hunter not completed(6063) not haveq(6063)
+  talk Quel'ana Quickgale##252389
+  turnin Taming the Beast##94013 |goto Zephras Isle 59.56,72.63
 step
   only Skyborne Hunter not completed(6063) not haveq(6063)
   talk Quel'ana Quickgale##252389

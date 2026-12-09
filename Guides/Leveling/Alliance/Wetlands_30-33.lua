@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "735a8408",
+	rev = "76d4402f",
 }, [[
 step
   ding 28
@@ -84,10 +84,6 @@ step
   click Ebenezer Rustlocke's Corpse##2652
   accept The Thandol Span##632 |goto Wetlands 51.28,7.95
 step
-  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
-  talk Rhag Garmason##1075
-  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
-step
   only haveq(303)
   note Motley Garmason at Dun Modr wants you to kill 10 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.
   kill Dark Iron Saboteur##1052 |q 303/3 |goto Wetlands 48.1,18.09 |elite
@@ -142,6 +138,10 @@ step
   note Search for Longbraid near the town of Dun Modr.
   talk Longbraid the Grim##1071
   turnin Fall of Dun Modr##472 |goto Wetlands 49.8,18.26
+step
+  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
+  talk Rhag Garmason##1075
+  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
 step
   talk Ashlan Stonesmirk##1073
   turnin Bring Back a Bang##88756 |goto Wetlands 50.05,18.17

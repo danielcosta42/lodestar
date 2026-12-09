@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Hinterlands (47-51)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Searing Gorge (48-50)",
-	rev = "b41f2bcd",
+	rev = "fb8339cc",
 }, [[
 step
   ding 46
@@ -43,12 +43,15 @@ step
   click Rin'ji's Secret##142127
   turnin Rin'ji is Trapped!##2742 |goto The Hinterlands 86.3,59.01
 step
-  only level>=48
-  talk Katoom the Angler##14740
-  accept Gammerita, Mon!##7816 |goto The Hinterlands 80.33,81.54
+  click Rin'ji's Secret##142127
+  accept Rin'ji's Secret##2782 |goto The Hinterlands 86.3,59.01
 step
   note {fp}Gorkas
   goto The Hinterlands 81.7,81.76 |tip {vendor}
+step
+  only level>=48
+  talk Katoom the Angler##14740
+  accept Gammerita, Mon!##7816 |goto The Hinterlands 80.33,81.54
 step
   talk Huntsman Markhor##14741
   accept Stalking the Stalkers##7828 |goto The Hinterlands 79.16,79.53
@@ -67,9 +70,6 @@ step
 step
   talk Mystic Yayo'jin##14739
   accept Cannibalistic Cousins##7844 |goto The Hinterlands 78.8,78.25
-step
-  click Rin'ji's Secret##142127
-  accept Rin'ji's Secret##2782 |goto The Hinterlands 86.3,59.01
 step
   only haveq(7816)
   note Katoom the Angler at Revantusk Village in the Hinterlands wants you to kill Gammerita and retrieve Katoom's Best Lure from her corpse.
@@ -255,6 +255,13 @@ step
   note Otho Moji'ko at Revantusk Village in the Hinterlands wants you to travel to Aerie Peak in the western region of the Hinterlands and place the Final Message to the Wildhammer by the well in the center of town. Return to him once this task is complete.
   goto The Hinterlands 14.34,48.07 |tip Message to the Wildhammer Delivered
 step
+  note Bring a Venom Bottle to an apothecary in Tarren Mill.
+  talk Apothecary Lydon##2216
+  turnin Venom Bottles##2933 |goto Hillsbrad Foothills 61.44,19.06 |tip {turninat}Hillsbrad Foothills
+step
+  talk Apothecary Lydon##2216
+  accept Undamaged Venom Sac##2934 |goto Hillsbrad Foothills 61.44,19.06
+step
   talk Otho Moji'ko##14738
   turnin The Final Message to the Wildhammer##7843 |goto The Hinterlands 79.38,79.08
 step
@@ -270,13 +277,6 @@ step
   only haveq(7862)
   talk Primal Torntusk##14736
   turnin Job Opening: Guard Captain of Revantusk Village##7862 |goto The Hinterlands 78.2,81.18
-step
-  note Bring a Venom Bottle to an apothecary in Tarren Mill.
-  talk Apothecary Lydon##2216
-  turnin Venom Bottles##2933 |goto Hillsbrad Foothills 61.44,19.06 |tip {turninat}Hillsbrad Foothills
-step
-  talk Apothecary Lydon##2216
-  accept Undamaged Venom Sac##2934 |goto Hillsbrad Foothills 61.44,19.06
 step
   only completed(1429)
   note Return to Fel'Zerul in Stonard.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "ac3d1000",
+	rev = "68347a75",
 }, [[
 step
   only level>=1
@@ -286,19 +286,19 @@ step
   collect Plainstrider Scale##4806 |q 766/3 |goto Mulgore 40.37,60.65 |tip {dropsfrom}Adult Plainstrider, Elder Plainstrider, Mazzranache
   collect Flatland Cougar Femur##4805 |q 766 |goto Mulgore 49.26,47.06 |tip {dropsfrom}Flatland Cougar
 step
-  talk Maur Raincaller##3055
-  turnin Mazzranache##766 |goto Mulgore 46.23,60.8
-step
-  talk Harken Windtotem##2947
-  turnin Swoop Hunting##761 |goto Mulgore 47.67,62.68
+  only haveq(96130)
+  note Defeat Chakuyak and bring back her pelt.
+  collect Chakuyak's Pelt##270302 |q 96130 |goto Mulgore 39.46,66.18 |tip {dropsfrom}Chakuyak
 step
   only Tauren
   talk Mull Thunderhorn##2948
   turnin Poison Water##748 |goto Mulgore 47.52,63.58
 step
-  only haveq(96130)
-  note Defeat Chakuyak and bring back her pelt.
-  collect Chakuyak's Pelt##270302 |q 96130 |goto Mulgore 39.46,66.18 |tip {dropsfrom}Chakuyak
+  talk Harken Windtotem##2947
+  turnin Swoop Hunting##761 |goto Mulgore 47.67,62.68
+step
+  talk Maur Raincaller##3055
+  turnin Mazzranache##766 |goto Mulgore 46.23,60.8
 step
   only haveq(96130)
   talk Yaw Sharpmane##3065
@@ -358,13 +358,13 @@ step
   collect 6 Stalker Claws##4801 |q 756/1 |goto Mulgore 49.46,50.77 |tip {dropsfrom}Prairie Stalker
   collect 6 Cougar Claws##4802 |q 756 |goto Mulgore 49.26,47.06 |tip {dropsfrom}Flatland Cougar
 step
-  only Tauren
-  talk Mull Thunderhorn##2948
-  turnin Thunderhorn Totem##756 |goto Mulgore 47.52,63.58
-step
   note Collect 2 Well Stones and 2 Ambercorn and bring them back to Zarlman Two-Moons in Bloodhoof Village.
   collect 2 Ambercorn##4809 |q 771/2 |goto Mulgore 48.15,60.07
   collect 2 Well Stone##4808 |q 771 |goto Mulgore 44.4,51.29
+step
+  only Tauren
+  talk Mull Thunderhorn##2948
+  turnin Thunderhorn Totem##756 |goto Mulgore 47.52,63.58
 step
   talk Zarlman Two-Moons##3054
   turnin Rite of Vision##771 |goto Mulgore 46.88,61.19
@@ -385,9 +385,6 @@ step
 step
   note Bring 8 Windfury Talons to Ruul Eagletalon in Bloodhoof Village.
   collect 8 Windfury Talon##4751 |q 743 |goto Mulgore 59.55,72.03 |tip {dropsfrom}Windfury Harpy, Windfury Wind Witch
-step
-  talk Ruul Eagletalon##2985
-  turnin Dangers of the Windfury##743 |goto Mulgore 46.54,64.94
 step
   only Tauren
   note Use the Thunderhorn Cleansing Totem at the Thunderhorn Water Well, then return to Mull.
@@ -434,6 +431,9 @@ step
 step
   note Help Perith Stormhoof escape Palemane Rock, and report his safety to Cairne Bloodhoof in Thunder Bluff.
   goto Mulgore 37.19,64.62 |tip Escort Perith Stormhoof out of Palemane Rock
+step
+  talk Ruul Eagletalon##2985
+  turnin Dangers of the Windfury##743 |goto Mulgore 46.54,64.94
 step
   talk Baine Bloodhoof##2993
   turnin Sharing the Land##745 |goto Mulgore 46.67,63.38
@@ -532,23 +532,6 @@ step
   talk Gennia Runetotem##3064
   accept Heeding the Call##5928 |goto Mulgore 47.48,62.95
 step
-  note Speak with Cairne Bloodhoof in Thunder Bluff.
-  talk Cairne Bloodhoof##3057
-  turnin Journey into Thunder Bluff##775 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
-step
-  only not Orc not Skyborne not Troll
-  note Seek audience with High Chieftain Cairne Bloodhoof in Thunder Bluff.
-  talk Cairne Bloodhoof##3057
-  turnin The High Chieftain##99082 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
-step
-  talk Cairne Bloodhoof##3057
-  turnin The Longwalkers##98430 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
-step
-  only Tauren Druid not completed(5926) not completed(5927) not haveq(5926) not haveq(5927)
-  note Speak with Turak Runetotem on the Elder Rise of Thunder Bluff.
-  talk Turak Runetotem##3033
-  turnin Heeding the Call##5928 |goto Thunder Bluff 76.48,27.22 |tip {turninat}Thunder Bluff
-step
   only not completed(844) not haveq(844)
   note Bring 4 Flatland Prowler Claws to Melor Stonehoof in Thunder Bluff.
   collect 4 Flatland Prowler Claw##5203 |q 861 |goto Mulgore 48.56,28.22 |tip {dropsfrom}Flatland Prowler
@@ -561,15 +544,6 @@ step
   talk Muln Earthfury##259118
   accept Child of Nature##94911 |goto Mulgore 33.41,22.59
 step
-  only Skyborne Druid
-  note Speak with Turak Runetotem in Thunder Bluff.
-  talk Turak Runetotem##3033
-  turnin Child of Nature##94911 |goto Thunder Bluff 76.48,27.22 |tip {turninat}Thunder Bluff
-step
-  only not completed(844) not haveq(844)
-  talk Melor Stonehoof##3441
-  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
-step
   only Tauren
   talk Mull Thunderhorn##2948
   turnin Wildmane Cleansing##760 |goto Mulgore 47.52,63.58
@@ -577,6 +551,18 @@ step
   only not Orc not Skyborne not Troll not Undead
   talk Mull Thunderhorn##2948
   accept Thunderhorn's Report##98435 |goto Mulgore 47.52,63.58
+step
+  talk Cairne Bloodhoof##3057
+  turnin The Longwalkers##98430 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
+step
+  only not Orc not Skyborne not Troll
+  note Seek audience with High Chieftain Cairne Bloodhoof in Thunder Bluff.
+  talk Cairne Bloodhoof##3057
+  turnin The High Chieftain##99082 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
+step
+  note Speak with Cairne Bloodhoof in Thunder Bluff.
+  talk Cairne Bloodhoof##3057
+  turnin Journey into Thunder Bluff##775 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
 step
   talk Cairne Bloodhoof##3057
   accept Rites of the Earthmother##776 |goto Thunder Bluff 60.3,51.68
@@ -587,6 +573,10 @@ step
   talk Eyahn Eagletalon##2987
   accept Preparation for Ceremony##744 |goto Thunder Bluff 37.75,59.57
 step
+  only not completed(844) not haveq(844)
+  talk Melor Stonehoof##3441
+  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
+step
   only Tauren Hunter not completed(6066) not completed(6067) not haveq(6066) not haveq(6067)
   talk Kary Thunderhorn##3038
   accept The Hunter's Path##6065 |goto Thunder Bluff 58.49,88.33
@@ -596,6 +586,16 @@ step
 step
   talk Eylah Sunhorn##269068
   turnin Traditions of the Bluff##97485 |goto Thunder Bluff 38,55.9 |tip {turninat}Thunder Bluff
+step
+  only Tauren Druid not completed(5926) not completed(5927) not haveq(5926) not haveq(5927)
+  note Speak with Turak Runetotem on the Elder Rise of Thunder Bluff.
+  talk Turak Runetotem##3033
+  turnin Heeding the Call##5928 |goto Thunder Bluff 76.48,27.22 |tip {turninat}Thunder Bluff
+step
+  only Skyborne Druid
+  note Speak with Turak Runetotem in Thunder Bluff.
+  talk Turak Runetotem##3033
+  turnin Child of Nature##94911 |goto Thunder Bluff 76.48,27.22 |tip {turninat}Thunder Bluff
 step
   only Tauren Druid completed(5932)
   talk Turak Runetotem##3033
@@ -667,11 +667,6 @@ step
   talk Yaw Sharpmane##3065
   accept Training the Beast##6089 |goto Mulgore 46.93,59.65
 step
-  only Tauren Hunter
-  note Speak with Holt Thunderhorn on Hunter Rise in Thunder Bluff.
-  talk Holt Thunderhorn##3039
-  turnin Training the Beast##6089 |goto Thunder Bluff 57.3,89.79 |tip {turninat}Thunder Bluff
-step
   note Cairne Bloodhoof in Thunder Bluff wants you to bring him the Horn of Arra'chea.
   collect Horn of Arra'chea##4841 |q 776 |goto Mulgore 51.25,24.82 |tip {dropsfrom}Arra'chea
 step
@@ -685,10 +680,10 @@ step
   talk Cairne Bloodhoof##3057
   turnin Rites of the Earthmother##776 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
 step
-  only Warrior not completed(1819) not haveq(1819) not Druid not Shaman
-  note Speak with Uzzek at Far Watch Post.
-  talk Uzzek##5810
-  turnin Veteran Uzzek##1505 |goto The Barrens 61.38,21.12 |tip {turninat}The Barrens
+  only Tauren Hunter
+  note Speak with Holt Thunderhorn on Hunter Rise in Thunder Bluff.
+  talk Holt Thunderhorn##3039
+  turnin Training the Beast##6089 |goto Thunder Bluff 57.3,89.79 |tip {turninat}Thunder Bluff
 step
   only Troll Priest not completed(5652) not completed(5654) not completed(5656) not completed(5657) not haveq(5652) not haveq(5654) not haveq(5656) not haveq(5657)
   note Speak to Ur'kyo in Orgrimmar.

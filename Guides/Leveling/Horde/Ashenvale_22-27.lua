@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Ashenvale (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (22-27)",
-	rev = "5af9f7f4",
+	rev = "5d44021c",
 }, [[
 step
   ding 21
@@ -13,11 +13,6 @@ step
   only not completed(6382) not completed(742) not haveq(6382) not haveq(742)
   talk Warcaller Gorlach##10880
   accept The Ashenvale Hunt##235 |goto Orgrimmar 37.68,75.16
-step
-  only not completed(6382) not completed(742) not haveq(6382) not haveq(742)
-  note Speak with Senani Thunderheart at Splintertree Post, Ashenvale.
-  talk Senani Thunderheart##12696
-  turnin The Ashenvale Hunt##235 |goto Ashenvale 73.78,61.46
 step
   note {fp}Andruk
   goto Ashenvale 12.24,33.8 |tip {vendor}
@@ -72,6 +67,11 @@ step
 step
   talk Va'xug Firefure##267214
   accept Never Coming Back##98251 |goto Ashenvale 40.46,61.42
+step
+  only not completed(6382) not completed(742) not haveq(6382) not haveq(742)
+  note Speak with Senani Thunderheart at Splintertree Post, Ashenvale.
+  talk Senani Thunderheart##12696
+  turnin The Ashenvale Hunt##235 |goto Ashenvale 73.78,61.46
 step
   talk Yama Snowhoof##12837
   turnin Freedom to Ruul##6482 |goto Ashenvale 74.11,60.92

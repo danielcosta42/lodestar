@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Searing Gorge (48-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (50-54)",
-	rev = "b303032c",
+	rev = "68d67839",
 }, [[
 step
   ding 46
+step
+  note {fp}Grisha
+  goto Searing Gorge 34.84,30.87 |tip {vendor}
 step
   talk Kalaran Windblade##8479
   accept Divine Retribution##3441 |goto Searing Gorge 39.06,38.99
@@ -40,9 +43,6 @@ step
 step
   talk Kalaran Windblade##8479
   accept Forging the Shaft##3443 |goto Searing Gorge 39.06,38.99
-step
-  note {fp}Grisha
-  goto Searing Gorge 34.84,30.87 |tip {vendor}
 step
   click Wanted/Missing/Lost & Found##179827
   accept STOLEN: Smithing Tuyere and Lookout's Spyglass##7728 |goto Searing Gorge 37.65,26.47
@@ -77,15 +77,8 @@ step
   kill Overseer Maltorius##14621 |q 7701 |goto Searing Gorge 40.77,35.89 |elite
   collect Head of Overseer Maltorius##18946 |q 7701 |goto Searing Gorge 40.77,35.89
 step
-  only haveq(7701)
-  talk Lookout Captain Lolo Longstriker##14634
-  turnin WANTED: Overseer Maltorius##7701 |goto Searing Gorge 37.74,26.56
-step
   note Somewhere in the Slag Pit of the Cauldron you will find the Secret Plans: Fiery Flux that Overseer Maltorius stole. Find those plans and return them to Master Smith Burninate in the Searing Gorge.
   collect Secret Plans: Fiery Flux##18922 |q 7722 |goto Searing Gorge 40.45,35.74
-step
-  talk Master Smith Burninate##14624
-  turnin What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   note Hansel Heavyhands wants you to kill 20 Heavy War Golems.
   kill Heavy War Golem##5854 |q 7723 |goto Searing Gorge 39.86,44.17
@@ -149,6 +142,13 @@ step
   note Speak with Squire Maltrake.
   talk Squire Maltrake##8509
   turnin Squire Maltrake##3462 |goto Searing Gorge 39.17,39
+step
+  only haveq(7701)
+  talk Lookout Captain Lolo Longstriker##14634
+  turnin WANTED: Overseer Maltorius##7701 |goto Searing Gorge 37.74,26.56
+step
+  talk Master Smith Burninate##14624
+  turnin What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   talk Hansel Heavyhands##14627
   turnin Curse These Fat Fingers##7723 |goto Searing Gorge 38.58,27.81

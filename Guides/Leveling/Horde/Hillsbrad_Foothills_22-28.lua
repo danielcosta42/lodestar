@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (22-28)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (28-33)",
-	rev = "0eadca5d",
+	rev = "67ddf752",
 }, [[
 step
   ding 21
@@ -21,17 +21,9 @@ step
   note Using the Pure Hearts, summon and subdue a succubus, then return the Pure Hearts to Carendin Halgar in the Magic Quarter of the Undercity.
   use Summoned Succubus##5677 |q 1474 |tip {useit}
 step
-  only Warlock completed(1476) not completed(1507) not haveq(1507)
-  talk Carendin Halgar##5675
-  turnin The Binding##1474 |goto Undercity 85.06,25.99 |tip {turninat}Undercity
-step
   only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
   talk Aelthalyste##4606
   accept Dark Sacrifice##5679 |goto Undercity 49.26,17.12
-step
-  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
-  talk Aelthalyste##4606
-  turnin Dark Sacrifice##5679 |goto Undercity 49.26,17.12 |tip {turninat}Undercity
 step
   only Shaman completed(63)
   click Brazier of Everfount##113791
@@ -41,10 +33,9 @@ step
   use Note Scrap##271343 |tip It starts the quest.
   accept The Offering Stone##95884
 step
-  only Shaman completed(63)
-  note Speak to the Minor Manifestation of Water in Silverpine Forest.
-  talk Minor Manifestation of Water##5895
-  turnin Call of Water##100 |goto Silverpine Forest 38.65,44.58 |tip {turninat}Silverpine Forest
+  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
+  talk Aelthalyste##4606
+  turnin Dark Sacrifice##5679 |goto Undercity 49.26,17.12 |tip {turninat}Undercity
 step
   note {fp}Zarise
   goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
@@ -297,6 +288,15 @@ step
   note Place the Tainted Keg on the rug for the captured farmers.
   click Dusty Rug##1728
   turnin Elixir of Agony##524 |goto Hillsbrad Foothills 62.81,18.73
+step
+  only Warlock completed(1476) not completed(1507) not haveq(1507)
+  talk Carendin Halgar##5675
+  turnin The Binding##1474 |goto Undercity 85.06,25.99 |tip {turninat}Undercity
+step
+  only Shaman completed(63)
+  note Speak to the Minor Manifestation of Water in Silverpine Forest.
+  talk Minor Manifestation of Water##5895
+  turnin Call of Water##100 |goto Silverpine Forest 38.65,44.58 |tip {turninat}Silverpine Forest
 step
   only Undead Paladin completed(95036) level>=26
   talk Lumina Windsinger##259620

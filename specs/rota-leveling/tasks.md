@@ -6,5 +6,6 @@
 - [x] T4 gen_special, QuestLevels.lua (banco primeiro), ForeverData.lua
 - [x] T5 Auditoria antes × depois (docs/rota-auditoria-2026-11.md)
 - [x] T6 Revisão local, PR
-- [x] T7 Rota por raça × classe (#151): route_audit.py e mundo.py; click na entrega a objeto, voo em passo de
-      todos, entrega no caminho no roteador e na passada final do generate_all; guias regerados
+- [x] T7 Rota por raça × classe (#151): route_audit.py e mundo.py (jardas de caminhada, com voo e capital); click
+      na entrega a objeto; voo onde a rota de todos passa; entrega no caminho na passada final do generate_all,
+      validada andando todo perfil; guias regerados

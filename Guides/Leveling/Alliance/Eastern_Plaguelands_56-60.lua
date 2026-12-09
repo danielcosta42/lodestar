@@ -5,17 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "f76e9a97",
+	rev = "b0b04130",
 }, [[
 step
   ding 55
 step
+  note {fp}Khaelyn Steelwing
+  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
+step
   only not completed(5401) not completed(5405) not haveq(5401) not haveq(5405)
   talk Duke Nicholas Zverenhoff##11039
   accept Argent Dawn Commission##5503 |goto Eastern Plaguelands 71.63,50.09
-step
-  note {fp}Khaelyn Steelwing
-  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
 step
   talk Caretaker Alen##11038
   accept Zaeldarr the Outcast##6021 |goto Eastern Plaguelands 69.93,53.72

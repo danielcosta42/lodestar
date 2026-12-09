@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Badlands (37-43)",
-	rev = "6aaf50f3",
+	rev = "76bf5a40",
 }, [[
 step
   ding 32
@@ -32,11 +32,11 @@ step
   note Escort the Gizelton Caravan past the Kolkar Centaur village. Talk with Smeed at Scrabblescrew's Camp for your reward.
   goto Desolace 67.17,56.62 |tip Escort Gizelton Caravan past Kolkar Centaur Village
 step
-  note {fp}Baritanas Skyriver
-  goto Desolace 64.66,10.54 |tip {vendor}
-step
   talk Vahlarriel Demonslayer##5642
   accept Vahlarriel's Search##1437 |goto Desolace 66.44,11.82
+step
+  note {fp}Baritanas Skyriver
+  goto Desolace 64.66,10.54 |tip {vendor}
 step
   only completed(1453)
   talk Kreldig Ungor##5638

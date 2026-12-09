@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (33-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dustwallow Marsh (35-38)",
-	rev = "a34ae5c3",
+	rev = "8412c73b",
 }, [[
 step
   ding 31
-step
-  note {fp}Darla Harris
-  goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
 step
   talk Magistrate Henry Maleb##2276
   accept Syndicate Assassins##505 |goto Hillsbrad Foothills 48.14,59.11
@@ -27,6 +24,9 @@ step
 step
   talk Darren Malvew##2382
   accept Costly Menace##564 |goto Hillsbrad Foothills 52.42,55.96
+step
+  note {fp}Darla Harris
+  goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
 step
   note Darren Malvew of Southshore wants you to kill 8 Mountain Lions and 10 Hulking Mountain Lions.
   kill Mountain Lion##2406 |q 564/1 |goto Hillsbrad Foothills 38.8,24.62

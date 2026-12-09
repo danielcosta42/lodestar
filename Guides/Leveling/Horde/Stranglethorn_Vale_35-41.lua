@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "dca40421",
+	rev = "b133c007",
 }, [[
 step
   ding 34
@@ -104,6 +104,9 @@ step
   talk Ajeck Rouack##717
   turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
+  note {fp}Thysta
+  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
+step
   talk Wharfmaster Lozgil##4631
   turnin Anything of Value##97328 |goto Stranglethorn Vale 26.35,73.56
 step
@@ -153,9 +156,6 @@ step
   only completed(1180)
   talk Baron Revilgaz##2496
   accept Goblin Sponsorship##1182 |goto Stranglethorn Vale 27.23,76.87
-step
-  note {fp}Thysta
-  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
 step
   talk Nimboya##2497
   accept Hunt for Yenniku##581 |goto Stranglethorn Vale 32.16,27.72
@@ -281,9 +281,6 @@ step
   talk Wendel Mathers##218230
   accept Returning to Port##97048 |goto Stranglethorn Vale 44.27,7.9
 step
-  talk Nimboya##2497
-  turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
-step
   talk Kebok##737
   turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
 step
@@ -313,6 +310,9 @@ step
   only completed(669)
   talk Fleet Master Seahorn##2487
   accept Sunken Treasure##670 |goto Stranglethorn Vale 27.17,77.01
+step
+  talk Nimboya##2497
+  turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
 step
   talk Kin'weelay##2519
   accept The Gurubashi Legends of Old##95748 |goto Stranglethorn Vale 32.27,27.71
@@ -420,15 +420,15 @@ step
   note Bring 10 Jungle Stalker Feathers to Far Seer Mok'thardin at the Grom'gol base camp.
   collect 10 Jungle Stalker Feather##3863 |q 572 |goto Stranglethorn Vale 28.91,44.16 |tip {dropsfrom}Jungle Stalker
 step
-  talk Far Seer Mok'thardin##2465
-  turnin Mok'thardin's Enchantment##572 |goto Stranglethorn Vale 32.12,29.24
-step
   note Bring Gan'zulah's Head and Nezzliok's Head to the bubbling cauldron at the Grom'gol Base Camp.
   collect Nezzliok's Head##3905 |q 584/2 |goto Stranglethorn Vale 23.52,9.53 |tip {dropsfrom}Nezzliok the Dire
   collect Gan'zulah's Head##3904 |q 584 |goto Stranglethorn Vale 23.44,8.12 |tip {dropsfrom}Gan'zulah
 step
   talk Hemet Nesingwary##715
   turnin Raptor Mastery##196 |goto Stranglethorn Vale 35.66,10.81
+step
+  talk Far Seer Mok'thardin##2465
+  turnin Mok'thardin's Enchantment##572 |goto Stranglethorn Vale 32.12,29.24
 step
   click Bubbling Cauldron##2076
   turnin Bloodscalp Clan Heads##584 |goto Stranglethorn Vale 32.22,27.6

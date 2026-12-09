@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "6d477966",
+	rev = "b570593f",
 }, [[
 step
   ding 18
-step
-  note {fp}Tharm
-  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
 step
   talk Mor'rogal##11861
   accept Boulderslide Ravine##6421 |goto Stonetalon Mountains 47.22,64.04
@@ -105,6 +102,9 @@ step
 step
   talk Tammra Windfield##11864
   turnin Cycle of Rebirth##6301 |goto Stonetalon Mountains 47.46,58.38
+step
+  note {fp}Tharm
+  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
 step
   only level>=20
   talk Braelyn Firehand##4198
@@ -276,6 +276,11 @@ step
   talk Orm Stonehoof##6410
   accept Chimaeric Horn##1844 |goto Thunder Bluff 38.99,55.98
 step
+  only completed(882) not completed(235) not completed(742) not haveq(235) not haveq(742) not Warrior
+  note Speak with Senani Thunderheart at Splintertree Post, Ashenvale.
+  talk Senani Thunderheart##12696
+  turnin The Ashenvale Hunt##6382 |goto Ashenvale 73.78,61.46 |tip {turninat}Ashenvale
+step
   talk Tah Winterhoof##3024
   accept Pigments for Paints##97538 |goto Thunder Bluff 54.14,47.05
 step
@@ -358,6 +363,11 @@ step
   talk Orm Stonehoof##6410
   turnin Brutal Helm##1845 |goto Thunder Bluff 38.99,55.98 |tip {turninat}Thunder Bluff
 step
+  only completed(882) not completed(235) not completed(742) not haveq(235) not haveq(742)
+  note Speak with Senani Thunderheart at Splintertree Post, Ashenvale.
+  talk Senani Thunderheart##12696
+  turnin The Ashenvale Hunt##6382 |goto Ashenvale 73.78,61.46 |tip {turninat}Ashenvale
+step
   only haveq(1088)
   note Bring Ordanus' head to Braelyn Firehand near Sun Rock Retreat.
   collect Ordanus' Head##5686 |q 1088 |goto Ashenvale 62.05,51.37 |tip {dropsfrom}Keeper Ordanus
@@ -414,11 +424,6 @@ step
   only Warlock completed(1508) not completed(1472) not haveq(1472)
   talk Gan'rul Bloodeye##5875
   turnin The Binding##1513 |goto Orgrimmar 48.25,45.28 |tip {turninat}Orgrimmar
-step
-  only completed(882) not completed(235) not completed(742) not haveq(235) not haveq(742)
-  note Speak with Senani Thunderheart at Splintertree Post, Ashenvale.
-  talk Senani Thunderheart##12696
-  turnin The Ashenvale Hunt##6382 |goto Ashenvale 73.78,61.46 |tip {turninat}Ashenvale
 step
   note Speak to Je'neu Sancrea in Ashenvale.
   talk Je'neu Sancrea##12736
