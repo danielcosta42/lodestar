@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "36106cd0",
+	rev = "735a8408",
 }, [[
 step
   ding 28
@@ -78,10 +78,15 @@ step
   turnin Spark of Freedom##87491 |goto Wetlands 49.85,18.09
 step
   note Rhag Garmason wants you to locate Ol' Rustlocke.
+  click Ebenezer Rustlocke's Corpse##2652
   turnin The Thandol Span##631 |goto Wetlands 51.28,7.95
 step
   click Ebenezer Rustlocke's Corpse##2652
   accept The Thandol Span##632 |goto Wetlands 51.28,7.95
+step
+  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
+  talk Rhag Garmason##1075
+  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
 step
   only haveq(303)
   note Motley Garmason at Dun Modr wants you to kill 10 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.
@@ -123,6 +128,7 @@ step
   collect Intrepid Strongbox Key##2629 |q 290 |goto Wetlands 15.45,23.61 |tip {dropsfrom}Captain Halyndor
 step
   only completed(289)
+  click Intrepid's Locked Strongbox##112948
   turnin Lifting the Curse##290 |goto Wetlands 14.38,24.04
 step
   only completed(289)
@@ -136,10 +142,6 @@ step
   note Search for Longbraid near the town of Dun Modr.
   talk Longbraid the Grim##1071
   turnin Fall of Dun Modr##472 |goto Wetlands 49.8,18.26
-step
-  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
-  talk Rhag Garmason##1075
-  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
 step
   talk Ashlan Stonesmirk##1073
   turnin Bring Back a Bang##88756 |goto Wetlands 50.05,18.17
@@ -185,6 +187,7 @@ step
 step
   only completed(464) completed(98221)
   note Destroy the Dragonmaw catapults.
+  click Dragonmaw Catapult##1609
   turnin Nek'rosh's Gambit##465 |goto Wetlands 47.46,47.01
 step
   only completed(464) completed(98221) level>=32

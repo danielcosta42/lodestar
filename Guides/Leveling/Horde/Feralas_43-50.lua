@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Feralas (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (43-47)",
-	rev = "84b1f2b6",
+	rev = "8c88f8f6",
 }, [[
 step
   ding 41
@@ -67,6 +67,7 @@ step
   accept Woodpaw Investigation##2902 |goto Feralas 74.91,42.46
 step
   note Find the gnoll battle plans somewhere in the gnoll camps to the south of Camp Mojache.
+  click Woodpaw Battle Map##142195
   turnin Woodpaw Investigation##2902 |goto Feralas 71.63,55.92
 step
   click Woodpaw Battle Map##142195
@@ -74,6 +75,13 @@ step
 step
   note Bring 10 Iridescent Sprite Darter Wings to Krueg Skullsplitter in Camp Mojache.
   collect 10 Iridescent Sprite Darter Wing##9369 |q 2973 |goto Feralas 68.42,47.89 |tip {dropsfrom}Sprite Darter, Captured Sprite Darter
+step
+  talk Krueg Skullsplitter##4544
+  turnin A New Cloak's Sheen##2973 |goto Feralas 75.94,42.74
+step
+  note Bring the Woodpaw Battle Plans to Hadoken Swiftstrider in Camp Mojache.
+  talk Hadoken Swiftstrider##7875
+  turnin The Battle Plans##2903 |goto Feralas 74.91,42.46
 step
   collect Gordunni Scroll##143980 |goto Feralas 75.13,29.73 |tip Loot the quest item here — it starts the quest.
   accept The Gordunni Scroll##2978 |goto Feralas 75.13,29.73
@@ -85,13 +93,6 @@ step
 step
   note Orwin Gizzmick in Camp Mojache wants 12 samples of Gordunni Cobalt.
   collect Gordunni Cobalt##9463 |q 2987 |goto Feralas 76.7,33.8 |tip {dropsfrom}Gordunni Dirt Mound
-step
-  note Bring the Woodpaw Battle Plans to Hadoken Swiftstrider in Camp Mojache.
-  talk Hadoken Swiftstrider##7875
-  turnin The Battle Plans##2903 |goto Feralas 74.91,42.46
-step
-  talk Krueg Skullsplitter##4544
-  turnin A New Cloak's Sheen##2973 |goto Feralas 75.94,42.74
 step
   talk Rok Orhan##7777
   turnin The Ogres of Feralas##2975 |goto Feralas 75.8,43.58
@@ -246,6 +247,10 @@ step
   talk Talo Thornhoof##7776
   accept The Strength of Corruption##4120 |goto Feralas 76.18,43.83
 step
+  note Bring the Gordunni Orb to Uthel'nay in the Darkbriar Lodge in Orgrimmar.
+  talk Uthel'nay##7311
+  turnin The Gordunni Orb##3002 |goto Orgrimmar 39.16,86.27 |tip {turninat}Orgrimmar
+step
   note Take the Shrunken Head to Neeru Fireblade in Orgrimmar.
   talk Neeru Fireblade##3216
   turnin A Strange Request##3121 |goto Orgrimmar 49.47,50.59 |tip {turninat}Orgrimmar
@@ -260,10 +265,6 @@ step
   note Bring the Crate of Grimtotem Horns to Belgrom Rockmaul in Orgrimmar.
   talk Belgrom Rockmaul##4485
   turnin A Grim Discovery##2976 |goto Orgrimmar 75.23,34.24 |tip {turninat}Orgrimmar
-step
-  note Bring the Gordunni Orb to Uthel'nay in the Darkbriar Lodge in Orgrimmar.
-  talk Uthel'nay##7311
-  turnin The Gordunni Orb##3002 |goto Orgrimmar 39.16,86.27 |tip {turninat}Orgrimmar
 step
   only completed(2440) level>=45
   talk Sage Truthseeker##3978

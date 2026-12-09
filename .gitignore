@@ -52,6 +52,9 @@ tools/*
 !tools/validate_guides.py
 !tools/check_special.py
 !tools/guide_integrity.py
+# A rota andada por raça × classe (#151): auditoria e passada final do generate_all.
+!tools/route_audit.py
+!tools/mundo.py
 
 # Internal documentation (not shipped) — specs, plans, design notes stay LOCAL
 DSL.md

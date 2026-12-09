@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Burning Steppes (52-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Felwood (54-56)",
-	rev = "7d9cd4b7",
+	rev = "01da75c1",
 }, [[
 step
   ding 51
@@ -73,16 +73,16 @@ step
   kill Frenzied Black Drake##9461 |q 4022 |goto Burning Steppes 94.4,31.8 |elite
   collect Black Dragonflight Molt##10575 |q 4022 |goto Burning Steppes 94.4,31.8
 step
+  only completed(3481) not completed(4023) not haveq(4023) haveq(4022)
+  talk Cyrus Therepentous##9459
+  turnin A Taste of Flame##4022 |goto Burning Steppes 95.09,31.56
+step
   only haveq(4182)
   note Slay 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake. Return to Helendis Riverhorn when the task is complete.
   kill Black Broodling##7047 |q 4182/1 |goto Burning Steppes 91.67,35.54
   kill Black Drake##7044 |q 4182/3 |goto Burning Steppes 89.94,43.86 |elite
   kill Black Dragonspawn##7040 |q 4182/2 |goto Burning Steppes 90.47,52.28 |elite
   kill Black Wyrmkin##7041 |q 4182 |goto Burning Steppes 91.38,55.93 |elite
-step
-  only completed(3481) not completed(4023) not haveq(4023) haveq(4022)
-  talk Cyrus Therepentous##9459
-  turnin A Taste of Flame##4022 |goto Burning Steppes 95.09,31.56
 step
   only completed(4223)
   note Speak with Ragged John to learn of Marshal Windsor's fate and return to Marshal Maxwell when you have completed this task.

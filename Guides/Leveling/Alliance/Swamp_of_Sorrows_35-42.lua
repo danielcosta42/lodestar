@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Swamp of Sorrows (35-42)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Arathi Highlands (31-40)",
-	rev = "cfcccd54",
+	rev = "3a605b66",
 }, [[
 step
   ding 31
@@ -60,6 +60,7 @@ step
   note Escort Galen out of danger, then find his camp in the Swamp of Sorrows and open his strongbox.
   goto Swamp of Sorrows 53.08,29.55 |tip Escort Galen out of the Fallow Sanctuary.
 step
+  click Galen's Strongbox##32569
   turnin Galen's Escape##1393 |goto Swamp of Sorrows 47.81,39.76
 step
   kill Noboru the Cudgel##5477 |goto Swamp of Sorrows 54.9,34.1 |tip Loot the quest item here — it starts the quest.

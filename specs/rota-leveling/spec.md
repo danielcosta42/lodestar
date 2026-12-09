@@ -88,9 +88,54 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     tem: ficam sem chefes nem loot (`nobosses`), e o detalhe diz isso.
   - Derivados regerados: QuestLevels, SpawnAreas, QuestEnders, ForeverData, Caves, DungeonData e SubZones.
 
+- **R9 A rota como o jogador a anda (#151).** O feedback veio da Barrens: o guia passava pela Crossroads com
+  Harpy Lieutenants pronta e só mandava entregar na volta de Camp Taurajo, e havia passo de entrega sem NPC.
+  - **Auditoria** (`tools/route_audit.py`). Anda a cadeia `next` de cada raça × classe: as 28 combinações do
+    jogo clássico, mais a Skyborne com todas as classes da facção. Avalia o `only` como o Guide.lua e pula o
+    passo que o jogo pularia. Mede em jardas de mundo (`tools/mundo.py`, retângulos do UiMapAssignment):
+    - **PASSA**: entrega pronta que a rota adia passando por quem a recebe. Parar lá custa até 300 jd, e depois
+      a rota se afasta 400 jd ou mais antes de voltar.
+    - **FICA**: a PASSA que não dá para antecipar, com o porquê. Pode ser um perfil que pagaria mais de 300 jd
+      ou que ainda não a tem pronta. Pode ser o caminho de uma quest com tempo ou de uma escolta. Pode ser um
+      passo dela no mesmo NPC que leva a rota de volta lá de qualquer jeito.
+    - **ORDEM**: entrega antes de um passo que ainda faz a quest.
+    - **SEMNPC**: accept/turnin sem `talk`/`click` nem o item que começa a quest.
+    - **LONGE**: NPC/objeto a mais de 60 jd do `|goto`, ou sem spawn na zona.
+    - **ATOA**: passo só de ir (voo, viagem; não o `goto` de explorar ou de escolta) com ida e volta de mais de
+      1500 jd.
+    - Sai com 1 se houver algo além de FICA.
+  - **Roteador.**
+    - A entrega a objeto ganha o `click <objeto>##id` (o Control Console de The Samophlange).
+    - O ponto de voo vai num passo que todo jogador faz. O de Camp Taurajo ia no passo de uma quest opcional, e
+      quem não a tinha ia lá e voltava.
+    - `_entrega_no_caminho` põe a entrega pronta no primeiro trecho que passa por quem a recebe, antes de um
+      passo ou partindo em dois um passo de objetivos com vários pontos.
+    - O desvio tem de caber para todo jogador que vê a entrega, faça ele ou não os passos opcionais em volta.
+      Se só não cabe para uma classe ou raça, vai uma cópia com `not <ela>`.
+    - Nada entra entre o aceite e a entrega de uma quest com tempo (Apothecary Zamah), nem entre o aceite e o
+      passo de uma escolta.
+  - **Passada final do generate_all** (`route_audit.polir`), com a rota de cada perfil.
+    - A entrega que todo perfil que a faz pode fazer no trecho vai para lá. Se a de um perfil não cabe e todos os
+      perfis assim têm a mesma classe ou raça, vai uma cópia que a deixa de fora.
+    - A seguinte no mesmo NPC vai junto se só pede a entrega. A cópia que sobra depois da original sai.
+    - A `rev` é recalculada.
+    - 24 entregas ficam com cópia: quem a fez antes acha a original feita (`IsQuestComplete`) e o passo anda
+      sozinho.
+  - **Resultado** (90 guias de leveling, 28 perfis):
+    - Antes: PASSA 200, SEMNPC 165, ATOA 1 (o voo de Camp Taurajo) e FICA 22.
+    - Depois: 0, 0, 0 e 12 FICA:
+      - 5 por conflito de perfil: Ashenvale 1134, Loch Modan 97234 e 353, Wetlands 303 e 88756.
+      - 5 no caminho de quest com tempo ou escolta: na Barrens, Hamuul Runetotem e Letter to Jin'Zil (duas)
+        durante a Apothecary Zamah; em Mount Hyjal, 93833 e 95107 na escolta Open Season.
+      - 2 com a seguinte no mesmo NPC: Breaking the Code em Silithus, Aliança e Horda. Unraveling the Mystery
+        pede o nível 58 e as duas entregues.
+    - `guide_integrity` foi de 1257 a 1253 ocorrências, só LOW/MED.
+
 ## Critérios de aceite
 
 - validate_guides.py APROVADO (0 ocorrências), check_special.py 0 problemas, self-test do router ok (com as 29
   quests de bolsa nos guias).
 - Toda raça chega ao 60 na simulação. Em relação ao antes: menos quest cinza e menos grind por facção.
 - docs/rota-auditoria-2026-11.md com antes × depois; a suíte Lua inteira verde.
+- `python3 tools/route_audit.py` sai com 0: nenhuma PASSA, SEMNPC, LONGE, ORDEM ou ATOA; cada FICA com o porquê
+  (#151).

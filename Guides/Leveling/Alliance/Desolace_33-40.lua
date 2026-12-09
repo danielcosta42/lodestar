@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Badlands (37-43)",
-	rev = "a748d024",
+	rev = "6aaf50f3",
 }, [[
 step
   ding 32
@@ -49,6 +49,7 @@ step
   accept Brutal Politics##1385 |goto Desolace 66.66,10.93
 step
   note Find and search Tyranis and Dalinda Malem's wagon in Desolace.
+  click Malem Chest##50961
   turnin Vahlarriel's Search##1437 |goto Desolace 56.52,17.84
 step
   click Malem Chest##50961
@@ -175,6 +176,7 @@ step
   talk Azore Aldamort##11863
   accept Book of the Ancients##6027 |goto Desolace 38.88,27.16
 step
+  click Rackmore's Chest##177786
   turnin Claim Rackmore's Treasure!##6161 |goto Desolace 30,8.71
 step
   note Get the Book of the Ancients and return it to Azore Aldamort at the tower in Ethel Rethor.
@@ -236,13 +238,13 @@ step
   talk Uthek the Wise##5397
   turnin A Cleansing Cry##93044 |goto Desolace 36.22,79.25
 step
-  only level>=33
-  talk Bibbly F'utzbuckle##11438
-  accept Bone Collector##5501 |goto Desolace 62.33,38.99
-step
   only haveq(6134)
   talk Hornizz Brimbuzzle##6019
   turnin Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
+step
+  only level>=33
+  talk Bibbly F'utzbuckle##11438
+  accept Bone Collector##5501 |goto Desolace 62.33,38.99
 step
   only haveq(5501)
   note Bring 10 Kodo Bones from the Kodo Graveyard to Bibbly F'utzbuckle at Kormek's Hut.
@@ -262,6 +264,7 @@ step
 step
   only completed(1453)
   note Find Karnitol's Chest in Desolace.
+  click Karnitol's Chest##35251
   turnin The Karnitol Shipwreck##1454 |goto Desolace 36.11,30.45
 step
   only completed(1453)

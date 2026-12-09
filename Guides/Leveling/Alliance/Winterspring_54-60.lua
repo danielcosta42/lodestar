@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Winterspring (54-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Silithus (57-60)",
-	rev = "4c2ae920",
+	rev = "1af383d3",
 }, [[
 step
   ding 53
@@ -13,9 +13,6 @@ step
   only completed(3908)
   talk Donova Snowden##9298
   accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
-step
-  note {fp}Maethrya
-  goto Winterspring 62.33,36.61 |tip {vendor}
 step
   only completed(4808)
   talk Felnok Steelspring##10468
@@ -28,6 +25,9 @@ step
   only completed(4808)
   talk Felnok Steelspring##10468
   turnin Chillwind Horns##4809 |goto Winterspring 61.63,38.61
+step
+  note {fp}Maethrya
+  goto Winterspring 62.33,36.61 |tip {vendor}
 step
   talk Umi Rumplesnicker##10305
   accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
@@ -61,10 +61,12 @@ step
   note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Totemic##7441 |q 5082/3 |goto Winterspring 39.75,42.66
   kill Winterfall Pathfinder##7442 |q 5082/1 |goto Winterspring 34.72,36.96
-  kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
 step
   talk Umi Rumplesnicker##10305
   turnin Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
+step
+  note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
+  kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
 step
   only completed(92008) level>=54
   talk Nami##228216
@@ -143,6 +145,7 @@ step
 step
   only haveq(4861)
   note Locate Jaron Stoneshaper's wrecked camp and supplies in southern Winterspring.
+  click Damaged Crate##175587
   turnin Enraged Wildkin##4861 |goto Winterspring 58.99,59.79
 step
   only completed(4861) level>=53
@@ -151,6 +154,7 @@ step
 step
   only haveq(4863)
   note Find Jaron Stoneshaper's wrecked wagon.
+  click Jaron's Wagon##175586
   turnin Enraged Wildkin##4863 |goto Winterspring 61.44,60.68
 step
   only completed(4863) level>=53
@@ -271,6 +275,11 @@ step
   talk Haleh##10929
   turnin Wrath of the Blue Flight##5161 |goto Winterspring 54.55,51.2
 step
+  only completed(93197) haveq(93269)
+  note Take mail from Everlook up to Innkeeper Sebelia on the summit of Mount Hyjal.
+  talk Sebelia##243815
+  turnin Top of the Post##93269 |goto Mount Hyjal 70.87,51.55 |tip {turninat}Mount Hyjal
+step
   only completed(3908)
   note Seek out Gregan Brewspewer in northern Feralas. From him, learn how you may acquire the Videre Elixir, then return to Donova Snowden in Winterspring.
   collect Videre Elixir##11243 |q 3909 |goto Feralas 45.12,25.57 |tip {dropsfrom}Gregan Brewspewer
@@ -290,16 +299,12 @@ step
 step
   only haveq(5084)
   note Search the Deadwood furbolg camp in northern Felwood for a clue.
+  click Deadwood Cauldron##176091
   turnin Falling to Corruption##5084 |goto Felwood 60.2,5.84 |tip {turninat}Felwood
 step
   only completed(5084)
   click Deadwood Cauldron##176091
   accept Mystery Goo##5085 |goto Felwood 60.2,5.84
-step
-  only completed(93197) haveq(93269)
-  note Take mail from Everlook up to Innkeeper Sebelia on the summit of Mount Hyjal.
-  talk Sebelia##243815
-  turnin Top of the Post##93269 |goto Mount Hyjal 70.87,51.55 |tip {turninat}Mount Hyjal
 step
   only completed(92008) haveq(92009)
   note Gently transport the crate of parts and baubles to Kaylaena Springwhisper in Mount Hyjal.
@@ -375,6 +380,7 @@ step
 step
   only completed(3908)
   note Resurrect, then look for the gravestone that Gaeriyan told you to find.
+  click A Conspicuous Gravestone##148504
   turnin A Grave Situation##3913 |goto Tanaris 53.81,29.06 |tip {turninat}Tanaris
 step
   only completed(3908)

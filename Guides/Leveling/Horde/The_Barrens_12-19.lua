@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "1db8336b",
+	rev = "97b69c06",
 }, [[
 step
   ding 11
@@ -34,6 +34,16 @@ step
   talk Thrall##4949
   turnin Exploring the Horde##93739 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
 step
+  only Shaman not completed(1523) not completed(2983) not completed(2984) not haveq(1523) not haveq(2983) not haveq(2984)
+  note Find Kranal Fiss in the Barrens.
+  talk Kranal Fiss##5907
+  turnin Call of Fire##1522 |goto The Barrens 56.03,19.89
+step
+  only completed(829) not Shaman
+  note Speak with Ak'Zeloth in the Barrens.
+  talk Ak'Zeloth##3521
+  turnin Ak'Zeloth##809 |goto The Barrens 62.34,20.07
+step
   only not Orc not Undead not Troll completed(861)
   note Speak with Sergra Darkthorn at the Crossroads.
   talk Sergra Darkthorn##3338
@@ -43,6 +53,11 @@ step
   note Speak with Tonga Runetotem at the Crossroads.
   talk Tonga Runetotem##3448
   turnin The Barrens Oases##886 |goto The Barrens 52.26,31.93
+step
+  only completed(829)
+  note Speak with Ak'Zeloth in the Barrens.
+  talk Ak'Zeloth##3521
+  turnin Ak'Zeloth##809 |goto The Barrens 62.34,20.07
 step
   talk Apothecary Helbrim##3390
   accept Wharfmaster Dizzywig##1492 |goto The Barrens 51.44,30.15
@@ -91,30 +106,29 @@ step
   note Bring 15 Centaur Bracers to Regthar Deathgate, west of the Crossroads.
   collect 15 Centaur Bracers##5030 |q 855 |goto The Barrens 45.7,25.99 |tip {dropsfrom}Kolkar Wrangler, Kolkar Stormer, Kolkar Pack Runner
 step
+  talk Regthar Deathgate##3389
+  turnin Centaur Bracers##855 |goto The Barrens 45.34,28.41
+step
   note Bring 12 Raptor Heads to Gazrog at the Crossroads.
   collect 12 Raptor Head##5062 |q 869 |goto The Barrens 51.29,22.62 |tip {dropsfrom}Sunscale Lashtail, Sunscale Screecher, Sunscale Scytheclaw
 step
   note Report back to Tonga Runetotem with your findings.
   goto The Barrens 45.06,22.53 |tip Explore the waters of the Forgotten Pools
 step
+  talk Tonga Runetotem##3448
+  turnin The Forgotten Pools##870 |goto The Barrens 52.26,31.93
+step
+  talk Gazrog##3464
+  turnin Raptor Thieves##869 |goto The Barrens 51.93,30.32
+step
   note Of the Razormane tribe, kill 8 Water Seekers, 8 Thornweavers and 3 Hunters, and then return to Thork in the Crossroads.
   kill Razormane Water Seeker##3267 |q 871/1 |goto The Barrens 54.94,26.74
   kill Razormane Thornweaver##3268 |q 871/2 |goto The Barrens 55.11,26.59
   kill Razormane Hunter##3265 |q 871 |goto The Barrens 57.81,24.44
 step
-  only Shaman not completed(1523) not completed(2983) not completed(2984) not haveq(1523) not haveq(2983) not haveq(2984)
-  note Find Kranal Fiss in the Barrens.
-  talk Kranal Fiss##5907
-  turnin Call of Fire##1522 |goto The Barrens 56.03,19.89
-step
   only Shaman not completed(97243) not haveq(97243)
   talk Kranal Fiss##5907
   accept Call of Fire##1524 |goto The Barrens 56.03,19.89
-step
-  only completed(829)
-  note Speak with Ak'Zeloth in the Barrens.
-  talk Ak'Zeloth##3521
-  turnin Ak'Zeloth##809 |goto The Barrens 62.34,20.07
 step
   only completed(840)
   talk Kargal Battlescar##3337
@@ -143,15 +157,6 @@ step
   note Follow the western road from Kargal's Far Watch Outpost.
   talk Sergra Darkthorn##3338
   turnin Crossroads Conscription##842 |goto The Barrens 52.23,31.01
-step
-  talk Regthar Deathgate##3389
-  turnin Centaur Bracers##855 |goto The Barrens 45.34,28.41
-step
-  talk Gazrog##3464
-  turnin Raptor Thieves##869 |goto The Barrens 51.93,30.32
-step
-  talk Tonga Runetotem##3448
-  turnin The Forgotten Pools##870 |goto The Barrens 52.26,31.93
 step
   talk Thork##3429
   turnin Disrupt the Attacks##871 |goto The Barrens 51.5,30.87
@@ -183,6 +188,12 @@ step
   note Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet.
   collect 5 Handful of Complicated Parts##277331 |q 97253 |goto The Barrens 62.28,46.21 |tip {dropsfrom}Pile of Complicated Parts
 step
+  talk Wrenix the Wretched##7161
+  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
+  talk Gazlowe##3391
+  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
+step
   collect Chen's Empty Keg##3238 |goto The Barrens 55.7,27.3 |tip Loot the quest item here — it starts the quest.
   accept Chen's Empty Keg##819 |goto The Barrens 55.7,27.3
 step
@@ -212,12 +223,6 @@ step
   turnin Chen's Empty Keg##819 |goto The Barrens 62.26,38.39
 step
   talk Gazlowe##3391
-  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
-step
-  talk Wrenix the Wretched##7161
-  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
-step
-  talk Gazlowe##3391
   accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
 step
   talk Brewmaster Drohn##3292
@@ -235,6 +240,7 @@ step
   turnin The Missing Shipment##892 |goto The Barrens 62.68,36.23
 step
   note Access the control console at the Venture Company research site.
+  click Control Console##4141
   turnin Samophlange##894 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -245,6 +251,7 @@ step
   click Regulator Valve##61935 |q 900/3 |goto The Barrens 52.3,11.42
   click Fuel Control Valve##61936 |q 900 |goto The Barrens 52.4,11.41
 step
+  click Control Console##4141
   turnin Samophlange##900 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -253,6 +260,7 @@ step
   note Get the Console Key from Tinkerer Sniggles to use on the control console.
   collect Console Key##5089 |q 901 |goto The Barrens 52.84,10.39 |tip {dropsfrom}Tinkerer Sniggles
 step
+  click Control Console##4141
   turnin Samophlange##901 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -325,6 +333,10 @@ step
   collect 5 Earthroot##2449 |q 6128/1 |goto The Barrens 61.54,28.08
   collect 5 Kodo Horn##15852 |q 6128 |goto The Barrens 54.06,41.46 |tip {dropsfrom}Lost Barrens Kodo, Barrens Kodo
 step
+  only Tauren Druid completed(6127) haveq(6128)
+  talk Tonga Runetotem##3448
+  turnin Gathering the Cure##6128 |goto The Barrens 52.26,31.93
+step
   note Bring the Broken Samophlange to Wenikee Boltbucket.
   talk Wenikee Boltbucket##9316
   turnin Wenikee Boltbucket##3921 |goto The Barrens 49.05,11.17
@@ -341,8 +353,11 @@ step
   talk Wenikee Boltbucket##9316
   turnin Nugget Slugs##3922 |goto The Barrens 49.05,11.17
 step
-  note {fp}Omusa Thunderhorn
-  goto The Barrens 44.45,59.15 |tip {vendor}
+  talk Tonga Runetotem##3448
+  turnin The Stagnant Oasis##877 |goto The Barrens 52.26,31.93
+step
+  talk Darsok Swiftdagger##3449
+  turnin Harpy Lieutenants##875 |goto The Barrens 51.62,30.9
 step
   only Tauren not completed(844) not haveq(844)
   talk Kirge Sternhorn##3418
@@ -352,16 +367,6 @@ step
   note Speak with Thork at the Crossroads in the Barrens.
   talk Thork##3429
   turnin Journey to the Crossroads##854 |goto The Barrens 51.5,30.87
-step
-  talk Darsok Swiftdagger##3449
-  turnin Harpy Lieutenants##875 |goto The Barrens 51.62,30.9
-step
-  talk Tonga Runetotem##3448
-  turnin The Stagnant Oasis##877 |goto The Barrens 52.26,31.93
-step
-  only Tauren Druid completed(6127) haveq(6128)
-  talk Tonga Runetotem##3448
-  turnin Gathering the Cure##6128 |goto The Barrens 52.26,31.93
 step
   talk Sergra Darkthorn##3338
   accept Plainstrider Menace##844 |goto The Barrens 52.23,31.01
@@ -451,6 +456,9 @@ step
   note Gather 5 Intact Raptor Horns from Sunscale Scytheclaws, and bring them to Mebok Mizzyrix in Ratchet.
   collect 5 Intact Raptor Horn##5055 |q 865 |goto The Barrens 52.58,45.99 |tip {dropsfrom}Sunscale Scytheclaw, Ishamuhale, Takk the Leaper
 step
+  note {fp}Omusa Thunderhorn
+  goto The Barrens 44.45,59.15 |tip {vendor}
+step
   note Speak with Jorn Skyseer at Camp Taurajo.
   talk Jorn Skyseer##3387
   turnin Jorn Skyseer##3261 |goto The Barrens 44.86,59.14
@@ -461,17 +469,22 @@ step
   talk Mebok Mizzyrix##3446
   turnin Raptor Horns##865 |goto The Barrens 62.37,37.62
 step
+  only Shaman not completed(97243) not haveq(97243)
+  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
+  talk Telf Joolam##5900
+  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
+step
   talk Wizzlecrank's Shredder##3439
   accept Ignition##858 |goto The Barrens 56.52,7.45
 step
   note Get the Ignition Key and bring it to Wizzlecrank.
   collect Ignition Key##5050 |q 858 |goto The Barrens 56.27,8.58 |tip {dropsfrom}Supervisor Lugwizzle
 step
-  note Retrieve the Cats Eye Emerald from one of the Venture Co. Overseers or Enforcers for Wharfmaster Dizzywig at Ratchet.
-  collect Cats Eye Emerald##5097 |q 896 |goto The Barrens 60.81,3.79 |tip {dropsfrom}Venture Co. Enforcer, Venture Co. Overseer, Boss Copperplug
-step
   talk Wizzlecrank's Shredder##3439
   turnin Ignition##858 |goto The Barrens 56.52,7.45
+step
+  note Retrieve the Cats Eye Emerald from one of the Venture Co. Overseers or Enforcers for Wharfmaster Dizzywig at Ratchet.
+  collect Cats Eye Emerald##5097 |q 896 |goto The Barrens 60.81,3.79 |tip {dropsfrom}Venture Co. Enforcer, Venture Co. Overseer, Boss Copperplug
 step
   talk Wizzlecrank's Shredder##3439
   accept The Escape##863 |goto The Barrens 56.52,7.45
@@ -737,10 +750,10 @@ step
   talk Nara Wildmane##5770
   turnin Nara Wildmane##1490 |goto Thunder Bluff 75.65,31.61 |tip {turninat}Thunder Bluff
 step
-  only Shaman not completed(97243) not haveq(97243)
-  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
-  talk Telf Joolam##5900
-  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
+  only Tauren
+  note Buy a wind rider to the Crossroads from the wind rider master Tal, then bring Ahanu's Leather Goods to Jahan Hawkwing.
+  talk Jahan Hawkwing##3483
+  turnin Return to Jahan##6364 |goto The Barrens 51.21,29.05
 step
   only Shaman not completed(97243) not haveq(97243)
   talk Telf Joolam##5900
@@ -768,6 +781,7 @@ step
   collect Glowing Ember##6655 |q 1526 |goto Durotar 38.72,58.29 |tip {dropsfrom}Minor Manifestation of Fire
 step
   only Shaman not completed(97243) not haveq(97243)
+  click Brazier of the Dormant Flame##61934
   turnin Call of Fire##1526 |goto Durotar 38.96,58.22 |tip {turninat}Durotar
 step
   only Shaman not completed(97243) not haveq(97243)
@@ -787,10 +801,10 @@ step
   talk Kranal Fiss##5907
   turnin Call of Fire##1527 |goto The Barrens 56.03,19.89
 step
-  only Tauren
-  note Buy a wind rider to the Crossroads from the wind rider master Tal, then bring Ahanu's Leather Goods to Jahan Hawkwing.
-  talk Jahan Hawkwing##3483
-  turnin Return to Jahan##6364 |goto The Barrens 51.21,29.05
+  only Warrior not Shaman
+  note Speak with Thun'grim Firegaze in the Barrens.
+  talk Thun'grim Firegaze##5878
+  turnin Thun'grim Firegaze##1502 |goto The Barrens 57.23,30.34
 step
   note Apothecary Zamah in Thunder Bluff wants you to collect 10 Serpentbloom.
   collect 10 Serpentbloom##5339 |q 962 |goto The Barrens 47.62,33.85
@@ -811,6 +825,11 @@ step
   only Warrior
   talk Thun'grim Firegaze##5878
   turnin Forged Steel##1503 |goto The Barrens 57.23,30.34
+step
+  only not Undead not Tauren not Skyborne
+  note Buy a wind rider to Orgrimmar from the wind rider master Devrak, then bring Zargh's Meats to Gryshka in Orgrimmar.
+  talk Innkeeper Gryshka##6929
+  turnin Ride to Orgrimmar##6384 |goto Orgrimmar 54.1,68.41 |tip {turninat}Orgrimmar
 step
   only not Undead not Tauren not Skyborne Rogue
   talk Therzok##6446
@@ -883,11 +902,6 @@ step
   note Speak to Thrall in Orgrimmar and tell him what you've learned.
   talk Thrall##4949
   turnin Hidden Enemies##5730 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
-step
-  only not Undead not Tauren not Skyborne
-  note Buy a wind rider to Orgrimmar from the wind rider master Devrak, then bring Zargh's Meats to Gryshka in Orgrimmar.
-  talk Innkeeper Gryshka##6929
-  turnin Ride to Orgrimmar##6384 |goto Orgrimmar 54.1,68.41 |tip {turninat}Orgrimmar
 step
   only not Undead not Tauren not Skyborne
   talk Innkeeper Gryshka##6929
@@ -967,6 +981,11 @@ step
   only Tauren Druid completed(6127) haveq(6129)
   talk Dendrite Starblaze##11802
   turnin Curing the Sick##6129 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
+step
+  only not Rogue
+  note Deliver Darsok's letter to Jin'Zil within his cave in Malaka'Jin, in Stonetalon.
+  talk Witch Doctor Jin'Zil##3995
+  turnin Letter to Jin'Zil##1060 |goto Stonetalon Mountains 74.54,97.94 |tip {turninat}Stonetalon Mountains
 step
   talk Apothecary Zamah##3419
   turnin Serpentbloom##962 |goto Thunder Bluff 22.81,20.89 |tip {turninat}Thunder Bluff

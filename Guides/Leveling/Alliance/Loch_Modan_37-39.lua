@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (37-39)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (35-42)",
-	rev = "1726f092",
+	rev = "ba434d70",
 }, [[
 step
   ding 31
@@ -24,6 +24,7 @@ step
   talk Prospector Ironband##1344
   accept Find Agmond##738 |goto Loch Modan 65.93,65.62
 step
+  only level>=36
   note {fp}Thorgrum Borrelson
   goto Loch Modan 33.94,50.95 |tip {vendor}
 step
@@ -76,6 +77,11 @@ step
   talk Hervdana Saegrund##258203
   accept Call of Water##94501 |goto Wetlands 65.76,76.52
 step
+  only Shaman completed(94494)
+  note Bring the Vial of Purest Water to Norric Lochthane in Loch Modan.
+  talk Norric Lochthane##258043
+  turnin Call of Water##94501 |goto Loch Modan 41.77,19.05
+step
   only haveq(2500)
   note Acquire the reagents Ghak Healtouch needs from the Badlands, then return to him in Thelsamar.
   collect Buzzard Gizzard##7847 |q 2500/1 |goto Badlands 57.46,28.59 |tip {dropsfrom}Starving Buzzard, Buzzard, Giant Buzzard
@@ -89,11 +95,6 @@ step
   only completed(2500) level>=38
   talk Ghak Healtouch##1470
   accept Uldaman Reagent Run##17 |goto Loch Modan 37.07,49.38
-step
-  only Shaman completed(94494)
-  note Bring the Vial of Purest Water to Norric Lochthane in Loch Modan.
-  talk Norric Lochthane##258043
-  turnin Call of Water##94501 |goto Loch Modan 41.77,19.05
 step
   only Shaman completed(94494)
   talk Norric Lochthane##258043
@@ -112,6 +113,7 @@ step
   collect Corrupt Manifestation's Bracers##7812 |q 94502 |goto Silverpine Forest 38.78,44.26 |tip {dropsfrom}Corrupt Minor Manifestation of Water
 step
   only Shaman completed(94494)
+  click Forgotten Shrine##619896
   turnin Call of Water##94502 |goto Westfall 45.59,59.91 |tip {turninat}Westfall
 step
   only Dwarf Shaman completed(94494)

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Barrens (14-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "bbc356bf",
+	rev = "8b33ee19",
 }, [[
 step
   ding 13
@@ -78,6 +78,7 @@ step
   collect 5 Intact Raptor Horn##5055 |q 865 |goto The Barrens 52.58,45.99 |tip {dropsfrom}Sunscale Scytheclaw, Ishamuhale, Takk the Leaper
 step
   note Access the control console at the Venture Company research site.
+  click Control Console##4141
   turnin Samophlange##894 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -89,6 +90,9 @@ step
   note Get the Ignition Key and bring it to Wizzlecrank.
   collect Ignition Key##5050 |q 858 |goto The Barrens 56.27,8.58 |tip {dropsfrom}Supervisor Lugwizzle
 step
+  talk Wizzlecrank's Shredder##3439
+  turnin Ignition##858 |goto The Barrens 56.52,7.45
+step
   note Retrieve the Cats Eye Emerald from one of the Venture Co. Overseers or Enforcers for Wharfmaster Dizzywig at Ratchet.
   collect Cats Eye Emerald##5097 |q 896 |goto The Barrens 60.81,3.79 |tip {dropsfrom}Venture Co. Enforcer, Venture Co. Overseer, Boss Copperplug
 step
@@ -97,9 +101,7 @@ step
   click Regulator Valve##61935 |q 900/3 |goto The Barrens 52.3,11.42
   click Main Control Valve##4072 |q 900 |goto The Barrens 52.33,11.56
 step
-  talk Wizzlecrank's Shredder##3439
-  turnin Ignition##858 |goto The Barrens 56.52,7.45
-step
+  click Control Console##4141
   turnin Samophlange##900 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -108,6 +110,7 @@ step
   note Get the Console Key from Tinkerer Sniggles to use on the control console.
   collect Console Key##5089 |q 901 |goto The Barrens 52.84,10.39 |tip {dropsfrom}Tinkerer Sniggles
 step
+  click Control Console##4141
   turnin Samophlange##901 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -170,6 +173,11 @@ step
   talk Falla Sagewind##8418
   accept In Nightmares##3370 |goto The Barrens 48.18,32.78
 step
+  only haveq(1483)
+  note Speak with Ziz Fizziks in Windshear Crag.
+  talk Ziz Fizziks##4201
+  turnin Ziz Fizziks##1483 |goto Stonetalon Mountains 58.99,62.6 |tip {turninat}Stonetalon Mountains
+step
   only haveq(1069)
   note Bring 15 Deepmoss Eggs to Mebok Mizzyrix in Ratchet.
   collect 15 Deepmoss Egg##5570 |q 1069 |goto Stonetalon Mountains 61.39,56.74 |tip {dropsfrom}Deepmoss Eggs
@@ -194,11 +202,6 @@ step
   note Speak with Dendrite Starblaze in the village of Nighthaven, Moonglade.
   talk Dendrite Starblaze##11802
   turnin The Great Cat Spirit##98393 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
-step
-  only haveq(1483)
-  note Speak with Ziz Fizziks in Windshear Crag.
-  talk Ziz Fizziks##4201
-  turnin Ziz Fizziks##1483 |goto Stonetalon Mountains 58.99,62.6 |tip {turninat}Stonetalon Mountains
 step
   note {travel}Stonetalon Mountains
   goto Stonetalon Mountains 59.9,66.85

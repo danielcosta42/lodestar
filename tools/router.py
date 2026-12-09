@@ -17,6 +17,8 @@ import hashlib
 import re
 from collections import Counter, defaultdict
 
+from mundo import dist as dist_mundo, mundo
+
 # O banco do Forever (import_forever.py). O Lodestar é Forever e só; a pasta
 # build/ de cima é o Questie do Anniversary, de onde vinham as rotas antigas.
 BUILD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "forever")
@@ -169,6 +171,12 @@ LV_ACIMA = 2           # quest até 2 níveis acima do estimado (laranja); +3 é
 XP_FOLGA = 0.5         # o nível pela XP vale meio a menos: a conta é aproximada (quest nova sem XP no
                        # banco, mobs pelo texto); sem a folga, Lazy Peons e Brill saíam no "!" cinza
 ROLLOUT_LARGURA = 2    # candidatos mais perto que a rota simula até acabar o trabalho que se sabe
+# Entrega no caminho (#151): a quest pronta é entregue no primeiro trecho da rota que passa por quem a recebe —
+# parar lá custa até ENTREGA_DESVIO jardas a mais —, se depois a rota se afasta de lá (ENTREGA_VOLTA) antes de
+# voltar para entregar. Sem isso, o guia passava pela Crossroads com Harpy Lieutenants pronta e só a entregava
+# na volta de Camp Taurajo.
+ENTREGA_DESVIO = 300   # jardas (~40 s correndo)
+ENTREGA_VOLTA = 400
 ENTRADA_QUESTS = 6     # o `ding` da entrada do guia vai até o reqLevel das 6 primeiras quests
 FONTE_MUNDO = 20       # spawns fora de instância para a fonte do mundo aberto valer mais que a de dentro: a entrada
                        # de Gnomeregan tem 9-16 (fica na masmorra); Deviate Hide 55, Dentrium 152 (mundo aberto)
@@ -602,6 +610,9 @@ class Router:
         self.bolsas = {int(q) for it in self.items.values() if it.get("class") == BOLSA
                        for q in it.get("recompensa") or []}
         self.cadeia_bolsa = self.cadeia(self.bolsas)
+        # as linhas que o "fazer" de cada quest emitiu: o `goto` de explorar (The Forgotten Pools) e o do NPC de antes
+        # não citam a quest, e a entrega no caminho (#151) a punha antes deles
+        self._linhas_de = defaultdict(set)
 
     def cadeia(self, ids):
         """`ids` e os pré-requisitos deles (o preGroup e as opções do preSingle), em cascata — menos
@@ -1464,6 +1475,13 @@ class Router:
             return ultimo
 
         def do(qid):
+            n0 = len(steps)
+            try:
+                _do(qid)
+            finally:
+                self._linhas_de[qid].update(t for t, _ in steps[n0:] if t != "step")
+
+        def _do(qid):
             it = info[qid]; q = it["q"]
             objc, obji, objo = q["objCreatures"], q["objItems"], q["objObjects"]
             tarefa = tarefa_sem_alvo(q)
@@ -1608,6 +1626,8 @@ class Router:
                 steps.append(("  note " + esc(q["objText"][0]), None))
             if it["ender"]:
                 steps.append(("  talk %s##%d" % (esc(it["ender"]["name"]), it["ender_id"]), None))
+            elif it["eobj"]:                 # quem recebe é um objeto: sem o `click`, o passo não dizia o quê
+                steps.append(("  click %s##%d" % (esc(it["eobj"]["name"]), it["eobj_id"]), None))   # (#151)
             tip = ""
             if area != -1 and it["ec"] and int(it["ec"][0]) != area:
                 tip = " |tip {turninat}%s" % self.zone_name(it["ec"][0])
@@ -1665,7 +1685,7 @@ class Router:
                 if cands:
                     giver_id, giver = (perto or cands)[0]
             gc = gc_o or self.best_spawn(giver, area)
-            ender = ender_id = eobj = None
+            ender = ender_id = eobj = eobj_id = None
             for n in q["endNpcs"]:                   # quem recebe: o que spawna na zona primeiro
                 cand = self.npc(n)
                 if cand and str(area) in cand.get("spawns", {}):
@@ -1681,12 +1701,12 @@ class Router:
                 for o in q["endObjects"]:
                     sp = self.best_spawn(self.obj(o), area)
                     if sp:
-                        eobj, ec = self.obj(o), sp
+                        eobj, eobj_id, ec = self.obj(o), o, sp
                         break
                 if not eobj and q["endObjects"]:    # objeto de entrega sem spawn: perto do giver
                     eo = self.obj(q["endObjects"][0])
                     if eo:
-                        eobj, ec = eo, (ec or gc)
+                        eobj, eobj_id, ec = eo, q["endObjects"][0], (ec or gc)
             otarget = ocoord = okind = oid = None
             for m in q["objCreatures"]:
                 cand = self.npc(m)
@@ -1723,6 +1743,7 @@ class Router:
                 ic = fora_[0] if fora_ and len(fora_) < len([p for p in ics if p]) else (ics[0] if ics else None)
             info[qid] = {"q": q, "giver": giver, "giver_id": giver_id, "giver_kind": giver_kind,
                          "item_verb": item_verb, "ender": ender, "ender_id": ender_id, "eobj": eobj,
+                         "eobj_id": eobj_id,
                          "gc": gc, "ec": ec, "oc": ocoord, "ic": ic, "ics": ics, "otarget": otarget,
                          "okind": okind, "oid": oid}
         # item que a quest anterior dá de recompensa (Tome of Divinity): começa onde
@@ -2474,15 +2495,27 @@ class Router:
 
         # ponto de voo: no primeiro passo que passa perto dele, não no começo (o de
         # Elwynn fica em Goldshire, longe de Northshire)
+        # O passo de todos primeiro: no de uma quest só de Tauren (Journey to the Crossroads, em Camp Taurajo), o
+        # voo levava o orc do norte da Barrens a Taurajo e de volta à Crossroads (#151). Sem passo de todos perto,
+        # o de alguns, e o voo com a condição dele (só quem vai lá).
         fm = self.flight_master_in(area, faction) if fp else None
         if fm:
             npc, coord = fm
             perto = re.compile(r"\|goto %s (-?[\d.]+),(-?[\d.]+)" % re.escape(zname))
-            for i, (txt, _) in enumerate(steps):
-                m = perto.search(txt) if txt != "step" else None
-                if m and dist2((float(m.group(1)), float(m.group(2))), coord) <= 8 ** 2:
-                    j = max(k for k in range(i + 1) if steps[k][0] == "step")
-                    steps[j:j] = [("step", None), ("  note {fp}%s" % esc(npc["name"]), None),
+            for de_todos in (True, False):
+                achou, cond = None, None
+                for i, (txt, c) in enumerate(steps):
+                    if txt == "step":
+                        cond = c
+                        continue
+                    m = perto.search(txt)
+                    if m and (not cond or not de_todos) and \
+                            dist2((float(m.group(1)), float(m.group(2))), coord) <= 8 ** 2:
+                        achou = i
+                        break
+                if achou is not None:
+                    j = max(k for k in range(achou + 1) if steps[k][0] == "step")
+                    steps[j:j] = [("step", steps[j][1]), ("  note {fp}%s" % esc(npc["name"]), None),
                                   ("  goto %s %s,%s |tip {vendor}" % (zname, coord[0], coord[1]), None)]
                     break
 
@@ -2787,8 +2820,181 @@ class Router:
                 blocos.insert(ultimo, blocos.pop(i))      # sem o bloco, `ultimo` é a casa logo depois dele
         return [s for b in blocos for s in b]
 
+    @staticmethod
+    def _tokens(cond):
+        """Os tokens do `only` como o Guide.lua os junta ("not X", "level >= N")."""
+        ws, out, i = (cond or "").split(), set(), 0
+        while i < len(ws):
+            if ws[i] == "not" and i + 1 < len(ws):
+                out.add("not " + ws[i + 1]); i += 2
+            elif ws[i] == "level" and i + 2 < len(ws) and ws[i + 2].isdigit():
+                out.add("level" + ws[i + 1] + ws[i + 2]); i += 3
+            else:
+                out.add(ws[i]); i += 1
+        return out
+
+    def _entrega_no_caminho(self, steps):
+        """A entrega pronta vai para o primeiro trecho da rota que passa por quem a recebe (`ENTREGA_DESVIO`), se a
+        rota se afasta de lá depois (`ENTREGA_VOLTA`). A quest não aparece entre o trecho e a entrega (nem no `only`):
+        nada ali depende de ela estar no diário ou entregue.
+
+        O trecho é a ida para um passo (a entrega entra antes dele) ou, num passo de objetivos com vários pontos,
+        a ida de um ponto ao seguinte (o passo se parte em dois). O desvio tem de caber para todo jogador que vê a
+        entrega, faça ele ou não os passos opcionais (`only` fora do dela) em volta do trecho. Quando só não cabe
+        para uma classe ou raça (a quest de classe noutra parte do mapa), vai uma cópia da entrega com `not <ela>`
+        e a original fica onde estava para quem a cópia deixa de fora — para os outros, ela já está feita."""
+        blocos = []
+        for s in steps:
+            if s[0] == "step":
+                blocos.append([s])
+            elif blocos:
+                blocos[-1].append(s)
+        goto = re.compile(r"(?:^\s*goto |\|goto )(.+?) (-?[\d.]+),(-?[\d.]+)")
+
+        def ponto(t):
+            m = goto.search(t)
+            return m and mundo(m.group(1), float(m.group(2)), float(m.group(3)))
+
+        def pontos(b):
+            return [p for p in (ponto(t) for t, _ in b[1:]) if p]
+
+        def acoes(b):
+            return [t.split()[0] for t, _ in b[1:] if t.split()]
+
+        def entrega(b):                          # (quest, ponto) do bloco que só entrega
+            ac = acoes(b)
+            if ac.count("turnin") != 1 or any(a not in ("note", "talk", "click", "turnin") for a in ac):
+                return None
+            t = next(t for t, _ in b[1:] if t.split()[0] == "turnin")
+            m, p = re.search(r"##(\d+)", t), pontos(b)
+            return (int(m.group(1)), p[-1]) if m and p else None
+
+        def cita(b, q):
+            return bool(re.search(r"(##|\|q |[(,])%d\b" % q, " ".join([b[0][1] or ""] + [t for t, _ in b[1:]]))) \
+                or any(t in self._linhas_de.get(q, ()) for t, _ in b[1:])
+
+        def partir(b, m):                        # o passo de objetivos em dois: até o ponto m e do m+1 em diante
+            linhas = b[1:]
+            com = [i for i, (t, _) in enumerate(linhas) if ponto(t)]
+            corte = com[m + 1]
+            notas = [x for x in linhas[:corte] if x[0].split()[:1] == ["note"]]
+            return [b[0]] + linhas[:corte], [b[0]] + notas + linhas[corte:]
+
+        def na_janela():
+            """Os blocos entre o aceite e a entrega da quest com tempo, ou entre o aceite e o passo da escolta:
+            ali não entra nada (a quest falha se o jogador demora ou sai)."""
+            out = set()
+            for a, b in enumerate(blocos):
+                for t, _ in b[1:]:
+                    m = re.match(r"\s*accept [^#\n]*##(\d+)", t)
+                    qq = m and self.quests.get(m.group(1))
+                    if not qq or not na_hora(qq):
+                        continue
+                    q = int(m.group(1))
+                    fim = next((n for n in range(a + 1, len(blocos)) if (cita(blocos[n], q) if not com_tempo(qq)
+                                else any(re.match(r"\s*turnin [^#\n]*##%d\b" % q, x) for x, _ in blocos[n][1:]))),
+                               a)
+                    out.update(range(a + 1, fim + 1))
+            return out
+
+        movidas = set()
+        mudou = True
+        while mudou:
+            mudou = False
+            fechado = na_janela()
+            for j, T in enumerate(blocos):
+                e = entrega(T)
+                if not e or id(T) in movidas:
+                    continue
+                q, E = e
+                tok0 = self._tokens(T[0][1])
+                r = max((i for i in range(j) if cita(blocos[i], q)), default=-1)
+                pts = [pontos(b) for b in blocos]
+                tks = [self._tokens(b[0][1]) for b in blocos]
+
+                def cabe(A, B):
+                    da, db, dab = dist_mundo(A, E), dist_mundo(E, B), dist_mundo(A, B)
+                    return None not in (da, db, dab) and da + db - dab <= ENTREGA_DESVIO
+
+                def volta(b, m=0):
+                    return max((dist_mundo(p, E) or 0) for k in range(b, j)
+                               for p in pts[k][(m if k == b else 0):]) >= ENTREGA_VOLTA
+
+                def antes_de(b):
+                    """Antes do passo `b`: o conjunto de classes/raças que a cópia deixa de fora (vazio: vale para
+                    todos e a entrega só muda de lugar), ou None se o desvio não cabe."""
+                    fora = set()
+                    while not fora & tok0:
+                        tok = tok0 | {"not " + x for x in fora}
+
+                        def ve(k):                    # classe/raça não exclui o passo k de quem vê a entrega
+                            return not any(("not " + t) in tok if t in PUBLICOS else t[4:] in PUBLICOS and t[4:] in tok
+                                           for t in tks[k])
+
+                        def de_todos(k):
+                            return tks[k] <= tok
+                        if not ve(b):
+                            return None
+                        a = next((k for k in range(b - 1, -1, -1) if pts[k] and de_todos(k)), None)
+                        if a is None:
+                            return None
+                        antes, depois = [k for k in range(a, b) if pts[k] and ve(k)], []
+                        for k in range(b, j):
+                            if pts[k] and ve(k):
+                                depois.append(k)
+                                if de_todos(k):
+                                    break
+                        ruins = [(x, y) for x in antes for y in depois if not cabe(pts[x][-1], pts[y][0])]
+                        if not ruins:
+                            return fora
+                        novos = set()
+                        for x, y in ruins:            # quem anda esse par: uma classe/raça de um passo opcional dele
+                            quem = sorted((t not in CLASS_BIT.values(), t) for k in (x, y) if not de_todos(k)
+                                          for t in tks[k] if t in PUBLICOS)
+                            if not quem:
+                                return None
+                            novos.add(quem[0][1])
+                        if novos <= fora:
+                            return None
+                        fora |= novos
+                    return None
+
+                for b in range(r + 1, j):
+                    if not pts[b] or b in fechado:
+                        continue
+                    fora = antes_de(b)
+                    if fora is not None and volta(b):
+                        if fora:
+                            cond = " ".join(([T[0][1]] if T[0][1] else []) + ["not " + x for x in sorted(fora)])
+                            copia = [("step", cond)] + T[1:]
+                            blocos.insert(b, copia)
+                            movidas.update((id(T), id(copia)))
+                        else:
+                            blocos.insert(b, blocos.pop(j))
+                            movidas.add(id(T))
+                        mudou = True
+                        break
+                    # dentro do passo: entre um ponto e o seguinte, se todos que veem a entrega o fazem
+                    ac = acoes(blocos[b])
+                    if len(pts[b]) < 2 or not tks[b] <= tok0 or any(a in ("accept", "turnin") for a in ac):
+                        continue
+                    m = next((m for m in range(len(pts[b]) - 1)
+                              if cabe(pts[b][m], pts[b][m + 1]) and volta(b, m + 1)), None)
+                    if m is not None:
+                        b1, b2 = partir(blocos[b], m)
+                        blocos[b:b + 1] = [b1, blocos[j], b2]
+                        del blocos[j + 2]
+                        movidas.add(id(T))
+                        mudou = True
+                        break
+                if mudou:
+                    break
+        return [s for b in blocos for s in b]
+
     def _render(self, category, faction, title, steps, next_key=None):
         steps = self._depois_do_drop(steps)
+        if category == "Leveling":
+            steps = self._entrega_no_caminho(steps)
         fac = {"A": "Alliance", "H": "Horde"}.get(faction)   # nil = neutro
         if fac:
             key = "%s/%s/%s" % (category, fac, esc(title))

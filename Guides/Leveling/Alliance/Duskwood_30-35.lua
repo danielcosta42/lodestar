@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (30-35)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (29-32)",
-	rev = "07420247",
+	rev = "fbaf9eaf",
 }, [[
 step
   ding 29
@@ -21,9 +21,17 @@ step
   talk Grimand Elmore##1416
   accept Grimand's Armor##1706 |goto Stormwind City 59.73,33.78
 step
+  only Warrior completed(1705)
+  talk Grimand Elmore##1416
+  turnin Grimand's Armor##1706 |goto Stormwind City 59.73,33.78 |tip {turninat}Stormwind City
+step
   only Warrior completed(1708)
   talk Klockmort Spannerspan##6169
   accept Klockmort's Creation##1709 |goto Ironforge 67.92,46.1
+step
+  only Warrior completed(1708)
+  talk Klockmort Spannerspan##6169
+  turnin Klockmort's Creation##1709 |goto Ironforge 67.92,46.1 |tip {turninat}Ironforge
 step
   only completed(133)
   talk Abercrombie##289
@@ -49,9 +57,6 @@ step
   only completed(133)
   talk Abercrombie##289
   accept Note to the Mayor##160 |goto Duskwood 28.11,31.46
-step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   only completed(133)
   note Bring Abercrombie's Letter to Ello Ebonlocke, Mayor of Darkshire.
@@ -184,6 +189,9 @@ step
   talk Sven Yorgen##311
   turnin Morbent Fel##55 |goto Duskwood 7.78,34.07
 step
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
+step
   note Speak with Sirra Von'Indi in Darkshire.
   talk Sirra Von'Indi##268
   turnin The Weathered Grave##225 |goto Duskwood 72.62,47.62
@@ -207,14 +215,14 @@ step
   note Kill Stalvan Mistmantle and show Madame Eva his family ring.
   collect Mistmantle Family Ring##3629 |q 98 |goto Duskwood 77.35,36.19 |tip {dropsfrom}Stalvan Mistmantle
 step
+  only completed(97)
+  talk Madame Eva##265
+  turnin The Legend of Stalvan##98 |goto Duskwood 75.79,45.32
+step
   only haveq(228)
   note Kill Mor'Ladim, then return his skull to Commander Althea Ebonlocke in Darkshire.
   kill Mor'Ladim##522 |q 228 |goto Duskwood 16.67,37.35 |elite
   collect Mor'Ladim's Skull##3514 |q 228 |goto Duskwood 16.67,37.35
-step
-  only completed(97)
-  talk Madame Eva##265
-  turnin The Legend of Stalvan##98 |goto Duskwood 75.79,45.32
 step
   only haveq(228)
   talk Commander Althea Ebonlocke##264
@@ -235,11 +243,17 @@ step
 step
   only haveq(231)
   note Take Sarah Ladimore's ring to Morgan Ladimore's grave.
+  click A Weathered Grave##61
   turnin A Daughter's Love##231 |goto Duskwood 17.73,29.08
 step
   note Zardeth the Black Claw wants you to bring him a Tear of Tilloa from Darkshire and a Musquash Root from the Wetlands.
   collect Tear of Tilloa##2779 |q 335/1 |goto Duskwood 78.35,35.95
   collect Musquash Root##2784 |q 335 |goto Wetlands 64.78,75.32
+step
+  only completed(1243)
+  note Bring the Defias Docket to Elling Trias in Stormwind.
+  talk Elling Trias##482
+  turnin The Missing Diplomat##1245 |goto Stormwind City 66.03,74.1 |tip {turninat}Stormwind City
 step
   talk Zardeth of the Black Claw##1435
   turnin A Noble Brew##335 |goto Stormwind City 40.14,85.31 |tip {turninat}Stormwind City
@@ -247,18 +261,9 @@ step
   talk Zardeth of the Black Claw##1435
   accept A Noble Brew##336 |goto Stormwind City 40.14,85.31
 step
-  only completed(1243)
-  note Bring the Defias Docket to Elling Trias in Stormwind.
-  talk Elling Trias##482
-  turnin The Missing Diplomat##1245 |goto Stormwind City 66.03,74.1 |tip {turninat}Stormwind City
-step
   note Take the Black Claw Stout to Lord Wishock in the Hall of Petitioners.
   talk Lord Baurles K. Wishock##1439
   turnin A Noble Brew##336 |goto Stormwind City 77.88,48.95 |tip {turninat}Stormwind City
-step
-  only Warrior completed(1705)
-  talk Grimand Elmore##1416
-  turnin Grimand's Armor##1706 |goto Stormwind City 59.73,33.78 |tip {turninat}Stormwind City
 step
   only not Dwarf not NightElf not Skyborne Warlock
   talk Zardeth of the Black Claw##1435
@@ -268,10 +273,6 @@ step
   note Speak with Zggi, the servant of Zardeth the Blackclaw, to claim your reward.
   talk Zggi##1733
   turnin You Have Served Us Well##397 |goto Stormwind City 40.21,85.31 |tip {turninat}Stormwind City
-step
-  only Warrior completed(1708)
-  talk Klockmort Spannerspan##6169
-  turnin Klockmort's Creation##1709 |goto Ironforge 67.92,46.1 |tip {turninat}Ironforge
 step
   only Shaman level>=30
   talk Eldrun Stormbreaker##258098

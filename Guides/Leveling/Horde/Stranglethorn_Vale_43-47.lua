@@ -5,17 +5,17 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-47)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "2e7b2358",
+	rev = "e40dc78d",
 }, [[
 step
   ding 41
 step
-  note {fp}Thysta
-  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
-step
   only completed(596) completed(629)
   talk Kin'weelay##2519
   accept Split Bone Necklace##598 |goto Stranglethorn Vale 32.27,27.71
+step
+  note {fp}Thysta
+  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
 step
   talk Nimboya##2497
   accept Grim Message##2932 |goto Stranglethorn Vale 32.16,27.72
@@ -116,6 +116,23 @@ step
   note Bring 10 Bundles of Akiris Reed to Privateer Bloads in Booty Bay.
   collect 10 Akiris Reed##4029 |q 617 |goto Stranglethorn Vale 26.2,62.42 |tip {dropsfrom}Naga Explorer
 step
+  talk Crank Fizzlebub##2498
+  turnin Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
+step
+  talk Privateer Bloads##2494
+  turnin Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
+step
+  only completed(607)
+  talk "Sea Wolf" MacKinley##2501
+  turnin Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
+step
+  only completed(597)
+  talk Dizzy One-Eye##2493
+  turnin Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
+step
+  talk Fin Fizracket##2486
+  turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
+step
   collect Cortello's Riddle##2554 |goto Stranglethorn Vale 29.19,88.6 |tip Loot the quest item here — it starts the quest.
   accept Cortello's Riddle##624 |goto Stranglethorn Vale 29.19,88.6
 step
@@ -125,26 +142,9 @@ step
   kill Fleet Master Firallon##2546 |q 608/3 |goto Stranglethorn Vale 30.58,90.63
   kill Captain Stillwater##2550 |q 608 |goto Stranglethorn Vale 32.87,88.2
 step
-  talk Fin Fizracket##2486
-  turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
-step
-  only completed(597)
-  talk Dizzy One-Eye##2493
-  turnin Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
-step
   only completed(599)
   talk Fleet Master Seahorn##2487
   turnin The Bloodsail Buccaneers##608 |goto Stranglethorn Vale 27.17,77.01
-step
-  only completed(607)
-  talk "Sea Wolf" MacKinley##2501
-  turnin Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
-step
-  talk Privateer Bloads##2494
-  turnin Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
-step
-  talk Crank Fizzlebub##2498
-  turnin Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
 step
   only completed(607) level>=44
   talk "Sea Wolf" MacKinley##2501
@@ -193,6 +193,7 @@ step
   accept Big Game Hunter##208 |goto Stranglethorn Vale 35.66,10.81
 step
   only completed(584)
+  click Bubbling Cauldron##2076
   turnin Speaking with Gan'zulah##586 |goto Stranglethorn Vale 32.22,27.6
 step
   only completed(584) completed(585)
@@ -314,13 +315,14 @@ step
   talk Captain Hecklebury Smotts##2500
   turnin Facing Negolash##8554 |goto Stranglethorn Vale 26.69,73.61
 step
+  note Solve the riddle!
+  click A Soggy Scroll##2553
+  turnin Cortello's Riddle##624 |goto Swamp of Sorrows 22.87,48.19 |tip {turninat}Swamp of Sorrows
+step
   only haveq(1420)
   note Bring Neeka's Report to Helgrum the Swift in Stonard.
   talk Helgrum the Swift##1442
   turnin Report to Helgrum##1420 |goto Swamp of Sorrows 47.74,55.2 |tip {turninat}Swamp of Sorrows
-step
-  note Solve the riddle!
-  turnin Cortello's Riddle##624 |goto Swamp of Sorrows 22.87,48.19 |tip {turninat}Swamp of Sorrows
 step
   click A Soggy Scroll##2553
   accept Cortello's Riddle##625 |goto Swamp of Sorrows 22.87,48.19
@@ -362,6 +364,7 @@ step
   turnin Errand for Apothecary Zinge##238 |goto Undercity 50.14,67.97 |tip {turninat}Undercity
 step
   note Solve the riddle!
+  click Musty Scroll##2555
   turnin Cortello's Riddle##625 |goto Dustwallow Marsh 31.11,66.14 |tip {turninat}Dustwallow Marsh
 step
   click Musty Scroll##2555

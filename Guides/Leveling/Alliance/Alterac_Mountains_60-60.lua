@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Alterac Mountains (60-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "eab5865d",
+	rev = "1b9b2805",
 }, [[
 step
   ding 57
@@ -27,8 +27,16 @@ step
   note Slay 6 Ravasaur Matriarchs, 9 Ironhide Ravasaurs and Venomridge in Shaper's Terrace.
   kill Venomridge##261813 |q 95924 |elite
 step
+  only haveq(95924)
+  talk Curator Thorius##8256
+  turnin Panic at the Digsite##95924 |goto Ironforge 71.5,15.74 |tip {turninat}Ironforge
+step
   talk Curator Thorius##8256
   accept Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74
+step
+  note Find Interesting Landmarks in Shaper's Terrace and fill out the explorer's map at each.
+  talk Curator Thorius##8256
+  turnin Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74 |tip {turninat}Ironforge
 step
   only Rogue
   note Speak with Lord Jorach Ravenholdt in Ravenholdt Manor.
@@ -57,6 +65,10 @@ step
   talk Lieutenant Connar##266524
   turnin The Orphan##96797 |goto Blasted Lands 66.07,19.4 |tip {turninat}Blasted Lands
 step
+  note Deliver the Free Ticket Voucher to Gelvas Grimgate, located inside the Darkmoon Faire carnival.
+  talk Gelvas Grimegate##14828
+  turnin The Darkmoon Faire##7905 |goto Elwynn Forest 41.5,68.87 |tip {turninat}Elwynn Forest
+step
   note Speak with Mathias Shaw in Old Town Stormwind. He resides in the Barracks.
   talk Master Mathias Shaw##332
   turnin The First and the Last##6182 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
@@ -67,16 +79,4 @@ step
   note Speak with Mathias Shaw again if you wish to accept his task.
   talk Master Mathias Shaw##332
   turnin Honor the Dead##6183 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
-step
-  note Deliver the Free Ticket Voucher to Gelvas Grimgate, located inside the Darkmoon Faire carnival.
-  talk Gelvas Grimegate##14828
-  turnin The Darkmoon Faire##7905 |goto Elwynn Forest 41.5,68.87 |tip {turninat}Elwynn Forest
-step
-  only haveq(95924)
-  talk Curator Thorius##8256
-  turnin Panic at the Digsite##95924 |goto Ironforge 71.5,15.74 |tip {turninat}Ironforge
-step
-  note Find Interesting Landmarks in Shaper's Terrace and fill out the explorer's map at each.
-  talk Curator Thorius##8256
-  turnin Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74 |tip {turninat}Ironforge
 ]])

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Hinterlands (47-51)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Searing Gorge (48-50)",
-	rev = "58d710d8",
+	rev = "b41f2bcd",
 }, [[
 step
   ding 46
@@ -37,14 +37,18 @@ step
 step
   only haveq(626)
   note Solve the riddle!
+  click Cortello's Treasure##2556
   turnin Cortello's Riddle##626 |goto The Hinterlands 80.79,46.82
 step
-  note {fp}Gorkas
-  goto The Hinterlands 81.7,81.76 |tip {vendor}
+  click Rin'ji's Secret##142127
+  turnin Rin'ji is Trapped!##2742 |goto The Hinterlands 86.3,59.01
 step
   only level>=48
   talk Katoom the Angler##14740
   accept Gammerita, Mon!##7816 |goto The Hinterlands 80.33,81.54
+step
+  note {fp}Gorkas
+  goto The Hinterlands 81.7,81.76 |tip {vendor}
 step
   talk Huntsman Markhor##14741
   accept Stalking the Stalkers##7828 |goto The Hinterlands 79.16,79.53
@@ -63,8 +67,6 @@ step
 step
   talk Mystic Yayo'jin##14739
   accept Cannibalistic Cousins##7844 |goto The Hinterlands 78.8,78.25
-step
-  turnin Rin'ji is Trapped!##2742 |goto The Hinterlands 86.3,59.01
 step
   click Rin'ji's Secret##142127
   accept Rin'ji's Secret##2782 |goto The Hinterlands 86.3,59.01

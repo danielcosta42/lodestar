@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "9bebe4ec",
+	rev = "13dd38ed",
 }, [[
 step
   ding 12
@@ -14,13 +14,13 @@ step
   talk Elanaria##4088
   accept The Shade of Elura##1686 |goto Darnassus 57.3,34.61
 step
-  note {fp}Caylais Moonfeather
-  goto Darkshore 36.34,45.58 |tip {vendor}
-step
   only Warrior completed(1683,1678,1639)
   note Bring 8 loads of Elunite Ore and the Medallion of Elura to Elanaria in Darnassus.
   collect Elunite Ore##6808 |q 1686/1 |goto Darkshore 32.21,44.42 |tip {dropsfrom}Crate of Elunite
   collect Elura's Medallion##6809 |q 1686 |goto Darkshore 31.64,44.86 |tip {dropsfrom}Shade of Elura
+step
+  note {fp}Caylais Moonfeather
+  goto Darkshore 36.34,45.58 |tip {vendor}
 step
   talk Wizbang Cranktoggle##3666
   accept Buzzbox 827##983 |goto Darkshore 36.97,44.13
@@ -54,6 +54,7 @@ step
   note Collect 6 Crawler Legs and place them in Buzzbox 827.
   collect 6 Crawler Leg##5385 |q 983 |goto Darkshore 36.2,44.48 |tip {dropsfrom}Pygmy Tide Crawler, Young Reef Crawler, Tide Crawler
 step
+  click Buzzbox 827##17182
   turnin Buzzbox 827##983 |goto Darkshore 36.64,46.26
 step
   click Buzzbox 827##17182
@@ -62,6 +63,7 @@ step
   note Collect 3 Thresher Eyes from Darkshore Threshers in the deep sea near Buzzbox 411.
   collect 3 Thresher Eye##5412 |q 1001 |goto Darkshore 33.77,38.38 |tip {dropsfrom}Darkshore Thresher, Elder Darkshore Thresher
 step
+  click Buzzbox 411##17183
   turnin Buzzbox 411##1001 |goto Darkshore 41.96,28.62
 step
   click Buzzbox 411##17183
@@ -120,7 +122,11 @@ step
   note Recover the Sea Turtle Remains from the Skeletal Sea Turtle in the waters west of Auberdine, and then speak with Gwennyth Bly'Leggonde back in Auberdine.
   collect Sea Turtle Remains##12289 |q 4681 |goto Darkshore 31.82,46.31 |tip {dropsfrom}Skeletal Sea Turtle
 step
+  talk Gwennyth Bly'Leggonde##10219
+  turnin Washed Ashore##4681 |goto Darkshore 36.62,45.59
+step
   only haveq(4812)
+  click Mysterious Red Crystal##175524
   turnin As Water Cascades##4812 |goto Darkshore 47.32,48.68
 step
   only completed(4812)
@@ -163,9 +169,6 @@ step
 step
   talk Tharnariun Treetender##3701
   turnin Plagued Lands##2118 |goto Darkshore 38.84,43.42
-step
-  talk Gwennyth Bly'Leggonde##10219
-  turnin Washed Ashore##4681 |goto Darkshore 36.62,45.59
 step
   only haveq(4813)
   note Report back what you have found to Sentinel Glynda Nal'Shea in Auberdine.
@@ -244,6 +247,7 @@ step
   collect 5 Scaber Stalk##5271 |q 947/1 |goto Darkshore 55.54,34.4
   collect 1 Death Cap##5270 |q 947 |goto Darkshore 55.75,36.2
 step
+  click Buzzbox 323##17184
   turnin Buzzbox 323##1002 |goto Darkshore 51.29,24.57
 step
   click Buzzbox 323##17184
@@ -362,12 +366,17 @@ step
   note Collect 4 Grizzled Scalps from Grizzled Thistle Bears to the south of Auberdine and place them in Buzzbox 525.
   collect 4 Grizzled Scalp##5414 |q 1003 |goto Darkshore 39.3,81.36 |tip {dropsfrom}Grizzled Thistle Bear, Den Mother
 step
+  click Buzzbox 525##17185
+  turnin Buzzbox 525##1003 |goto Darkshore 41.39,80.56
+step
+  click Scrying Bowl##10076
   turnin The Master's Glaive##944 |goto Darkshore 38.6,86.2
 step
   click Scrying Bowl##10076
   accept The Twilight Camp##949 |goto Darkshore 38.6,86.2
 step
   note Find a clue in the Twilight's Hammer camp at the Master's Glaive.
+  click Twilight Tome##12666
   turnin The Twilight Camp##949 |goto Darkshore 38.54,86.05
 step
   click Twilight Tome##12666
@@ -398,8 +407,6 @@ step
   note Bring Onu the recovered Insane Scribbles.
   talk Onu##3616
   turnin Return to Onu##950 |goto Darkshore 43.55,76.29
-step
-  turnin Buzzbox 525##1003 |goto Darkshore 41.39,80.56
 step
   click Beached Sea Turtle##176198
   accept Beached Sea Turtle##4731 |goto Darkshore 31.67,83.68
@@ -491,6 +498,11 @@ step
   note Find and return the three pieces of Gelkak's Key to Gelkak Gyromast.
   collect Top of Gelkak's Key##7498 |q 2098/1 |goto Darkshore 38.85,90.08 |tip {dropsfrom}Giant Foreststrider
   collect Middle of Gelkak's Key##7499 |q 2098/2 |goto Darkshore 36.12,50.61 |tip {dropsfrom}Greymist Raider, Greymist Coastrunner, Greymist Seer
+step
+  talk Terenthis##3693
+  turnin A Lost Master##986 |goto Darkshore 39.37,43.48
+step
+  note Find and return the three pieces of Gelkak's Key to Gelkak Gyromast.
   collect Bottom of Gelkak's Key##7500 |q 2098 |goto Darkshore 51.73,22.54 |tip {dropsfrom}Encrusted Tide Crawler, Raging Reef Crawler
 step
   note Bring 6 Mathystra Relics to Onu at the Grove of the Ancients.
@@ -512,9 +524,6 @@ step
 step
   talk Gelkak Gyromast##6667
   turnin Gyromast's Revenge##2078 |goto Darkshore 56.66,13.48
-step
-  talk Terenthis##3693
-  turnin A Lost Master##986 |goto Darkshore 39.37,43.48
 step
   talk Terenthis##3693
   accept A Lost Master##993 |goto Darkshore 39.37,43.48
@@ -553,6 +562,11 @@ step
   talk Sentinel Selarin##3694
   accept Trek to Ashenvale##990 |goto Darkshore 39.28,43.46
 step
+  only NightElf completed(6342)
+  note Bring Laird's Response to Nessa Shadowsong.
+  talk Nessa Shadowsong##10118
+  turnin Return to Nessa##6343 |goto Teldrassil 56.26,92.44 |tip {turninat}Teldrassil
+step
   only Warrior completed(1683,1678,1639)
   talk Elanaria##4088
   turnin The Shade of Elura##1686 |goto Darnassus 57.3,34.61 |tip {turninat}Darnassus
@@ -585,10 +599,14 @@ step
   talk Chief Archaeologist Greywhisker##2912
   accept Trouble In Darkshore?##730 |goto Darnassus 31.24,84.51
 step
-  only NightElf completed(6342)
-  note Bring Laird's Response to Nessa Shadowsong.
-  talk Nessa Shadowsong##10118
-  turnin Return to Nessa##6343 |goto Teldrassil 56.26,92.44 |tip {turninat}Teldrassil
+  note Travel to Auberdine and look for signs of the dwarven excavation team.
+  talk Archaeologist Hollee##2913
+  turnin Trouble In Darkshore?##730 |goto Darkshore 37.44,41.84
+step
+  only completed(940)
+  note Deliver Fandral's message to Onu in the Grove of the Ancients in Darkshore, south of Auberdine.
+  talk Onu##3616
+  turnin Grove of the Ancients##952 |goto Darkshore 43.55,76.29
 step
   talk Sentinel Onaeya##11806
   turnin One Shot.  One Kill.##5713 |goto Ashenvale 26.6,36.73 |tip {turninat}Ashenvale
@@ -608,17 +626,8 @@ step
   talk Raene Wolfrunner##3691
   turnin Trek to Ashenvale##990 |goto Ashenvale 36.62,49.58 |tip {turninat}Ashenvale
 step
-  note Travel to Auberdine and look for signs of the dwarven excavation team.
-  talk Archaeologist Hollee##2913
-  turnin Trouble In Darkshore?##730 |goto Darkshore 37.44,41.84
-step
   talk Archaeologist Hollee##2913
   accept The Absent Minded Prospector##729 |goto Darkshore 37.44,41.84
-step
-  only completed(940)
-  note Deliver Fandral's message to Onu in the Grove of the Ancients in Darkshore, south of Auberdine.
-  talk Onu##3616
-  turnin Grove of the Ancients##952 |goto Darkshore 43.55,76.29
 step
   note Travel south and check on Prospector Remtravel.
   talk Prospector Remtravel##2917

@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Silithus (55-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "0ea2b500",
+	rev = "5f6366dd",
 }, [[
 step
   ding 54
@@ -31,9 +31,6 @@ step
   note Free the spirits of 8 Tortured Druids and 8 Tortured Sentinels in Southwind Village, and then return to Layo Starstrike at the Valor's Rest graveyard of Silithus.
   kill Tortured Sentinel##12179 |q 1125/2 |goto Silithus 63.59,52.79
   kill Tortured Druid##12178 |q 1125 |goto Silithus 62.65,52.84
-step
-  note {fp}Runk Windtamer
-  goto Silithus 48.68,36.67 |tip {vendor}
 step
   only haveq(8276)
   note Talk to Windcaller Proudhorn at Cenarion Hold in Silithus.
@@ -160,6 +157,9 @@ step
   only level>=57
   talk Bor Wildmane##15306
   accept Secret Communication##8318 |goto Silithus 48.57,37.78
+step
+  note {fp}Runk Windtamer
+  goto Silithus 48.68,36.67 |tip {vendor}
 step
   talk Scout Bloodfist##17081
   accept Report to General Kirika##9416 |goto Silithus 48.95,36.69

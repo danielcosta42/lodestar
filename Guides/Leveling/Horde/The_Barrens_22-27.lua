@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "e2fae43f",
+	rev = "8e3d3b58",
 }, [[
 step
   ding 21
@@ -43,22 +43,22 @@ step
   kill Lakota'mani##3474 |goto The Barrens 47.41,51.29 |tip Loot the quest item here — it starts the quest.
   accept Lakota'mani##883 |goto The Barrens 47.41,51.29
 step
-  note {fp}Omusa Thunderhorn
-  goto The Barrens 44.45,59.15 |tip {vendor}
+  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
+  talk Jorn Skyseer##3387
+  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
 step
   only level>=23
   talk Grunt Logmar##5911
   accept Wrongly Blamed, Justly Corrected##97250 |goto The Barrens 44.62,59.27
+step
+  note {fp}Omusa Thunderhorn
+  goto The Barrens 44.45,59.15 |tip {vendor}
 step
   kill Owatanka##3473 |goto The Barrens 49.2,61.6 |tip Loot the quest item here — it starts the quest.
   accept Owatanka##884 |goto The Barrens 49.2,61.6
 step
   talk Tatternack Steelforge##3433
   accept Weapons of Choice##893 |goto The Barrens 45.1,57.68
-step
-  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
-  talk Jorn Skyseer##3387
-  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
 step
   note Bring Owatanka's Tailspike to Jorn at Camp Taurajo.
   talk Jorn Skyseer##3387
@@ -91,6 +91,10 @@ step
   note Fill the Empty Brown Waterskin at the watering hole below Brine's hut and return it to her in the Barrens.
   collect Filled Brown Waterskin##7769 |q 1535 |goto The Barrens 44.28,76.75 |tip {dropsfrom}Quilboar Watering Hole
 step
+  only Shaman
+  talk Brine##5899
+  turnin Call of Water##1535 |goto The Barrens 43.42,77.41
+step
   only haveq(97250)
   note Slay Alliance soldiers encroaching into the Barrens at the border to Dustwallow Marsh, then return to Grunt Logmar at Camp Taurajo.
   kill Outraged Pillager##268623 |q 97250/2 |goto The Barrens 49.11,76.97 |elite
@@ -100,10 +104,6 @@ step
   kill Stormhide##3238 |q 98093/2 |goto The Barrens 47.83,75.91
   kill Hecklefang Stalker##4128 |q 98093 |goto The Barrens 47.11,77.38
 step
-  only Shaman
-  talk Brine##5899
-  turnin Call of Water##1535 |goto The Barrens 43.42,77.41
-step
   talk Sulhasa##14242
   turnin Field to Clear##98093 |goto The Barrens 47.93,77.62
 step
@@ -112,6 +112,9 @@ step
 step
   note Gann Stonespire wants you to kill 15 Bael'dun Excavators and 5 Bael'dun Foremen.
   kill Bael'dun Excavator##3374 |q 843 |goto The Barrens 47.61,85.33
+step
+  talk Gann Stonespire##3341
+  turnin Gann's Reclamation##843 |goto The Barrens 45.89,77
 step
   note Bring Washte Pawne's Feather to Jorn Skyseer at Camp Taurajo.
   talk Jorn Skyseer##3387
@@ -127,9 +130,6 @@ step
   only completed(5052)
   talk Mangletooth##3430
   accept Betrayal from Within##879 |goto The Barrens 44.55,59.26
-step
-  talk Gann Stonespire##3341
-  turnin Gann's Reclamation##843 |goto The Barrens 45.89,77
 step
   talk Gann Stonespire##3341
   accept Revenge of Gann##846 |goto The Barrens 45.89,77
@@ -155,6 +155,10 @@ step
   talk Gann Stonespire##3341
   turnin Revenge of Gann##849 |goto The Barrens 45.89,77
 step
+  only completed(5052)
+  talk Mangletooth##3430
+  turnin Betrayal from Within##879 |goto The Barrens 44.55,59.26
+step
   talk Korran##3428
   turnin Egg Hunt##868 |goto The Barrens 51.07,29.63
 step
@@ -165,10 +169,6 @@ step
   only completed(1062)
   talk Seereth Stonebreak##4049
   accept Shredding Machines##1068 |goto The Barrens 35.26,27.88
-step
-  only completed(5052)
-  talk Mangletooth##3430
-  turnin Betrayal from Within##879 |goto The Barrens 44.55,59.26
 step
   only completed(5052)
   talk Mangletooth##3430

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Searing Gorge (48-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Teldrassil (48-55)",
-	rev = "9de2339e",
+	rev = "69286f39",
 }, [[
 step
   ding 46
@@ -28,6 +28,7 @@ step
 step
   only haveq(4451)
   note Search Searing Gorge and find a use for the Grimesilt Outhouse Key you have found.
+  click Wooden Outhouse##173265
   turnin The Key to Freedom##4451 |goto Searing Gorge 65.59,62.17
 step
   only level>=48
@@ -40,6 +41,7 @@ step
   note Help Dorius get back to Ironforge.
   goto Searing Gorge 74.47,19.44 |tip Dorius Escort
 step
+  click Singed Letter##175704
   turnin Suntara Stones##3367 |goto Searing Gorge 74.45,19.29
 step
   click Singed Letter##175704
@@ -175,6 +177,7 @@ step
 step
   only haveq(3454)
   note Take the Torch of Retribution.
+  click Torch of Retribution##149047
   turnin The Torch of Retribution##3454 |goto Searing Gorge 39.06,39.07
 step
   only completed(3454)
@@ -214,6 +217,7 @@ step
 step
   only haveq(3481)
   note Open the chest.
+  click Hoard of the Black Dragonflight##149502
   turnin Trinkets...##3481 |goto Searing Gorge 38.85,38.99
 step
   only haveq(3181)
@@ -265,6 +269,7 @@ step
   note Find the Mysterious Artifact being guarded by the Twilight's Hammer Idolaters in the northwest quadrant of the Searing Gorge and bring it to the Altar of Suntara in the Slag Pit.
   collect Mysterious Artifact##10442 |q 3372 |goto Searing Gorge 29.14,25.87 |tip {dropsfrom}Twilight Artifact
 step
+  click Altar of Suntara##148498
   turnin Release Them##3372 |goto Searing Gorge 41.25,25.41
 step
   only level>=52

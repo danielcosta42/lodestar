@@ -5,17 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "fb93bada",
+	rev = "f76e9a97",
 }, [[
 step
   ding 55
 step
-  note {fp}Khaelyn Steelwing
-  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
-step
   only not completed(5401) not completed(5405) not haveq(5401) not haveq(5405)
   talk Duke Nicholas Zverenhoff##11039
   accept Argent Dawn Commission##5503 |goto Eastern Plaguelands 71.63,50.09
+step
+  note {fp}Khaelyn Steelwing
+  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
 step
   talk Caretaker Alen##11038
   accept Zaeldarr the Outcast##6021 |goto Eastern Plaguelands 69.93,53.72
@@ -175,6 +175,7 @@ step
   note Huntsman Leopold at Light's Hope Chapel in the Eastern Plaguelands wants 30 Crypt Fiend Parts.
   collect 30 Crypt Fiend Parts##22525 |q 9124 |goto Eastern Plaguelands 12.84,25.99 |tip {dropsfrom}Crypt Fiend, Crypt Walker, Crypt Horror
 step
+  click Mound of Dirt##177675
   turnin Hameya's Plea##6024 |goto Eastern Plaguelands 23.58,73.79
 step
   only haveq(9124)
@@ -319,6 +320,7 @@ step
   accept Hidden Treasures##5942 |goto Eastern Plaguelands 31.15,77.98
 step
   note Bring Joseph's Key to Joseph's Chest.
+  click Joseph's Chest##177544
   turnin Hidden Treasures##5942 |goto Eastern Plaguelands 30.92,77.78
 step
   note {travel}Mount Hyjal

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (22-29)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Elwynn Forest (22-28)",
-	rev = "dca21647",
+	rev = "2b62976f",
 }, [[
 step
   ding 21
@@ -122,18 +122,21 @@ step
   collect Flagongut's Fossil##5234 |q 943 |goto Wetlands 38.86,52.21
 step
   note Search the crates and barrels at the coastal Murloc camps.
+  click Damaged Crate##261
   turnin Reclaiming Goods##281 |goto Wetlands 13.52,41.38
 step
   click Damaged Crate##261
   accept The Search Continues##284 |goto Wetlands 13.52,41.38
 step
   note Search for the Menethil Statuette.
+  click Sealed Barrel##142151
   turnin The Search Continues##284 |goto Wetlands 13.6,38.22
 step
   click Sealed Barrel##142151
   accept Search More Hovels##285 |goto Wetlands 13.6,38.22
 step
   note Continue searching the Murloc hovels for the Menethil Statuette.
+  click Half-buried Barrel##259
   turnin Search More Hovels##285 |goto Wetlands 13.94,34.81
 step
   click Half-buried Barrel##259
@@ -343,6 +346,7 @@ step
 step
   only completed(161)
   note Chief Engineer Hinderweir wants you to swim down to the base of the dam, locate the powder keg and stir in the Disarming Mixture to prevent an explosion.
+  click Explosive Charge##1585
   turnin A Dark Threat Looms##280 |goto Loch Modan 50.58,14.3 |tip {turninat}Loch Modan
 step
   note Bring the Menethil Statuette to Highlord Bolvar Fordragon in Stormwind Keep.
@@ -364,6 +368,7 @@ step
 step
   only completed(269)
   note Search the wreckage of The Flying Osprey in the Wetlands.
+  click Waterlogged Chest##2734
   turnin Lightforge Iron##321 |goto Wetlands 12.11,64.19
 step
   only completed(269) not completed(324) not haveq(324)

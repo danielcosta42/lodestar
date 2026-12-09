@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (53-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Western Plaguelands (54-58)",
-	rev = "e16390af",
+	rev = "8195fcf2",
 }, [[
 step
   ding 51
@@ -98,6 +98,7 @@ step
   turnin Essence of Seeping Slimes##97049 |goto Undercity 47.45,73.35 |tip {turninat}Undercity
 step
   note Find someplace suitable in the center of the Northridge Lumber Mill in Western Plaguelands to place the Barrel of Plagueland Termites.
+  click Termite Barrel##177491
   turnin A Plague Upon Thee##5902 |goto Western Plaguelands 48.34,31.99 |tip {turninat}Western Plaguelands
 step
   note Proceed to the Scarlet Crusade's base camp between Felstone Field and Dalson's Tears and destroy their command tent.
@@ -144,6 +145,7 @@ step
   note Go to Felstone Field in Western Plaguelands to locate and defeat the Cauldron Lord present there. It may have a key that will allow access to the cauldron. You must have the Empty Felstone Field Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Felstone Field Cauldron Key##13194 |q 5229 |goto Western Plaguelands 36.93,57.41 |tip {dropsfrom}Cauldron Lord Bilemaw
 step
+  click Scourge Cauldron##176361
   turnin Target: Felstone Field##5229 |goto Western Plaguelands 37.25,56.78 |tip {turninat}Western Plaguelands
 step
   talk High Executor Derrington##10837

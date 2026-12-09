@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (41-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Feralas (43-48)",
-	rev = "d564a6ce",
+	rev = "e8688b03",
 }, [[
 step
   ding 40
@@ -22,9 +22,6 @@ step
   only completed(95296)
   talk Tazzik##260857
   accept Coming to Collect##95312 |goto Tanaris 67.35,23.98
-step
-  note {fp}Bera Stonehammer
-  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   only haveq(1188)
   note Bring the Seaforium Booster to Shreev in Gadgetzan.
@@ -160,6 +157,9 @@ step
 step
   note Bring the head of Caliph Scorpidsting to Chief Engineer Bilgewhizzle in Gadgetzan.
   collect Caliph Scorpidsting's Head##8723 |q 2781 |goto Tanaris 61.77,38.17 |tip {dropsfrom}Caliph Scorpidsting
+step
+  note {fp}Bera Stonehammer
+  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   talk Chief Engineer Bilgewhizzle##7407
   turnin WANTED: Caliph Scorpidsting##2781 |goto Tanaris 52.46,28.51

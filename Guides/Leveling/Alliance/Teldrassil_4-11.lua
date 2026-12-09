@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Teldrassil (4-11)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Darkshore (13-20)",
-	rev = "9c23d507",
+	rev = "d430242e",
 }, [[
 step
   only level>=1
@@ -105,6 +105,16 @@ step
   talk Dirania Silvershine##8583
   accept A Good Friend##4495 |goto Teldrassil 60.9,41.96
 step
+  only NightElf Rogue haveq(3118)
+  note Read the Encrypted Sigil and speak to Frahun Shadewhisper in Shadowglen.
+  talk Frahun Shadewhisper##3594
+  turnin Encrypted Sigil##3118 |goto Teldrassil 59.64,38.66
+step
+  only NightElf Warrior haveq(3116)
+  note Read the Simple Sigil and speak to Alyissia in Shadowglen.
+  talk Alyissia##3593
+  turnin Simple Sigil##3116 |goto Teldrassil 59.64,38.44
+step
   talk Gilshalan Windwalker##2082
   accept Webwood Venom##916 |goto Teldrassil 57.81,41.65
 step
@@ -123,16 +133,6 @@ step
 step
   note Bring 10 Webwood Venom Sacs to Gilshalan Windwalker at Aldrassil.
   collect 10 Webwood Venom Sac##5166 |q 916 |goto Teldrassil 56.9,28.42 |tip {dropsfrom}Webwood Spider
-step
-  only NightElf Warrior haveq(3116)
-  note Read the Simple Sigil and speak to Alyissia in Shadowglen.
-  talk Alyissia##3593
-  turnin Simple Sigil##3116 |goto Teldrassil 59.64,38.44
-step
-  only NightElf Rogue haveq(3118)
-  note Read the Encrypted Sigil and speak to Frahun Shadewhisper in Shadowglen.
-  talk Frahun Shadewhisper##3594
-  turnin Encrypted Sigil##3118 |goto Teldrassil 59.64,38.66
 step
   only haveq(457)
   note Conservator Ilthalaine needs you to kill 7 Mangy Nightsabers and 7 Thistle Boars.
@@ -321,6 +321,9 @@ step
   talk Denalan##2080
   accept Rellian Greenspyre##922 |goto Teldrassil 60.9,68.49
 step
+  talk Zenn Foulhoof##2150
+  turnin Seek Redemption!##489 |goto Teldrassil 60.35,56.16
+step
   note Seek out Gaerolas Talvethren in Starbreeze Village.
   talk Gaerolas Talvethren##2107
   turnin A Troubling Breeze##475 |goto Teldrassil 66.26,58.52
@@ -343,9 +346,6 @@ step
   note Return to Athridas Bearmantle in Dolanaar.
   talk Athridas Bearmantle##2078
   turnin Gnarlpine Corruption##476 |goto Teldrassil 55.96,57.27
-step
-  talk Zenn Foulhoof##2150
-  turnin Seek Redemption!##489 |goto Teldrassil 60.35,56.16
 step
   talk Tallonkai Swiftroot##3567
   turnin The Emerald Dreamcatcher##2438 |goto Teldrassil 55.57,56.95
@@ -418,11 +418,20 @@ step
   talk Denalan##2080
   turnin Timberling Sprouts##919 |goto Teldrassil 60.9,68.49
 step
+  talk Sentinel Kyra Starsong##2081
+  turnin Escaping Ban'ethil##99053 |goto Teldrassil 56,59.52
+step
+  talk Athridas Bearmantle##2078
+  turnin The Relics of Wakening##483 |goto Teldrassil 55.96,57.27
+step
   talk Corithras Moonrage##3515
   turnin Crown of the Earth##933 |goto Teldrassil 56.14,61.71
 step
   note Tallonkai Swiftroot in Dolanaar wants you to kill 7 Gnarlpine Mystics and find the Missing Jewel.
   kill Gnarlpine Mystic##7235 |q 2459 |goto Teldrassil 68.64,52.3
+step
+  talk Tallonkai Swiftroot##3567
+  turnin Ferocitas the Dream Eater##2459 |goto Teldrassil 55.57,56.95
 step
   talk Sentinel Shayla Nightbreeze##2155
   accept Bounty: Gnarlpine Furbolg##490 |goto Teldrassil 40.46,50.73
@@ -437,18 +446,9 @@ step
   click Strange Fronded Plant##6752
   accept The Shimmering Frond##931 |goto Teldrassil 34.61,28.76
 step
-  talk Athridas Bearmantle##2078
-  turnin The Relics of Wakening##483 |goto Teldrassil 55.96,57.27
-step
-  talk Tallonkai Swiftroot##3567
-  turnin Ferocitas the Dream Eater##2459 |goto Teldrassil 55.57,56.95
-step
   note Seek aid from Byancie in Dolanaar for Sentinel Eralya Leafshadow.
   talk Byancie##6094
   turnin Not Dead Yet##99047 |goto Teldrassil 55.29,56.82
-step
-  talk Sentinel Kyra Starsong##2081
-  turnin Escaping Ban'ethil##99053 |goto Teldrassil 56,59.52
 step
   only not Human not Dwarf not Gnome
   talk Byancie##6094
@@ -465,6 +465,9 @@ step
   click Sprouted Frond##7510
   accept The Sprouted Fronds##2399 |goto Teldrassil 60.78,68.59
 step
+  click Sprouted Frond##7510
+  turnin The Sprouted Fronds##2399 |goto Teldrassil 60.78,68.59
+step
   only not Human not Dwarf not Gnome
   note Collect 6 Dewy Lasher Fronds, an Empty Vial, and a Refreshing Spring Water for Byancie in Dolanaar.
   collect 6 Dewy Lasher Frond##286017 |q 99050/1 |goto Teldrassil 57.1,68.98 |tip {dropsfrom}Lasher Sproutling, Blooming Lasher, Wrathvine
@@ -472,8 +475,6 @@ step
   buy Empty Vial##3371 |q 99050/2 |goto Teldrassil 55.27,57.15
   talk Lyrai##3587
   buy Refreshing Spring Water##159 |q 99050 |goto Teldrassil 59.52,40.91
-step
-  turnin The Sprouted Fronds##2399 |goto Teldrassil 60.78,68.59
 step
   note Shayla Nightbreeze on the road outside of Darnassus wants you to bring her 15 Gnarlpine Fangs.
   collect 15 Gnarlpine Fang##5220 |q 490 |goto Teldrassil 66.7,63.34 |tip {dropsfrom}Gnarlpine Ursa, Gnarlpine Gardener, Gnarlpine Warrior
@@ -531,6 +532,7 @@ step
   accept The Oracle Tree##98398 |goto Teldrassil 38.32,34.36
 step
   note Find the Oracle Tree Bark nearby to receive its message.
+  click Oracle Tree Bark##673378
   turnin The Oracle Tree##98398 |goto Teldrassil 36.97,34.04
 step
   click Oracle Tree Bark##673378
@@ -584,13 +586,13 @@ step
   note Use the Taming Rod to tame a Webwood Lurker. Practice your skills, then return the Taming Rod to Dazalar in Dolanaar.
   use Webwood Lurker##1998 |q 6063 |goto Teldrassil 60.14,60.26 |tip {useit}
 step
-  only haveq(98403)
-  note Kill 8 Befouled Webwoods and bring Xethorr the Wicked's Mature Fel Moss to Tallonkai Swiftroot in Dolanaar.
-  kill Befouled Webwood##272096 |q 98403 |goto Teldrassil 49.7,44.61
-step
   only NightElf Hunter not completed(94013) not haveq(94013)
   talk Dazalar##3601
   turnin Taming the Beast##6063 |goto Teldrassil 56.68,59.49
+step
+  only haveq(98403)
+  note Kill 8 Befouled Webwoods and bring Xethorr the Wicked's Mature Fel Moss to Tallonkai Swiftroot in Dolanaar.
+  kill Befouled Webwood##272096 |q 98403 |goto Teldrassil 49.7,44.61
 step
   only haveq(98403)
   talk Tallonkai Swiftroot##3567
@@ -636,6 +638,11 @@ step
   only NightElf Hunter not completed(94013) not haveq(94013)
   talk Dazalar##3601
   accept Training the Beast##6103 |goto Teldrassil 56.68,59.49
+step
+  only NightElf Priest not completed(5627) not completed(5628) not completed(5630) not completed(5631) not completed(5632) not completed(5633) not haveq(5627) not haveq(5628) not haveq(5630) not haveq(5631) not haveq(5632) not haveq(5633)
+  note Speak to Priestess Alathea in Darnassus.
+  talk Priestess Alathea##11401
+  turnin Returning Home##5629 |goto Darnassus 39.52,81.2 |tip {turninat}Darnassus
 step
   only not completed(2518) not haveq(2518)
   note Speak to Sister Aquinne in Darnassus.
@@ -713,11 +720,6 @@ step
   talk Mydrannul##4241
   accept Nessa Shadowsong##6344 |goto Darnassus 70.68,45.38
 step
-  only NightElf Priest not completed(5627) not completed(5628) not completed(5630) not completed(5631) not completed(5632) not completed(5633) not haveq(5627) not haveq(5628) not haveq(5630) not haveq(5631) not haveq(5632) not haveq(5633)
-  note Speak to Priestess Alathea in Darnassus.
-  talk Priestess Alathea##11401
-  turnin Returning Home##5629 |goto Darnassus 39.52,81.2 |tip {turninat}Darnassus
-step
   note Sister Aquinne wants you to speak with Priestess A'moora in the Temple of the Moon.
   talk Priestess A'moora##7313
   turnin The Temple of the Moon##2519 |goto Darnassus 36.65,85.93 |tip {turninat}Darnassus
@@ -734,6 +736,11 @@ step
   talk Lariia##4092
   accept Crown of the Earth##98065 |goto Darnassus 40.35,88.68
 step
+  only NightElf not completed(934) not haveq(934)
+  note Bring the Moonwell Remnants to Tyrande Whisperwind in the Temple of the Moon in Darnassus.
+  talk Tyrande Whisperwind##7999
+  turnin Crown of the Earth##98065 |goto Darnassus 39.1,81.59 |tip {turninat}Darnassus
+step
   talk Sentinel Dalia Sunblade##8396
   accept Eyes of the Sentinels##98067 |goto Darnassus 39.65,89.54
 step
@@ -745,11 +752,6 @@ step
 step
   talk Sentinel Dalia Sunblade##8396
   turnin Eyes of the Sentinels##98067 |goto Darnassus 39.65,89.54 |tip {turninat}Darnassus
-step
-  only NightElf not completed(934) not haveq(934)
-  note Bring the Moonwell Remnants to Tyrande Whisperwind in the Temple of the Moon in Darnassus.
-  talk Tyrande Whisperwind##7999
-  turnin Crown of the Earth##98065 |goto Darnassus 39.1,81.59 |tip {turninat}Darnassus
 step
   only NightElf
   note Speak with Nessa Shadowsong.
@@ -809,14 +811,14 @@ step
   talk Priestess A'moora##7313
   turnin Sathrah's Sacrifice##2520 |goto Darnassus 36.65,85.93 |tip {turninat}Darnassus
 step
+  note Rellian Greenspyre wants you to speak with Denalan at Lake Al'Ameth.
+  talk Denalan##2080
+  turnin Return to Denalan##2498 |goto Teldrassil 60.9,68.49
+step
   only NightElf Druid
   note Use the spell "Teleport: Moonglade" to travel to Moonglade. When you arrive, speak with Dendrite Starblaze in the village of Nighthaven.
   talk Dendrite Starblaze##11802
   turnin Moonglade##5921 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
-step
-  note Rellian Greenspyre wants you to speak with Denalan at Lake Al'Ameth.
-  talk Denalan##2080
-  turnin Return to Denalan##2498 |goto Teldrassil 60.9,68.49
 step
   talk Denalan##2080
   accept Oakenscowl##2499 |goto Teldrassil 60.9,68.49

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (35-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Thousand Needles (30-41)",
-	rev = "28e72432",
+	rev = "23eac2ff",
 }, [[
 step
   ding 34
@@ -37,6 +37,10 @@ step
 step
   talk "Swamp Eye" Jarl##4792
   accept Soothing Spices##1218 |goto Dustwallow Marsh 55.44,26.27
+step
+  only completed(1264)
+  talk Archmage Tervosh##4967
+  turnin The Missing Diplomat##1265 |goto Dustwallow Marsh 66.42,49.26
 step
   note Bring 3 Soothing Spices to "Swamp Eye" Jarl in Dustwallow Marsh.
   talk Helenia Olden##4897
@@ -70,10 +74,6 @@ step
   note Bring the Blackened Iron Shield to Captain Garran Vimes in Theramore.
   talk Captain Garran Vimes##4944
   turnin The Black Shield##1253 |goto Dustwallow Marsh 68.21,48.62
-step
-  only completed(1264)
-  talk Archmage Tervosh##4967
-  turnin The Missing Diplomat##1265 |goto Dustwallow Marsh 66.42,49.26
 step
   note Report about the suspicious prints at the Shady Rest Inn to Captain Garran Vimes in Theramore.
   talk Captain Garran Vimes##4944

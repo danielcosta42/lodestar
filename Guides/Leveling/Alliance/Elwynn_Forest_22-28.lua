@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (22-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (30-35)",
-	rev = "661e39f5",
+	rev = "4531a650",
 }, [[
 step
   ding 21
@@ -61,12 +61,14 @@ step
   turnin Howling in the Hills##126 |goto Redridge Mountains 25.88,47.27 |tip {turninat}Redridge Mountains
 step
   note Take the Glyph of Azora to the Lion Statue near the Tower of Ilgalar in Redridge.
+  click Old Lion Statue##31
   turnin A Watchful Eye##94 |goto Redridge Mountains 79.4,46.83 |tip {turninat}Redridge Mountains
 step
   click Old Lion Statue##31
   accept Looking Further##248 |goto Redridge Mountains 79.4,46.83
 step
   note Climb the intact watch tower beside Stonewatch Keep.
+  click An Empty Jar##76
   turnin Looking Further##248 |goto Redridge Mountains 58.16,49.84 |tip {turninat}Redridge Mountains
 step
   only haveq(968)
@@ -94,6 +96,7 @@ step
 step
   only completed(69) haveq(72)
   note Search through the packed up possessions for a clue.
+  click Sealed Crate##1561
   turnin The Legend of Stalvan##72 |goto Stormwind City 42.47,72.05 |tip {turninat}Stormwind City
 step
   only completed(69) completed(72) level>=22

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "bc1765f3",
+	rev = "f4823ec8",
 }, [[
 step
   ding 53
@@ -14,12 +14,12 @@ step
   talk Donova Snowden##9298
   accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
 step
-  note {fp}Yugrek
-  goto Winterspring 60.47,36.3 |tip {vendor}
-step
   only completed(4808)
   talk Felnok Steelspring##10468
   accept Chillwind Horns##4809 |goto Winterspring 61.63,38.61
+step
+  note {fp}Yugrek
+  goto Winterspring 60.47,36.3 |tip {vendor}
 step
   talk Harlo Wigglesworth##11755
   accept A Strange One##6605 |goto Winterspring 61.12,38.43
@@ -80,6 +80,11 @@ step
   note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Totemic##7441 |q 5082/3 |goto Winterspring 39.75,42.66
   kill Winterfall Pathfinder##7442 |q 5082/1 |goto Winterspring 34.72,36.96
+step
+  talk Umi Rumplesnicker##10305
+  turnin Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
+step
+  note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
 step
   talk Donova Snowden##9298
@@ -88,9 +93,6 @@ step
   only completed(980)
   note Follow Donova Snowden's instructions, then report back.
   goto Winterspring 59.82,74.25 |tip Discover Darkwhisper Gorge
-step
-  talk Umi Rumplesnicker##10305
-  turnin Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
 step
   only completed(980)
   talk Donova Snowden##9298
@@ -212,13 +214,17 @@ step
   note Collect 4 Frostmaul Shards for Witch Doctor Mau'ari in Everlook.
   collect 4 Frostmaul Shards##12334 |q 969 |goto Winterspring 61.84,67.99
 step
-  only haveq(5056)
-  note Storm Shadowhoof at Everlook in Winterspring wants you to defeat Shy-Rotam.
-  kill Shy-Rotam##10737 |q 5056 |goto Winterspring 49.81,9.8 |elite
+  only haveq(97490)
+  talk Umaron Stragarelm##11757
+  turnin Halt the Hail##97490 |goto Winterspring 61.86,38.23
 step
   only haveq(969)
   talk Witch Doctor Mau'ari##10307
   turnin Luck Be With You##969 |goto Winterspring 61.92,38.3
+step
+  only haveq(5056)
+  note Storm Shadowhoof at Everlook in Winterspring wants you to defeat Shy-Rotam.
+  kill Shy-Rotam##10737 |q 5056 |goto Winterspring 49.81,9.8 |elite
 step
   only haveq(5056)
   talk Storm Shadowhoof##10303
@@ -227,10 +233,6 @@ step
   only haveq(92859)
   talk Evie Whirlbrew##11188
   turnin Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
-step
-  only haveq(97490)
-  talk Umaron Stragarelm##11757
-  turnin Halt the Hail##97490 |goto Winterspring 61.86,38.23
 step
   only completed(969) level>=55
   talk Witch Doctor Mau'ari##10307
@@ -298,6 +300,7 @@ step
 step
   only haveq(5084)
   note Search the Deadwood furbolg camp in northern Felwood for a clue.
+  click Deadwood Cauldron##176091
   turnin Falling to Corruption##5084 |goto Felwood 60.2,5.84 |tip {turninat}Felwood
 step
   only completed(5084)
@@ -335,6 +338,7 @@ step
 step
   only completed(3908)
   note Resurrect, then look for the gravestone that Gaeriyan told you to find.
+  click A Conspicuous Gravestone##148504
   turnin A Grave Situation##3913 |goto Tanaris 53.81,29.06 |tip {turninat}Tanaris
 step
   only completed(3908)

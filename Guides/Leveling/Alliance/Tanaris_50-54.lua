@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (50-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Azshara (48-56)",
-	rev = "0f1f0196",
+	rev = "68630a88",
 }, [[
 step
   ding 49
@@ -29,6 +29,7 @@ step
   talk Stone Watcher of Norgannon##7918 |q 2954 |goto Tanaris 37.6,81.4
 step
   only completed(2946,2966)
+  click Uldum Pedestal##142343
   turnin The Stone Watcher##2954 |goto Tanaris 37.63,81.4
 step
   only completed(2946,2966)
@@ -106,6 +107,7 @@ step
 step
   collect Hippogryph Egg##8564 |q 2741 |goto Feralas 56.65,75.89
 step
+  click Egg-O-Matic##142071
   turnin The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97
 step
   only completed(162) haveq(4507)

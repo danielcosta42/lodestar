@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "f48eae05",
+	rev = "dca40421",
 }, [[
 step
   ding 34
@@ -281,6 +281,9 @@ step
   talk Wendel Mathers##218230
   accept Returning to Port##97048 |goto Stranglethorn Vale 44.27,7.9
 step
+  talk Nimboya##2497
+  turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
+step
   talk Kebok##737
   turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
 step
@@ -310,9 +313,6 @@ step
   only completed(669)
   talk Fleet Master Seahorn##2487
   accept Sunken Treasure##670 |goto Stranglethorn Vale 27.17,77.01
-step
-  talk Nimboya##2497
-  turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
 step
   talk Kin'weelay##2519
   accept The Gurubashi Legends of Old##95748 |goto Stranglethorn Vale 32.27,27.71
@@ -420,6 +420,9 @@ step
   note Bring 10 Jungle Stalker Feathers to Far Seer Mok'thardin at the Grom'gol base camp.
   collect 10 Jungle Stalker Feather##3863 |q 572 |goto Stranglethorn Vale 28.91,44.16 |tip {dropsfrom}Jungle Stalker
 step
+  talk Far Seer Mok'thardin##2465
+  turnin Mok'thardin's Enchantment##572 |goto Stranglethorn Vale 32.12,29.24
+step
   note Bring Gan'zulah's Head and Nezzliok's Head to the bubbling cauldron at the Grom'gol Base Camp.
   collect Nezzliok's Head##3905 |q 584/2 |goto Stranglethorn Vale 23.52,9.53 |tip {dropsfrom}Nezzliok the Dire
   collect Gan'zulah's Head##3904 |q 584 |goto Stranglethorn Vale 23.44,8.12 |tip {dropsfrom}Gan'zulah
@@ -427,9 +430,7 @@ step
   talk Hemet Nesingwary##715
   turnin Raptor Mastery##196 |goto Stranglethorn Vale 35.66,10.81
 step
-  talk Far Seer Mok'thardin##2465
-  turnin Mok'thardin's Enchantment##572 |goto Stranglethorn Vale 32.12,29.24
-step
+  click Bubbling Cauldron##2076
   turnin Bloodscalp Clan Heads##584 |goto Stranglethorn Vale 32.22,27.6
 step
   click Bubbling Cauldron##2076
@@ -464,6 +465,7 @@ step
 step
   only haveq(595)
   note First Mate Crazz wants you to check the cove north of Booty Bay.
+  click Bloodsail Correspondence##2083
   turnin The Bloodsail Buccaneers##595 |goto Stranglethorn Vale 27.28,69.52
 step
   only completed(595) level>=37
@@ -484,6 +486,7 @@ step
   talk Far Seer Mok'thardin##2465
   turnin Mok'thardin's Enchantment##571 |goto Stranglethorn Vale 32.12,29.24
 step
+  click Bubbling Cauldron##2076
   turnin Speaking with Nezzliok##585 |goto Stranglethorn Vale 32.22,27.6
 step
   only haveq(628)
@@ -540,6 +543,7 @@ step
 step
   only haveq(635)
   note Find the crystal from your vision.
+  click Shards of Myzrael##138492
   turnin Crystal in the Mountains##635 |goto Arathi Highlands 62.5,33.73 |tip {turninat}Arathi Highlands
 step
   note Travel to Hammerfall in the Arathi Highlands and speak with Zengu.

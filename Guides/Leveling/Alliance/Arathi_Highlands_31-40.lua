@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Arathi Highlands (31-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (33-40)",
-	rev = "8c73b0ce",
+	rev = "01f10598",
 }, [[
 step
   ding 30
@@ -17,6 +17,7 @@ step
   collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
   accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
 step
+  only haveq(690)
   note {fp}Cedrik Prose
   goto Arathi Highlands 45.73,46.1 |tip {vendor}
 step
@@ -48,13 +49,13 @@ step
   collect 4 Witherbark Medicine Pouch##4522 |q 691/2 |goto Arathi Highlands 69.34,68.69 |tip {dropsfrom}Witherbark Witch Doctor
   collect Shadow Hunter Knife##5040 |q 691 |goto Arathi Highlands 67.53,80.51 |tip {dropsfrom}Witherbark Shadow Hunter
 step
-  only Rogue completed(96783)
-  click Syndicate Footlocker##656157
-  accept Master of Disguise##96784 |goto Arathi Highlands 32.29,26.57
-step
   only haveq(691)
   talk Apprentice Kryten##2788
   turnin Worth Its Weight in Gold##691 |goto Arathi Highlands 46.2,47.75
+step
+  only Rogue completed(96783)
+  click Syndicate Footlocker##656157
+  accept Master of Disguise##96784 |goto Arathi Highlands 32.29,26.57
 step
   only completed(659) level>=30
   talk Quae##2712
@@ -102,6 +103,7 @@ step
   collect 12 Mote of Myzrael##4435 |q 642 |goto Arathi Highlands 78.55,37.77 |tip {dropsfrom}Drywhisker Kobold, Drywhisker Surveyor, Drywhisker Digger
 step
   only haveq(642)
+  click Iridescent Shards##2701
   turnin The Princess Trapped##642 |goto Arathi Highlands 84.31,30.95
 step
   only completed(642)
@@ -154,6 +156,10 @@ step
   note Break up the secret deal, and take the object being traded to the Syndicate. Then, return to Myrokos Silentform at Ravenholdt Manor.
   collect Intercepted Shipment##275882 |q 96786 |goto Arathi Highlands 15.52,42.88 |tip {dropsfrom}Secret Shipment
 step
+  only haveq(682)
+  talk Captain Nials##2700
+  turnin Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
+step
   only haveq(651)
   note Gather the Burning Key, the Cresting Key and the Thundering Key from the Stone of West Binding, the Stone of East Binding and the Stone of Outer Binding.
   collect Thundering Key##4485 |q 651/3 |goto Arathi Highlands 52.04,50.73 |tip {dropsfrom}Stone of Outer Binding
@@ -161,11 +167,8 @@ step
   collect Burning Key##4483 |q 651 |goto Arathi Highlands 25.46,30.11 |tip {dropsfrom}Stone of West Binding
 step
   only haveq(651)
+  click Stone of Inner Binding##2702
   turnin Stones of Binding##651 |goto Arathi Highlands 36.23,57.38
-step
-  only haveq(682)
-  talk Captain Nials##2700
-  turnin Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
 step
   only level>=39
   click Wanted Board##2713
@@ -208,6 +211,10 @@ step
   kill Syndicate Conjuror##2590 |q 92867/2 |goto Arathi Highlands 27.44,65.56 |elite
   kill Syndicate Prowler##2588 |q 92867 |goto Arathi Highlands 28.33,63.36 |elite
 step
+  only haveq(92867)
+  talk Groundskeeper Lomar##219
+  turnin Ground to Keep##92867 |goto Arathi Highlands 27,57.2
+step
   only haveq(684)
   talk Captain Nials##2700
   turnin WANTED: Marez Cowl##684 |goto Arathi Highlands 45.83,47.56
@@ -232,10 +239,6 @@ step
   only level>=40
   click Wanted Board##2713
   accept WANTED: Otto and Falconcrest##685 |goto Arathi Highlands 46.04,47.76
-step
-  only haveq(92867)
-  talk Groundskeeper Lomar##219
-  turnin Ground to Keep##92867 |goto Arathi Highlands 27,57.2
 step
   only haveq(685)
   note Bring Otto's Head and Falconcrest's Head to Captain Nials at Refuge Pointe.
@@ -350,11 +353,17 @@ step
   collect Rod of Order##4469 |q 652 |goto Arathi Highlands 63.9,30
 step
   only haveq(652)
+  click Keystone##2688
   turnin Breaking the Keystone##652 |goto Arathi Highlands 36.08,58.09
 step
   only completed(652)
   click Keystone##2688
   accept Myzrael's Allies##653 |goto Arathi Highlands 36.08,58.09
+step
+  only haveq(653)
+  note Speak with Gerrig Bonegrip in the Forlorn Cavern of Ironforge.
+  talk Gerrig Bonegrip##2786
+  turnin Myzrael's Allies##653 |goto Ironforge 50.83,5.62 |tip {turninat}Ironforge
 step
   note Deliver Sully Balloo's Letter to Sara Balloo.
   talk Sara Balloo##2695
@@ -376,11 +385,6 @@ step
 step
   talk Grand Mason Marblesten##2790
   accept A King's Tribute##689 |goto Ironforge 39.04,88.05
-step
-  only haveq(653)
-  note Speak with Gerrig Bonegrip in the Forlorn Cavern of Ironforge.
-  talk Gerrig Bonegrip##2786
-  turnin Myzrael's Allies##653 |goto Ironforge 50.83,5.62 |tip {turninat}Ironforge
 step
   only haveq(95786)
   note Find Loremaster Dibbs in Southshore and bring him the Savage Coast Report Bundle.
@@ -409,6 +413,11 @@ step
   talk King Magni Bronzebeard##2784
   turnin A King's Tribute##700 |goto Ironforge 39.09,56.2 |tip {turninat}Ironforge
 step
+  only haveq(697)
+  note Take the Sealed Letter to Archmage Malin in the Mage Quarter of Stormwind.
+  talk Archmage Malin##2708
+  turnin Malin's Request##697 |goto Stormwind City 50.5,87.47 |tip {turninat}Stormwind City
+step
   only haveq(669)
   note Take the Sample Elven Gem to Fleet Master Seahorn in Booty Bay.
   talk Fleet Master Seahorn##2487
@@ -434,11 +443,6 @@ step
   only haveq(667)
   talk Shakes O'Breen##2610
   turnin Death From Below##667 |goto Arathi Highlands 32.28,81.38
-step
-  only haveq(697)
-  note Take the Sealed Letter to Archmage Malin in the Mage Quarter of Stormwind.
-  talk Archmage Malin##2708
-  turnin Malin's Request##697 |goto Stormwind City 50.5,87.47 |tip {turninat}Stormwind City
 step
   note {travel}Desolace
   goto Desolace 60.86,61.86

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "8d1a8469",
+	rev = "04d999e4",
 }, [[
 step
   ding 20
@@ -143,6 +143,9 @@ step
   note Bring Dal Bloodclaw's Skull to Raene Wolfrunner in Astranaar.
   collect Dal Bloodclaw's Skull##5544 |q 1054 |goto Ashenvale 39.61,36.31 |tip {dropsfrom}Dal Bloodclaw
 step
+  talk Raene Wolfrunner##3691
+  turnin Culling the Threat##1054 |goto Ashenvale 36.62,49.58
+step
   only completed(967)
   note Bring Ilkrud Magthrull's Tome to Delgren the Purifier at Maestra's Post.
   collect Ilkrud Magthrull's Tome##5533 |q 973 |goto Ashenvale 25.28,60.69 |tip {dropsfrom}Ilkrud Magthrull
@@ -154,9 +157,6 @@ step
   only haveq(1034)
   talk Pelturas Whitemoon##3894
   turnin The Ruins of Stardust##1034 |goto Ashenvale 37.37,51.79
-step
-  talk Raene Wolfrunner##3691
-  turnin Culling the Threat##1054 |goto Ashenvale 36.62,49.58
 step
   talk Sentinel Velene Starstrike##3885
   accept Elemental Bracers##1016 |goto Ashenvale 49.8,67.21
@@ -246,6 +246,7 @@ step
   accept Raene's Cleansing##1028 |goto Ashenvale 53.54,46.22
 step
   note Find the hidden shrine and re-enchant Dartol's Rod.
+  click Hidden Shrine##19024
   turnin Raene's Cleansing##1028 |goto Ashenvale 56.35,49.2
 step
   click Hidden Shrine##19024
@@ -258,6 +259,10 @@ step
   talk Shael'dryn##3916
   accept Raene's Cleansing##1029 |goto Ashenvale 53.54,46.22
 step
+  note Return to Raene Wolfrunner in Astranaar.
+  talk Raene Wolfrunner##3691
+  turnin Raene's Cleansing##1029 |goto Ashenvale 36.62,49.58
+step
   only completed(967)
   talk Delgren the Purifier##3663
   turnin The Tower of Althalaxx##1140 |goto Ashenvale 26.2,38.7
@@ -265,10 +270,6 @@ step
   only completed(967)
   talk Delgren the Purifier##3663
   accept The Tower of Althalaxx##1167 |goto Ashenvale 26.2,38.7
-step
-  note Return to Raene Wolfrunner in Astranaar.
-  talk Raene Wolfrunner##3691
-  turnin Raene's Cleansing##1029 |goto Ashenvale 36.62,49.58
 step
   talk Raene Wolfrunner##3691
   accept Raene's Cleansing##1030 |goto Ashenvale 36.62,49.58
@@ -477,11 +478,11 @@ step
   note Slay Sarilus Foulborne and bring his head to Sentinel Velene Starstrike in Silverwind Refuge.
   collect Sarilus Foulborne's Head##5537 |q 1017 |goto The Barrens 48.22,19.15 |tip {dropsfrom}Sarilus Foulborne
 step
-  talk Shindrell Swiftfire##3845
-  turnin Pridewings of Stonetalon##1134 |goto Ashenvale 34.67,48.84
-step
   talk Sentinel Velene Starstrike##3885
   turnin Mage Summoner##1017 |goto Ashenvale 49.8,67.21
+step
+  talk Shindrell Swiftfire##3845
+  turnin Pridewings of Stonetalon##1134 |goto Ashenvale 34.67,48.84
 step
   only completed(967)
   note Speak with Balthule Shadowstrike near the Tower of Althalaxx.

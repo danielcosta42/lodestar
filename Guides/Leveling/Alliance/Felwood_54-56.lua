@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Western Plaguelands (53-60)",
-	rev = "eeb16441",
+	rev = "a6a459eb",
 }, [[
 step
   ding 53
@@ -71,6 +71,11 @@ step
   talk Niby the Almighty##14469
   accept What Niby Commands##7601 |goto Felwood 41.38,44.85
 step
+  only Warlock
+  note Speak with Impsy in Felwood.
+  talk Impsy##14470
+  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
+step
   only Warlock not completed(8419) not haveq(8419)
   talk Impsy##14470
   accept Hot and Itchy##8420 |goto Felwood 41.36,45.02
@@ -79,17 +84,17 @@ step
   use Blood Red Key##13140 |tip It starts the quest.
   accept A Strange Red Key##5202
 step
+  only haveq(5202) not Warlock
+  note Search through Jaedenar to discover what the Blood Red Key is used for.
+  talk Captured Arko'narin##11016
+  turnin A Strange Red Key##5202 |goto Felwood 36.21,55.47
+step
   only not completed(86612) not haveq(86612)
   click Statue of Malorne##661778
   accept Stag Lord's Bauble##86611 |goto Felwood 42.06,47.3
 step
   note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
   kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
-step
-  only Warlock
-  note Speak with Impsy in Felwood.
-  talk Impsy##14470
-  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
 step
   only Warlock not completed(8419) not haveq(8419)
   note Bring a piece of felcloth to Impsy in Felwood.
@@ -158,8 +163,9 @@ step
   collect 10 Rotting Wood##20613 |q 8421/1 |goto Felwood 46.58,23.75 |tip {dropsfrom}Irontree Wanderer, Irontree Stomper, Withered Protector
   collect 4 Bloodvenom Essence##20614 |q 8421 |goto Felwood 41.4,50.23 |tip {dropsfrom}Tainted Ooze
 step
-  note {fp}Mishellena
-  goto Felwood 62.49,24.24 |tip {vendor}
+  only Warlock
+  talk Impsy##14470
+  turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
 step
   only not completed(86612) not haveq(86612)
   note Take the Stag Lord's Bauble to someone in Talonbranch Glade who may know about it.
@@ -211,12 +217,21 @@ step
   talk Nafien##15395
   accept Speak to Salfa##8465 |goto Felwood 64.77,8.13
 step
+  note {fp}Mishellena
+  goto Felwood 62.49,24.24 |tip {vendor}
+step
   note Bring 15 Blood Amber to Arathandris Silversky in Felwood.
   collect 15 Blood Amber##11503 |q 4101 |goto Felwood 57.16,18.28 |tip {dropsfrom}Warpwood Moss Flayer, Warpwood Shredder, Dessecus
 step
-  only Warlock
-  talk Impsy##14470
-  turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
+  only haveq(5203)
+  talk Jessir Moonbow##11019
+  turnin Rescue From Jaedenar##5203 |goto Felwood 51.35,82.01
+step
+  talk Greta Mosshoof##10922
+  turnin Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
+step
+  talk Eridan Bluewind##9116
+  turnin Further Corruption##4906 |goto Felwood 51.35,81.51
 step
   note Bring the Flute of Xavaric and 5 Jadefire Felbind samples to Eridan Bluewind in southern Felwood.
   collect 5 Jadefire Felbind##11674 |q 939 |goto Felwood 41.61,85.68 |tip {dropsfrom}Jadefire Satyr, Jadefire Rogue, Jadefire Trickster
@@ -226,16 +241,6 @@ step
 step
   talk Arathandris Silversky##9528
   turnin Cleansing Felwood##4101 |goto Felwood 54.15,86.83
-step
-  talk Eridan Bluewind##9116
-  turnin Further Corruption##4906 |goto Felwood 51.35,81.51
-step
-  talk Greta Mosshoof##10922
-  turnin Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
-step
-  only haveq(5203)
-  talk Jessir Moonbow##11019
-  turnin Rescue From Jaedenar##5203 |goto Felwood 51.35,82.01
 step
   talk Greta Mosshoof##10922
   accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
@@ -361,12 +366,12 @@ step
   note Escort Arei to safety, then speak with Kayneth Stillwind in Forest Song, in eastern Ashenvale.
   goto Felwood 49.42,14.54 |tip Help Arei get to Safety
 step
+  talk Kayneth Stillwind##3848
+  turnin Ancient Spirit##4261 |goto Ashenvale 85.24,44.71 |tip {turninat}Ashenvale
+step
   note Take the Corrupt Moon Well Water to Islen Waterseer in the Barrens.
   talk Islen Waterseer##5901
   turnin Seeking Spiritual Aid##5158 |goto The Barrens 65.83,43.78 |tip {turninat}The Barrens
-step
-  talk Kayneth Stillwind##3848
-  turnin Ancient Spirit##4261 |goto Ashenvale 85.24,44.71 |tip {turninat}Ashenvale
 step
   note {travel}Western Plaguelands
   goto Western Plaguelands 38.4,54.05

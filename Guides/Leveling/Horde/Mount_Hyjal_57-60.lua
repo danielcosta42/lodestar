@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mount Hyjal (57-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silithus (55-60)",
-	rev = "ea6d00d7",
+	rev = "99f596ba",
 }, [[
 step
   ding 56
@@ -94,6 +94,19 @@ step
   kill Celastrus the Bitter##249051 |q 91923 |goto Mount Hyjal 65.82,72.8 |elite
   collect Broken Frond of Celastrus##282028 |q 91923 |goto Mount Hyjal 65.82,72.8
 step
+  only haveq(91923)
+  talk Thylaen##265586
+  turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
+step
+  talk Hyacinth##248367
+  turnin Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
+step
+  talk Hyacinth##248367
+  turnin Rub Some Dirt In It##91754 |goto Mount Hyjal 54.05,84.39
+step
+  talk Curious Crow##257753
+  turnin A Prolific Source##95380 |goto Mount Hyjal 48.26,85.72
+step
   talk Felflick##263757
   turnin Crystalline Collection##95319 |goto Mount Hyjal 48.58,73.54
 step
@@ -126,6 +139,7 @@ step
   note Throw the warlock bones onto the bone pile near the slime pools.
   goto Mount Hyjal 40.76,80.23 |tip Warlock Bones Thrown on Slime Altar
 step
+  click Bone Pile##652449
   turnin A Fitting End##96435 |goto Mount Hyjal 40.83,80.26
 step
   only level>=58
@@ -147,19 +161,6 @@ step
   only haveq(96322)
   note Speak to Felflick.
   goto Mount Hyjal 49.31,77.24 |tip Decide What to do with Felflick
-step
-  talk Hyacinth##248367
-  turnin Rub Some Dirt In It##91754 |goto Mount Hyjal 54.05,84.39
-step
-  talk Hyacinth##248367
-  turnin Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
-step
-  only haveq(91923)
-  talk Thylaen##265586
-  turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
-step
-  talk Curious Crow##257753
-  turnin A Prolific Source##95380 |goto Mount Hyjal 48.26,85.72
 step
   note Find someone on Mount Hyjal who may be interested in the Faintly Glowing Staff.
   talk Curious Crow##257753
@@ -288,6 +289,7 @@ step
   accept Flags of Our Forebears##91794 |goto Mount Hyjal 13.77,53.06
 step
   note Find the Veteran of the Third War's scabbard near Elderwild.
+  click Embroidered Scabbard##654121
   turnin Anywhere But Here##92100 |goto Mount Hyjal 8.75,46.48
 step
   click Embroidered Scabbard##654121
@@ -503,6 +505,7 @@ step
   goto Mount Hyjal 28.8,52.68 |tip Spirits put to rest
 step
   only completed(92102)
+  click Battle Cache##613848
   turnin Soldier's Solace##96558 |goto Mount Hyjal 29,52.8
 step
   talk Kal'tinzan##265788
@@ -611,7 +614,17 @@ step
 step
   note Collect 5 Grand Hippogryph Feathers and 3 Oily Chimaera Hair for Marn.
   collect 5 Grand Hippogryph Feather##274287 |q 92017/1 |goto Mount Hyjal 36.48,66.77 |tip {dropsfrom}Mountain Squallclimber
+step
+  only completed(95316) not completed(91688) not completed(91881) not completed(92449) not haveq(91688) not haveq(91881) not haveq(92449) haveq(95248)
+  note Travel to the Summit of Eternity and speak with the druids about the survivor village.
+  talk Thisalee Crow##254915
+  turnin To the Summit of Eternity##95248 |goto Mount Hyjal 68.99,49.99
+step
+  note Collect 5 Grand Hippogryph Feathers and 3 Oily Chimaera Hair for Marn.
   collect 3 Oily Chimaera Hair##274288 |q 92017 |goto Mount Hyjal 69.59,44.56 |tip {dropsfrom}Wildbreath Chimaerok
+step
+  talk Marn Euhorn##264795
+  turnin Cleansing Winds##92017 |goto Mount Hyjal 68.3,46.71
 step
   only not completed(95027) not haveq(95027) haveq(92446)
   note Take the rabbit carcass into the woods to the south, lure out Head Scratcher, defeat him, and bring his claws back to Zet'gan.
@@ -699,14 +712,6 @@ step
 step
   note Collect 16 Enchanted Harpy Amulet and return to Thobon Sapclaw.
   collect 16 Enchanted Harpy Amulet##263028 |q 93827 |goto Mount Hyjal 48.47,55.66 |tip {dropsfrom}Wormwing Harpy, Wormwing Windwitch, Wormwing Ambusher
-step
-  talk Marn Euhorn##264795
-  turnin Cleansing Winds##92017 |goto Mount Hyjal 68.3,46.71
-step
-  only completed(95316) not completed(91688) not completed(91881) not completed(92449) not haveq(91688) not haveq(91881) not haveq(92449) haveq(95248)
-  note Travel to the Summit of Eternity and speak with the druids about the survivor village.
-  talk Thisalee Crow##254915
-  turnin To the Summit of Eternity##95248 |goto Mount Hyjal 68.99,49.99
 step
   talk Marn Euhorn##264795
   accept Rootwork##92016 |goto Mount Hyjal 68.3,46.71
@@ -871,6 +876,7 @@ step
   note Find the Veteran of the Third War's markings of significance on the Great Lift.
   goto Thousand Needles 31.93,24.01 |tip Tobin's spot visited
 step
+  click Carving##652438
   turnin Lifted by Legacy##92101 |goto Thousand Needles 31.93,24.06 |tip {turninat}Thousand Needles
 step
   note Take the Sawyer Family Ledger to Abigail Sawyer in Undercity's War Quarter.

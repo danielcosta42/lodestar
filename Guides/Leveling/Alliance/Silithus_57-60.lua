@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "223b189e",
+	rev = "338efe2e",
 }, [[
 step
   ding 55
@@ -58,6 +58,9 @@ step
   note Geologist Larksbane at Cenarion Hold in Silithus wants you to collect 8 Twilight Tablet Fragments.
   collect 8 Twilight Tablet Fragment##20378 |q 8284 |goto Silithus 20.72,10.25
 step
+  talk Geologist Larksbane##15183
+  turnin The Twilight Mystery##8284 |goto Silithus 49.67,37.46
+step
   note Beetix Ficklespragg at Cenarion Hold in Silithus wants you to gather 8 Stonelash Scorpid Stingers and 8 Sand Skitterer Fangs. Return to her when you have completed the task.
   collect 8 Sand Skitterer Fang##20376 |q 8277/2 |goto Silithus 58.46,27.73 |tip {dropsfrom}Sand Skitterer
   collect 8 Stonelash Scorpid Stinger##20373 |q 8277 |goto Silithus 59.92,28.13 |tip {dropsfrom}Stonelash Scorpid
@@ -70,9 +73,6 @@ step
 step
   talk Windcaller Proudhorn##15191
   turnin Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
-step
-  talk Geologist Larksbane##15183
-  turnin The Twilight Mystery##8284 |goto Silithus 49.67,37.46
 step
   talk Beetix Ficklespragg##15189
   accept Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
@@ -219,12 +219,12 @@ step
   collect Hive'Zora Rubbing##20454 |q 8309/2 |goto Silithus 37.27,62.5 |tip {dropsfrom}Hive'Zora Glyphed Crystal
   collect Hive'Regal Rubbing##20456 |q 8309 |goto Kalimdor - the continent map 44.4,86.1 |tip {dropsfrom}Hive'Regal Glyphed Crystal
 step
-  note Hermit Ortell wants you to bring him 10 Encrypted Twilight Texts
-  collect 10 Encrypted Twilight Text##20404 |q 8323 |goto Silithus 26.31,37.02 |tip {dropsfrom}Twilight Avenger, Twilight Geolord, Twilight Stonecaller
-step
   only haveq(8309)
   talk Rutgar Glyphshaper##15170
   turnin Glyph Chasing##8309 |goto Silithus 41.28,88.45
+step
+  note Hermit Ortell wants you to bring him 10 Encrypted Twilight Texts
+  collect 10 Encrypted Twilight Text##20404 |q 8323 |goto Silithus 26.31,37.02 |tip {dropsfrom}Twilight Avenger, Twilight Geolord, Twilight Stonecaller
 step
   only haveq(8310)
   talk Frankal Stonebridge##15171

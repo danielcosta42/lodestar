@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (3-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "065ce668",
+	rev = "e9fc137d",
 }, [[
 step
   only level>=1
@@ -360,6 +360,10 @@ step
   collect Picture Book: Fun with Elementals##248002 |q 91775/1 |goto Elwynn Forest 41.62,79.9
   collect 6 Lost Book##248001 |q 91775 |goto Elwynn Forest 60.91,59.71 |tip {dropsfrom}Kobold Miner, Kobold Tunneler
 step
+  only haveq(91775)
+  talk Marshal Dughan##240
+  turnin Book Return##91775 |goto Elwynn Forest 42.11,65.93
+step
   talk "Auntie" Bernice Stonefield##246
   accept Lost Necklace##85 |goto Elwynn Forest 34.49,84.25
 step
@@ -396,16 +400,16 @@ step
   talk Gramma Stonefield##248
   accept Note to William##107 |goto Elwynn Forest 34.94,83.86
 step
+  note Bring the Pork Belly Pie to Billy Maclure at the Maclure Vineyards.
+  talk Billy Maclure##247
+  turnin Back to Billy##84 |goto Elwynn Forest 43.13,85.72
+step
   talk Marshal Dughan##240
   turnin The Fargodeep Mine##62 |goto Elwynn Forest 42.11,65.93
 step
   note Take Gramma Stonefield's Note to William Pestle.
   talk William Pestle##253
   turnin Note to William##107 |goto Elwynn Forest 43.32,65.7
-step
-  only haveq(91775)
-  talk Marshal Dughan##240
-  turnin Book Return##91775 |goto Elwynn Forest 42.11,65.93
 step
   talk William Pestle##253
   accept Collecting Kelp##112 |goto Elwynn Forest 43.32,65.7
@@ -423,6 +427,10 @@ step
   only Human Priest
   note Find Guard Roberts and heal his wounds using Lesser Heal (Rank 2). Afterwards, grant him Power Word: Fortitude and then return to Priestess Josetta in Goldshire.
   talk Guard Roberts##12423 |q 5624 |goto Elwynn Forest 48.15,68.05
+step
+  only Human Priest
+  talk Priestess Josetta##377
+  turnin Garments of the Light##5624 |goto Elwynn Forest 43.28,65.72
 step
   note Check the fishing traps in Crystal Lake.
   collect Half-Eaten Fish##286205 |q 99127 |goto Elwynn Forest 48.87,64.86 |tip {dropsfrom}Fishing Trap
@@ -455,10 +463,6 @@ step
   talk William Pestle##253
   turnin Collecting Kelp##112 |goto Elwynn Forest 43.32,65.7
 step
-  only Human Priest
-  talk Priestess Josetta##377
-  turnin Garments of the Light##5624 |goto Elwynn Forest 43.28,65.72
-step
   note Speak with Remy "Two Times" about Jason's murloc problems.
   talk Remy "Two Times"##241
   turnin A Man About a Murloc##99129 |goto Elwynn Forest 42.14,67.26
@@ -468,10 +472,6 @@ step
 step
   talk Remy "Two Times"##241
   accept An Enticing Offer##99130 |goto Elwynn Forest 42.14,67.26
-step
-  note Bring the Pork Belly Pie to Billy Maclure at the Maclure Vineyards.
-  talk Billy Maclure##247
-  turnin Back to Billy##84 |goto Elwynn Forest 43.13,85.72
 step
   note Take the Invisibility Liquor to Maybell Maclure.
   talk Maybell Maclure##251
@@ -615,8 +615,19 @@ step
   talk Ormin Pelford##248265
   accept Downstream##91733 |goto Elwynn Forest 76.54,71.92
 step
+  only haveq(91740)
+  note Deliver Croaky's Head to Merell Ross at Ridgepoint Tower.
+  talk Merell Ross##248277
+  turnin Croaky's Head##91740 |goto Elwynn Forest 84.75,79.3
+step
   note Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.
   kill Prowler##118 |q 52/1 |goto Elwynn Forest 83.83,71.99
+step
+  note Guard Thomas wants you to travel north up the river and search for the two lost guards, Rolf and Malakai.
+  click A half-eaten body##55
+  turnin Find the Lost Guards##37 |goto Elwynn Forest 72.66,60.34
+step
+  note Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.
   kill Young Forest Bear##822 |q 52 |goto Elwynn Forest 63.4,76.8
 step
   talk Guard Thomas##261
@@ -630,17 +641,9 @@ step
   talk Ormin Pelford##248265
   turnin Downstream##91733 |goto Elwynn Forest 76.54,71.92
 step
-  only haveq(91740)
-  note Deliver Croaky's Head to Merell Ross at Ridgepoint Tower.
-  talk Merell Ross##248277
-  turnin Croaky's Head##91740 |goto Elwynn Forest 84.75,79.3
-step
   only level>=12
   kill Elmpaw##248299 |goto Elwynn Forest 79.7,80.88 |elite |tip Loot the quest item here — it starts the quest.
   accept Elmpaw's Head##91746 |goto Elwynn Forest 79.7,80.88
-step
-  note Guard Thomas wants you to travel north up the river and search for the two lost guards, Rolf and Malakai.
-  turnin Find the Lost Guards##37 |goto Elwynn Forest 72.66,60.34
 step
   talk Hagar Lowe##248266
   accept Good Steel##91732 |goto Elwynn Forest 82.47,63.83
@@ -655,6 +658,7 @@ step
   collect 8 Bundle of Wood##13872 |q 5545 |goto Elwynn Forest 80.24,61.47
 step
   note Search the murloc village for Rolf, or signs of his death.
+  click Rolf's corpse##56
   turnin Discover Rolf's Fate##45 |goto Elwynn Forest 79.8,55.5
 step
   talk Supervisor Raelen##10616
@@ -703,28 +707,28 @@ step
   note Bring 6 Red Linen Bandanas to Sara Timberlain at the Eastvale Logging Camp.
   collect 6 Red Linen Bandana##1019 |q 83 |goto Elwynn Forest 47.48,74.13 |tip {dropsfrom}Defias Bandit, Defias Rogue Wizard, Defias Ambusher
 step
-  talk Ma Stonefield##244
-  turnin Princess Must Die!##88 |goto Elwynn Forest 34.66,84.48
-step
-  talk Deputy Rainer##963
-  turnin Riverpaw Gnoll Bounty##11 |goto Elwynn Forest 24.23,74.45
-step
-  note Report to Marshal Dughan in Goldshire.
-  talk Marshal Dughan##240
-  turnin Deliver Thomas' Report##39 |goto Elwynn Forest 42.11,65.93
-step
-  only haveq(147)
-  talk Marshal Dughan##240
-  turnin Manhunt##147 |goto Elwynn Forest 42.11,65.93
+  only haveq(91746)
+  note Deliver Elmpaw's Head to Helene Peltskinner near Goldshire.
+  talk Helene Peltskinner##6306
+  turnin Elmpaw's Head##91746 |goto Elwynn Forest 46.24,62.24
 step
   only haveq(176)
   talk Marshal Dughan##240
   turnin WANTED: "Hogger"##176 |goto Elwynn Forest 42.11,65.93
 step
-  only haveq(91746)
-  note Deliver Elmpaw's Head to Helene Peltskinner near Goldshire.
-  talk Helene Peltskinner##6306
-  turnin Elmpaw's Head##91746 |goto Elwynn Forest 46.24,62.24
+  only haveq(147)
+  talk Marshal Dughan##240
+  turnin Manhunt##147 |goto Elwynn Forest 42.11,65.93
+step
+  note Report to Marshal Dughan in Goldshire.
+  talk Marshal Dughan##240
+  turnin Deliver Thomas' Report##39 |goto Elwynn Forest 42.11,65.93
+step
+  talk Ma Stonefield##244
+  turnin Princess Must Die!##88 |goto Elwynn Forest 34.66,84.48
+step
+  talk Deputy Rainer##963
+  turnin Riverpaw Gnoll Bounty##11 |goto Elwynn Forest 24.23,74.45
 step
   talk Marshal Dughan##240
   accept Cloth and Leather Armor##59 |goto Elwynn Forest 42.11,65.93
@@ -993,6 +997,11 @@ step
   only Rogue
   talk Master Mathias Shaw##332
   turnin Snatch and Grab##2206 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
+step
+  only haveq(184) not Rogue not Warlock not Warrior
+  note Bring Furlbrow's Deed to Farmer Furlbrow.
+  talk Farmer Furlbrow##237
+  turnin Furlbrow's Deed##184 |goto Westfall 59.95,19.36 |tip {turninat}Westfall
 step
   note Talk to Gryan Stoutmantle. He usually can be found in the stone tower on Sentinel Hill, just off the road, in the middle of Westfall.
   talk Gryan Stoutmantle##234

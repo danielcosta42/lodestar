@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Mount Hyjal (56-59)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Winterspring (54-60)",
-	rev = "5565d894",
+	rev = "81bf4cca",
 }, [[
 step
   ding 55
@@ -269,12 +269,30 @@ step
   talk Felflick##263757
   accept A Fitting End##96435 |goto Mount Hyjal 48.58,73.54
 step
+  only haveq(91923)
+  talk Thylaen##265586
+  turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
+step
+  talk Hyacinth##248367
+  turnin Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
+step
+  talk Hyacinth##248367
+  turnin Rub Some Dirt In It##91754 |goto Mount Hyjal 54.05,84.39
+step
+  note Travel west from the hermit's cave to find an outpost of ancients and dryads on the lower slopes of Mount Hyjal.
+  talk Fraxinus##248366
+  turnin Ancient Allies##90487 |goto Mount Hyjal 53.33,84.26
+step
+  talk Curious Crow##257753
+  turnin A Prolific Source##95380 |goto Mount Hyjal 48.26,85.72
+step
   talk Velician##278305
   accept The Dying God##96321 |goto Mount Hyjal 36.68,78.23
 step
   note Throw the warlock bones onto the bone pile near the slime pools.
   goto Mount Hyjal 40.76,80.23 |tip Warlock Bones Thrown on Slime Altar
 step
+  click Bone Pile##652449
   turnin A Fitting End##96435 |goto Mount Hyjal 40.83,80.26
 step
   only level>=58
@@ -296,23 +314,6 @@ step
   only haveq(96322)
   note Speak to Felflick.
   goto Mount Hyjal 49.31,77.24 |tip Decide What to do with Felflick
-step
-  note Travel west from the hermit's cave to find an outpost of ancients and dryads on the lower slopes of Mount Hyjal.
-  talk Fraxinus##248366
-  turnin Ancient Allies##90487 |goto Mount Hyjal 53.33,84.26
-step
-  talk Hyacinth##248367
-  turnin Rub Some Dirt In It##91754 |goto Mount Hyjal 54.05,84.39
-step
-  talk Hyacinth##248367
-  turnin Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
-step
-  only haveq(91923)
-  talk Thylaen##265586
-  turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
-step
-  talk Curious Crow##257753
-  turnin A Prolific Source##95380 |goto Mount Hyjal 48.26,85.72
 step
   note Find someone on Mount Hyjal who may be interested in the Faintly Glowing Staff.
   talk Curious Crow##257753
@@ -667,6 +668,7 @@ step
   turnin Feathers in Flight##95027 |goto Mount Hyjal 15.64,49.99
 step
   note Find the Veteran of the Third War's scabbard near Elderwild.
+  click Embroidered Scabbard##654121
   turnin Anywhere But Here##92100 |goto Mount Hyjal 8.75,46.48
 step
   click Embroidered Scabbard##654121
@@ -941,6 +943,7 @@ step
   goto Mount Hyjal 28.8,52.68 |tip Spirits put to rest
 step
   only completed(92102) haveq(96558)
+  click Battle Cache##613848
   turnin Soldier's Solace##96558 |goto Mount Hyjal 29,52.8
 step
   only haveq(3908)
@@ -976,6 +979,10 @@ step
   talk Innkeeper Vizzie##11118
   turnin Mending Communications##93197 |goto Winterspring 61.36,38.83 |tip {turninat}Winterspring
 step
+  note Travel to Nighthaven, in Moonglade, and ask Dendrite Starblaze for assistance on Ketharas' behalf.
+  talk Dendrite Starblaze##11802
+  turnin Aid from Moonglade##92612 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
+step
   only haveq(4986)
   note Based on the magic enchanted within the Glyphed Oaken Branch, its delivery to the Cenarion Circle in Darnassus is the next step the tauren druid sought. Seek one of the druids there for assistance.
   talk Mathrengyl Bearwalker##4217
@@ -990,11 +997,8 @@ step
   note Find the Veteran of the Third War's markings of significance on the Great Lift.
   goto Thousand Needles 31.93,24.01 |tip Tobin's spot visited
 step
+  click Carving##652438
   turnin Lifted by Legacy##92101 |goto Thousand Needles 31.93,24.06 |tip {turninat}Thousand Needles
-step
-  note Travel to Nighthaven, in Moonglade, and ask Dendrite Starblaze for assistance on Ketharas' behalf.
-  talk Dendrite Starblaze##11802
-  turnin Aid from Moonglade##92612 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
 step
   talk Dendrite Starblaze##11802
   accept The Ancient, Orokai##96209 |goto Moonglade 56.21,30.64

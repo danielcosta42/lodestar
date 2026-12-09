@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silverpine Forest (11-20)",
-	rev = "bfb13e25",
+	rev = "db0064f5",
 }, [[
 step
   only Undead level>=1
@@ -239,6 +239,26 @@ step
   note Steal 10 pumpkins from the farm to the west, just north of Deathknell and take them to Apothecary Johaan in Brill.
   collect Tirisfal Pumpkin##2846 |q 365 |goto Tirisfal Glades 35.86,50.49
 step
+  only Undead Priest
+  note Speak to Dark Cleric Beryl in Tirisfal Glades.
+  talk Dark Cleric Beryl##2129
+  turnin In Favor of Darkness##5651 |goto Tirisfal Glades 61.57,52.19
+step
+  only not Tauren not Troll not Skyborne
+  talk Shari Stilwell##246152
+  turnin Seeking Refuge##99144 |goto Tirisfal Glades 60.22,52.66
+step
+  note Deliver the Scarlet Crusade Documents to Executor Zygand in Brill.
+  talk Executor Zygand##1515
+  turnin Vital Intelligence##383 |goto Tirisfal Glades 60.59,51.76
+step
+  note Deliver the Nondescript Letter to Innkeeper Renee in Tirisfal Glades.
+  talk Innkeeper Renee##5688
+  turnin A Rogue's Deal##8 |goto Tirisfal Glades 61.72,52.05
+step
+  talk Apothecary Johaan##1518
+  turnin Fields of Grief##365 |goto Tirisfal Glades 59.45,52.4
+step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96638) not completed(96652) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96659)
   note Speak to Eleanor Shackleton near Brill.
   talk Eleanor Shackleton##265812
@@ -263,28 +283,8 @@ step
   talk Eleanor Shackleton##265812
   accept Camping 101: Cooking##96658 |goto Tirisfal Glades 57.28,55.49
 step
-  note Deliver the Nondescript Letter to Innkeeper Renee in Tirisfal Glades.
-  talk Innkeeper Renee##5688
-  turnin A Rogue's Deal##8 |goto Tirisfal Glades 61.72,52.05
-step
-  talk Apothecary Johaan##1518
-  turnin Fields of Grief##365 |goto Tirisfal Glades 59.45,52.4
-step
-  note Deliver the Scarlet Crusade Documents to Executor Zygand in Brill.
-  talk Executor Zygand##1515
-  turnin Vital Intelligence##383 |goto Tirisfal Glades 60.59,51.76
-step
   talk Junior Apothecary Holland##10665
   turnin Gordo's Task##5481 |goto Tirisfal Glades 57.44,48.85
-step
-  only Undead Priest
-  note Speak to Dark Cleric Beryl in Tirisfal Glades.
-  talk Dark Cleric Beryl##2129
-  turnin In Favor of Darkness##5651 |goto Tirisfal Glades 61.57,52.19
-step
-  only not Tauren not Troll not Skyborne
-  talk Shari Stilwell##246152
-  turnin Seeking Refuge##99144 |goto Tirisfal Glades 60.22,52.66
 step
   talk Deathguard Dillinger##1496
   accept A Putrid Task##404 |goto Tirisfal Glades 58.2,51.45
@@ -292,11 +292,19 @@ step
   talk Executor Zygand##1515
   accept Discipline##99134 |goto Tirisfal Glades 60.59,51.76
 step
+  note Punish 5 Deathguards for Executor Zygand.
+  talk Executor Zygand##1515
+  turnin Discipline##99134 |goto Tirisfal Glades 60.59,51.76
+step
   talk Executor Zygand##1515
   accept Patience##99141 |goto Tirisfal Glades 60.59,51.76
 step
   talk Apothecary Johaan##1518
   accept Fields of Grief##407 |goto Tirisfal Glades 59.45,52.4
+step
+  note Take the Laced Pumpkin to the Captured Scarlet Zealot who is being held in the cellar of the Gallow's End Tavern.
+  talk Captured Scarlet Zealot##1931
+  turnin Fields of Grief##407 |goto Tirisfal Glades 61.97,51.29
 step
   talk Junior Apothecary Holland##10665
   accept Doom Weed##5482 |goto Tirisfal Glades 57.44,48.85
@@ -321,41 +329,37 @@ step
   note Apothecary Johaan in the town of Brill wants you to collect 5 Vials of Darkhound Blood.
   collect 5 Darkhound Blood##2858 |q 367 |goto Tirisfal Glades 57.81,52.71 |tip {dropsfrom}Decrepit Darkhound, Cursed Darkhound, Ravenous Darkhound
 step
+  talk Apothecary Johaan##1518
+  turnin A New Plague##367 |goto Tirisfal Glades 59.45,52.4
+step
   only not Troll not Skyborne
   note Collect 6 Dry Branches and bring them to Eleanor Shackleton.
   collect 6 Dry Branch##279991 |q 86784 |goto Tirisfal Glades 57.22,52.45
 step
+  only not Troll not Skyborne
+  talk Eleanor Shackleton##265812
+  turnin Sticks and Bones##86784 |goto Tirisfal Glades 57.28,55.49
+step
   only Undead Paladin
   note Follow the road east out of Deathknell to find the town of Brill. Report to Shari Stilwell to continue your training.
   talk Shari Stilwell##246152 |q 91209 |goto Tirisfal Glades 60.22,52.66
-step
-  only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96661)
-  note Speak with William Pickman in Brill to learn to become a cook.
-  talk William Pickman##265944 |q 96658 |goto Tirisfal Glades 61.75,51.44
-step
-  note Obtain reports from Deathguard Dillinger, Deathguard Kristof, and Gordo for Executor Zygand.
-  collect Dillinger's Report##286200 |q 99141/1 |goto Tirisfal Glades 58.2,51.45 |tip {dropsfrom}Deathguard Dillinger
-  collect Kristof's Report##286201 |q 99141/2 |goto Tirisfal Glades 65.25,60.2 |tip {dropsfrom}Deathguard Kristof
-  collect Gordo's Report##286202 |q 99141 |goto Tirisfal Glades 43.06,54.69 |tip {dropsfrom}Gordo
-step
-  talk Apothecary Johaan##1518
-  turnin A New Plague##367 |goto Tirisfal Glades 59.45,52.4
-step
-  note Take the Laced Pumpkin to the Captured Scarlet Zealot who is being held in the cellar of the Gallow's End Tavern.
-  talk Captured Scarlet Zealot##1931
-  turnin Fields of Grief##407 |goto Tirisfal Glades 61.97,51.29
 step
   only Undead Paladin
   talk Shari Stilwell##246152
   turnin Continue Your Training##91209 |goto Tirisfal Glades 60.22,52.66
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96661)
+  note Speak with William Pickman in Brill to learn to become a cook.
+  talk William Pickman##265944 |q 96658 |goto Tirisfal Glades 61.75,51.44
+step
+  only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96661)
   talk William Pickman##265944
   turnin Camping 101: Cooking##96658 |goto Tirisfal Glades 61.75,51.44
 step
-  note Punish 5 Deathguards for Executor Zygand.
-  talk Executor Zygand##1515
-  turnin Discipline##99134 |goto Tirisfal Glades 60.59,51.76
+  note Obtain reports from Deathguard Dillinger, Deathguard Kristof, and Gordo for Executor Zygand.
+  collect Dillinger's Report##286200 |q 99141/1 |goto Tirisfal Glades 58.2,51.45 |tip {dropsfrom}Deathguard Dillinger
+  collect Kristof's Report##286201 |q 99141/2 |goto Tirisfal Glades 65.25,60.2 |tip {dropsfrom}Deathguard Kristof
+  collect Gordo's Report##286202 |q 99141 |goto Tirisfal Glades 43.06,54.69 |tip {dropsfrom}Gordo
 step
   talk Executor Zygand##1515
   turnin Patience##99141 |goto Tirisfal Glades 60.59,51.76
@@ -365,10 +369,6 @@ step
 step
   talk Gretchen Dedmar##1521
   accept The Chill of Death##375 |goto Tirisfal Glades 61.89,52.73
-step
-  only not Troll not Skyborne
-  talk Eleanor Shackleton##265812
-  turnin Sticks and Bones##86784 |goto Tirisfal Glades 57.28,55.49
 step
   note Bring five Duskbat Pelts and some Coarse Thread to Gretchen Dedmar in Brill.
   talk Abigail Shiel##2118
@@ -507,6 +507,12 @@ step
   note Executor Zygand in Brill wants you to kill Captain Perrine, 3 Scarlet Zealots and 3 Scarlet Missionaries.
   kill Scarlet Missionary##1536 |q 370/3 |goto Tirisfal Glades 50.23,66.93
   kill Captain Perrine##1662 |q 370/1 |goto Tirisfal Glades 51.14,67.8
+step
+  note Present Sevren's Orders to Bethor Iceshard in the Undercity.
+  talk Bethor Iceshard##1498
+  turnin The Prodigal Lich##405 |goto Undercity 84.07,17.45 |tip {turninat}Undercity
+step
+  note Executor Zygand in Brill wants you to kill Captain Perrine, 3 Scarlet Zealots and 3 Scarlet Missionaries.
   kill Scarlet Zealot##1537 |q 370 |goto Tirisfal Glades 78.38,56.03
 step
   talk Executor Zygand##1515
@@ -610,6 +616,11 @@ step
 step
   talk Hadric Harlson##267009
   accept Remnants of War##96898 |goto Tirisfal Glades 65.93,61.13
+step
+  only not Orc not Tauren not Skyborne Mage not completed(1884) not haveq(1884)
+  note Speak with Anastasia Hartwell.
+  talk Anastasia Hartwell##4568
+  turnin Speak with Anastasia##1881 |goto Undercity 85.14,10.03 |tip {turninat}Undercity
 step
   note Kill 8 Dark Neophytes and 8 Dark Enforcers in Tirisfal Glades.
   kill Dark Enforcer##275437 |q 96897/2 |goto Tirisfal Glades 66.65,62.43
@@ -839,17 +850,8 @@ step
   talk Carendin Halgar##5675
   accept Creature of the Void##1473 |goto Undercity 85.06,25.99
 step
-  note Present Sevren's Orders to Bethor Iceshard in the Undercity.
-  talk Bethor Iceshard##1498
-  turnin The Prodigal Lich##405 |goto Undercity 84.07,17.45 |tip {turninat}Undercity
-step
   talk Bethor Iceshard##1498
   accept The Lich's Identity##357 |goto Undercity 84.07,17.45
-step
-  only not Orc not Tauren not Skyborne Mage not completed(1884) not haveq(1884)
-  note Speak with Anastasia Hartwell.
-  talk Anastasia Hartwell##4568
-  turnin Speak with Anastasia##1881 |goto Undercity 85.14,10.03 |tip {turninat}Undercity
 step
   only not Orc not Tauren not Skyborne Mage not completed(1884) not haveq(1884)
   talk Anastasia Hartwell##4568

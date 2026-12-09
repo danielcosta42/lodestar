@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "ad574ce0",
+	rev = "6d477966",
 }, [[
 step
   ding 18
@@ -377,6 +377,7 @@ step
   collect Sleepers' Key##5689 |q 1089 |goto Stonetalon Mountains 25.55,11.36 |tip {dropsfrom}Sleepers' Cache
 step
   only haveq(1089)
+  click Talon Den Hoard##19599
   turnin The Den##1089 |goto Stonetalon Mountains 26.6,10.87
 step
   only Warlock completed(1508) not completed(1472) not haveq(1472)

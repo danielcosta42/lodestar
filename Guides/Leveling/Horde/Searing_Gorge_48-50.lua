@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Searing Gorge (48-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (50-54)",
-	rev = "a158ad94",
+	rev = "b303032c",
 }, [[
 step
   ding 46
@@ -28,6 +28,7 @@ step
 step
   only haveq(4451)
   note Search Searing Gorge and find a use for the Grimesilt Outhouse Key you have found.
+  click Wooden Outhouse##173265
   turnin The Key to Freedom##4451 |goto Searing Gorge 65.59,62.17
 step
   note Collect 4 Hearts of Flame and 4 globes of Golem Oil and return the items to Kalaran Windblade.
@@ -76,8 +77,15 @@ step
   kill Overseer Maltorius##14621 |q 7701 |goto Searing Gorge 40.77,35.89 |elite
   collect Head of Overseer Maltorius##18946 |q 7701 |goto Searing Gorge 40.77,35.89
 step
+  only haveq(7701)
+  talk Lookout Captain Lolo Longstriker##14634
+  turnin WANTED: Overseer Maltorius##7701 |goto Searing Gorge 37.74,26.56
+step
   note Somewhere in the Slag Pit of the Cauldron you will find the Secret Plans: Fiery Flux that Overseer Maltorius stole. Find those plans and return them to Master Smith Burninate in the Searing Gorge.
   collect Secret Plans: Fiery Flux##18922 |q 7722 |goto Searing Gorge 40.45,35.74
+step
+  talk Master Smith Burninate##14624
+  turnin What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   note Hansel Heavyhands wants you to kill 20 Heavy War Golems.
   kill Heavy War Golem##5854 |q 7723 |goto Searing Gorge 39.86,44.17
@@ -130,6 +138,7 @@ step
 step
   only haveq(3454)
   note Take the Torch of Retribution.
+  click Torch of Retribution##149047
   turnin The Torch of Retribution##3454 |goto Searing Gorge 39.06,39.07
 step
   only completed(3454)
@@ -140,13 +149,6 @@ step
   note Speak with Squire Maltrake.
   talk Squire Maltrake##8509
   turnin Squire Maltrake##3462 |goto Searing Gorge 39.17,39
-step
-  only haveq(7701)
-  talk Lookout Captain Lolo Longstriker##14634
-  turnin WANTED: Overseer Maltorius##7701 |goto Searing Gorge 37.74,26.56
-step
-  talk Master Smith Burninate##14624
-  turnin What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   talk Hansel Heavyhands##14627
   turnin Curse These Fat Fingers##7723 |goto Searing Gorge 38.58,27.81
@@ -181,6 +183,7 @@ step
 step
   only haveq(3481)
   note Open the chest.
+  click Hoard of the Black Dragonflight##149502
   turnin Trinkets...##3481 |goto Searing Gorge 38.85,38.99
 step
   note {travel}Tanaris

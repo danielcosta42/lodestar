@@ -5,18 +5,18 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "3b811655",
+	rev = "51279265",
 }, [[
 step
   ding 11
-step
-  note {fp}Thorgrum Borrelson
-  goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   only haveq(414)
   note Take the Cask of Shimmer Stout to Mountaineer Kadrell.
   talk Mountaineer Kadrell##1340
   turnin Stout to Kadrell##414 |goto Loch Modan 32.63,49.74
+step
+  note {fp}Thorgrum Borrelson
+  goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   talk Vidra Hearthstove##1963
   accept Thelsamar Blood Sausages##418 |goto Loch Modan 34.83,49.28
@@ -73,6 +73,7 @@ step
   collect Glowing Ember##6655 |q 94467 |goto Loch Modan 31.96,64.42 |tip {dropsfrom}Minor Manifestation of Fire
 step
   only Shaman completed(94465)
+  click Brazier of the Dormant Flame##61934
   turnin Call of Fire##94467 |goto Loch Modan 31.79,64.52
 step
   only Dwarf Shaman completed(94465)
@@ -151,6 +152,11 @@ step
 step
   talk Mountaineer Kadrell##1340
   accept Mountaineer Stormpike's Task##1339 |goto Loch Modan 32.63,49.74
+step
+  only Dwarf Shaman completed(94465)
+  note Bring the Torch of Eternal Flame to Bruegs Kindleborn in Dun Morogh.
+  talk Bruegs Kindleborn##257597
+  turnin Call of Fire##94468 |goto Dun Morogh 87.94,44.8 |tip {turninat}Dun Morogh
 step
   note Speak with Mountaineer Stormpike.
   talk Mountaineer Stormpike##1343
@@ -248,6 +254,7 @@ step
 step
   only haveq(250)
   note Investigate the area near the eastern ramp of the Dam and bring Chief Engineer Hinderweir a clue that might reveal what the Dark Iron Dwarves are up to.
+  click Suspicious Barrel##257
   turnin A Dark Threat Looms##250 |goto Loch Modan 56.05,13.24
 step
   only completed(250) level>=16
@@ -315,6 +322,11 @@ step
   talk Jennea Cannon##5497
   accept Gathering Materials##1921 |goto Stormwind City 49.56,85.8
 step
+  only completed(92748)
+  note Talk to someone in Stormwind Intelligence about acquiring a remote detonator.
+  talk Jasper Fel##1325
+  turnin Detonation at a Distance##92750 |goto Stormwind City 80.28,70.07 |tip {turninat}Stormwind City
+step
   only not Dwarf not NightElf Mage haveq(1921)
   note Bring 10 Linen Cloth and the 6 Charged Rift Gems to Wynne Larson in Stormwind.
   collect 10 Linen Cloth##2589 |q 1921/1 |tip {dropsfrom}humanoids
@@ -331,11 +343,6 @@ step
   only not Dwarf not NightElf not Skyborne Mage haveq(1941)
   talk Wynne Larson##1309
   turnin Manaweave Robe##1941 |goto Stormwind City 51.84,83.51 |tip {turninat}Stormwind City
-step
-  only completed(92748)
-  note Talk to someone in Stormwind Intelligence about acquiring a remote detonator.
-  talk Jasper Fel##1325
-  turnin Detonation at a Distance##92750 |goto Stormwind City 80.28,70.07 |tip {turninat}Stormwind City
 step
   only completed(92748)
   talk Jasper Fel##1325
@@ -394,6 +401,15 @@ step
   talk Prospector Stormpike##1356
   accept Powder to Ironband##302 |goto Ironforge 74.64,11.74
 step
+  only not Human not NightElf not Skyborne
+  note Buy a gryphon to Thelsamar from the gryphon master Gryth Thurden, then bring the Honorary Picks to Brock Stoneseeker in Thelsamar.
+  talk Brock Stoneseeker##1681
+  turnin Return to Brock##6392 |goto Loch Modan 37.02,47.81
+step
+  note Speak with Jern Hornhelm in Thelsamar.
+  talk Jern Hornhelm##1105
+  turnin Powder to Ironband##302 |goto Loch Modan 37.24,47.38
+step
   note Find Bingles Blastenheimer in Loch Modan.
   talk Bingles Blastenheimer##6577
   turnin Find Bingles##2039 |goto Loch Modan 63.56,47.92
@@ -407,17 +423,8 @@ step
   collect Bingles' Hammer##7346 |q 2038/3 |goto Loch Modan 51.78,24.09 |tip {dropsfrom}Bingles's Toolbucket
   collect Bingles' Screwdriver##7345 |q 2038 |goto Loch Modan 48.38,20.51 |tip {dropsfrom}Bingles's Toolbucket
 step
-  note Speak with Jern Hornhelm in Thelsamar.
-  talk Jern Hornhelm##1105
-  turnin Powder to Ironband##302 |goto Loch Modan 37.24,47.38
-step
   talk Jern Hornhelm##1105
   accept Resupplying the Excavation##273 |goto Loch Modan 37.24,47.38
-step
-  only not Human not NightElf not Skyborne
-  note Buy a gryphon to Thelsamar from the gryphon master Gryth Thurden, then bring the Honorary Picks to Brock Stoneseeker in Thelsamar.
-  talk Brock Stoneseeker##1681
-  turnin Return to Brock##6392 |goto Loch Modan 37.02,47.81
 step
   note Speak with Huldar.
   goto Loch Modan 51.16,68.96 |tip Find Huldar, Miran, and Saean
@@ -443,11 +450,6 @@ step
 step
   talk Bingles Blastenheimer##6577
   turnin Bingles' Missing Supplies##2038 |goto Loch Modan 63.56,47.92
-step
-  only Dwarf Shaman completed(94465)
-  note Bring the Torch of Eternal Flame to Bruegs Kindleborn in Dun Morogh.
-  talk Bruegs Kindleborn##257597
-  turnin Call of Fire##94468 |goto Dun Morogh 87.94,44.8 |tip {turninat}Dun Morogh
 step
   note {travel}Redridge Mountains
   goto Redridge Mountains 21.39,43.96

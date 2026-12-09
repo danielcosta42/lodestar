@@ -1003,6 +1003,11 @@ def main():
         print("=== %s ===" % ("Alliance" if faction == "A" else "Horde"))
         all_files += gen_faction(Router(data, faction), faction, level_max, min_quests)
     write_xml(all_files)
+    # a passada final (#151): a rota andada por raça × classe antecipa a entrega pronta que o roteador deixou
+    # para depois de passar por quem a recebe, quando todo perfil que a faz paga até 300 jd por ela ali
+    import route_audit
+    route_audit.GUIDES = GUIDE_ROOT
+    print("entregas antecipadas na rota por perfil: %d" % route_audit.polir())
 
 
 if __name__ == "__main__":

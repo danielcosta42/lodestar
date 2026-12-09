@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "23206638",
+	rev = "262a6407",
 }, [[
 step
   ding 31
@@ -14,12 +14,12 @@ step
   talk Myrokos Silentform##13085
   accept Syndicate Sabotage##96779 |goto Alterac Mountains 84.93,80.38
 step
-  note {fp}Zarise
-  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
-step
   only completed(539)
   talk High Executor Darthalia##2215
   accept Battle of Hillsbrad##541 |goto Hillsbrad Foothills 62.33,20.45
+step
+  note {fp}Zarise
+  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
   talk Deathguard Humbert##2419
   accept Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
@@ -96,6 +96,7 @@ step
   click Flame of Azel##1768 |q 553/1 |goto Hillsbrad Foothills 43.89,28.06
   click Flame of Uzel##1770 |q 553 |goto Alterac Mountains 37.55,66.24
 step
+  click Helcular's Grave##1767
   turnin Helcular's Revenge##553 |goto Hillsbrad Foothills 52.75,53.37
 step
   only completed(549) level>=35
@@ -184,7 +185,50 @@ step
 step
   only Rogue completed(6681)
   note Steal a Syndicate uniform from Northfold Manor to infiltrate Stromgarde Keep.
+  click Syndicate Footlocker##656157
   turnin A Way In##96783 |goto Arathi Highlands 32.29,26.57 |tip {turninat}Arathi Highlands
+step
+  only haveq(95534) not Rogue
+  talk Shara Blazen##2402
+  turnin Strahnbrad Mystery##95534 |goto Hillsbrad Foothills 63.66,21.16
+step
+  only completed(498) not Rogue
+  talk Krusk##2229
+  turnin Infiltration##533 |goto Hillsbrad Foothills 63.24,20.66
+step
+  only haveq(495) not Rogue
+  note Report to Melisara at Tarren Mill in the Hillsbrad Foothills.
+  talk Melisara##2278
+  turnin The Crown of Will##495 |goto Hillsbrad Foothills 62.63,20.65
+step
+  only completed(549) haveq(566) not Rogue
+  talk High Executor Darthalia##2215
+  turnin WANTED: Baron Vardus##566 |goto Hillsbrad Foothills 62.33,20.45
+step
+  only not Rogue
+  talk Keeper Bel'varil##2437
+  turnin Bracers of Binding##557 |goto Hillsbrad Foothills 61.5,20.93
+step
+  only not Rogue
+  talk Magus Wordeen Voidglare##2410
+  turnin Key to the City##93680 |goto Hillsbrad Foothills 61.6,20.85
+step
+  only not Rogue
+  talk Magus Wordeen Voidglare##2410
+  turnin Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
+step
+  only completed(498)
+  talk Krusk##2229
+  turnin Infiltration##533 |goto Hillsbrad Foothills 63.24,20.66
+step
+  talk Keeper Bel'varil##2437
+  turnin Bracers of Binding##557 |goto Hillsbrad Foothills 61.5,20.93
+step
+  talk Magus Wordeen Voidglare##2410
+  turnin Key to the City##93680 |goto Hillsbrad Foothills 61.6,20.85
+step
+  talk Magus Wordeen Voidglare##2410
+  turnin Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
 step
   note Kill 8 Boulderfist Ogres and 10 Boulderfist Enforcers, then find Drum Fel in the Hammerfall outpost in Arathi Highlands.
   kill Boulderfist Ogre##2562 |q 676/1 |goto Arathi Highlands 35.7,45.27
@@ -194,16 +238,7 @@ step
   turnin The Hammer May Fall##676 |goto Arathi Highlands 74.24,33.92 |tip {turninat}Arathi Highlands
 step
   talk Magus Wordeen Voidglare##2410
-  turnin Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
-step
-  talk Magus Wordeen Voidglare##2410
-  turnin Key to the City##93680 |goto Hillsbrad Foothills 61.6,20.85
-step
-  talk Magus Wordeen Voidglare##2410
   accept Dalaran Patrols##545 |goto Hillsbrad Foothills 61.6,20.85
-step
-  talk Keeper Bel'varil##2437
-  turnin Bracers of Binding##557 |goto Hillsbrad Foothills 61.5,20.93
 step
   only completed(549) haveq(566)
   talk High Executor Darthalia##2215
@@ -217,10 +252,6 @@ step
   only level>=39
   talk Melisara##2278
   accept The Crown of Will##518 |goto Hillsbrad Foothills 62.63,20.65
-step
-  only completed(498)
-  talk Krusk##2229
-  turnin Infiltration##533 |goto Hillsbrad Foothills 63.24,20.66
 step
   only completed(498)
   talk Krusk##2229

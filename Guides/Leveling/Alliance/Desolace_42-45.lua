@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (42-45)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dustwallow Marsh (42-53)",
-	rev = "47d617a6",
+	rev = "1200b86c",
 }, [[
 step
   ding 36
@@ -39,6 +39,7 @@ step
   talk Warug##5398
   turnin Khan Hratha##1381 |goto Desolace 74.97,68.16
 step
+  only completed(93224,93225) not completed(93227) not completed(94872) not completed(94873) not haveq(93227) not haveq(94872) not haveq(94873)
   note {fp}Baritanas Skyriver
   goto Desolace 64.66,10.54 |tip {vendor}
 step

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "72bdca67",
+	rev = "28e18dc2",
 }, [[
 step
   ding 32
@@ -89,6 +89,7 @@ step
   turnin Panther Mastery##191 |goto Stranglethorn Vale 35.55,10.55
 step
   note Find Bookie Herod's Records.
+  click Bookie Herod's Records##287
   turnin Bookie Herod##200 |goto Stranglethorn Vale 43.67,9.37
 step
   click Thoroughly Scavenged Supplies##661516
@@ -259,6 +260,7 @@ step
   accept The Hidden Key##328 |goto Stranglethorn Vale 43.67,9.37
 step
   note Use the Small Brass Key to open Bookie Herod's Strongbox.
+  click Bookie Herod's Strongbox##288
   turnin The Hidden Key##328 |goto Stranglethorn Vale 49.62,7.56
 step
   click Bookie Herod's Strongbox##288
@@ -303,6 +305,9 @@ step
   collect The Second Troll Legend##2006 |q 207/2 |goto Stranglethorn Vale 24.82,23.03 |tip {dropsfrom}Gri'lek the Wanderer
   collect The Third Troll Legend##2007 |q 207/3 |goto Stranglethorn Vale 22.95,12.02 |tip {dropsfrom}Fall of Gurubashi
   collect The Fourth Troll Legend##2008 |q 207 |goto Stranglethorn Vale 24.7,8.93 |tip {dropsfrom}The Emperor's Tomb
+step
+  talk Ajeck Rouack##717
+  turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
   note Bring 5 Snapjaw Crocolisks Skins to Drizzlik in Booty Bay.
   collect 5 Snapjaw Crocolisk Skin##4104 |q 577 |goto Stranglethorn Vale 40.74,22.18 |tip {dropsfrom}Snapjaw Crocolisk
@@ -363,9 +368,6 @@ step
   note Bring an Elder Crocolisk Skin to Drizzlik in Booty Bay.
   kill Elder Saltwater Crocolisk##2635 |q 628 |goto Stranglethorn Vale 29.83,25.48 |elite
   collect Elder Crocolisk Skin##4105 |q 628 |goto Stranglethorn Vale 29.83,25.48
-step
-  talk Ajeck Rouack##717
-  turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
@@ -487,6 +489,7 @@ step
 step
   only haveq(595)
   note First Mate Crazz wants you to check the cove north of Booty Bay.
+  click Bloodsail Correspondence##2083
   turnin The Bloodsail Buccaneers##595 |goto Stranglethorn Vale 27.28,69.52
 step
   only completed(595) level>=37
@@ -583,6 +586,7 @@ step
 step
   only haveq(635)
   note Find the crystal from your vision.
+  click Shards of Myzrael##138492
   turnin Crystal in the Mountains##635 |goto Arathi Highlands 62.5,33.73 |tip {turninat}Arathi Highlands
 step
   only completed(1115)

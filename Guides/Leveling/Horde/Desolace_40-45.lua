@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Desolace (40-45)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (43-48)",
-	rev = "7fb71096",
+	rev = "e708b8c9",
 }, [[
 step
   ding 36
@@ -13,6 +13,10 @@ step
   only completed(1262)
   talk Zor Lonetree##4047
   accept Service to the Horde##7541 |goto Orgrimmar 38.93,38.4
+step
+  only completed(1262)
+  talk Zor Lonetree##4047
+  turnin Service to the Horde##7541 |goto Orgrimmar 38.93,38.4 |tip {turninat}Orgrimmar
 step
   only completed(1375) level>=42
   talk Warug##5398
@@ -56,10 +60,6 @@ step
   only haveq(93644)
   note The text suggests the author of this journal may be somewhere in Shen'dralas.
   collect Tattered Journal##260347 |q 93644 |goto Desolace 63.87,90.46 |tip {dropsfrom}Outcast Necromancer, Magram Necromancer
-step
-  only completed(1262)
-  talk Zor Lonetree##4047
-  turnin Service to the Horde##7541 |goto Orgrimmar 38.93,38.4 |tip {turninat}Orgrimmar
 step
   only Warlock not completed(4487) not completed(4488) not completed(4489) not haveq(4487) not haveq(4488) not haveq(4489) level>=40
   talk Zevrost##3326
@@ -211,6 +211,11 @@ step
   talk Quolga the Wise##255678
   turnin Not on Squealing Terms##93606 |goto Shen'dralas 58.15,14.78 |tip {turninat}Shen'dralas
 step
+  only completed(93066)
+  note Maintain your reputation with the Magram, and report back to Orgrul near the northern entrance to Valley of Bones.
+  talk Orgrul##253136
+  turnin Return to Orgrul##93188 |goto Desolace 65.4,84.23
+step
   note Maintain your reputation with the Gelkis, and escort Rokren out of the Outcast Hideaway. Then inform Nerlokh near the Valley of Bones about what happened.
   talk Nerlokh##253177
   turnin Going Home##93125 |goto Shen'dralas 20.93,22.68 |tip {turninat}Shen'dralas
@@ -222,11 +227,6 @@ step
   only completed(2935) haveq(2936)
   talk Master Gadrin##3188
   turnin The Spider God##2936 |goto Durotar 55.95,74.72 |tip {turninat}Durotar
-step
-  only completed(93066)
-  note Maintain your reputation with the Magram, and report back to Orgrul near the northern entrance to Valley of Bones.
-  talk Orgrul##253136
-  turnin Return to Orgrul##93188 |goto Desolace 65.4,84.23
 step
   only completed(93066)
   talk Orgrul##253136

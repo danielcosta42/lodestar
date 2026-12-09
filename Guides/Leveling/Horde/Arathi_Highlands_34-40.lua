@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Arathi Highlands (34-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (35-41)",
-	rev = "67dbaeea",
+	rev = "acade9f6",
 }, [[
 step
   ding 31
@@ -131,6 +131,10 @@ step
   talk Tor'gan##2706
   accept Guile of the Raptor##702 |goto Arathi Highlands 74.72,36.29
 step
+  note Give Tor'gan's Orb to Gor'mul.
+  talk Gor'mul##2792
+  turnin Guile of the Raptor##702 |goto Arathi Highlands 72.64,33.93
+step
   talk Drum Fel##2771
   accept Call to Arms##678 |goto Arathi Highlands 74.24,33.92
 step
@@ -141,11 +145,8 @@ step
   note Gather 12 Motes of Myzrael, then bring them to the Iridescent Shards in Drywhisker Gorge.
   collect 12 Mote of Myzrael##4435 |q 642 |goto Arathi Highlands 78.55,37.77 |tip {dropsfrom}Drywhisker Kobold, Drywhisker Surveyor, Drywhisker Digger
 step
+  click Iridescent Shards##2701
   turnin The Princess Trapped##642 |goto Arathi Highlands 84.31,30.95
-step
-  note Give Tor'gan's Orb to Gor'mul.
-  talk Gor'mul##2792
-  turnin Guile of the Raptor##702 |goto Arathi Highlands 72.64,33.93
 step
   talk Gor'mul##2792
   accept Guile of the Raptor##847 |goto Arathi Highlands 72.64,33.93
@@ -173,6 +174,7 @@ step
   collect Thundering Key##4485 |q 651/3 |goto Arathi Highlands 52.04,50.73 |tip {dropsfrom}Stone of Outer Binding
   collect Burning Key##4483 |q 651 |goto Arathi Highlands 25.46,30.11 |tip {dropsfrom}Stone of West Binding
 step
+  click Stone of Inner Binding##2702
   turnin Stones of Binding##651 |goto Arathi Highlands 36.23,57.38
 step
   only Rogue completed(96783)
@@ -366,6 +368,7 @@ step
   accept Trol'kalar##645 |goto Arathi Highlands 73.8,33.96
 step
   only haveq(652)
+  click Keystone##2688
   turnin Breaking the Keystone##652 |goto Arathi Highlands 36.08,58.09
 step
   only completed(652)
@@ -374,6 +377,7 @@ step
 step
   only haveq(645)
   note Retrieve Trol'kalar from Trollbane's tomb in Stromgarde.
+  click Trollbane's Tomb##2703
   turnin Trol'kalar##645 |goto Arathi Highlands 28.86,59.62
 step
   only completed(645)
@@ -397,6 +401,10 @@ step
   talk Genavie Callow##4486
   accept To Steal From Thieves##1164 |goto Undercity 63.83,49.45
 step
+  only Rogue completed(96783)
+  talk Myrokos Silentform##13085
+  turnin The Syndicate Sting##96786 |goto Alterac Mountains 84.93,80.38 |tip {turninat}Alterac Mountains
+step
   note Bring Kenata, Fardel, and Marcel Dabyrie's Heads to Genavie Callow in Undercity.
   collect Kenata's Head##5830 |q 1164/1 |goto Arathi Highlands 56.38,36.09 |tip {dropsfrom}Kenata Dabyrie
   collect Fardel's Head##5831 |q 1164/3 |goto Arathi Highlands 56.55,38.7 |tip {dropsfrom}Fardel Dabyrie
@@ -404,10 +412,6 @@ step
 step
   talk Genavie Callow##4486
   turnin To Steal From Thieves##1164 |goto Undercity 63.83,49.45 |tip {turninat}Undercity
-step
-  only Rogue completed(96783)
-  talk Myrokos Silentform##13085
-  turnin The Syndicate Sting##96786 |goto Alterac Mountains 84.93,80.38 |tip {turninat}Alterac Mountains
 step
   only haveq(669)
   note Take the Sample Elven Gem to Fleet Master Seahorn in Booty Bay.

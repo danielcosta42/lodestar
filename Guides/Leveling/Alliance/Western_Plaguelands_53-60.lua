@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "935ad327",
+	rev = "5564cf4b",
 }, [[
 step
   ding 52
@@ -18,10 +18,21 @@ step
   talk Lord Grayson Shadowbreaker##928
   accept Chillwind Point##8415 |goto Stormwind City 48.43,50.22
 step
+  only not NightElf not Gnome not Skyborne Paladin
+  note Speak to Commander Ashlam Valorfist at Chillwind Camp.
+  talk Commander Ashlam Valorfist##10838
+  turnin Chillwind Point##8415 |goto Western Plaguelands 42.7,84.03
+step
+  only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
+  note Seek out Commander Ashlam Valorfist. His base camp is located at Chillwind Camp, north of the Alterac Mountains.
+  talk Commander Ashlam Valorfist##10838
+  turnin A Call to Arms: The Plaguelands!##5066 |goto Western Plaguelands 42.7,84.03
+step
   talk Janice Felstone##10778
   accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
 step
   note The ramblings of the ghostly woman indicated that she needed a package delivered. She claimed that it was where her horse was. As to where the horse is or where the package was to be delivered - the ghost remains incomprehensible.
+  click Janice's Parcel##175894
   turnin Better Late Than Never##5021 |goto Western Plaguelands 38.73,55.24
 step
   click Janice's Parcel##175894
@@ -29,16 +40,6 @@ step
 step
   note {fp}Bibilfaz Featherwhistle
   goto Western Plaguelands 42.92,85.06 |tip {vendor}
-step
-  only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
-  note Seek out Commander Ashlam Valorfist. His base camp is located at Chillwind Camp, north of the Alterac Mountains.
-  talk Commander Ashlam Valorfist##10838
-  turnin A Call to Arms: The Plaguelands!##5066 |goto Western Plaguelands 42.7,84.03
-step
-  only not NightElf not Gnome not Skyborne Paladin
-  note Speak to Commander Ashlam Valorfist at Chillwind Camp.
-  talk Commander Ashlam Valorfist##10838
-  turnin Chillwind Point##8415 |goto Western Plaguelands 42.7,84.03
 step
   talk Commander Ashlam Valorfist##10838
   accept Clear the Way##5092 |goto Western Plaguelands 42.7,84.03
@@ -104,6 +105,7 @@ step
   note Go to Felstone Field in Western Plaguelands to locate and defeat the Cauldron Lord present there. It may have a key that will allow access to the cauldron. You must have the Empty Felstone Field Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Felstone Field Cauldron Key##13194 |q 5216 |goto Western Plaguelands 36.93,57.41 |tip {dropsfrom}Cauldron Lord Bilemaw
 step
+  click Scourge Cauldron##176361
   turnin Target: Felstone Field##5216 |goto Western Plaguelands 37.25,56.78
 step
   click Scourge Cauldron##176361
@@ -131,11 +133,14 @@ step
   collect Dalson's Tears Cauldron Key##13195 |q 5219 |goto Western Plaguelands 46.11,52.61 |tip {dropsfrom}Cauldron Lord Malvinious
 step
   only haveq(5058)
+  click Mrs. Dalson's Diary##175926
   turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
   only haveq(5060)
+  click Locked Cabinet##175924
   turnin Locked Away##5060 |goto Western Plaguelands 47.35,49.63
 step
+  click Scourge Cauldron##177289
   turnin Target: Dalson's Tears##5219 |goto Western Plaguelands 46.18,51.9
 step
   click Scourge Cauldron##177289
@@ -155,6 +160,7 @@ step
   note Go to the Writhing Haunt in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Writhing Haunt Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Writhing Haunt Cauldron Key##13197 |q 5222 |goto Western Plaguelands 52.88,66.08 |tip {dropsfrom}Cauldron Lord Razarch
 step
+  click Scourge Cauldron##176393
   turnin Target: Writhing Haunt##5222 |goto Western Plaguelands 53.02,65.61
 step
   click Scourge Cauldron##176393
@@ -252,6 +258,7 @@ step
 step
   only haveq(7790)
   note Look for the cause of the Skyborne struggle along Thondroril River.
+  click Argent Wayfinder##668183
   turnin River Ends##7790 |goto Western Plaguelands 70.09,44.12
 step
   only level>=55
@@ -281,6 +288,7 @@ step
   note Go to Gahrron's Withering in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Gahrron's Withering Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Gahrron's Withering Cauldron Key##13196 |q 5225 |goto Western Plaguelands 62.18,59.06 |tip {dropsfrom}Cauldron Lord Soulwrath
 step
+  click Scourge Cauldron##176392
   turnin Target: Gahrron's Withering##5225 |goto Western Plaguelands 62.54,58.47
 step
   click Scourge Cauldron##176392
@@ -311,6 +319,7 @@ step
 step
   only completed(5162) haveq(5164)
   note Read from the Catalogue of the Wayward.
+  click Catalogue of the Wayward##176192
   turnin Catalogue of the Wayward##5164 |goto Western Plaguelands 39.35,66.6
 step
   only completed(5801) level>=55
@@ -391,6 +400,7 @@ step
   accept A Plague Upon Thee##5904 |goto Western Plaguelands 43.42,84.83
 step
   note Find someplace suitable in the center of the Northridge Lumber Mill in Western Plaguelands to place the Barrel of Plagueland Termites.
+  click Termite Barrel##177491
   turnin A Plague Upon Thee##5904 |goto Western Plaguelands 48.34,31.99
 step
   click Termite Barrel##177491

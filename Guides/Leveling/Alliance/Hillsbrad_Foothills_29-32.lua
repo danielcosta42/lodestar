@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (29-32)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (30-33)",
-	rev = "ccf98276",
+	rev = "6ab60273",
 }, [[
 step
   ding 28
@@ -14,9 +14,19 @@ step
   talk Warden Thelwater##1719
   accept The Curious Visitor##392 |goto Stormwind City 51.49,69.38
 step
+  only completed(391)
+  note Bring the Sealed Description of Thredd's Visitor to Baros Alexston in Stormwind.
+  talk Baros Alexston##1646
+  turnin The Curious Visitor##392 |goto Stormwind City 57.74,47.86 |tip {turninat}Stormwind City
+step
   only completed(98191)
   talk Lord Grayson Shadowbreaker##928
   accept The Shamed Lieutenant##98219 |goto Stormwind City 48.43,50.22
+step
+  only completed(98191)
+  note Speak to Lieutenant Farren Orinelle in Southshore in Hillsbrad Foothills.
+  talk Lieutenant Farren Orinelle##2228
+  turnin The Shamed Lieutenant##98219 |goto Hillsbrad Foothills 51.46,58.39
 step
   note {fp}Darla Harris
   goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
@@ -30,11 +40,6 @@ step
   talk Captain McManus##251493
   turnin Hillsbrad's Hoard##98059 |goto Hillsbrad Foothills 46.43,50.2
 step
-  only completed(98191)
-  note Speak to Lieutenant Farren Orinelle in Southshore in Hillsbrad Foothills.
-  talk Lieutenant Farren Orinelle##2228
-  turnin The Shamed Lieutenant##98219 |goto Hillsbrad Foothills 51.46,58.39
-step
   talk Brewmeister Bilger##2705
   accept Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
 step
@@ -45,11 +50,11 @@ step
   kill Torn Fin Oracle##2376 |q 536/2 |goto Hillsbrad Foothills 43.95,68.65
   kill Torn Fin Tidehunter##2377 |q 536 |goto Hillsbrad Foothills 43.36,68.2
 step
-  note Deliver the bottles of Fallrook Varietal to Dun Garok in southeast Hillsbrad Foothills, and bring back a sack of their Homebrew Hops.
-  collect Sack of Homebrew Hops##279389 |q 98071 |goto Hillsbrad Foothills 72.94,80.31 |tip {dropsfrom}Homebrew Hops
-step
   talk Lieutenant Farren Orinelle##2228
   turnin Down the Coast##536 |goto Hillsbrad Foothills 51.46,58.39
+step
+  note Deliver the bottles of Fallrook Varietal to Dun Garok in southeast Hillsbrad Foothills, and bring back a sack of their Homebrew Hops.
+  collect Sack of Homebrew Hops##279389 |q 98071 |goto Hillsbrad Foothills 72.94,80.31 |tip {dropsfrom}Homebrew Hops
 step
   talk Brewmeister Bilger##2705
   turnin Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
@@ -103,11 +108,6 @@ step
 step
   talk Lieutenant Farren Orinelle##2228
   accept Reassignment##563 |goto Hillsbrad Foothills 51.46,58.39
-step
-  only completed(391)
-  note Bring the Sealed Description of Thredd's Visitor to Baros Alexston in Stormwind.
-  talk Baros Alexston##1646
-  turnin The Curious Visitor##392 |goto Stormwind City 57.74,47.86 |tip {turninat}Stormwind City
 step
   only completed(391)
   talk Baros Alexston##1646

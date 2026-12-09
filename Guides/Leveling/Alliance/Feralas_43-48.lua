@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-51)",
-	rev = "4f741f5e",
+	rev = "6bd03218",
 }, [[
 step
   ding 42
@@ -31,12 +31,14 @@ step
   accept The Missing Courier##4125 |goto Feralas 31.86,45.13
 step
   note Locate the courier's boat somewhere along the coast of Feralas.
+  click Wrecked Row Boat##164909
   turnin The Missing Courier##4125 |goto Feralas 45.44,64.96
 step
   click Wrecked Row Boat##164909
   accept Boat Wreckage##4127 |goto Feralas 45.44,64.96
 step
   note Explore the Ruins of Solarsal and investigate the presence of the naga there.
+  click Solarsal Gazebo##142179
   turnin The Ruins of Solarsal##2866 |goto Feralas 26.31,52.34
 step
   click Solarsal Gazebo##142179
@@ -98,10 +100,13 @@ step
   note Angelas Moonbreeze wants you to kill 8 Gordunni Warlocks, 8 Gordunni Shaman, and 8 Gordunni Brutes.
   kill Gordunni Warlock##5240 |q 2982/1 |goto Feralas 59.55,64.55
   kill Gordunni Shaman##5236 |q 2982/2 |goto Feralas 60.98,67.86
-  kill Gordunni Brute##5232 |q 2982 |goto Feralas 75.69,34.02
 step
   note Search the Woodpaw Gnoll camps of southern Feralas for evidence of the courier's belongings or the courier himself.
+  click Large Leather Backpacks##164953
   turnin The Woodpaw Gnolls##4131 |goto Feralas 73.32,56.31
+step
+  note Angelas Moonbreeze wants you to kill 8 Gordunni Warlocks, 8 Gordunni Shaman, and 8 Gordunni Brutes.
+  kill Gordunni Brute##5232 |q 2982 |goto Feralas 75.69,34.02
 step
   collect Large Leather Backpacks##164953 |goto Feralas 73.32,56.31 |tip Loot the quest item here — it starts the quest.
   accept Thalanaar Delivery##4281 |goto Feralas 73.32,56.31
@@ -110,6 +115,7 @@ step
   accept The Writhing Deep##4135 |goto Feralas 73.32,56.31
 step
   note Now that Raschal's last known whereabouts have been discovered, continue your search for him or his remains in the Writhing Deep. According to the note, it is located to the south of the Woodpaw gnoll camps.
+  click Zukk'ash Pod##164954
   turnin The Writhing Deep##4135 |goto Feralas 72.07,63.72
 step
   click Zukk'ash Pod##164954
@@ -256,22 +262,22 @@ step
   talk Angelas Moonbreeze##7900
   accept The Sunken Temple##3445 |goto Feralas 31.83,45.61
 step
-  only NightElf haveq(95511)
-  talk Lelanai##4730
-  turnin Your First Feline Friend##95511 |goto Darnassus 38.28,15.36 |tip {turninat}Darnassus
-step
-  note Take Jer'kai's Signet Ring to High Priestess Tyrande Whisperwind in Darnassus.
-  talk Tyrande Whisperwind##7999
-  turnin Doling Justice##2972 |goto Darnassus 39.1,81.59 |tip {turninat}Darnassus
+  note Bring Raschal's Report to Gracina Spiritmight in Darnassus.
+  talk Gracina Spiritmight##7740
+  turnin Rise of the Silithid##4267 |goto Darnassus 41.83,85.62 |tip {turninat}Darnassus
 step
   only haveq(162)
   note Take the Insect Analysis Report to Gracina Spiritmight in Darnassus.
   talk Gracina Spiritmight##7740
   turnin Rise of the Silithid##162 |goto Darnassus 41.83,85.62 |tip {turninat}Darnassus
 step
-  note Bring Raschal's Report to Gracina Spiritmight in Darnassus.
-  talk Gracina Spiritmight##7740
-  turnin Rise of the Silithid##4267 |goto Darnassus 41.83,85.62 |tip {turninat}Darnassus
+  note Take Jer'kai's Signet Ring to High Priestess Tyrande Whisperwind in Darnassus.
+  talk Tyrande Whisperwind##7999
+  turnin Doling Justice##2972 |goto Darnassus 39.1,81.59 |tip {turninat}Darnassus
+step
+  only NightElf haveq(95511)
+  talk Lelanai##4730
+  turnin Your First Feline Friend##95511 |goto Darnassus 38.28,15.36 |tip {turninat}Darnassus
 step
   only haveq(3445)
   note Find Marvon Rivetseeker in Tanaris.

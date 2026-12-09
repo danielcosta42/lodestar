@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (43-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (42-45)",
-	rev = "ab0aa6db",
+	rev = "eab5afa2",
 }, [[
 step
   ding 41
@@ -14,8 +14,9 @@ step
   talk Talvash del Kissel##6826
   accept Restoring the Necklace##2361 |goto Ironforge 36.38,3.61
 step
-  note {fp}Gyll
-  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
+  only completed(2204)
+  talk Talvash del Kissel##6826
+  turnin Restoring the Necklace##2361 |goto Ironforge 36.38,3.61 |tip {turninat}Ironforge
 step
   only completed(189)
   talk Kebok##737
@@ -28,6 +29,9 @@ step
   only completed(599)
   talk Fleet Master Seahorn##2487
   accept The Bloodsail Buccaneers##604 |goto Stranglethorn Vale 27.17,77.01
+step
+  note {fp}Gyll
+  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
 step
   talk Privateer Bloads##2494
   accept Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
@@ -96,6 +100,10 @@ step
   kill Captain Keelhaul##2548 |q 608/2 |goto Stranglethorn Vale 29.32,88.29
   kill Fleet Master Firallon##2546 |q 608/3 |goto Stranglethorn Vale 30.58,90.63
   kill Captain Stillwater##2550 |q 608 |goto Stranglethorn Vale 32.87,88.2
+step
+  only completed(599)
+  talk Fleet Master Seahorn##2487
+  turnin The Bloodsail Buccaneers##608 |goto Stranglethorn Vale 27.17,77.01
 step
   note Seek out Witch Doctor Unbagwa and have him summon Mokk the Savage. Bring the Heart of Mokk to Fin Fizracket.
   collect Heart of Mokk##2797 |q 348 |goto Stranglethorn Vale 35.05,60.88 |tip {dropsfrom}Mokk the Savage
@@ -169,10 +177,6 @@ step
 step
   talk Fin Fizracket##2486
   turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
-step
-  only completed(599)
-  talk Fleet Master Seahorn##2487
-  turnin The Bloodsail Buccaneers##608 |goto Stranglethorn Vale 27.17,77.01
 step
   only completed(607) haveq(613)
   talk "Sea Wolf" MacKinley##2501
@@ -248,14 +252,11 @@ step
   turnin Message in a Bottle##630 |goto Stranglethorn Vale 38.53,80.58
 step
   note Solve the riddle!
+  click A Soggy Scroll##2553
   turnin Cortello's Riddle##624 |goto Swamp of Sorrows 22.87,48.19 |tip {turninat}Swamp of Sorrows
 step
   click A Soggy Scroll##2553
   accept Cortello's Riddle##625 |goto Swamp of Sorrows 22.87,48.19
-step
-  only completed(2204)
-  talk Talvash del Kissel##6826
-  turnin Restoring the Necklace##2361 |goto Ironforge 36.38,3.61 |tip {turninat}Ironforge
 step
   only completed(2279)
   talk High Explorer Magellas##5387
@@ -290,6 +291,7 @@ step
   turnin Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
 step
   note Solve the riddle!
+  click Musty Scroll##2555
   turnin Cortello's Riddle##625 |goto Dustwallow Marsh 31.11,66.14 |tip {turninat}Dustwallow Marsh
 step
   click Musty Scroll##2555

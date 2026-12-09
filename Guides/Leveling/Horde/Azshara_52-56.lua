@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "c977bff9",
+	rev = "69425b34",
 }, [[
 step
   ding 51
@@ -35,6 +35,10 @@ step
 step
   talk Eitrigg##3144
   accept The Missing Kor'kron##95283 |goto Orgrimmar 34.28,39.35
+step
+  note Speak with Nazeer Bloodspike in Brackenwall Village.
+  talk Nazeer Bloodpike##4791
+  turnin The Missing Kor'kron##95283 |goto Dustwallow Marsh 35.21,30.66 |tip {turninat}Dustwallow Marsh
 step
   talk Nazeer Bloodpike##4791
   accept The Elite of the Elite##95284 |goto Dustwallow Marsh 35.21,30.66
@@ -91,6 +95,10 @@ step
   note Bring 5 Mosshoof Hides to Kurll at Valormok in Azshara.
   collect 5 Mosshoof Hide##238463 |q 91488 |goto Azshara 21.48,57.57 |tip {dropsfrom}Mosshoof Runner, Mosshoof Stag, Mosshoof Courser
 step
+  only not completed(89001) not haveq(89001)
+  talk Kurll##3621
+  turnin Home on the Range##91488 |goto Azshara 21.82,52.1
+step
   note Find the Tablet of Beth'Amara, the Tablet of Jin'yael, the Tablet of Markri, and the Tablet of Sael'hai before returning to Jediga in Azshara.
   collect Tablet of Markri##10540 |q 3517/3 |goto Azshara 35.7,56.51
   collect Tablet of Beth'Amara##10538 |q 3517/1 |goto Azshara 36,57.6
@@ -134,10 +142,6 @@ step
 step
   talk Jediga##8587
   turnin Stealing Knowledge##3517 |goto Azshara 22.56,51.42
-step
-  only not completed(89001) not haveq(89001)
-  talk Kurll##3621
-  turnin Home on the Range##91488 |goto Azshara 21.82,52.1
 step
   talk Izvi Gildfizz##247473
   turnin Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
@@ -199,6 +203,7 @@ step
   note Bring 10 Glittering Dust to Archmage Xylem.
   collect 10 Glittering Dust##20028 |q 8251 |goto Azshara 58.02,28.18 |tip {dropsfrom}Blood Elf Surveyor, Blood Elf Reclaimer, Blood Elf Arcanist
 step
+  click Kaldorei Tome of Summoning##151286
   turnin Betrayed##3505 |goto Azshara 59.51,31.3
 step
   talk Sin'dorei Tome of Summoning##247449
@@ -265,7 +270,15 @@ step
 step
   note Bring 5 Satyrweed and a Fel Mote to the Legashi Cauldron in the Legashi Encampment.
   collect Fel Mote##235471 |q 86926/2 |goto Azshara 61.46,25.1
+step
+  click Legashi Cauldron##506307
+  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
+step
+  note Bring 5 Satyrweed and a Fel Mote to the Legashi Cauldron in the Legashi Encampment.
   collect 5 Satyrweed##235470 |q 86926 |goto Azshara 59.61,22.78 |tip {dropsfrom}Satyrweed Bramble
+step
+  click Legashi Cauldron##506307
+  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
 step
   talk Korsa##236770
   turnin Master Feardred##86777 |goto Azshara 63.01,21.43
@@ -279,6 +292,9 @@ step
   note Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold.
   talk Korsa##236770
   turnin Later, Satyr##86796 |goto Azshara 63.01,21.43
+step
+  talk Kim'jael##8420
+  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
 step
   note Speak with Gatekeeper Rageroar at Ursolan.
   talk Gatekeeper Rageroar##236573
@@ -320,15 +336,9 @@ step
   talk Gatekeeper Rageroar##236573
   accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
 step
-  talk Kim'jael##8420
-  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
-step
   note Find a way to get Legashi Firewater in the Legashi Encampment.
+  click Legashi Cauldron##506307
   turnin An Unlikely Source##86804 |goto Azshara 57.7,21.02
-step
-  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
-step
-  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
 step
   talk Kim'jael##8420
   accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
@@ -495,9 +505,25 @@ step
   talk Impsy##14470
   turnin An Imp's Request##8419 |goto Felwood 41.36,45.02 |tip {turninat}Felwood
 step
-  note Speak with Nazeer Bloodspike in Brackenwall Village.
-  talk Nazeer Bloodpike##4791
-  turnin The Missing Kor'kron##95283 |goto Dustwallow Marsh 35.21,30.66 |tip {turninat}Dustwallow Marsh
+  only not Warlock
+  note Bring the Sin'dorei Tome of Summoning to Zevrost in Orgrimmar.
+  talk Zevrost##3326
+  turnin Sin'dorei Tome of Summoning##91547 |goto Orgrimmar 48.47,45.43 |tip {turninat}Orgrimmar
+step
+  only not Warlock
+  note Bring the Tablet of Jin'yael to Jes'rimon in Orgrimmar.
+  talk Jes'rimon##8659
+  turnin Delivery to Jes'rimon##3541 |goto Orgrimmar 55.52,34.08 |tip {turninat}Orgrimmar
+step
+  only not Warlock
+  note Bring the Head of Magus Rimtori to Belgrom Rockmaul in Orgrimmar.
+  talk Belgrom Rockmaul##4485
+  turnin Revenge Exacted##91531 |goto Orgrimmar 75.23,34.24 |tip {turninat}Orgrimmar
+step
+  only not Warlock
+  note Speak to Belgrom Rockmaul in Orgrimmar.
+  talk Belgrom Rockmaul##4485
+  turnin Betrayed##3507 |goto Orgrimmar 75.23,34.24 |tip {turninat}Orgrimmar
 step
   note Find the missing Kor'kron Elites.
   talk Sergeant Ulka##260383

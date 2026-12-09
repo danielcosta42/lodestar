@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Thousand Needles (30-41)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Alterac Mountains (34-40)",
-	rev = "f2f91af8",
+	rev = "5ea85303",
 }, [[
 step
   ding 29
@@ -119,6 +119,7 @@ step
 step
   only completed(1137)
   note Have Zamek create a diversion, then steal Rizzle's plans for Pozzik on the Shimmering Flats.
+  click Rizzle's Unguarded Plans##20805
   turnin Keeping Pace##1190 |goto Thousand Needles 77.21,77.39
 step
   only completed(1137)

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "039652d5",
+	rev = "1f5193a2",
 }, [[
 step
   ding 20
@@ -40,13 +40,13 @@ step
   talk Watcher Dodds##888
   accept Eight-Legged Menaces##245 |goto Duskwood 45.12,67.03
 step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
-step
   only completed(92415)
   note Deliver the Blood-Stained Letter to Avette Fellwood in Duskwood.
   talk Avette Fellwood##228
   turnin Remember That I Love You##95161 |goto Duskwood 73.03,44.42
+step
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   talk Elaine Carevin##633
   accept Raven Hill##163 |goto Duskwood 75.34,48.75
@@ -94,11 +94,11 @@ step
   kill Skeletal Warrior##48 |q 56/1 |goto Duskwood 80.57,70.2
   kill Skeletal Mage##203 |q 56 |goto Duskwood 79.54,71.24
 step
-  note Gather 6 Gooey Spider Legs and bring them to Chef Grual in Darkshire.
-  collect 6 Gooey Spider Leg##2251 |q 93 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
-step
   talk Commander Althea Ebonlocke##264
   turnin The Night Watch##56 |goto Duskwood 73.54,46.82
+step
+  note Gather 6 Gooey Spider Legs and bring them to Chef Grual in Darkshire.
+  collect 6 Gooey Spider Leg##2251 |q 93 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
 step
   talk Chef Grual##272
   turnin Dusky Crab Cakes##93 |goto Duskwood 73.75,43.48
@@ -145,9 +145,16 @@ step
   note Bring 10 Ghoul Fangs, 10 Skeleton Fingers and 5 Vials of Spider Venom to Madame Eva in Darkshire.
   collect 10 Ghoul Fang##1129 |q 101/1 |goto Duskwood 23.81,39.21 |tip {dropsfrom}Flesh Eater, Rotted One, Bone Chewer
   collect 5 Vial of Spider Venom##1130 |q 101/2 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
+step
+  note Speak with Madame Eva.
+  talk Madame Eva##265
+  turnin Supplies from Darkshire##148 |goto Duskwood 75.79,45.32
+step
+  note Bring 10 Ghoul Fangs, 10 Skeleton Fingers and 5 Vials of Spider Venom to Madame Eva in Darkshire.
   collect 10 Skeleton Finger##2378 |q 101 |goto Duskwood 80.57,70.2 |tip {dropsfrom}Skeletal Warrior, Skeletal Horror, Skeletal Mage
 step
   note Go to Sven's Farm and find what was buried behind the old stump.
+  click Mound of loose dirt##59
   turnin Sven's Revenge##95 |goto Duskwood 49.85,77.71
 step
   click Mound of loose dirt##59
@@ -155,10 +162,6 @@ step
 step
   talk Madame Eva##265
   turnin The Totem of Infliction##101 |goto Duskwood 75.79,45.32
-step
-  note Speak with Madame Eva.
-  talk Madame Eva##265
-  turnin Supplies from Darkshire##148 |goto Duskwood 75.79,45.32
 step
   talk Madame Eva##265
   accept Ghost Hair Thread##149 |goto Duskwood 75.79,45.32
@@ -259,6 +262,9 @@ step
   note Gather 7 Ghoul Ribs and bring them to Abercrombie at his shack.
   collect 7 Ghoul Rib##884 |q 133 |goto Duskwood 23.81,39.21 |tip {dropsfrom}Flesh Eater, Bone Chewer, Plague Spreader
 step
+  talk Abercrombie##289
+  turnin Ghoulish Effigy##133 |goto Duskwood 28.11,31.46
+step
   talk Sven Yorgen##311
   accept Proving Your Worth##323 |goto Duskwood 7.78,34.07
 step
@@ -269,9 +275,6 @@ step
 step
   talk Sven Yorgen##311
   turnin Proving Your Worth##323 |goto Duskwood 7.78,34.07
-step
-  talk Abercrombie##289
-  turnin Ghoulish Effigy##133 |goto Duskwood 28.11,31.46
 step
   only level>=22
   talk Madame Eva##265
@@ -315,6 +318,7 @@ step
 step
   only haveq(67)
   note Travel to the Moonbrook Schoolhouse and bring back any updated information about Stalvan to Clerk Daltry.
+  click Old Footlocker##3643
   turnin The Legend of Stalvan##67 |goto Westfall 41.51,66.73 |tip {turninat}Westfall
 step
   only completed(67)

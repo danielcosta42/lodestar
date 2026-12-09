@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (37-42)",
-	rev = "48b995b6",
+	rev = "4291a72c",
 }, [[
 step
   ding 31
@@ -52,6 +52,7 @@ step
   note Find the Lost One Fisherman who stole Pelluk's lure, and take it back.
   collect Lucky Lure##258530 |q 93430 |goto Swamp of Sorrows 53.73,30.65 |tip {dropsfrom}Lost One Fisherman
 step
+  click Galen's Strongbox##32569
   turnin Galen's Escape##1393 |goto Swamp of Sorrows 47.81,39.76
 step
   talk Magtoor##1776
