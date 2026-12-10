@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "58080e90",
+	rev = "bb006176",
 }, [[
 step
   ding 11
@@ -423,6 +423,10 @@ step
   collect Bingles' Blastencapper##7376 |q 2038/4 |goto Loch Modan 54.21,26.6 |tip {dropsfrom}Bingles's Blastencapper
   collect Bingles' Hammer##7346 |q 2038/3 |goto Loch Modan 51.78,24.09 |tip {dropsfrom}Bingles's Toolbucket
   collect Bingles' Screwdriver##7345 |q 2038 |goto Loch Modan 48.38,20.51 |tip {dropsfrom}Bingles's Toolbucket
+step
+  only not Shaman
+  talk Bingles Blastenheimer##6577
+  turnin Bingles' Missing Supplies##2038 |goto Loch Modan 63.56,47.92
 step
   note Speak with Huldar.
   goto Loch Modan 51.16,68.96 |tip Find Huldar, Miran, and Saean

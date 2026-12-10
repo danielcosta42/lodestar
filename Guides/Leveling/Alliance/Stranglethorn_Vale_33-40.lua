@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "a4f121d7",
+	rev = "e3229b2c",
 }, [[
 step
   ding 32
@@ -166,9 +166,6 @@ step
   talk Crank Fizzlebub##2498
   accept Singing Blue Shards##605 |goto Stranglethorn Vale 27.12,77.21
 step
-  talk Krazek##773
-  accept The Haunted Isle##616 |goto Stranglethorn Vale 26.95,77.21
-step
   only completed(1040)
   talk Caravaneer Ruzzgot##3945
   accept The Caravan Road##1041 |goto Stranglethorn Vale 27.37,74.08
@@ -188,13 +185,6 @@ step
   only completed(1115)
   talk Krazek##773
   accept Dream Dust in the Swamp##1116 |goto Stranglethorn Vale 26.95,77.21
-step
-  note Speak with Baron Revilgaz in Booty Bay.
-  talk Baron Revilgaz##2496
-  turnin The Haunted Isle##616 |goto Stranglethorn Vale 27.23,76.87
-step
-  talk Baron Revilgaz##2496
-  accept The Stone of the Tides##578 |goto Stranglethorn Vale 27.23,76.87
 step
   note Acquire 15 Bloodscalp Ears and return them to Kebok in Booty Bay.
   collect 15 Bloodscalp Ear##1519 |q 189 |goto Stranglethorn Vale 34.04,16.78 |tip {dropsfrom}Bloodscalp Warrior, Bloodscalp Scout, Bloodscalp Hunter
@@ -266,6 +256,9 @@ step
   turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
 step
   talk Krazek##773
+  accept The Haunted Isle##616 |goto Stranglethorn Vale 26.95,77.21
+step
+  talk Krazek##773
   turnin Investigate the Camp##201 |goto Stranglethorn Vale 26.95,77.21
 step
   talk Kebok##737
@@ -291,10 +284,17 @@ step
   talk Wharfmaster Lozgil##4631
   accept Goblin Sponsorship##1181 |goto Stranglethorn Vale 26.35,73.56
 step
+  note Speak with Baron Revilgaz in Booty Bay.
+  talk Baron Revilgaz##2496
+  turnin The Haunted Isle##616 |goto Stranglethorn Vale 27.23,76.87
+step
   only completed(1180)
   note Speak with Baron Revilgaz in Booty Bay.
   talk Baron Revilgaz##2496
   turnin Goblin Sponsorship##1181 |goto Stranglethorn Vale 27.23,76.87
+step
+  talk Baron Revilgaz##2496
+  accept The Stone of the Tides##578 |goto Stranglethorn Vale 27.23,76.87
 step
   only completed(1180)
   talk Baron Revilgaz##2496

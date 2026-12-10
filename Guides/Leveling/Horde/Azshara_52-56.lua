@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "ab940b9b",
+	rev = "c39eb3f5",
 }, [[
 step
   ding 51
@@ -55,6 +55,13 @@ step
   talk Kurll##3621
   accept Home on the Range##91488 |goto Azshara 21.82,52.1
 step
+  note Deliver the Sealed Letter to Ag'tor Bloodfist in Azshara.
+  talk Ag'tor Bloodfist##8576
+  turnin Betrayed##3504 |goto Azshara 22.26,51.48
+step
+  talk Ag'tor Bloodfist##8576
+  accept Betrayed##3505 |goto Azshara 22.26,51.48
+step
   only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
   note Speak to Jediga in Azshara.
   talk Jediga##8587
@@ -68,13 +75,6 @@ step
 step
   talk Izvi Gildfizz##247473
   accept Blue Gold##91569 |goto Azshara 22.46,51.89
-step
-  note Deliver the Sealed Letter to Ag'tor Bloodfist in Azshara.
-  talk Ag'tor Bloodfist##8576
-  turnin Betrayed##3504 |goto Azshara 22.26,51.48
-step
-  talk Ag'tor Bloodfist##8576
-  accept Betrayed##3505 |goto Azshara 22.26,51.48
 step
   only Mage
   note Seek out Sanath Lim-yo and gain passage to see Archmage Xylem.

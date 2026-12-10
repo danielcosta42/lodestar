@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Winterspring (54-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Silithus (57-60)",
-	rev = "4a72bfdc",
+	rev = "8b2db0e3",
 }, [[
 step
   ding 53
@@ -72,10 +72,6 @@ step
   talk Umi Rumplesnicker##10305
   accept Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
 step
-  only level>=55
-  talk Harlo Wigglesworth##11755
-  accept A Little Luck##6606 |goto Winterspring 61.12,38.43
-step
   only level>=53
   talk Harlo Wigglesworth##11755
   accept Enraged Wildkin##6604 |goto Winterspring 61.12,38.43
@@ -83,15 +79,6 @@ step
   only completed(93197) level>=56
   talk Innkeeper Vizzie##11118
   accept Unfrozen Deliveries##93406 |goto Winterspring 61.36,38.83
-step
-  only level>=55
-  talk Witch Doctor Mau'ari##10307
-  accept Luck Be With You##969 |goto Winterspring 61.92,38.3
-step
-  only haveq(6606)
-  note Speak with Witch Doctor Mau'ari in Everlook.
-  talk Witch Doctor Mau'ari##10307
-  turnin A Little Luck##6606 |goto Winterspring 61.92,38.3
 step
   note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
@@ -202,6 +189,10 @@ step
   note Find 4 pieces of Missing Mail in the hills north of Everlook and bring it back to Innkeeper Vizzie.
   collect 4 Missing Mail##258323 |q 93406 |goto Winterspring 43.59,38.51 |tip {dropsfrom}Rogue Ice Thistle, Ice Thistle Yeti, Ice Thistle Matriarch
 step
+  only level>=55
+  talk Harlo Wigglesworth##11755
+  accept A Little Luck##6606 |goto Winterspring 61.12,38.43
+step
   only completed(93197) haveq(93406)
   talk Innkeeper Vizzie##11118
   turnin Unfrozen Deliveries##93406 |goto Winterspring 61.36,38.83
@@ -213,6 +204,15 @@ step
   only level>=60
   talk Umaron Stragarelm##11757
   accept Halt the Hail##97490 |goto Winterspring 61.86,38.23
+step
+  only haveq(6606)
+  note Speak with Witch Doctor Mau'ari in Everlook.
+  talk Witch Doctor Mau'ari##10307
+  turnin A Little Luck##6606 |goto Winterspring 61.92,38.3
+step
+  only level>=55
+  talk Witch Doctor Mau'ari##10307
+  accept Luck Be With You##969 |goto Winterspring 61.92,38.3
 step
   only completed(92008) level>=54
   talk Nami##228216

@@ -127,10 +127,12 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       - depois a rota se afasta 400 jd ou mais;
       - e entregar ali encurta a rota em 50 jd ou mais. A conta é contra o que a visita custa onde está: a ida e
         a volta do vilarejo (os passos de só entregar ou só aceitar a até 150 jd do NPC).
-      - Ou a rota passa no NPC (parar custa até 60 jd) e depois sai do vilarejo (150 jd) antes de voltar a ele:
-        basta, sem conta de ganho nem de afastamento. Em Stranglethorn, o jogador ficava no acampamento rebelde a
-        18 jd de Sergeant Yohwa com The Second Rebellion e Bad Medicine prontas, ia a Erlgadin, voltava para
-        entregar e ia a Erlgadin de novo.
+      - Ou a rota passa no NPC (parar custa até 60 jd, ou um ponto da rota fica a até 60 jd dele) e depois sai do
+        vilarejo (150 jd) antes de voltar a ele: basta, sem conta de ganho nem de afastamento. Em Stranglethorn, o
+        jogador ficava no acampamento rebelde a 18 jd de Sergeant Yohwa com The Second Rebellion e Bad Medicine
+        prontas, ia a Erlgadin, voltava para entregar e ia a Erlgadin de novo. Em Swamp of Sorrows, pegava Threat
+        From the Sea com Tok'Kar, a 57 jd de Katar (parar custava 114 jd), e só a entregava depois de uma volta de
+        3200 jd.
       - Cada passo por onde a rota passa assim é um lugar a tentar: com Krazek's Cookery pronta, a rota passa
         perto do Krazek no cais de Booty Bay e, cinco passos depois, no próprio Krazek. Do passo vale o ponto de
         menor desvio: com The Thandol Span pronta, o primeiro ponto de um passo de Wetlands passa a 54 jd de Rhag
@@ -211,8 +213,10 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     - Alguém tem de entregar no lugar novo: a cópia de uma cópia, que não muda nada, não vale (em Tirisfal, a
       `not Undead` de Fields of Grief se repetia sem fim).
     - Depois de cada mudança, tenta de novo o que antes não dava.
-    - Se os que piorariam são todos de uma classe ou raça, e ela tem passo próprio no trecho, vai uma cópia
-      `not <ela>`. A original fica para eles; quem fez a cópia acha a original feita (`IsQuestComplete`). Vale
+    - Se os que piorariam são todos de uma classe ou raça, e ela tem passo próprio no trecho ou logo depois da
+      entrega, vai uma cópia `not <ela>`: na Barrens, o orc e o troll entregam Return to the Crossroads. a Zargh
+      quando o voo de Orgrimmar chega à Crossroads, antes de ir a Seereth, e o ladino, que dali vai a Ratchet,
+      na volta. A original fica para eles; quem fez a cópia acha a original feita (`IsQuestComplete`). Vale
       também para o perfil de fora da simulação: The Ashenvale Hunt vai para Splintertree com `not Warlock`,
       porque o bruxo no meio da cadeia de Dogran andaria mais. O vizinho que só quem não foi simulado anda é o
       de quem anda a cópia, não a original.
@@ -238,14 +242,21 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       - A passada é gulosa, e a ordem pesa: roda duas vezes e fica com a de menor soma (no empate, a primeira).
         Na primeira, a volta inicial só leva aceites para antes, e o aceite cedo abre a entrega no caminho:
         Messenger to Stormwind, em Redridge, ia para o fim e levava a entrega a uma ida só a Stormwind; pega na
-        primeira visita a Lakeshire, ela é entregue na compra do Merlot. Na segunda, os aceites vão para os dois
-        lados desde a volta inicial, o que dá mais em Azshara e em Winterspring.
+        primeira visita a Lakeshire, ela é entregue na compra do Merlot; os cinco aceites de Steamwheedle Port, em
+        Tanaris, não ficam para uma segunda volta a Gadgetzan. Na segunda, os aceites vão para os dois lados desde a
+        volta inicial, o que dá mais em Azshara da Horda.
       - Depois dos passos, os grupos: dois ou mais passos seguidos de só pegar quest ou aprender o voo, a até 150 jd
-        do primeiro, vão juntos (o voo, só para antes). Mover um de cada vez não desfaz a visita: os cinco aceites
-        de Steamwheedle Port, em Tanaris, ficavam numa volta de Gadgetzan; Madame Eva e o voo de Darkshire, em
-        Duskwood, entre Raven Hill e Sven's Camp.
-      - Aceites e entregas voltam, até 4 vezes, enquanto as entregas mudam: um abre o outro (The Bloodsail
-        Buccaneers, em Stranglethorn 33-40, ficava pronta no caminho depois de um aceite levado antes).
+        do primeiro, vão juntos (o voo, só para antes). Mover um de cada vez não desfaz a visita: Madame Eva e o
+        voo de Darkshire, em Duskwood, ficavam entre Raven Hill e Sven's Camp.
+      - Aceites e entregas voltam pelo menos duas vezes e até 4, enquanto as entregas mudam: um abre o outro (The
+        Bloodsail Buccaneers, em Stranglethorn 33-40, ficava pronta no caminho depois de um aceite levado antes).
+      - Se o aceite deixa a quest pronta no vilarejo de quem a recebe (a rota passa a até 60 jd dele antes de se
+        afastar 150 jd), a entrega vai junto, logo depois (Argent Dawn Commission, em Western Plaguelands); se ela
+        não pode ir, o aceite fica (Threat From the Sea, em Swamp of Sorrows: entregar a Katar logo depois de
+        Tok'Kar faria o guerreiro orc andar 68 jd a mais). A passagem mais adiante fica para as entregas: o crachá
+        de Lieutenant Paval Reethe, em Dustwallow, é pego em Shady Rest e entregue na ida a Theramore.
+      - O passo de `level>=` que nenhum perfil anda não vai para antes: a simulação não prova o nível dele, e mais
+        cedo o jogador chega mais baixo.
       - Só se a soma cai 50 jd e nenhum perfil anda mais de 30 jd acima da rota de antes da passada, perde nada,
         pega a quest antes do nível ou do pré-requisito, entrega antes do objetivo, para numa entrega sem a quest
         ou passa de 18 no diário, e o caminho que a simulação não cobre não alonga. A conta é contra a rota de
@@ -310,31 +321,36 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       entregas (Luck Be With You), começava o guia inicial de graça (Dun Morogh) e deixava o voo no lugar do
       roteador quando um lugar de antes cabia sem encurtar (Duskwood).
     - A décima (74dc86d) já na primeira volta levava aceite para depois (Messenger to Stormwind, em Redridge, foi
-      para o fim), movia um passo de cada vez (Steamwheedle Port, em Tanaris; Madame Eva e o voo, em Duskwood; três
-      aceites numa segunda visita a Light's Hope) e levava para depois o aceite com o objetivo só na nota da entrega
-      (Blademaster's Bonfires).
+      para o fim; Steamwheedle Port, em Tanaris, e três aceites de Light's Hope ficavam para uma segunda visita),
+      movia um passo de cada vez (Madame Eva e o voo, em Duskwood) e levava para depois o aceite com o objetivo só
+      na nota da entrega (Blademaster's Bonfires).
+    - A décima primeira (a3d6ca5) via a entrega no NPC só pelo desvio: Threat From the Sea, levada para Tok'Kar, a
+      57 jd de Katar, ficava pronta durante uma volta de 3200 jd. Não tentava a cópia `not Rogue` de Return to
+      the Crossroads. (o passo do ladino vem logo depois da entrega); e um grupo levava para antes passos de
+      `level>=` que nenhum perfil anda.
   - **Resultado** (90 guias de leveling, 31 perfis por facção mais os dos guias fora da cadeia; antes = aa53f9b, o
     commit anterior ao #151, e depois pela mesma auditoria final):
-    - Antes: PASSA 177, SEMNPC 165, ATOA 1 e FICA 57. Depois: 0, 0, 0 e 53 FICA.
-    - 1026 mudanças de aceite (contando cada volta) e 207 entregas antecipadas; 4 com cópia `not <classe ou raça>`:
+    - Antes: PASSA 177, SEMNPC 165, ATOA 1 e FICA 57. Depois: 0, 0, 0 e 51 FICA.
+    - 1022 mudanças de aceite (contando cada volta) e 197 entregas antecipadas; 7 com cópia `not <classe ou raça>`:
       Zalazane em Durotar (o caçador volta a Sen'jin pelo Hunter's Path), Elmore's Task em Elwynn (o sacerdote),
-      The Ashenvale Hunt em Stonetalon (o bruxo) e Messenger to Stormwind em Redridge (o ladino, que pega
-      Redridge Rendezvous na mesma ida a Stormwind, entrega a Solomon depois de Lucius). Speak with Shoni, em Dun
-      Morogh, fica: a cópia `not Mage` alongaria o caminho do bruxo gnomo.
+      The Ashenvale Hunt em Stonetalon (o bruxo), Messenger to Stormwind em Redridge (o ladino, que pega Redridge
+      Rendezvous na mesma ida a Stormwind, entrega a Solomon depois de Lucius), Return to the Crossroads. na
+      Barrens (o ladino), Bingles' Missing Supplies em Loch Modan (o xamã) e The Hunter's Way em Mulgore (o
+      caçador). Speak with Shoni, em Dun Morogh, fica: a cópia `not Mage` alongaria o caminho do bruxo gnomo.
     - Rota somada dos 2445 pares guia × perfil da cadeia (sem os guias fora dela), desde a chegada (no guia
-      inicial, de onde a raça nasce): −7,22 milhões de jd (−6,27%). Nenhum par ficou mais longo; 2163 encurtaram
+      inicial, de onde a raça nasce): −7,26 milhões de jd (−6,29%). Nenhum par ficou mais longo; 2132 encurtaram
       mais de 100 jd.
-    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−15482 jd), Western Plaguelands da Aliança
-      (−15325), Redridge (−11823), Azshara da Horda (−10308) e Stonetalon (−10099).
-    - As 53 FICA:
-      - 32 em que um perfil andaria mais;
+    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−16384 jd), Western Plaguelands da Aliança
+      (−15325), Redridge (−11823), Azshara da Horda (−10334) e Stonetalon (−10099).
+    - As 51 FICA:
+      - 31 em que um perfil andaria mais;
+      - 6 em que um aceite que iria junto pede uma entrega que fica (Tears of the Lady e Feathers for Binding, em
+        Zephras, com o aceite seguinte pedindo também a das heranças, que o jogador ainda junta; The Haunted
+        Mills, em Tirisfal, com Speak with Sevren pedindo também Deaths in the Family, entregue mais adiante);
       - 5 em que a rota volta lá depois;
-      - 5 em que um aceite que iria junto pede uma entrega que fica (Tears of the Lady e Feathers for Binding, em
-        Zephras, com o aceite seguinte pedindo também a das heranças, que o jogador ainda junta);
       - 4 em que um perfil pegaria quest antes do nível ou do pré-requisito (Plagued Lands em Darkshore, Report to
         Orgnil em Durotar, Rot Hide Clues em Silverpine, Raptor Thieves na Barrens);
-      - 3 cuja seguinte no mesmo lugar fica e leva a rota lá (Translate Abercrombie's Note, em Duskwood 30-35; The
-        First and the Last, do ladino, em Alterac; Supply Drop, em Mount Hyjal da Aliança);
+      - 1 cuja seguinte no mesmo lugar fica e leva a rota lá (The First and the Last, do ladino, em Alterac);
       - 2 no caminho de escolta ou de quest com tempo (Hamuul Runetotem, dentro da 853; Deliver the News);
       - 1 pelo vizinho não simulado (Cleansing Winds, em Mount Hyjal);
       - 1 em que um perfil perderia uma entrega ou um aceite (The Cliffspring River, o guerreiro elfo).
@@ -343,7 +359,7 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       tauren chega de Mulgore passando por Camp Taurajo, mas o guia de antes acaba na Crossroads, e a simulação o
       faz chegar ali: pegar Journey na chegada fica para #152.
     - Southsea Freebooters vai, com a cadeia de The Missing Shipment, para a primeira passada por Ratchet.
-    - A geração leva uns 39 min (a passada roda as duas ordens em cada guia) e é determinística (duas rodadas, os
+    - A geração leva uns 40 min (a passada roda as duas ordens em cada guia) e é determinística (duas rodadas, os
       mesmos bytes). `guide_integrity`: 1255 ocorrências, todas LOW/MED.
   - **Fica para #152** (já era assim antes):
     - A Barrens começa mandando de volta à capital para quest que o guia anterior podia ter dado ali.
@@ -358,6 +374,13 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       Crossroads com Kirge, mas o `{fp}` dela é de todos e fica para a visita de todos a Camp Taurajo: só uma
       cópia por raça o poria ali.
     - Em Durotar 5-12, Benedict's Chest vem antes de matar Lieutenant Benedict, que deixa a chave dele.
+    - A passada não move passo de objetivo (matar, juntar, explorar, comprar): com o aceite levado para antes, a
+      rota pode passar pelo objetivo com a quest no diário e voltar lá depois (Down the Scarlet Path em Desolace,
+      WANTED: Lieutenant Fangore em Redridge, Uldaman Reagent Run em Badlands, Caliph Scorpidsting em Tanaris);
+      Noboru the Cudgel, em Swamp of Sorrows, e as compras do Dry Times (Darkshire antes de Goldshire), em Redridge,
+      vão e voltam; em Swamp of Sorrows, levar para depois os objetivos entre Tok'Kar e Katar poupa 1525 jd.
+    - Aceite e entrega juntos para outra visita: Harlo, em Winterspring da Aliança, fica para a segunda visita a
+      Everlook. Em Alterac 60-60, Mapping the Way Forward vem depois da ida a Un'Goro.
 
 ## Critérios de aceite
 

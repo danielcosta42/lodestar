@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Riverglades (39-43)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (40-45)",
-	rev = "47dd4dd9",
+	rev = "e139eb2e",
 }, [[
 step
   ding 38
@@ -265,18 +265,18 @@ step
   talk Clubtoe##260931
   accept Sickening Lights##95602 |goto Riverglades 49.95,46.99
 step
-  note Destroy 5 Twilight Ritual Circles found throughout the caves underneath Sunnyglade.
-  kill Twilight Ritual Circle##262006 |q 95602 |goto Riverglades 48.17,49.94
-step
-  talk Clubtoe##260931
-  turnin Sickening Lights##95602 |goto Riverglades 49.95,46.99
-step
   note Find missing ogres in the caves beneath Sunnyglade for Clubtoe.
   talk Twilight Brute##261208
   turnin The Purple Ones##95417 |goto Riverglades 47.19,49.2
 step
   talk Twilight Brute##261208
   accept The Purple Ones##95601 |goto Riverglades 47.19,49.2
+step
+  note Destroy 5 Twilight Ritual Circles found throughout the caves underneath Sunnyglade.
+  kill Twilight Ritual Circle##262006 |q 95602 |goto Riverglades 48.17,49.94
+step
+  talk Clubtoe##260931
+  turnin Sickening Lights##95602 |goto Riverglades 49.95,46.99
 step
   note Kill 5 Empowered Brutes and 10 Twilight Ritualists then return to Clubtoe in Sunnyglade.
   kill Twilight Ritualist##262169 |q 95601/2 |goto Riverglades 48.19,49.48

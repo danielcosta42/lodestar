@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Hinterlands (43-51)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Searing Gorge (48-50)",
-	rev = "a67cc9de",
+	rev = "7c8ce949",
 }, [[
 step
   ding 41
@@ -122,12 +122,12 @@ step
   note Escort OOX-09/HL to the shoreline beyond Overlook Cliff, then report to Oglethorpe Obnoticus in Booty Bay.
   goto The Hinterlands 79.14,61.36 |tip Escort OOX-09/HL to the shoreline beyond Overlook Cliff
 step
-  talk Fraggar Thundermantle##7884
-  turnin Skulk Rock Clean-up##2877 |goto The Hinterlands 14.83,44.57
-step
   only haveq(86616)
   talk Farseer Maret Firetend##270263
   turnin Repurposed Totems##86616 |goto The Hinterlands 14.4,42.6
+step
+  talk Fraggar Thundermantle##7884
+  turnin Skulk Rock Clean-up##2877 |goto The Hinterlands 14.83,44.57
 step
   talk Gryphon Master Talonaxe##5636
   turnin The Altar of Zul##2989 |goto The Hinterlands 9.75,44.47

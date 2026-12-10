@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "34868d4d",
+	rev = "d944c3a9",
 }, [[
 step
   only level>=1
@@ -551,6 +551,10 @@ step
   only not Orc not Skyborne not Troll not Undead
   talk Mull Thunderhorn##2948
   accept Thunderhorn's Report##98435 |goto Mulgore 47.52,63.58
+step
+  only not completed(844) not haveq(844) not Hunter
+  talk Melor Stonehoof##3441
+  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
 step
   talk Eyahn Eagletalon##2987
   accept Preparation for Ceremony##744 |goto Thunder Bluff 37.75,59.57

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "3f980759",
+	rev = "1b1eb414",
 }, [[
 step
   ding 20
@@ -250,13 +250,13 @@ step
   talk Commander Althea Ebonlocke##264
   turnin The Night Watch##57 |goto Duskwood 73.54,46.82
 step
-  only level>=23
-  talk Calor##663
-  accept Worgen in the Woods##173 |goto Duskwood 75.75,47.57
-step
   only level>=22
   talk Madame Eva##265
   accept The Legend of Stalvan##66 |goto Duskwood 75.79,45.32
+step
+  only level>=23
+  talk Calor##663
+  accept Worgen in the Woods##173 |goto Duskwood 75.75,47.57
 step
   only haveq(66)
   note Seek out the Clerk Daltry in the Darkshire Town Hall.

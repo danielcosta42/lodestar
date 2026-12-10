@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Teldrassil (4-11)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Darkshore (13-20)",
-	rev = "059f6728",
+	rev = "0d466b97",
 }, [[
 step
   only level>=1
@@ -729,6 +729,9 @@ step
   talk Priestess A'moora##7313
   accept Tears of the Moon##2518 |goto Darnassus 36.65,85.93
 step
+  talk Sentinel Dalia Sunblade##8396
+  accept Eyes of the Sentinels##98067 |goto Darnassus 39.65,89.54
+step
   only not completed(934) not haveq(934)
   note Bring the Drained Vessel to Lariia in the Temple of the Moon in Darnassus.
   talk Lariia##4092
@@ -737,9 +740,6 @@ step
   only NightElf not completed(934) not haveq(934)
   talk Lariia##4092
   accept Crown of the Earth##98065 |goto Darnassus 40.35,88.68
-step
-  talk Sentinel Dalia Sunblade##8396
-  accept Eyes of the Sentinels##98067 |goto Darnassus 39.65,89.54
 step
   only NightElf not completed(934) not haveq(934)
   note Bring the Moonwell Remnants to Tyrande Whisperwind in the Temple of the Moon in Darnassus.

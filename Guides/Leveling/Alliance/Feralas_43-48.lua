@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-51)",
-	rev = "d6c59805",
+	rev = "1d936044",
 }, [[
 step
   ding 42
@@ -199,6 +199,13 @@ step
   talk Ginro Hearthkindle##7880
   accept A Hero's Welcome##4266 |goto Feralas 31.86,45.13
 step
+  note Speak with Shandris Feathermoon in Feathermoon Stronghold.
+  talk Shandris Feathermoon##3936
+  turnin A Hero's Welcome##4266 |goto Feralas 30.28,46.17
+step
+  talk Shandris Feathermoon##3936
+  accept Rise of the Silithid##4267 |goto Feralas 30.28,46.17
+step
   only haveq(92858)
   talk Latronicus Moonspear##7877
   turnin WANTED: Ohk'zi##92858 |goto Feralas 30.38,46.17
@@ -209,13 +216,6 @@ step
   note Deliver the Mysterious Relic to Vestia Moonspear in Feathermoon Stronghold.
   talk Vestia Moonspear##7878
   turnin Delivering the Relic##2871 |goto Feralas 30.08,45.06
-step
-  note Speak with Shandris Feathermoon in Feathermoon Stronghold.
-  talk Shandris Feathermoon##3936
-  turnin A Hero's Welcome##4266 |goto Feralas 30.28,46.17
-step
-  talk Shandris Feathermoon##3936
-  accept Rise of the Silithid##4267 |goto Feralas 30.28,46.17
 step
   only haveq(7003)
   note Use Zorbin's Ultra-Shrinker to zap any kind of giant found in Feralas into a more manageable form. Bring 15 Miniaturization Residues found on the zapped versions of these giants to Zorbin Fandazzle at the docks of the Forgotten Coast, Feralas.

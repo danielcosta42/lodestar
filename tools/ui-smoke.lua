@@ -1690,7 +1690,10 @@ end)
 step("PartySync", function()
 	local q
 	for _, g in ipairs(ns:GetStep().goals) do q = q or ns.QuestState.QuestOf(g) end
-	assert(q, "passo sem quest")
+	for _, st in ipairs(q and {} or ns.currentGuide.steps) do   -- o passo de agora pode ser só o voo
+		for _, g in ipairs(st.goals or {}) do q = q or ns.QuestState.QuestOf(g) end
+	end
+	assert(q, "guia sem quest")
 	local inGroup, inParty = _G.IsInGroup, _G.UnitInParty
 	_G.IsInGroup, _G.UnitInParty = function() return true end, function() return true end
 	ns.fire("CHAT_MSG_ADDON", "LSParty", "LS3|S|" .. q .. ":x,153:3/15", "PARTY", "Ana Silva-Reino")

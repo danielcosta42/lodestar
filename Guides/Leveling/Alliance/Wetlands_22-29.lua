@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (22-29)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Elwynn Forest (22-28)",
-	rev = "7867bde8",
+	rev = "91572eb6",
 }, [[
 step
   ding 21
@@ -13,12 +13,12 @@ step
   talk Karl Boran##1242
   accept Claws from the Deep##279 |goto Wetlands 8.32,58.57
 step
-  only completed(455) level>=23
-  talk Valstag Ironjaw##2086
-  accept Report to Captain Stoutfist##473 |goto Wetlands 10.1,56.9
-step
   talk Valstag Ironjaw##2086
   accept Spoils of War##98197 |goto Wetlands 10.1,56.9
+step
+  only completed(942)
+  talk Archaeologist Flagongut##2911
+  accept The Absent Minded Prospector##943 |goto Wetlands 10.84,60.43
 step
   only completed(161)
   talk Ashlan Stonesmirk##1073
@@ -47,11 +47,6 @@ step
   note {fp}Shellei Brondir
   goto Wetlands 9.49,59.69 |tip {vendor}
 step
-  only completed(455) haveq(473)
-  note Speak with Captain Stoutfist.
-  talk Captain Stoutfist##2104
-  turnin Report to Captain Stoutfist##473 |goto Wetlands 9.86,57.49
-step
   talk Valstag Ironjaw##2086
   turnin Spoils of War##98197 |goto Wetlands 10.1,56.9
 step
@@ -60,10 +55,6 @@ step
 step
   talk Caitlin Grassman##1480
   accept Alchemical Hazards##98282 |goto Wetlands 11.88,58.82
-step
-  only completed(942)
-  talk Archaeologist Flagongut##2911
-  accept The Absent Minded Prospector##943 |goto Wetlands 10.84,60.43
 step
   only level>=22
   talk Ormer Ironbraid##1078
@@ -236,9 +227,18 @@ step
   talk James Halloran##2094
   accept Crocs of the Sky##98072 |goto Wetlands 8.55,55.74
 step
+  only completed(455) level>=23
+  talk Valstag Ironjaw##2086
+  accept Report to Captain Stoutfist##473 |goto Wetlands 10.1,56.9
+step
   only level>=23
   talk Captain Stoutfist##2104
   accept From the Ashes##98221 |goto Wetlands 9.86,57.49
+step
+  only completed(455) haveq(473)
+  note Speak with Captain Stoutfist.
+  talk Captain Stoutfist##2104
+  turnin Report to Captain Stoutfist##473 |goto Wetlands 9.86,57.49
 step
   only level>=23
   talk Captain Stoutfist##2104

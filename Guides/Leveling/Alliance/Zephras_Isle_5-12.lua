@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Zephras Isle (5-12)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "17a48518",
+	rev = "72f915e6",
 }, [[
 step
   only level>=1
@@ -33,48 +33,48 @@ step
   talk Rorian the Dayseeker##251361
   turnin Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
 step
-  only Warrior completed(92461)
-  talk Rorian the Dayseeker##251361
-  accept The Warrior's Path##92532 |goto Zephras Isle 42.05,23.49
-step
-  only Druid completed(92461)
-  talk Rorian the Dayseeker##251361
-  accept A Student of Nature##92485 |goto Zephras Isle 42.05,23.49
-step
   only Rogue completed(92461)
   talk Rorian the Dayseeker##251361
   accept At Home in the Shadows##92483 |goto Zephras Isle 42.05,23.49
 step
-  only Hunter completed(92461)
   talk Rorian the Dayseeker##251361
-  accept The Way of the Hunter##92482 |goto Zephras Isle 42.05,23.49
+  accept Elemental Unrest##92464 |goto Zephras Isle 42.05,23.49
 step
   only Mage completed(92461)
   talk Rorian the Dayseeker##251361
   accept A Student of the Arcane##92481 |goto Zephras Isle 42.05,23.49
 step
-  only Mage haveq(92481)
-  note Examine the Glowing Recall Crystal, then speak with Dorii Brightwhisper in Thendal Grove.
-  talk Dorii Brightwhisper##251379
-  turnin A Student of the Arcane##92481 |goto Zephras Isle 41.55,23.68
+  only Hunter completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept The Way of the Hunter##92482 |goto Zephras Isle 42.05,23.49
+step
+  only Druid completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept A Student of Nature##92485 |goto Zephras Isle 42.05,23.49
+step
+  only Warrior completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept The Warrior's Path##92532 |goto Zephras Isle 42.05,23.49
+step
+  only Warrior haveq(92532)
+  note Read the Crumpled Note you've been given, then seek out Blademaster Ren inside the Thendal Village watchtower.
+  talk Blademaster Ren##251964
+  turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
 step
   only Druid haveq(92485)
   note Read the Folded Parchment then speak with Xyton Silverwind in Thendal Grove.
   talk Xyton Silverwind##251373
   turnin A Student of Nature##92485 |goto Zephras Isle 41.66,23.33
 step
-  talk Rorian the Dayseeker##251361
-  accept Elemental Unrest##92464 |goto Zephras Isle 42.05,23.49
-step
   only Hunter haveq(92482)
   note Read the Scribbled Note and then speak with Tai'ree Farsight in Thendal Grove.
   talk Tai'ree Farsight##251376
   turnin The Way of the Hunter##92482 |goto Zephras Isle 42.49,23.79
 step
-  only Warrior haveq(92532)
-  note Read the Crumpled Note you've been given, then seek out Blademaster Ren inside the Thendal Village watchtower.
-  talk Blademaster Ren##251964
-  turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
+  only Mage haveq(92481)
+  note Examine the Glowing Recall Crystal, then speak with Dorii Brightwhisper in Thendal Grove.
+  talk Dorii Brightwhisper##251379
+  turnin A Student of the Arcane##92481 |goto Zephras Isle 41.55,23.68
 step
   only completed(92461)
   talk Dalia the Collector##251363

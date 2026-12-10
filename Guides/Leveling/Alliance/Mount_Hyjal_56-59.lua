@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Mount Hyjal (56-59)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Winterspring (54-60)",
-	rev = "65d39253",
+	rev = "4b060efd",
 }, [[
 step
   ding 55
@@ -385,26 +385,14 @@ step
   talk Dala Fairmaw##256629
   accept Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
 step
-  talk Elder Mistpaw##256627
-  accept Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
-step
-  note Locate a sturdy branch capable of reaching Fenwick Togglespring.
-  collect Sturdy Tree Branch##274617 |q 92702 |goto Mount Hyjal 24.76,77.68
-step
-  note Gather 10 Burrow Beetle Bits for Dala Fairmaw.
-  collect 10 Burrow Beetle Bits##262803 |q 93834 |goto Mount Hyjal 21.71,78.87 |tip {dropsfrom}Burrow Beetle
-step
-  talk Dala Fairmaw##256629
-  turnin Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
-step
-  talk Elder Pinespeaker##256650
-  accept Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
-step
   talk Elder Pinespeaker##256650
   accept Mystic Mix##95108 |goto Mount Hyjal 21.77,79.37
 step
   talk Elder Pinespeaker##256650
   accept Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
+step
+  talk Elder Pinespeaker##256650
+  accept Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
 step
   talk Elder Mistpaw##256627
   accept Shatter the Stonewatchers##93832 |goto Mount Hyjal 21.77,78.98
@@ -416,11 +404,23 @@ step
   talk Elder Mistpaw##256627
   turnin Mystic Mix##95108 |goto Mount Hyjal 21.77,78.98
 step
+  talk Elder Mistpaw##256627
+  accept Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
+step
+  note Locate a sturdy branch capable of reaching Fenwick Togglespring.
+  collect Sturdy Tree Branch##274617 |q 92702 |goto Mount Hyjal 24.76,77.68
+step
   talk Fenwick Togglespring##249549
   turnin Branch Out##92702 |goto Mount Hyjal 25.31,75.87
 step
   talk Fenwick Togglespring##249549
   accept Tree Free##92064 |goto Mount Hyjal 25.31,75.87
+step
+  note Gather 10 Burrow Beetle Bits for Dala Fairmaw.
+  collect 10 Burrow Beetle Bits##262803 |q 93834 |goto Mount Hyjal 21.71,78.87 |tip {dropsfrom}Burrow Beetle
+step
+  talk Dala Fairmaw##256629
+  turnin Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
 step
   note Raise your reputation with the Barkskin Burrow to Neutral.
   talk Elder Mistpaw##256627
@@ -432,12 +432,12 @@ step
   talk Fenwick Togglespring##249549
   turnin Tree Free##92064 |goto Mount Hyjal 25.31,75.87
 step
-  talk Fenwick Togglespring##249549
-  accept Supply Drop##96559 |goto Mount Hyjal 25.31,75.87
-step
   note Raise your reputation with the Barkskin Burrow to Friendly.
   talk Elder Pinespeaker##256650
   turnin Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
+step
+  talk Fenwick Togglespring##249549
+  accept Supply Drop##96559 |goto Mount Hyjal 25.31,75.87
 step
   note Locate Fenwick Togglespring's Pilot Survival Kit.
   talk Personal Survival Pack##254644

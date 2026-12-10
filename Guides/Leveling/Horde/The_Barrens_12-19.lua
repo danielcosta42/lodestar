@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "6ada01de",
+	rev = "0160842b",
 }, [[
 step
   ding 11
@@ -925,6 +925,11 @@ step
 step
   talk Thra##268684
   turnin Rocks to Rests##97326 |goto Orgrimmar 36.54,28.49 |tip {turninat}Orgrimmar
+step
+  only not Undead not Tauren not Skyborne not Rogue
+  note Buy a wind rider to the Crossroads from the wind rider master Doras, then bring Gryshka's Letter to Zargh at the Crossroads.
+  talk Zargh##3489
+  turnin Return to the Crossroads.##6386 |goto The Barrens 52.62,29.84
 step
   note Speak with Seereth Stonebreak in the Stonetalon Mountains.
   talk Seereth Stonebreak##4049

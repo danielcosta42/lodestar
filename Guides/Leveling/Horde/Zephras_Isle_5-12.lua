@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Zephras Isle (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "488d60dd",
+	rev = "1219f4a1",
 }, [[
 step
   only level>=1
@@ -33,52 +33,48 @@ step
   talk Rorian the Dayseeker##251361
   turnin Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
 step
-  only Warrior completed(92461)
+  only Rogue completed(92461)
   talk Rorian the Dayseeker##251361
-  accept The Warrior's Path##92532 |goto Zephras Isle 42.05,23.49
+  accept At Home in the Shadows##92483 |goto Zephras Isle 42.05,23.49
 step
-  only Druid completed(92461)
   talk Rorian the Dayseeker##251361
-  accept A Student of Nature##92485 |goto Zephras Isle 42.05,23.49
+  accept Elemental Unrest##92464 |goto Zephras Isle 42.05,23.49
+step
+  only Hunter completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept The Way of the Hunter##92482 |goto Zephras Isle 42.05,23.49
 step
   only Shaman completed(92461)
   talk Rorian the Dayseeker##251361
   accept Embracing the Elements##92484 |goto Zephras Isle 42.05,23.49
 step
-  only Rogue completed(92461)
+  only Druid completed(92461)
   talk Rorian the Dayseeker##251361
-  accept At Home in the Shadows##92483 |goto Zephras Isle 42.05,23.49
+  accept A Student of Nature##92485 |goto Zephras Isle 42.05,23.49
 step
-  only Hunter completed(92461)
+  only Warrior completed(92461)
   talk Rorian the Dayseeker##251361
-  accept The Way of the Hunter##92482 |goto Zephras Isle 42.05,23.49
+  accept The Warrior's Path##92532 |goto Zephras Isle 42.05,23.49
+step
+  only Warrior haveq(92532)
+  note Read the Crumpled Note you've been given, then seek out Blademaster Ren inside the Thendal Village watchtower.
+  talk Blademaster Ren##251964
+  turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
 step
   only Druid haveq(92485)
   note Read the Folded Parchment then speak with Xyton Silverwind in Thendal Grove.
   talk Xyton Silverwind##251373
   turnin A Student of Nature##92485 |goto Zephras Isle 41.66,23.33
 step
-  talk Rorian the Dayseeker##251361
-  accept Elemental Unrest##92464 |goto Zephras Isle 42.05,23.49
-step
-  only Hunter haveq(92482)
-  note Read the Scribbled Note and then speak with Tai'ree Farsight in Thendal Grove.
-  talk Tai'ree Farsight##251376
-  turnin The Way of the Hunter##92482 |goto Zephras Isle 42.49,23.79
-step
   only Shaman haveq(92484)
   note Examine the Humming Recall Crystal then speak with Windshaper Boro in Thendal Grove.
   talk Windshaper Boro##251374
   turnin Embracing the Elements##92484 |goto Zephras Isle 42.79,23.58
 step
-  only Skyborne
-  talk Ventaari Brightwish##251487
-  accept The Gift of Skysight##92598 |goto Zephras Isle 42.61,24.38
-step
-  only Warrior haveq(92532)
-  note Read the Crumpled Note you've been given, then seek out Blademaster Ren inside the Thendal Village watchtower.
-  talk Blademaster Ren##251964
-  turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
+  only Hunter haveq(92482)
+  note Read the Scribbled Note and then speak with Tai'ree Farsight in Thendal Grove.
+  talk Tai'ree Farsight##251376
+  turnin The Way of the Hunter##92482 |goto Zephras Isle 42.49,23.79
 step
   only completed(92461)
   talk Dalia the Collector##251363
@@ -109,6 +105,10 @@ step
 step
   note Speak with Halaan Hawk-Eye and borrow his gift to view the anchor pylon in the distance.
   talk Halaan Hawk-Eye##257554 |q 94414 |goto Zephras Isle 43.76,24.06
+step
+  only Skyborne
+  talk Ventaari Brightwish##251487
+  accept The Gift of Skysight##92598 |goto Zephras Isle 42.61,24.38
 step
   only Skyborne
   note Jump from the top of the watchtower in Thendal Grove and use your Walk on Air ability to slow your fall.

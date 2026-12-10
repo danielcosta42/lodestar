@@ -5,17 +5,17 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "044af6df",
+	rev = "3e9e8e7a",
 }, [[
 step
   ding 53
 step
+  talk Harlo Wigglesworth##11755
+  accept A Strange One##6605 |goto Winterspring 61.12,38.43
+step
   only level>=55
   talk Harlo Wigglesworth##11755
   accept A Little Luck##6606 |goto Winterspring 61.12,38.43
-step
-  talk Harlo Wigglesworth##11755
-  accept A Strange One##6605 |goto Winterspring 61.12,38.43
 step
   only level>=56
   talk Storm Shadowhoof##10303

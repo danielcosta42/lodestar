@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (37-42)",
-	rev = "b022eeed",
+	rev = "9171dedc",
 }, [[
 step
   ding 31
@@ -100,10 +100,6 @@ step
   talk Tok'Kar##5592
   turnin Lack of Surplus##699 |goto Swamp of Sorrows 81.32,80.97
 step
-  only completed(699) level>=35
-  talk Tok'Kar##5592
-  accept Threat From the Sea##1422 |goto Swamp of Sorrows 81.32,80.97
-step
   only haveq(1424)
   note Fel'zerul in Stonard wants you to gather 10 Atal'ai Artifacts.
   collect 10 Atal'ai Artifact##6175 |q 1424 |goto Swamp of Sorrows 72.53,53.11
@@ -123,6 +119,10 @@ step
   only haveq(1430)
   talk Dar##5591
   turnin Fresh Meat##1430 |goto Swamp of Sorrows 44.7,57.21
+step
+  only completed(699) level>=35
+  talk Tok'Kar##5592
+  accept Threat From the Sea##1422 |goto Swamp of Sorrows 81.32,80.97
 step
   only haveq(1422)
   note Speak to Katar in the Swamp of Sorrows.
