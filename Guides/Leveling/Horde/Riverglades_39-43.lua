@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Riverglades (39-43)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (40-45)",
-	rev = "51a3a644",
+	rev = "9efe755c",
 }, [[
 step
   ding 38
@@ -380,10 +380,12 @@ step
 step
   note Collect 15 Beast Entrails and 8 Rotflesh Mushrooms for Argo Brinewhistle.
   collect 15 Beast Entrails##268632 |q 95261/1 |goto Riverglades 70.77,32.1 |tip {dropsfrom}Mature Paletusk, Sand Crawler, Shore Crawler
-  collect 8 Rotflesh Mushroom##268664 |q 95261 |goto Riverglades 74.76,25.66
 step
   talk Na'zok##256728
   turnin Paletusk Harvesting##95162 |goto Riverglades 70.73,28.09
+step
+  note Collect 15 Beast Entrails and 8 Rotflesh Mushrooms for Argo Brinewhistle.
+  collect 8 Rotflesh Mushroom##268664 |q 95261 |goto Riverglades 74.76,25.66
 step
   talk Argo Brinewhistle##260231
   turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49

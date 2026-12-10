@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Desolace (33-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Dustwallow Marsh (35-44)",
-	rev = "fef1b6ac",
+	rev = "335b11b6",
 }, [[
 step
   ding 32
@@ -133,9 +133,6 @@ step
   talk Mai'Lahii##12031
   accept Clam Bait##6142 |goto Desolace 22.64,71.97
 step
-  note {fp}Thalon
-  goto Desolace 21.6,74.13 |tip {vendor}
-step
   only level>=32
   talk Drulzegar Skraghook##12340
   accept Other Fish to Fry##6143 |goto Desolace 23.32,72.87
@@ -208,6 +205,12 @@ step
   talk Uthek the Wise##5397
   turnin Stealing Supplies##1370 |goto Desolace 36.22,79.25
 step
+  talk Aka'rai##268705
+  turnin Hate the Hatefury##97265 |goto Desolace 25.32,67.05
+step
+  talk Taiga Wisemane##11624
+  accept Hand of Iruxos##5381 |goto Desolace 25.82,68.21
+step
   talk Mai'Lahii##12031
   turnin Clam Bait##6142 |goto Desolace 22.64,71.97
 step
@@ -215,14 +218,11 @@ step
   talk Drulzegar Skraghook##12340
   turnin Other Fish to Fry##6143 |goto Desolace 23.32,72.87
 step
-  talk Aka'rai##268705
-  turnin Hate the Hatefury##97265 |goto Desolace 25.32,67.05
-step
-  talk Taiga Wisemane##11624
-  accept Hand of Iruxos##5381 |goto Desolace 25.82,68.21
-step
   note Talk to Jinar'Zillen at Shadowprey Village, and then bring Nataka Longhorn 2 Bloodbelly fish.
   collect 2 Bloodbelly Fish##13546 |q 5386 |goto Desolace 22.45,73.12 |tip {dropsfrom}Jinar'Zillen
+step
+  note {fp}Thalon
+  goto Desolace 21.6,74.13 |tip {vendor}
 step
   note Find Rackmore's Silver Key. Find Rackmore's Golden Key. Find and open Rackmore's Chest.
   collect Rackmore's Silver Key##15878 |q 6161/1 |goto Desolace 24.7,78.72 |tip {dropsfrom}Drysnap Crawler, Drysnap Pincer

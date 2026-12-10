@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "7ee7982d",
+	rev = "0071be0a",
 }, [[
 step
   ding 34
@@ -71,26 +71,26 @@ step
   note Escort Zimmix Sputterspark away from the Ruins of Zul'Kunda then tell Wharfmaster Lozgil in Booty Bay of your successful rescue.
   goto Stranglethorn Vale 26.85,11.42 |tip Escort Zimmix Sputterspark to safety
 step
-  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Young Panthers.
-  kill Young Panther##683 |q 190 |goto Stranglethorn Vale 41.35,12.82
-step
-  talk Ajeck Rouack##717
-  turnin Tiger Mastery##187 |goto Stranglethorn Vale 35.62,10.62
-step
-  talk Sir S. J. Erlgadin##718
-  turnin Panther Mastery##190 |goto Stranglethorn Vale 35.55,10.55
-step
   talk Hemet Nesingwary##715
   turnin Raptor Mastery##194 |goto Stranglethorn Vale 35.66,10.81
-step
-  talk Sir S. J. Erlgadin##718
-  accept Panther Mastery##191 |goto Stranglethorn Vale 35.55,10.55
 step
   talk Hemet Nesingwary##715
   accept Raptor Mastery##195 |goto Stranglethorn Vale 35.66,10.81
 step
   talk Ajeck Rouack##717
+  turnin Tiger Mastery##187 |goto Stranglethorn Vale 35.62,10.62
+step
+  talk Ajeck Rouack##717
   accept Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
+step
+  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Young Panthers.
+  kill Young Panther##683 |q 190 |goto Stranglethorn Vale 41.35,12.82
+step
+  talk Sir S. J. Erlgadin##718
+  turnin Panther Mastery##190 |goto Stranglethorn Vale 35.55,10.55
+step
+  talk Sir S. J. Erlgadin##718
+  accept Panther Mastery##191 |goto Stranglethorn Vale 35.55,10.55
 step
   note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Panthers.
   kill Panther##736 |q 191 |goto Stranglethorn Vale 30.4,12.4
@@ -499,11 +499,18 @@ step
   talk First Mate Crazz##2490
   turnin The Bloodsail Buccaneers##597 |goto Stranglethorn Vale 28.1,76.22
 step
-  talk Crank Fizzlebub##2498
-  turnin Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
-step
   talk "Shaky" Phillipe##2502
   turnin Scaring Shaky##606 |goto Stranglethorn Vale 26.9,73.59
+step
+  talk "Shaky" Phillipe##2502
+  accept Return to MacKinley##607 |goto Stranglethorn Vale 26.9,73.59
+step
+  note Bring Shaky's Payment to "Sea Wolf" MacKinley.
+  talk "Sea Wolf" MacKinley##2501
+  turnin Return to MacKinley##607 |goto Stranglethorn Vale 27.78,77.07
+step
+  talk Crank Fizzlebub##2498
+  turnin Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
 step
   only haveq(628)
   talk Drizzlik##2495
@@ -517,17 +524,10 @@ step
   talk First Mate Crazz##2490
   accept The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 28.1,76.22
 step
-  talk "Shaky" Phillipe##2502
-  accept Return to MacKinley##607 |goto Stranglethorn Vale 26.9,73.59
-step
   only haveq(599)
   note Report the planned Bloodsail attack to Fleet Master Seahorn.
   talk Fleet Master Seahorn##2487
   turnin The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 27.17,77.01
-step
-  note Bring Shaky's Payment to "Sea Wolf" MacKinley.
-  talk "Sea Wolf" MacKinley##2501
-  turnin Return to MacKinley##607 |goto Stranglethorn Vale 27.78,77.07
 step
   only haveq(587)
   note Deeg in Booty Bay wants you to bring him 15 shares of Snuff.

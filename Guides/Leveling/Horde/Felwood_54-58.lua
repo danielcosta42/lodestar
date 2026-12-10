@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "6e6e573f",
+	rev = "41cf31cd",
 }, [[
 step
   ding 53
@@ -67,6 +67,11 @@ step
   use Blood Red Key##13140 |tip It starts the quest.
   accept A Strange Red Key##5202
 step
+  only Warlock
+  note Speak with Impsy in Felwood.
+  talk Impsy##14470
+  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
+step
   only not completed(86611) not haveq(86611)
   click Statue of Malorne##661778
   accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
@@ -74,18 +79,10 @@ step
   note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
   kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
 step
-  only Warlock
-  note Speak with Impsy in Felwood.
-  talk Impsy##14470
-  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
-step
   only haveq(5202)
   note Search through Jaedenar to discover what the Blood Red Key is used for.
   talk Captured Arko'narin##11016
   turnin A Strange Red Key##5202 |goto Felwood 36.21,55.47
-step
-  note {fp}Brakkar
-  goto Felwood 34.44,53.96 |tip {vendor}
 step
   only not completed(86611) not haveq(86611)
   note Take the Stag Lord's Bauble to someone in Bloodvenom Post who may know about it.
@@ -121,6 +118,9 @@ step
   only Warlock not completed(8419) not haveq(8419)
   note Bring a piece of felcloth to Impsy in Felwood.
   collect Felcloth##14256 |q 8420 |goto Felwood 37.34,66.67 |tip {dropsfrom}Jadefire Rogue, Jadefire Trickster, Jadefire Betrayer
+step
+  note {fp}Brakkar
+  goto Felwood 34.44,53.96 |tip {vendor}
 step
   talk Winna Hazzard##9996
   turnin Well of Corruption##4505 |goto Felwood 34.21,52.34

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (42-53)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Tanaris (41-48)",
-	rev = "ff8da97e",
+	rev = "b0517115",
 }, [[
 step
   ding 40
@@ -22,9 +22,6 @@ step
   talk Tabetha##6546
   turnin The Exorcism##1955 |goto Dustwallow Marsh 46.06,57.09
 step
-  note {fp}Baldruc
-  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
-step
   talk Guard Jameson##271167
   accept Sword in the Slime##98233 |goto Dustwallow Marsh 65.5,45.39
 step
@@ -37,6 +34,9 @@ step
 step
   talk Guard Jameson##271167
   turnin Sword in the Slime##98233 |goto Dustwallow Marsh 65.5,45.39
+step
+  note {fp}Baldruc
+  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
 step
   talk Drazzit Dripvalve##270723
   accept Whelps are the Worst!##98205 |goto Dustwallow Marsh 41.01,75.73

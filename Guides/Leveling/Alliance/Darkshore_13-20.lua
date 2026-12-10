@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "e90b25f5",
+	rev = "0cb43c3c",
 }, [[
 step
   ding 12
@@ -18,9 +18,6 @@ step
   note Bring 8 loads of Elunite Ore and the Medallion of Elura to Elanaria in Darnassus.
   collect Elunite Ore##6808 |q 1686/1 |goto Darkshore 32.21,44.42 |tip {dropsfrom}Crate of Elunite
   collect Elura's Medallion##6809 |q 1686 |goto Darkshore 31.64,44.86 |tip {dropsfrom}Shade of Elura
-step
-  note {fp}Caylais Moonfeather
-  goto Darkshore 36.34,45.58 |tip {vendor}
 step
   talk Wizbang Cranktoggle##3666
   accept Buzzbox 827##983 |goto Darkshore 36.97,44.13
@@ -149,20 +146,17 @@ step
   note Capture a living Rabid Thistle Bear and bring it back to Tharnariun.
   use Rabid Thistle Bear##2164 |q 2118 |goto Darkshore 40.09,58.31 |tip {useit}
 step
-  note Find and slay the owl known as Jai'vhanel and take one of her feathers. The black owl was last seen north of the Ameth'Aran ruins near the mountain base. Report the death of Jai'vhanel to Sentinel Glynda Nal'Shea in Auberdine.
-  collect Feather of Jai'vhanel##281038 |q 98025 |goto Darkshore 44.64,58.61 |tip {dropsfrom}Jai'vhanel
-step
   talk Sentinel Tysha Moonblade##3639
   turnin The Fall of Ameth'Aran##953 |goto Darkshore 40.3,59.73
+step
+  note Find and slay the owl known as Jai'vhanel and take one of her feathers. The black owl was last seen north of the Ameth'Aran ruins near the mountain base. Report the death of Jai'vhanel to Sentinel Glynda Nal'Shea in Auberdine.
+  collect Feather of Jai'vhanel##281038 |q 98025 |goto Darkshore 44.64,58.61 |tip {dropsfrom}Jai'vhanel
 step
   note Collect 6 Moonstalker Fangs and place them in Buzzbox 323.
   collect 6 Moonstalker Fang##5413 |q 1002 |goto Darkshore 43.81,65.65 |tip {dropsfrom}Moonstalker, Moonstalker Runt, Moonstalker Sire
 step
   note Find a corrupt furbolg camp in Darkshore and return to Terenthis in Auberdine.
   goto Darkshore 39.95,78.41 |tip Find a corrupt furbolg camp
-step
-  talk Thundris Windweaver##3649
-  turnin Tools of the Highborne##958 |goto Darkshore 37.4,40.13
 step
   talk Terenthis##3693
   turnin How Big a Threat?##984 |goto Darkshore 39.37,43.48
@@ -184,15 +178,8 @@ step
   talk Terenthis##3693
   accept Thundris Windweaver##4761 |goto Darkshore 39.37,43.48
 step
-  talk Cerellean Whiteclaw##3644
-  accept For Love Eternal##963 |goto Darkshore 35.74,43.71
-step
   talk Tharnariun Treetender##3701
   accept Cleansing of the Infected##2138 |goto Darkshore 38.84,43.42
-step
-  only not Human not Dwarf not Gnome Druid completed(6122) level>=14
-  talk Alanndarian Nightsong##3702
-  accept Gathering the Cure##6123 |goto Darkshore 37.69,40.66
 step
   note Speak with Thundris Windweaver in Auberdine.
   talk Thundris Windweaver##3649
@@ -200,6 +187,16 @@ step
 step
   talk Thundris Windweaver##3649
   accept The Cliffspring River##4762 |goto Darkshore 37.4,40.13
+step
+  talk Thundris Windweaver##3649
+  turnin Tools of the Highborne##958 |goto Darkshore 37.4,40.13
+step
+  talk Cerellean Whiteclaw##3644
+  accept For Love Eternal##963 |goto Darkshore 35.74,43.71
+step
+  only not Human not Dwarf not Gnome Druid completed(6122) level>=14
+  talk Alanndarian Nightsong##3702
+  accept Gathering the Cure##6123 |goto Darkshore 37.69,40.66
 step
   note Kill 8 Blackwood Pathfinders and 5 Windtalkers and return to Terenthis in Auberdine.
   kill Blackwood Pathfinder##2167 |q 985/1 |goto Darkshore 39.84,53.94
@@ -213,6 +210,9 @@ step
 step
   note Cleanse the forest of 20 Rabid Thistle Bears and return to Tharnariun Treetender in Darkshore.
   kill Rabid Thistle Bear##2164 |q 2138 |goto Darkshore 40.09,58.31
+step
+  note {fp}Caylais Moonfeather
+  goto Darkshore 36.34,45.58 |tip {vendor}
 step
   talk Cerellean Whiteclaw##3644
   turnin For Love Eternal##963 |goto Darkshore 35.74,43.71
@@ -363,9 +363,6 @@ step
   note Gather information, then use the Phial of Scrying to create a Scrying Bowl. Use the bowl to speak with Onu.
   goto Darkshore 38.48,86.45 |tip Enter the Master's Glaive
 step
-  note Collect 4 Grizzled Scalps from Grizzled Thistle Bears to the south of Auberdine and place them in Buzzbox 525.
-  collect 4 Grizzled Scalp##5414 |q 1003 |goto Darkshore 39.3,81.36 |tip {dropsfrom}Grizzled Thistle Bear, Den Mother
-step
   click Scrying Bowl##10076
   turnin The Master's Glaive##944 |goto Darkshore 38.6,86.2
 step
@@ -381,6 +378,9 @@ step
 step
   click Twilight Tome##12666
   accept It's All Fun and Games Until...##98042 |goto Darkshore 38.54,86.05
+step
+  note Collect 4 Grizzled Scalps from Grizzled Thistle Bears to the south of Auberdine and place them in Buzzbox 525.
+  collect 4 Grizzled Scalp##5414 |q 1003 |goto Darkshore 39.3,81.36 |tip {dropsfrom}Grizzled Thistle Bear, Den Mother
 step
   note Obtain a Peerless Eye from a Twilight Disciple or Thug at the Master's Glaive in Darkshore and find someone in Auberdine who is willing to take it.
   collect Peerless Eye##279279 |q 98042 |goto Darkshore 38.21,87.21 |tip {dropsfrom}Twilight Disciple, Twilight Thug
@@ -401,12 +401,12 @@ step
   note Help Therylune escape, then tell Therysil at the Shrine of Aessina that her sister is safe.
   goto Darkshore 40.51,87.08 |tip Escort Therylune away from the Master's Glaive
 step
+  click Buzzbox 525##17185
+  turnin Buzzbox 525##1003 |goto Darkshore 41.39,80.56
+step
   note Bring Onu the recovered Insane Scribbles.
   talk Onu##3616
   turnin Return to Onu##950 |goto Darkshore 43.55,76.29
-step
-  click Buzzbox 525##17185
-  turnin Buzzbox 525##1003 |goto Darkshore 41.39,80.56
 step
   click Beached Sea Turtle##176198
   accept Beached Sea Turtle##4731 |goto Darkshore 31.67,83.68
@@ -416,9 +416,6 @@ step
 step
   click Beached Sea Creature##175230
   accept Beached Sea Creature##4733 |goto Darkshore 31.26,87.44
-step
-  talk Tharnariun Treetender##3701
-  turnin Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
 step
   note Take the Sea Creature Bones to Gwennyth Bly'Leggonde in Auberdine.
   talk Gwennyth Bly'Leggonde##10219
@@ -444,6 +441,12 @@ step
   talk Sentinel Glynda Nal'Shea##2930
   turnin WANTED: Murkdeep!##4740 |goto Darkshore 37.7,43.41
 step
+  talk Gwennyth Bly'Leggonde##10219
+  accept Holy Diver##87760 |goto Darkshore 36.62,45.59
+step
+  talk Tharnariun Treetender##3701
+  turnin Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
+step
   only haveq(4763)
   talk Thundris Windweaver##3649
   turnin The Blackwood Corrupted##4763 |goto Darkshore 37.4,40.13
@@ -461,9 +464,6 @@ step
 step
   talk Terenthis##3693
   accept A Lost Master##986 |goto Darkshore 39.37,43.48
-step
-  talk Gwennyth Bly'Leggonde##10219
-  accept Holy Diver##87760 |goto Darkshore 36.62,45.59
 step
   note Find a Stormscale Beastmistress, slay her, and bring back her Rod of Deep Dominion.
   collect Rod of Deep Dominion##280686 |q 87760 |goto Darkshore 49.12,13.33 |tip {dropsfrom}Stormscale Beastmistress

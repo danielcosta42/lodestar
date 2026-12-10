@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Riverglades (38-44)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (43-50)",
-	rev = "58ab282d",
+	rev = "77327f4d",
 }, [[
 step
   ding 37
@@ -278,13 +278,13 @@ step
   note <Fuzzle snarls.>
   goto Riverglades 41.62,47.73 |tip Help Fuzzle escape Sunnyglade.
 step
+  click Fuzzle's Treasure##625582
+  turnin Biting the Hand##94963 |goto Riverglades 41.59,47.73
+step
   only haveq(95562)
   note Kill Chogg'Zac in the caves beneath Sunnyglade and retrieve their heads for Apprentice Claire.
   kill Chogg'Zac##256899 |q 95562 |goto Riverglades 44.85,51.2 |elite
   collect Chogg's Head##265750 |q 95562 |goto Riverglades 44.85,51.2
-step
-  click Fuzzle's Treasure##625582
-  turnin Biting the Hand##94963 |goto Riverglades 41.59,47.73
 step
   only haveq(95562)
   talk Apprentice Claire##256831
@@ -403,6 +403,12 @@ step
   talk Sister Rowland##262031
   turnin In Memoriam##95615 |goto Riverglades 61.82,83.08
 step
+  talk Bertrand Ironbrow##260070
+  turnin Foreman's Plight##95943 |goto Riverglades 63.39,80.64
+step
+  talk Bertrand Ironbrow##260070
+  accept High Stakes##96009 |goto Riverglades 63.39,80.64
+step
   talk Demar Brant##257558
   turnin Saving Sunnyglade##94877 |goto Riverglades 66.67,81.01
 step
@@ -421,20 +427,11 @@ step
   talk Demar Brant##257558
   turnin The Rog'mar Situation##95066 |goto Riverglades 66.67,81.01
 step
-  talk Ember Bladewhisper##260080
-  turnin Stuff 'Em and Stick 'Em##95156 |goto Riverglades 66.15,79.62
-step
-  talk Bertrand Ironbrow##260070
-  turnin Foreman's Plight##95943 |goto Riverglades 63.39,80.64
-step
   talk Demar Brant##257558
   accept Out in the Field##95329 |goto Riverglades 66.67,81.01
 step
   talk Tessa Dawnbright##263089
   accept Apple of My Eye##95561 |goto Riverglades 63.84,82.22
-step
-  talk Bertrand Ironbrow##260070
-  accept High Stakes##96009 |goto Riverglades 63.39,80.64
 step
   only level>=42
   click Wanted##707245
@@ -443,6 +440,15 @@ step
   only level>=42
   click WANTED!##645166
   accept WANTED: Ghostmaw##95991 |goto Riverglades 65.61,80.79
+step
+  talk Demar Brant##257558
+  accept The Western Front##94886 |goto Riverglades 66.67,81.01
+step
+  talk Ashe Amberhall##257591
+  accept A Small Favor##94907 |goto Riverglades 66.75,81.1
+step
+  talk Ember Bladewhisper##260080
+  turnin Stuff 'Em and Stick 'Em##95156 |goto Riverglades 66.15,79.62
 step
   note Collect 6 Fresh Apples for Tessa Dawnbright in Farholde Keep.
   collect 6 Fresh Apple##271431 |q 95561 |goto Riverglades 61.39,82.82
@@ -513,11 +519,12 @@ step
   talk Halligan Turner##256438
   turnin Stolen Saws##94931 |goto Riverglades 41.18,62.92
 step
-  talk Robbie Holmsby##259049
-  accept Hats Off##94923 |goto Riverglades 43.33,82.68
+  note Deliver Bolain's message to Captain Dalton at Southern Watch.
+  talk Cedric Dalton##259353
+  turnin The Lost Scout##95147 |goto Riverglades 39.57,74.67
 step
-  talk Eleanor Holmsby##259050
-  accept Eyes for the Watchman##94999 |goto Riverglades 43.43,82.42
+  talk Cedric Dalton##259353
+  accept Southern Watch Gnoll Report##95148 |goto Riverglades 39.57,74.67
 step
   only not completed(94532) not haveq(94532)
   talk Cedric Dalton##259353
@@ -527,16 +534,15 @@ step
   talk Cedric Dalton##259353
   turnin Snargl's Snout##94679 |goto Riverglades 39.57,74.67
 step
+  talk Robbie Holmsby##259049
+  accept Hats Off##94923 |goto Riverglades 43.33,82.68
+step
+  talk Eleanor Holmsby##259050
+  accept Eyes for the Watchman##94999 |goto Riverglades 43.43,82.42
+step
   note Deliver Eleanor's care package to Watcher Fredericks at Southern Watch.
   talk Watcher Fredericks##259051
   turnin Eyes for the Watchman##94999 |goto Riverglades 36.38,75.75
-step
-  note Deliver Bolain's message to Captain Dalton at Southern Watch.
-  talk Cedric Dalton##259353
-  turnin The Lost Scout##95147 |goto Riverglades 39.57,74.67
-step
-  talk Cedric Dalton##259353
-  accept Southern Watch Gnoll Report##95148 |goto Riverglades 39.57,74.67
 step
   note Find Robbie's Hat somewhere along the river near the murlocs.
   collect Robbie's Hat##266884 |q 94923 |goto Riverglades 49.28,78.65 |tip {dropsfrom}Hollow Clam Shell
@@ -741,12 +747,6 @@ step
   only haveq(95912)
   talk Ember Bladewhisper##260080
   turnin WANTED: Blademaster Kaijo##95912 |goto Riverglades 66.15,79.62
-step
-  talk Demar Brant##257558
-  accept The Western Front##94886 |goto Riverglades 66.67,81.01
-step
-  talk Ashe Amberhall##257591
-  accept A Small Favor##94907 |goto Riverglades 66.75,81.1
 step
   only completed(96081)
   talk Sister Rowland##262031

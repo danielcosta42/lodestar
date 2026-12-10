@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "f316d18f",
+	rev = "11e6c6c5",
 }, [[
 step
   ding 20
@@ -123,9 +123,6 @@ step
   talk Sirra Von'Indi##268
   turnin Ira's Dagger##96137 |goto Duskwood 72.62,47.62
 step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
-step
   talk Madame Eva##265
   accept The Totem of Infliction##101 |goto Duskwood 75.79,45.32
 step
@@ -134,6 +131,9 @@ step
 step
   talk Viktori Prism'Antras##276
   accept Look To The Stars##174 |goto Duskwood 79.8,48.02
+step
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   note Check on the old man in the shack near Raven Hill cemetery.
   talk Abercrombie##289
@@ -328,12 +328,6 @@ step
   note Viktori Prism'Antras of Darkshire wants you to bring him a bronze tube.
   collect Bronze Tube##4371 |q 174 |goto Westfall 41.27,66.41 |tip {dropsfrom}Box of Assorted Parts
 step
-  talk Viktori Prism'Antras##276
-  turnin Look To The Stars##174 |goto Duskwood 79.8,48.02
-step
-  talk Viktori Prism'Antras##276
-  accept Look To The Stars##175 |goto Duskwood 79.8,48.02
-step
   only haveq(68)
   note Take the Dusty Unsent Letter to Clerk Daltry.
   talk Clerk Daltry##267
@@ -342,6 +336,12 @@ step
   only completed(68)
   talk Clerk Daltry##267
   accept The Legend of Stalvan##69 |goto Duskwood 72.54,46.87
+step
+  talk Viktori Prism'Antras##276
+  turnin Look To The Stars##174 |goto Duskwood 79.8,48.02
+step
+  talk Viktori Prism'Antras##276
+  accept Look To The Stars##175 |goto Duskwood 79.8,48.02
 step
   note Locate Mary and persuade her to give up a reflective surface for Viktori's project.
   talk Blind Mary##302

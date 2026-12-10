@@ -5,19 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "e317e656",
+	rev = "cfc5067d",
 }, [[
 step
   ding 32
 step
   talk Barnil Stonepot##716
   accept Welcome to the Jungle##583 |goto Stranglethorn Vale 35.66,10.53
-step
-  talk Sergeant Yohwa##733
-  accept The Second Rebellion##203 |goto Stranglethorn Vale 38.02,3.33
-step
-  talk Sergeant Yohwa##733
-  accept Bad Medicine##204 |goto Stranglethorn Vale 38.02,3.33
 step
   note Speak with Hemet Nesingwary
   talk Hemet Nesingwary##715
@@ -31,6 +25,15 @@ step
 step
   talk Hemet Nesingwary##715
   accept Raptor Mastery##194 |goto Stranglethorn Vale 35.66,10.81
+step
+  talk Barnil Stonepot##716
+  accept The Green Hills of Stranglethorn##338 |goto Stranglethorn Vale 35.66,10.53
+step
+  talk Sergeant Yohwa##733
+  accept The Second Rebellion##203 |goto Stranglethorn Vale 38.02,3.33
+step
+  talk Sergeant Yohwa##733
+  accept Bad Medicine##204 |goto Stranglethorn Vale 38.02,3.33
 step
   note Ajeck Rouack of Nesingwary's Expedition wants you to kill 10 Young Stranglethorn Tigers.
   kill Young Stranglethorn Tiger##681 |q 185 |goto Stranglethorn Vale 35.65,12.14
@@ -81,8 +84,8 @@ step
   collect Jungle Remedy##2633 |q 204/1 |goto Stranglethorn Vale 44.45,9.79 |tip {dropsfrom}Kurzen Medicine Man, Kurzen Headshrinker, Kurzen Witch Doctor
   collect 1 Venom Fern Extract##2634 |q 204 |goto Stranglethorn Vale 44.1,9.54 |tip {dropsfrom}Kurzen Supplies
 step
-  talk Corporal Kaleb##770
-  accept Krazek's Cookery##210 |goto Stranglethorn Vale 37.74,3.3
+  talk Sir S. J. Erlgadin##718
+  turnin Panther Mastery##190 |goto Stranglethorn Vale 35.55,10.55
 step
   note Take the Muddy Note to Lieutenant Doren at the Rebel Camp.
   talk Lieutenant Doren##469
@@ -101,9 +104,6 @@ step
   note Speak with Lieutenant Doren.
   talk Lieutenant Doren##469
   turnin Report to Doren##331 |goto Stranglethorn Vale 38.04,3.01
-step
-  talk Sir S. J. Erlgadin##718
-  turnin Panther Mastery##190 |goto Stranglethorn Vale 35.55,10.55
 step
   talk Sergeant Yohwa##733
   turnin The Second Rebellion##203 |goto Stranglethorn Vale 38.02,3.33
@@ -172,15 +172,11 @@ step
   talk Caravaneer Ruzzgot##3945
   accept The Caravan Road##1041 |goto Stranglethorn Vale 27.37,74.08
 step
-  note Bring Krazek's Crock Pot to Krazek the goblin.
-  talk Krazek##773
-  turnin Krazek's Cookery##210 |goto Stranglethorn Vale 26.95,77.21
+  talk Drizzlik##2495
+  accept Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
 step
   note {fp}Gyll
   goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
-step
-  talk Drizzlik##2495
-  accept Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
 step
   talk Krazek##773
   accept Supplies to Private Thorsen##198 |goto Stranglethorn Vale 26.95,77.21
@@ -288,8 +284,8 @@ step
   talk Ajeck Rouack##717
   accept Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
-  talk Sir S. J. Erlgadin##718
-  accept Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
+  talk Corporal Kaleb##770
+  accept Krazek's Cookery##210 |goto Stranglethorn Vale 37.74,3.3
 step
   talk Brother Nimetz##739
   accept Kurzen's Mystery##207 |goto Stranglethorn Vale 37.83,3.56
@@ -300,6 +296,9 @@ step
   only not completed(94841) not completed(94895) not completed(94930) not haveq(94841) not haveq(94895) not haveq(94930) level>=36
   click Lost Shipping Crate##658116
   accept Lost Shipping Crate##93443 |goto Stranglethorn Vale 38,3
+step
+  talk Sir S. J. Erlgadin##718
+  accept Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
 step
   note Ajeck Rouack of Nesingwary's Expedition wants you to kill Sin'Dall and return with her paw.
   collect Paw of Sin'Dall##3879 |q 188 |goto Stranglethorn Vale 32.21,17.39 |tip {dropsfrom}Sin'Dall
@@ -336,6 +335,10 @@ step
 step
   note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Shadowmaw Panthers.
   kill Shadowmaw Panther##684 |q 192 |goto Stranglethorn Vale 41.3,34.76
+step
+  note Bring Krazek's Crock Pot to Krazek the goblin.
+  talk Krazek##773
+  turnin Krazek's Cookery##210 |goto Stranglethorn Vale 26.95,77.21
 step
   talk Drizzlik##2495
   turnin Some Assembly Required##577 |goto Stranglethorn Vale 28.29,77.59
@@ -398,9 +401,6 @@ step
 step
   talk Brother Nimetz##739
   accept Troll Witchery##205 |goto Stranglethorn Vale 37.83,3.56
-step
-  talk Barnil Stonepot##716
-  accept The Green Hills of Stranglethorn##338 |goto Stranglethorn Vale 35.66,10.53
 step
   note Collect the missing pages from The Green Hills of Stranglethorn manuscript. Once all four chapters are complete, return them to Barnil.
   collect Green Hills of Stranglethorn - Chapter I##2756 |q 338/1

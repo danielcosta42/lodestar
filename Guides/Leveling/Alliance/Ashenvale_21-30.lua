@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "eaf69006",
+	rev = "e45eae20",
 }, [[
 step
   ding 20
-step
-  note {fp}Daelyshia
-  goto Ashenvale 34.41,47.99 |tip {vendor}
 step
   talk Shindrell Swiftfire##3845
   accept The Zoram Strand##1008 |goto Ashenvale 34.67,48.84
@@ -68,6 +65,9 @@ step
   only completed(1010) level>=20
   talk Orendil Broadleaf##3847
   accept Orendil's Cure##1020 |goto Ashenvale 26.44,38.59
+step
+  note {fp}Daelyshia
+  goto Ashenvale 34.41,47.99 |tip {vendor}
 step
   talk Shindrell Swiftfire##3845
   turnin The Zoram Strand##1008 |goto Ashenvale 34.67,48.84

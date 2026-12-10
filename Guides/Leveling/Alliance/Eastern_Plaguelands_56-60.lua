@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "b0b04130",
+	rev = "771ee7ec",
 }, [[
 step
   ding 55
-step
-  note {fp}Khaelyn Steelwing
-  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
 step
   only not completed(5401) not completed(5405) not haveq(5401) not haveq(5405)
   talk Duke Nicholas Zverenhoff##11039
@@ -107,6 +104,9 @@ step
   only completed(5542) completed(5543) completed(5544)
   note Travel to Northdale, in the northeastern region of the Eastern Plaguelands, and recover the Symbol of Lost Honor. Return to Tirion Fordring upon completion of your objective.
   collect Symbol of Lost Honor##14625 |q 5845 |goto Eastern Plaguelands 62.53,26.81
+step
+  note {fp}Khaelyn Steelwing
+  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
 step
   talk Carlin Redpath##11063
   turnin Defenders of Darrowshire##5211 |goto Eastern Plaguelands 71.7,50.04

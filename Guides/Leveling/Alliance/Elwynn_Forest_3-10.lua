@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (3-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "5f8addfe",
+	rev = "6ad11fbd",
 }, [[
 step
   only level>=1
@@ -70,6 +70,11 @@ step
   talk Deputy Willem##823
   accept Milly Osworth##3903 |goto Elwynn Forest 48.17,42.94
 step
+  only haveq(3903)
+  note Speak with Milly Osworth.
+  talk Milly Osworth##9296
+  turnin Milly Osworth##3903 |goto Elwynn Forest 50.69,39.35
+step
   only completed(18)
   talk Milly Osworth##9296
   accept Milly's Harvest##3904 |goto Elwynn Forest 50.69,39.35
@@ -84,11 +89,6 @@ step
   only haveq(3904)
   note Bring 8 crates of Milly's Harvest to Milly Osworth at Northshire Abbey.
   collect 8 Milly's Harvest##11119 |q 3904 |goto Elwynn Forest 53.93,48.78
-step
-  only haveq(3903)
-  note Speak with Milly Osworth.
-  talk Milly Osworth##9296
-  turnin Milly Osworth##3903 |goto Elwynn Forest 50.69,39.35
 step
   only haveq(3904)
   talk Milly Osworth##9296
@@ -635,6 +635,13 @@ step
   note Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.
   kill Young Forest Bear##822 |q 52 |goto Elwynn Forest 63.4,76.8
 step
+  note Deliver Rolf and Malakai's Medallions to Guard Thomas at the eastern Elwynn bridge.
+  talk Guard Thomas##261
+  turnin Report to Thomas##71 |goto Elwynn Forest 73.97,72.18
+step
+  talk Guard Thomas##261
+  accept Deliver Thomas' Report##39 |goto Elwynn Forest 73.97,72.18
+step
   talk Guard Thomas##261
   turnin Protect the Frontier##52 |goto Elwynn Forest 73.97,72.18
 step
@@ -666,13 +673,6 @@ step
 step
   talk Supervisor Raelen##10616
   turnin A Bundle of Trouble##5545 |goto Elwynn Forest 81.38,66.11
-step
-  note Deliver Rolf and Malakai's Medallions to Guard Thomas at the eastern Elwynn bridge.
-  talk Guard Thomas##261
-  turnin Report to Thomas##71 |goto Elwynn Forest 73.97,72.18
-step
-  talk Guard Thomas##261
-  accept Deliver Thomas' Report##39 |goto Elwynn Forest 73.97,72.18
 step
   talk Hamish Bergwort##248242
   accept Delicate Instruments##91723 |goto Elwynn Forest 65.1,69.84

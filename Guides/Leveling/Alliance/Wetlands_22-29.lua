@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (22-29)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Elwynn Forest (22-28)",
-	rev = "2b62976f",
+	rev = "2a2c19e5",
 }, [[
 step
   ding 21
@@ -13,9 +13,6 @@ step
   only completed(161)
   talk Ashlan Stonesmirk##1073
   accept A Dark Threat Looms##274 |goto Wetlands 50.05,18.17
-step
-  note {fp}Shellei Brondir
-  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   talk Karl Boran##1242
   accept Claws from the Deep##279 |goto Wetlands 8.32,58.57
@@ -99,17 +96,17 @@ step
   talk Tarrel Rockweaver##2096
   turnin In Search of The Excavation Team##306 |goto Wetlands 11.5,52.17
 step
-  talk Sida##2111
-  turnin Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
-step
-  talk James Halloran##2094
-  turnin Young Crocolisk Skins##484 |goto Wetlands 8.55,55.74
-step
   talk Caitlin Grassman##1480
   turnin Alchemical Hazards##98282 |goto Wetlands 11.88,58.82
 step
   talk Karl Boran##1242
   accept Reclaiming Goods##281 |goto Wetlands 8.32,58.57
+step
+  talk Sida##2111
+  turnin Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
+step
+  talk James Halloran##2094
+  turnin Young Crocolisk Skins##484 |goto Wetlands 8.55,55.74
 step
   only haveq(294)
   note Ormer Ironbraid at the Whelgar Excavation Site wants you to kill 10 Mottled Screechers and 10 Mottled Raptors.
@@ -319,6 +316,9 @@ step
 step
   talk Sylessa Duskwhisper##270844
   turnin Bloom of the Heavens##98208 |goto Wetlands 7.92,55.8
+step
+  note {fp}Shellei Brondir
+  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   only completed(161)
   note Ashlan Stonesmirk wants you to return to Chief Engineer Hinderweir and inform him of the new discovery.

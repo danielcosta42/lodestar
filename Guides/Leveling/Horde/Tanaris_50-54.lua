@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (50-54)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Un'Goro Crater (51-55)",
-	rev = "dd536f10",
+	rev = "af069564",
 }, [[
 step
   ding 49
-step
-  note {fp}Bulkrek Ragefist
-  goto Tanaris 51.6,25.44 |tip {vendor}
 step
   talk Tran'rek##7876
   accept Thistleshrub Valley##3362 |goto Tanaris 51.57,26.76
@@ -104,6 +101,9 @@ step
   note Bring a Gorishi Scent Gland and 5 Un'Goro Soil samples to Alchemist Pestlezugg in Gadgetzan.
   collect 5 Un'Goro Soil##11018 |q 4496/2 |goto Un'Goro Crater 47,52.9 |tip {dropsfrom}Un'Goro Dirt Pile
   collect Gorishi Scent Gland##11837 |q 4496 |goto Un'Goro Crater 50.14,75.97 |tip {dropsfrom}Gorishi Wasp, Gorishi Worker, Gorishi Reaver
+step
+  note {fp}Bulkrek Ragefist
+  goto Tanaris 51.6,25.44 |tip {vendor}
 step
   talk Tran'rek##7876
   turnin Super Sticky##4504 |goto Tanaris 51.57,26.76

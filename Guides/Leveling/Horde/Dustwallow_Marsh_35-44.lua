@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Dustwallow Marsh (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (37-41)",
-	rev = "570d6e40",
+	rev = "30b1d2ad",
 }, [[
 step
   ding 34
-step
-  note {fp}Shardi
-  goto Dustwallow Marsh 35.56,31.88 |tip {vendor}
 step
   talk Nazeer Bloodpike##4791
   accept Theramore Spies##1201 |goto Dustwallow Marsh 35.21,30.66
@@ -30,6 +27,9 @@ step
 step
   talk "Swamp Eye" Jarl##4792
   accept Soothing Spices##1218 |goto Dustwallow Marsh 55.44,26.27
+step
+  note {fp}Shardi
+  goto Dustwallow Marsh 35.56,31.88 |tip {vendor}
 step
   note Bring 3 Soothing Spices to "Swamp Eye" Jarl in Dustwallow Marsh.
   talk Naal Mistrunner##3027

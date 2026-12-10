@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stonetalon Mountains (21-27)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Ashenvale (21-30)",
-	rev = "d3015f59",
+	rev = "10d63520",
 }, [[
 step
   ding 20
@@ -13,15 +13,15 @@ step
   talk Kaela Shadowspear##4080
   accept On Guard in Stonetalon##1085 |goto Stonetalon Mountains 59.9,66.85
 step
-  talk Ziz Fizziks##4201
-  accept Super Reaper 6000##1093 |goto Stonetalon Mountains 58.99,62.6
-step
   note Speak to Gaxim.
   talk Gaxim Rustfizzle##4077
   turnin On Guard in Stonetalon##1085 |goto Stonetalon Mountains 59.52,67.15
 step
   talk Gaxim Rustfizzle##4077
   accept A Gnome's Respite##1071 |goto Stonetalon Mountains 59.52,67.15
+step
+  talk Ziz Fizziks##4201
+  accept Super Reaper 6000##1093 |goto Stonetalon Mountains 58.99,62.6
 step
   talk Piznik##4276
   accept Gerenzo's Orders##1090 |goto Stonetalon Mountains 71.87,60

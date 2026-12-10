@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Western Plaguelands (53-60)",
-	rev = "569a0cbc",
+	rev = "ee61be4f",
 }, [[
 step
   ding 53
@@ -77,6 +77,11 @@ step
   talk Niby the Almighty##14469
   accept What Niby Commands##7601 |goto Felwood 41.38,44.85
 step
+  only Warlock
+  note Speak with Impsy in Felwood.
+  talk Impsy##14470
+  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
+step
   only Warlock not completed(8419) not haveq(8419)
   talk Impsy##14470
   accept Hot and Itchy##8420 |goto Felwood 41.36,45.02
@@ -91,11 +96,6 @@ step
 step
   note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
   kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
-step
-  only Warlock
-  note Speak with Impsy in Felwood.
-  talk Impsy##14470
-  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
 step
   only Warlock not completed(8419) not haveq(8419)
   note Bring a piece of felcloth to Impsy in Felwood.
@@ -162,13 +162,13 @@ step
   talk Impsy##14470
   turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
 step
-  note {fp}Mishellena
-  goto Felwood 62.49,24.24 |tip {vendor}
-step
   only not completed(86612) not haveq(86612)
   note Take the Stag Lord's Bauble to someone in Talonbranch Glade who may know about it.
   talk Golhine the Hooded##9465
   turnin Stag Lord's Bauble##86611 |goto Felwood 61.93,24.54
+step
+  note {fp}Mishellena
+  goto Felwood 62.49,24.24 |tip {vendor}
 step
   note Travel north along the main road in Felwood and speak with the furbolg named Nafien. He stands guard outside the entrance to Timbermaw Hold.
   talk Nafien##15395
@@ -221,24 +221,24 @@ step
   note Bring the Flute of Xavaric and 5 Jadefire Felbind samples to Eridan Bluewind in southern Felwood.
   collect 5 Jadefire Felbind##11674 |q 939 |goto Felwood 41.61,85.68 |tip {dropsfrom}Jadefire Satyr, Jadefire Rogue, Jadefire Trickster
 step
+  talk Greta Mosshoof##10922
+  turnin Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
+step
+  talk Greta Mosshoof##10922
+  accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
+step
+  talk Eridan Bluewind##9116
+  turnin Further Corruption##4906 |goto Felwood 51.35,81.51
+step
   talk Eridan Bluewind##9116
   turnin Flute of Xavaric##939 |goto Felwood 51.35,81.51
 step
   talk Arathandris Silversky##9528
   turnin Cleansing Felwood##4101 |goto Felwood 54.15,86.83
 step
-  talk Eridan Bluewind##9116
-  turnin Further Corruption##4906 |goto Felwood 51.35,81.51
-step
-  talk Greta Mosshoof##10922
-  turnin Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
-step
   only haveq(5203)
   talk Jessir Moonbow##11019
   turnin Rescue From Jaedenar##5203 |goto Felwood 51.35,82.01
-step
-  talk Greta Mosshoof##10922
-  accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
 step
   talk Eridan Bluewind##9116
   accept Felbound Ancients##4441 |goto Felwood 51.35,81.51

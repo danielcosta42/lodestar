@@ -5,20 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Arathi Highlands (31-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (33-40)",
-	rev = "6098e9fc",
+	rev = "62cec9d0",
 }, [[
 step
   ding 30
 step
+  note {fp}Cedrik Prose
+  goto Arathi Highlands 45.73,46.1 |tip {vendor}
+step
   only level>=30
   talk Archmage Malin##2708
   accept Malin's Request##690 |goto Stormwind City 50.5,87.47
-step
-  collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
-  accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
-step
-  note {fp}Cedrik Prose
-  goto Arathi Highlands 45.73,46.1 |tip {vendor}
 step
   only haveq(690)
   note Find Skuerto at Refuge Pointe in the Arathi Highlands.
@@ -28,6 +25,9 @@ step
   only level>=30
   talk Captain Nials##2700
   accept Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
+step
+  collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
+  accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
 step
   only haveq(681)
   note Kill 10 Syndicate Highwaymen and 6 Syndicate Mercenaries.

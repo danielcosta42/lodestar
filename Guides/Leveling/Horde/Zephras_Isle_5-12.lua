@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Zephras Isle (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "26505cd8",
+	rev = "80865b80",
 }, [[
 step
   only level>=1
@@ -267,9 +267,6 @@ step
   note Sit near Raan's Basic Campfire and wait until you receive the Boosted Rest buff.
   click Basic Campfire##460003 |q 96101 |goto Zephras Isle 41.73,44.78
 step
-  talk Constable Aonda##251523
-  turnin Welcome to Shen'dar Village##92514 |goto Zephras Isle 45.67,45.5
-step
   talk Illaya Amberwind##251902
   turnin The Windshapers##92595 |goto Zephras Isle 43.51,44.77
 step
@@ -277,18 +274,21 @@ step
   talk Raan Wildwind##263664
   turnin The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
 step
-  talk Indari Sunseam##251993
-  accept The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
-step
-  talk Zerril Softbreeze##251905
-  accept Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
-step
   talk Illaya Amberwind##251902
   accept Meddlesome Mages##94411 |goto Zephras Isle 43.51,44.77
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96655) not haveq(96658) not haveq(96661)
   talk Raan Wildwind##263664
   accept Camping 101: Cooking##96646 |goto Zephras Isle 41.66,44.8
+step
+  talk Constable Aonda##251523
+  turnin Welcome to Shen'dar Village##92514 |goto Zephras Isle 45.67,45.5
+step
+  talk Indari Sunseam##251993
+  accept The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
+step
+  talk Zerril Softbreeze##251905
+  accept Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
 step
   talk Teeri Wellwind##251906
   accept Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
@@ -305,15 +305,15 @@ step
   note Collect 10 Prideclaw Pelts from the Prideclaws in Shen'dar Highlands.
   collect 10 Prideclaw Pelt##252670 |q 92515 |goto Zephras Isle 42.8,47.26 |tip {dropsfrom}Prideclaw
 step
+  talk Indari Sunseam##251993
+  turnin The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
+step
   note Slay 6 High Order Apprentices in Shen'dar Highlands.
   kill High Order Apprentice##257521 |q 94411 |goto Zephras Isle 46.1,39.39
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96655) not haveq(96658) not haveq(96661)
   note Speak with Zerril Softbreeze in Shen'dar Village to learn to become a cook.
   talk Zerril Softbreeze##251905 |q 96646 |goto Zephras Isle 43.85,43.84
-step
-  talk Indari Sunseam##251993
-  turnin The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
 step
   talk Illaya Amberwind##251902
   turnin Meddlesome Mages##94411 |goto Zephras Isle 43.51,44.77

@@ -5,17 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Azshara (48-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Un'Goro Crater (50-55)",
-	rev = "6c875ea7",
+	rev = "20781218",
 }, [[
 step
   ding 47
 step
+  note {fp}Jarrodenus
+  goto Azshara 11.9,77.59 |tip {vendor}
+step
   only completed(98067)
   talk Sentinel Dalia Sunblade##8396
   accept Sisters In Duty##98096 |goto Darnassus 39.65,89.54
-step
-  note {fp}Jarrodenus
-  goto Azshara 11.9,77.59 |tip {vendor}
 step
   only completed(98067)
   note Seek out Commander Truesong at Talrendis Point in Azshara for information about Keldara Sunblade's whereabouts.
@@ -148,6 +148,11 @@ step
   talk Furze##235909
   accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
 step
+  only haveq(86799)
+  note Speak to Elder Bramblesnap about Furze's illness.
+  talk Elder Bramblesnap##235906
+  turnin Encroaching Corruption##86799 |goto Azshara 41.67,19.54
+step
   only level>=47
   talk Elder Bramblesnap##235906
   accept An Unlikely Source##86804 |goto Azshara 41.67,19.54
@@ -163,11 +168,6 @@ step
   only haveq(86813)
   note Administer Bramblesnap's Panacea to Furze.
   goto Azshara 45.26,22.31 |tip Panacea administered
-step
-  only haveq(86799)
-  note Speak to Elder Bramblesnap about Furze's illness.
-  talk Elder Bramblesnap##235906
-  turnin Encroaching Corruption##86799 |goto Azshara 41.67,19.54
 step
   only haveq(86813)
   talk Elder Bramblesnap##235906
@@ -225,11 +225,19 @@ step
   note Kill Master Feardred, and bring his amulet to Korsa.
   collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.44,24.87 |tip {dropsfrom}Master Feardred
 step
+  only haveq(86777)
+  talk Korsa##236770
+  turnin Master Feardred##86777 |goto Azshara 63.01,21.43
+step
   only haveq(86792)
   note Kill 6 Legashi Hellraisers, 4 Legashi Soulstealers, and 2 Legashi Blackguards for Korsa outside Legashi Stronghold.
   kill Legashi Hellraiser##236874 |q 86792/1 |goto Azshara 65.75,18.65
   kill Legashi Soulstealer##236867 |q 86792/2 |goto Azshara 65.76,18.56
   kill Legashi Blackguard##236876 |q 86792 |goto Azshara 65.68,17.86
+step
+  only haveq(86792)
+  talk Korsa##236770
+  turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
 step
   only haveq(86925)
   note Find a Legashi Firewater Recipe from satyr in the Legashi Encampment.
@@ -247,14 +255,6 @@ step
   only haveq(86926)
   click Legashi Cauldron##506307
   turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
-step
-  only haveq(86777)
-  talk Korsa##236770
-  turnin Master Feardred##86777 |goto Azshara 63.01,21.43
-step
-  only haveq(86792)
-  talk Korsa##236770
-  turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
 step
   talk Graal##237007
   accept Later, Satyr##86796 |goto Azshara 66.58,14.58

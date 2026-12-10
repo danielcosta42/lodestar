@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Redridge Mountains (15-24)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "0d08aeaf",
+	rev = "ddd8d124",
 }, [[
 step
   ding 14
@@ -17,6 +17,9 @@ step
 step
   talk Barkeep Daniels##346
   accept Dry Times##116 |goto Redridge Mountains 21.39,43.96
+step
+  note {fp}Ariena Stormfeather
+  goto Redridge Mountains 25.5,59.41 |tip {vendor}
 step
   note Barkeep Daniels of Lakeshire needs a keg of Thunderbrew Lager, a cask of Merlot, a bottle of Moonshine and a skin of Sweet Rum.
   talk Grimbooze Thunderbrew##239
@@ -50,9 +53,6 @@ step
 step
   talk Hilary##8962
   turnin Hilary's Necklace##3741 |goto Redridge Mountains 24.15,53.63
-step
-  note {fp}Ariena Stormfeather
-  goto Redridge Mountains 25.5,59.41 |tip {vendor}
 step
   only haveq(125)
   note Foreman Oslow of Lakeshire wants you to retrieve his toolbox from the bottom of Lake Everstill.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Teldrassil (4-11)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Darkshore (13-20)",
-	rev = "f6bcf25b",
+	rev = "8514ce3b",
 }, [[
 step
   only level>=1
@@ -62,6 +62,21 @@ step
   talk Tarindrella##1992
   accept Nature's Call##97977 |goto Teldrassil 57.83,45.21
 step
+  only NightElf Hunter haveq(3117)
+  note Read the Etched Sigil and speak to Ayanna Everstride at the top of Aldrassil in Shadowglen.
+  talk Ayanna Everstride##3596
+  turnin Etched Sigil##3117 |goto Teldrassil 58.66,40.45
+step
+  only NightElf Priest haveq(3119)
+  note Read the Hallowed Sigil and speak to Shanda in Aldrassil.
+  talk Shanda##3595
+  turnin Hallowed Sigil##3119 |goto Teldrassil 59.17,40.44
+step
+  only NightElf Druid haveq(3120)
+  note Read the Verdant Sigil and speak to Mardant Strongoak, in the tree Aldrassil in Shadowglen.
+  talk Mardant Strongoak##3597
+  turnin Verdant Sigil##3120 |goto Teldrassil 58.63,40.29
+step
   only NightElf completed(456)
   talk Shanda##3595
   accept The Goddess Provides##97979 |goto Teldrassil 59.17,40.44
@@ -77,21 +92,6 @@ step
   only haveq(459)
   talk Tarindrella##1992
   turnin The Woodland Protector##459 |goto Teldrassil 57.83,45.21
-step
-  only NightElf Hunter haveq(3117)
-  note Read the Etched Sigil and speak to Ayanna Everstride at the top of Aldrassil in Shadowglen.
-  talk Ayanna Everstride##3596
-  turnin Etched Sigil##3117 |goto Teldrassil 58.66,40.45
-step
-  only NightElf Priest haveq(3119)
-  note Read the Hallowed Sigil and speak to Shanda in Aldrassil.
-  talk Shanda##3595
-  turnin Hallowed Sigil##3119 |goto Teldrassil 59.17,40.44
-step
-  only NightElf Druid haveq(3120)
-  note Read the Verdant Sigil and speak to Mardant Strongoak, in the tree Aldrassil in Shadowglen.
-  talk Mardant Strongoak##3597
-  turnin Verdant Sigil##3120 |goto Teldrassil 58.63,40.29
 step
   only NightElf haveq(97977)
   talk Tarindrella##1992
@@ -139,6 +139,13 @@ step
   kill Thistle Boar##1985 |q 457/2 |goto Teldrassil 59.64,36.91
   kill Mangy Nightsaber##2032 |q 457 |goto Teldrassil 62.04,36.87
 step
+  note Speak to Dirania Silvershine in Shadowglen.
+  talk Dirania Silvershine##8583
+  turnin A Friend in Need##3519 |goto Teldrassil 60.9,41.96
+step
+  talk Dirania Silvershine##8583
+  accept Iverron's Antidote##3521 |goto Teldrassil 60.9,41.96
+step
   only haveq(457)
   talk Conservator Ilthalaine##2079
   turnin The Balance of Nature##457 |goto Teldrassil 58.69,44.27
@@ -146,16 +153,9 @@ step
   talk Gilshalan Windwalker##2082
   turnin Webwood Venom##916 |goto Teldrassil 57.81,41.65
 step
-  note Speak to Dirania Silvershine in Shadowglen.
-  talk Dirania Silvershine##8583
-  turnin A Friend in Need##3519 |goto Teldrassil 60.9,41.96
-step
   note Deliver the Fang of Githyiss to someone interested in the study of spiders in Aldrassil.
   talk Gilshalan Windwalker##2082
   turnin Fang of Githyiss##97236 |goto Teldrassil 57.81,41.65
-step
-  talk Dirania Silvershine##8583
-  accept Iverron's Antidote##3521 |goto Teldrassil 60.9,41.96
 step
   talk Gilshalan Windwalker##2082
   accept Webwood Egg##917 |goto Teldrassil 57.81,41.65
@@ -247,11 +247,23 @@ step
 step
   note Bring Zenn Foulhoof outside of Dolanaar 3 Nightsaber Fangs, 3 Strigid Owl Feathers and 3 swatches of Webwood Spider Silk.
   collect 3 Nightsaber Fang##3409 |q 488/1 |goto Teldrassil 52.86,58.53 |tip {dropsfrom}Nightsaber, Nightsaber Stalker, Elder Nightsaber
+step
+  note Bring the Partially Filled Vessel to Corithras Moonrage in Dolanaar.
+  talk Corithras Moonrage##3515
+  turnin Crown of the Earth##928 |goto Teldrassil 56.14,61.71
+step
+  talk Corithras Moonrage##3515
+  accept Crown of the Earth##929 |goto Teldrassil 56.14,61.71
+step
+  note Bring Zenn Foulhoof outside of Dolanaar 3 Nightsaber Fangs, 3 Strigid Owl Feathers and 3 swatches of Webwood Spider Silk.
   collect 3 Strigid Owl Feather##3411 |q 488/2 |goto Teldrassil 58.86,60.29 |tip {dropsfrom}Strigid Owl, Strigid Screecher, Strigid Hunter
   collect Webwood Spider Silk##3412 |q 488 |goto Teldrassil 60.14,60.26 |tip {dropsfrom}Webwood Lurker, Webwood Venomfang, Webwood Silkspinner
 step
   note Bring 6 Soft Nightsaber Pelts to Aldria.
   collect 6 Soft Nightsaber Pelt##280087 |q 87288 |goto Teldrassil 52.86,58.53 |tip {dropsfrom}Nightsaber
+step
+  talk Aldia##3608
+  turnin Soft Saber Pelts##87288 |goto Teldrassil 55.51,57.15
 step
   only not completed(95998) not completed(96101) not completed(96604) not completed(96605) not completed(96607) not completed(96608) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96605) not haveq(96607) not haveq(96608)
   note Sit near Lyreena's Basic Campfire and wait until you receive the Boosted Rest buff.
@@ -259,9 +271,6 @@ step
 step
   talk Zenn Foulhoof##2150
   turnin Zenn's Bidding##488 |goto Teldrassil 60.35,56.16
-step
-  talk Aldia##3608
-  turnin Soft Saber Pelts##87288 |goto Teldrassil 55.51,57.15
 step
   only not completed(95998) not completed(96101) not completed(96604) not completed(96605) not completed(96607) not completed(96608) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96605) not haveq(96607) not haveq(96608)
   talk Lyreena Duskblade##265811
@@ -279,13 +288,6 @@ step
 step
   talk Tallonkai Swiftroot##3567
   accept Twisted Hatred##932 |goto Teldrassil 55.57,56.95
-step
-  note Bring the Partially Filled Vessel to Corithras Moonrage in Dolanaar.
-  talk Corithras Moonrage##3515
-  turnin Crown of the Earth##928 |goto Teldrassil 56.14,61.71
-step
-  talk Corithras Moonrage##3515
-  accept Crown of the Earth##929 |goto Teldrassil 56.14,61.71
 step
   note Collect 3 Fel Cones and give them to Zenn Foulhoof outside of Dolanaar.
   collect 3 Fel Cone##3418 |q 489 |goto Teldrassil 54.28,61.9
@@ -639,6 +641,15 @@ step
   talk Dazalar##3601
   accept Training the Beast##6103 |goto Teldrassil 56.68,59.49
 step
+  only Warrior not completed(1639) not completed(1678) not completed(1683) not haveq(1639) not haveq(1678) not haveq(1683)
+  note Speak with Elanaria.
+  talk Elanaria##4088
+  turnin Elanaria##1684 |goto Darnassus 57.3,34.61 |tip {turninat}Darnassus
+step
+  only Warrior not completed(1639) not completed(1678) not haveq(1639) not haveq(1678)
+  talk Elanaria##4088
+  accept Vorlus Vilehoof##1683 |goto Darnassus 57.3,34.61
+step
   only not completed(2518) not haveq(2518)
   note Speak to Sister Aquinne in Darnassus.
   talk Sister Aquinne##7316
@@ -701,15 +712,6 @@ step
   note Speak to Jocaste in the Cenarion Enclave, in Darnassus.
   talk Jocaste##4146
   turnin Training the Beast##6103 |goto Darnassus 40.38,8.55 |tip {turninat}Darnassus
-step
-  only Warrior not completed(1639) not completed(1678) not completed(1683) not haveq(1639) not haveq(1678) not haveq(1683)
-  note Speak with Elanaria.
-  talk Elanaria##4088
-  turnin Elanaria##1684 |goto Darnassus 57.3,34.61 |tip {turninat}Darnassus
-step
-  only Warrior not completed(1639) not completed(1678) not haveq(1639) not haveq(1678)
-  talk Elanaria##4088
-  accept Vorlus Vilehoof##1683 |goto Darnassus 57.3,34.61
 step
   only NightElf
   talk Mydrannul##4241

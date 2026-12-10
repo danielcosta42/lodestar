@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (43-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (42-45)",
-	rev = "9f5409dd",
+	rev = "697df807",
 }, [[
 step
   ding 41
@@ -13,9 +13,6 @@ step
   only completed(2204)
   talk Talvash del Kissel##6826
   accept Restoring the Necklace##2361 |goto Ironforge 36.38,3.61
-step
-  note {fp}Gyll
-  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
 step
   only completed(189)
   talk Kebok##737
@@ -195,6 +192,9 @@ step
   note Bring Smotts' Chest to Hecklebury Smotts in Booty Bay.
   kill Gorlash##1492 |q 8551 |goto Stranglethorn Vale 36.95,69.73 |elite
   collect Smotts' Chest##3932 |q 8551 |goto Stranglethorn Vale 36.95,69.73
+step
+  note {fp}Gyll
+  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
 step
   only not completed(614) not haveq(614) haveq(8551)
   talk Captain Hecklebury Smotts##2500

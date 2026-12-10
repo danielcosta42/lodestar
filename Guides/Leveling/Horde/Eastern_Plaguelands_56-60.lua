@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Eastern Plaguelands (56-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Winterspring (54-60)",
-	rev = "fa1b88ea",
+	rev = "8ecc9b58",
 }, [[
 step
   ding 55
@@ -84,9 +84,6 @@ step
   note Slay 20 Noxious Plaguebats and 10 Monstrous Plaguebats. Return to Nathanos Blightcaller when you are finished.
   kill Noxious Plaguebat##8601 |q 6042/1 |goto Eastern Plaguelands 53.15,51.14
   kill Monstrous Plaguebat##8602 |q 6042 |goto Eastern Plaguelands 43.93,29.08
-step
-  note {fp}Georgia
-  goto Eastern Plaguelands 70.53,47.55 |tip {vendor}
 step
   note Find Carlin Redpath.
   talk Carlin Redpath##11063
@@ -223,6 +220,9 @@ step
   only haveq(9126)
   talk Rohan the Assassin##16131
   turnin Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
+  note {fp}Georgia
+  goto Eastern Plaguelands 70.53,47.55 |tip {vendor}
 step
   note Kill Infiltrator Hameya. Use his key on the Mound of Dirt behind the Undercroft.
   collect Hameya's Key##15767 |q 6024 |goto Eastern Plaguelands 61.96,11.11 |tip {dropsfrom}Infiltrator Hameya

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "12adee78",
+	rev = "c5f67cca",
 }, [[
 step
   ding 51
@@ -58,6 +58,11 @@ step
   kill Haldarr Satyr##6125 |q 5536/1 |goto Azshara 20.99,61.79
   kill Haldarr Felsworn##6127 |q 5536 |goto Azshara 20.54,61.2
 step
+  only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
+  note Speak to Jediga in Azshara.
+  talk Jediga##8587
+  turnin Remote Contact##91735 |goto Azshara 22.56,51.42
+step
   note Deliver the Sealed Letter to Ag'tor Bloodfist in Azshara.
   talk Ag'tor Bloodfist##8576
   turnin Betrayed##3504 |goto Azshara 22.26,51.48
@@ -66,14 +71,6 @@ step
   note Seek out Sanath Lim-yo and gain passage to see Archmage Xylem.
   talk Sanath Lim-yo##8395
   turnin Magecraft##8250 |goto Azshara 28.11,50.09
-step
-  note {fp}Kroum
-  goto Azshara 21.96,49.62 |tip {vendor}
-step
-  only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
-  note Speak to Jediga in Azshara.
-  talk Jediga##8587
-  turnin Remote Contact##91735 |goto Azshara 22.56,51.42
 step
   only not completed(89001) not haveq(89001)
   talk Kurll##3621
@@ -260,10 +257,16 @@ step
   note Kill Master Feardred, and bring his amulet to Korsa.
   collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.44,24.87 |tip {dropsfrom}Master Feardred
 step
+  talk Korsa##236770
+  turnin Master Feardred##86777 |goto Azshara 63.01,21.43
+step
   note Kill 6 Legashi Hellraisers, 4 Legashi Soulstealers, and 2 Legashi Blackguards for Korsa outside Legashi Stronghold.
   kill Legashi Hellraiser##236874 |q 86792/1 |goto Azshara 65.75,18.65
   kill Legashi Soulstealer##236867 |q 86792/2 |goto Azshara 65.76,18.56
   kill Legashi Blackguard##236876 |q 86792 |goto Azshara 65.68,17.86
+step
+  talk Korsa##236770
+  turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
 step
   note Find a Legashi Firewater Recipe from satyr in the Legashi Encampment.
   collect Legashi Firewater Recipe##235645 |q 86925 |goto Azshara 61.79,23.59 |tip {dropsfrom}Legashi Satyr, Legashi Rogue, Legashi Hellcaller
@@ -271,12 +274,6 @@ step
   note Bring 5 Satyrweed and a Fel Mote to the Legashi Cauldron in the Legashi Encampment.
   collect Fel Mote##235471 |q 86926/2 |goto Azshara 61.46,25.1
   collect 5 Satyrweed##235470 |q 86926 |goto Azshara 59.61,22.78 |tip {dropsfrom}Satyrweed Bramble
-step
-  talk Korsa##236770
-  turnin Master Feardred##86777 |goto Azshara 63.01,21.43
-step
-  talk Korsa##236770
-  turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
 step
   talk Graal##237007
   accept Later, Satyr##86796 |goto Azshara 66.58,14.58
@@ -315,6 +312,10 @@ step
   talk Furze##235909
   accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
 step
+  note Speak to Elder Bramblesnap about Furze's illness.
+  talk Elder Bramblesnap##235906
+  turnin Encroaching Corruption##86799 |goto Azshara 41.67,19.54
+step
   talk Elder Bramblesnap##235906
   accept An Unlikely Source##86804 |goto Azshara 41.67,19.54
 step
@@ -326,10 +327,6 @@ step
 step
   note Administer Bramblesnap's Panacea to Furze.
   goto Azshara 45.26,22.31 |tip Panacea administered
-step
-  note Speak to Elder Bramblesnap about Furze's illness.
-  talk Elder Bramblesnap##235906
-  turnin Encroaching Corruption##86799 |goto Azshara 41.67,19.54
 step
   talk Elder Bramblesnap##235906
   turnin Potential Panacea##86813 |goto Azshara 41.67,19.54
@@ -477,6 +474,9 @@ step
 step
   talk Ag'tor Bloodfist##8576
   accept Betrayed##3507 |goto Azshara 22.26,51.48
+step
+  note {fp}Kroum
+  goto Azshara 21.96,49.62 |tip {vendor}
 step
   only level>=56
   talk Kurll##3621

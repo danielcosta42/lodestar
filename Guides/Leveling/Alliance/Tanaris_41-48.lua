@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (41-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Feralas (43-48)",
-	rev = "1e26d507",
+	rev = "19da5216",
 }, [[
 step
   ding 40
@@ -40,9 +40,6 @@ step
   only completed(1188)
   talk Shreev##4708
   accept Safety First##1189 |goto Tanaris 50.96,27.24
-step
-  note {fp}Bera Stonehammer
-  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   only level>=40
   talk Chief Engineer Bilgewhizzle##7407
@@ -268,6 +265,9 @@ step
   only haveq(2605)
   note Collect a Laden Dew Gland and bring it to Marin Noggenfogger in Gadgetzan.
   collect Laden Dew Gland##8428 |q 2605 |goto Tanaris 29.36,66.28 |tip {dropsfrom}Thistleshrub Dew Collector
+step
+  note {fp}Bera Stonehammer
+  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   only haveq(2605)
   talk Marin Noggenfogger##7564

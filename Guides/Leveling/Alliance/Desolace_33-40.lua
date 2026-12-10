@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Badlands (37-43)",
-	rev = "22260e3d",
+	rev = "3acac817",
 }, [[
 step
   ding 32
@@ -35,16 +35,6 @@ step
   talk Vahlarriel Demonslayer##5642
   accept Vahlarriel's Search##1437 |goto Desolace 66.44,11.82
 step
-  note Find and search Tyranis and Dalinda Malem's wagon in Desolace.
-  click Malem Chest##50961
-  turnin Vahlarriel's Search##1437 |goto Desolace 56.52,17.84
-step
-  click Malem Chest##50961
-  accept Vahlarriel's Search##1465 |goto Desolace 56.52,17.84
-step
-  note {fp}Baritanas Skyriver
-  goto Desolace 64.66,10.54 |tip {vendor}
-step
   only completed(1453)
   talk Kreldig Ungor##5638
   accept Reagents for Reclaimers Inc.##1458 |goto Desolace 66.2,9.63
@@ -54,6 +44,13 @@ step
 step
   talk Captain Pentigast##5396
   accept Brutal Politics##1385 |goto Desolace 66.66,10.93
+step
+  note Find and search Tyranis and Dalinda Malem's wagon in Desolace.
+  click Malem Chest##50961
+  turnin Vahlarriel's Search##1437 |goto Desolace 56.52,17.84
+step
+  click Malem Chest##50961
+  accept Vahlarriel's Search##1465 |goto Desolace 56.52,17.84
 step
   only completed(1453)
   note Bring 10 Hatefury Claws, and 10 Hatefury Horns to Kreldig Ungor in Desolace.
@@ -333,6 +330,9 @@ step
   only not completed(93225) not haveq(93225)
   talk Captain Pentigast##5396
   turnin Carved Centaur Totems##93224 |goto Desolace 66.66,10.93
+step
+  note {fp}Baritanas Skyriver
+  goto Desolace 64.66,10.54 |tip {vendor}
 step
   only completed(1453)
   talk Kreldig Ungor##5638

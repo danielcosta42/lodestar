@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (4-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "b1305d42",
+	rev = "97efc063",
 }, [[
 step
   only level>=1
@@ -195,13 +195,13 @@ step
   talk Durnan Furcutter##836
   turnin Scalding Mornbrew Delivery##3364 |goto Dun Morogh 28.77,66.37
 step
-  only haveq(170)
-  talk Balir Frosthammer##713
-  turnin A New Threat##170 |goto Dun Morogh 29.71,71.25
-step
   only Warlock not completed(1598) not haveq(1598)
   talk Alamar Grimm##460
   turnin Beginnings##1599 |goto Dun Morogh 28.65,66.14
+step
+  only haveq(170)
+  talk Balir Frosthammer##713
+  turnin A New Threat##170 |goto Dun Morogh 29.71,71.25
 step
   only not completed(287) not haveq(287)
   note Speak with Mountaineer Thalos.
@@ -316,6 +316,10 @@ step
   talk Pilot Stonegear##1377
   accept The Grizzled Den##313 |goto Dun Morogh 49.62,48.61
 step
+  note Deliver Steelgrill's Tools to Beldin Steelgrill.
+  talk Beldin Steelgrill##1376
+  turnin Tools for Steelgrill##400 |goto Dun Morogh 50.44,49.09
+step
   talk Loslor Rudge##1694
   accept Ammo for Rumbleshot##5541 |goto Dun Morogh 50.08,49.42
 step
@@ -333,10 +337,6 @@ step
   only not Human not NightElf not Skyborne not completed(95998) not completed(96101) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607)
   note Sit near Eric's Basic Campfire and wait until you receive the Boosted Rest buff.
   click Basic Campfire##460003 |q 96608 |goto Dun Morogh 46.68,53.84
-step
-  note Deliver Steelgrill's Tools to Beldin Steelgrill.
-  talk Beldin Steelgrill##1376
-  turnin Tools for Steelgrill##400 |goto Dun Morogh 50.44,49.09
 step
   only not Human not NightElf not Skyborne Priest
   talk Maxan Anvol##1226
@@ -447,15 +447,15 @@ step
   note Slay Frosthowl and collect the Sack of Fish for Gretta Ganter in Brewnall Village.
   collect Sack of Fish##280426 |q 98326 |goto Dun Morogh 39.33,48.79 |tip {dropsfrom}Frosthowl
 step
-  note Give the cask of Evershine to Pilot Bellowfiz at Steelgrill's Depot.
-  talk Pilot Bellowfiz##1378
-  turnin Return to Bellowfiz##320 |goto Dun Morogh 49.43,48.41
-step
   talk Tognus Flintfire##1241
   turnin Flintfire's Shipment##98321 |goto Dun Morogh 45.34,51.94
 step
   talk Senir Whitebeard##1252
   accept Frostmane Hold##287 |goto Dun Morogh 46.73,53.83
+step
+  note Give the cask of Evershine to Pilot Bellowfiz at Steelgrill's Depot.
+  talk Pilot Bellowfiz##1378
+  turnin Return to Bellowfiz##320 |goto Dun Morogh 49.43,48.41
 step
   note Bring the crate of candles to Father Gavin at Misty Pine Refuge.
   talk Father Gavin##1253
@@ -687,6 +687,22 @@ step
   talk High Priestess Mims##258785
   turnin Confounding Flash##94817 |goto Dun Morogh 55.05,22.38
 step
+  only Dwarf Shaman
+  note Find Bruegs Kindleborn in Dun Morogh.
+  talk Bruegs Kindleborn##257597
+  turnin Call of Fire##94449 |goto Dun Morogh 87.94,44.8
+step
+  only Shaman
+  talk Bruegs Kindleborn##257597
+  accept Call of Fire##94465 |goto Dun Morogh 87.94,44.8
+step
+  note Take the Barrel of Shimmer Stout to Mountaineer Barleybrew.
+  talk Mountaineer Barleybrew##1959
+  turnin Shimmer Stout##413 |goto Dun Morogh 86.28,48.81
+step
+  talk Mountaineer Barleybrew##1959
+  accept Stout to Kadrell##414 |goto Dun Morogh 86.28,48.81
+step
   talk Pilot Hammerfoot##1960
   accept The Lost Pilot##419 |goto Dun Morogh 83.89,39.19
 step
@@ -702,22 +718,6 @@ step
 step
   talk Pilot Hammerfoot##1960
   turnin A Pilot's Revenge##417 |goto Dun Morogh 83.89,39.19
-step
-  note Take the Barrel of Shimmer Stout to Mountaineer Barleybrew.
-  talk Mountaineer Barleybrew##1959
-  turnin Shimmer Stout##413 |goto Dun Morogh 86.28,48.81
-step
-  only Dwarf Shaman
-  note Find Bruegs Kindleborn in Dun Morogh.
-  talk Bruegs Kindleborn##257597
-  turnin Call of Fire##94449 |goto Dun Morogh 87.94,44.8
-step
-  talk Mountaineer Barleybrew##1959
-  accept Stout to Kadrell##414 |goto Dun Morogh 86.28,48.81
-step
-  only Shaman
-  talk Bruegs Kindleborn##257597
-  accept Call of Fire##94465 |goto Dun Morogh 87.94,44.8
 step
   only Warrior not completed(1639) not completed(1683) not haveq(1639) not haveq(1683)
   note Speak with Muren Stormpike.

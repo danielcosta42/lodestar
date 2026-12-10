@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Western Plaguelands (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Eastern Plaguelands (56-60)",
-	rev = "05eae2e6",
+	rev = "8baf1f5f",
 }, [[
 step
   ding 53
@@ -42,6 +42,9 @@ step
   click Mrs. Dalson's Diary##175926
   accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
+  click Mrs. Dalson's Diary##175926
+  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
+step
   click Locked Cabinet##175924
   accept Locked Away##5060 |goto Western Plaguelands 47.35,49.63
 step
@@ -49,9 +52,6 @@ step
   kill Diseased Wolf##1817 |q 4984 |goto Western Plaguelands 46.52,44.91
 step
   collect Dalson Cabinet Key##12739 |q 5060 |goto Western Plaguelands 48.23,49.67 |tip {dropsfrom}Farmer Dalson
-step
-  click Mrs. Dalson's Diary##175926
-  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
   click Locked Cabinet##175924
   turnin Locked Away##5060 |goto Western Plaguelands 47.35,49.63

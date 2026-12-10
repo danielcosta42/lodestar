@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "7e54c62e",
+	rev = "80a61ba7",
 }, [[
 step
   only level>=1
@@ -183,11 +183,6 @@ step
   talk Minor Manifestation of Earth##5891
   accept Call of Earth##1518 |goto Mulgore 51.99,80.4
 step
-  only haveq(763)
-  note Take the Totem of Hawkwind to Baine Bloodhoof in Bloodhoof Village. Follow the road out of Camp Narache.
-  talk Baine Bloodhoof##2993
-  turnin Rites of the Earthmother##763 |goto Mulgore 46.67,63.38
-step
   note Bring the Bundle of Furs to Innkeeper Kauth in Bloodhoof Village.
   talk Innkeeper Kauth##6747
   turnin A Task Unfinished##1656 |goto Mulgore 45.93,64.16
@@ -196,6 +191,11 @@ step
   note Deliver the Supply Bundle to Kaga Wildhoof near Bloodhoof Village.
   talk Kaga Wildhoof##265810
   turnin The Adventurer##96659 |goto Mulgore 46.13,67.4
+step
+  only haveq(763)
+  note Take the Totem of Hawkwind to Baine Bloodhoof in Bloodhoof Village. Follow the road out of Camp Narache.
+  talk Baine Bloodhoof##2993
+  turnin Rites of the Earthmother##763 |goto Mulgore 46.67,63.38
 step
   only Tauren
   talk Mull Thunderhorn##2948
@@ -206,6 +206,13 @@ step
 step
   talk Baine Bloodhoof##2993
   accept Rite of Vision##767 |goto Mulgore 46.67,63.38
+step
+  note Speak with Zarlman Two-Moons in Bloodhoof Village.
+  talk Zarlman Two-Moons##3054
+  turnin Rite of Vision##767 |goto Mulgore 46.88,61.19
+step
+  talk Zarlman Two-Moons##3054
+  accept Rite of Vision##771 |goto Mulgore 46.88,61.19
 step
   only completed(757)
   talk Yaw Sharpmane##3065
@@ -239,18 +246,11 @@ step
   note Ahab Wheathoof at Bloodhoof Village in Mulgore wants you to feed his prized puppy, Kyle the Frenzied.
   talk Kyle the Frenzied##277154 |q 99411 |goto Mulgore 46.28,62.34
 step
-  talk Ahab Wheathoof##277182
-  turnin Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
-step
-  note Speak with Zarlman Two-Moons in Bloodhoof Village.
-  talk Zarlman Two-Moons##3054
-  turnin Rite of Vision##767 |goto Mulgore 46.88,61.19
-step
   talk Krang Stonehoof##3063
   turnin Sparring Match##99108 |goto Mulgore 48.35,63.74
 step
-  talk Zarlman Two-Moons##3054
-  accept Rite of Vision##771 |goto Mulgore 46.88,61.19
+  talk Ahab Wheathoof##277182
+  turnin Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
 step
   talk Ruul Eagletalon##2985
   accept Dangers of the Windfury##743 |goto Mulgore 46.54,64.94
@@ -552,6 +552,14 @@ step
   talk Mull Thunderhorn##2948
   accept Thunderhorn's Report##98435 |goto Mulgore 47.52,63.58
 step
+  only not completed(844) not haveq(844)
+  talk Melor Stonehoof##3441
+  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
+step
+  only Tauren Hunter not completed(6066) not completed(6067) not haveq(6066) not haveq(6067)
+  talk Kary Thunderhorn##3038
+  accept The Hunter's Path##6065 |goto Thunder Bluff 58.49,88.33
+step
   talk Cairne Bloodhoof##3057
   turnin The Longwalkers##98430 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
 step
@@ -572,14 +580,6 @@ step
 step
   talk Eyahn Eagletalon##2987
   accept Preparation for Ceremony##744 |goto Thunder Bluff 37.75,59.57
-step
-  only not completed(844) not haveq(844)
-  talk Melor Stonehoof##3441
-  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
-step
-  only Tauren Hunter not completed(6066) not completed(6067) not haveq(6066) not haveq(6067)
-  talk Kary Thunderhorn##3038
-  accept The Hunter's Path##6065 |goto Thunder Bluff 58.49,88.33
 step
   note Purchase a Bundle of Herbs from Nida the herbalist, a Bundle of Cedar Twigs from Nata the enchanting supplier, and Sinew Thread from Mahu the leatherworking supplier and Ceremonial Flint and Tinder from Naal the cooking supplier.
   click Incense Burner##665373 |q 97485 |goto Thunder Bluff 53.02,87.84

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "f019f0c2",
+	rev = "7261a429",
 }, [[
 step
   ding 18
@@ -103,9 +103,6 @@ step
   talk Tammra Windfield##11864
   turnin Cycle of Rebirth##6301 |goto Stonetalon Mountains 47.46,58.38
 step
-  note {fp}Tharm
-  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
-step
   only level>=20
   talk Braelyn Firehand##4198
   accept Cenarius' Legacy##1087 |goto Stonetalon Mountains 45.94,60.42
@@ -116,6 +113,9 @@ step
   only level>=19
   talk Tsunaman##11862
   accept Elemental War##6393 |goto Stonetalon Mountains 47.36,64.25
+step
+  note {fp}Tharm
+  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
 step
   only haveq(6393)
   note Bring 10 Incendrites to Tsunaman at Sun Rock Retreat.

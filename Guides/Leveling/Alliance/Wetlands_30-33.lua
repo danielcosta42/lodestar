@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "c977c22c",
+	rev = "8851abd8",
 }, [[
 step
   ding 28
@@ -107,9 +107,6 @@ step
   only completed(299) completed(98216) level>=32
   talk Prospector Whelgar##1077
   accept Gleaning Our Future##98310 |goto Wetlands 38.81,52.39
-step
-  note {fp}Shellei Brondir
-  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   note Bring the Tattered Spellbook to Captain Stoutfist in Menethil Harbor.
   talk Captain Stoutfist##2104
@@ -264,6 +261,9 @@ step
   only level>=30
   talk Connor Rivers##5081
   accept James Hyal##1301 |goto Stormwind City 51.12,95.52
+step
+  note {fp}Shellei Brondir
+  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   only completed(1247)
   note Speak to Mikhail in the Wetlands.

@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "92b931da",
+	rev = "b2fe4fea",
 }, [[
 step
   ding 11
-step
-  note {fp}Thorgrum Borrelson
-  goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   only haveq(414)
   note Take the Cask of Shimmer Stout to Mountaineer Kadrell.
@@ -55,10 +52,13 @@ step
   only Shaman completed(94465)
   note Bring 1 Fire Tar and 1 Reagent Pouch to Braldir Ashmantle in Loch Modan.
   collect 1 Fire Tar##5026 |q 94466/1 |goto Loch Modan 35.15,23.93 |tip {dropsfrom}Tunnel Rat Geomancer
-  collect 1 Reagent Pouch##6652 |q 94466 |goto Loch Modan 35.3,82.56 |tip {dropsfrom}Stonesplinter Seer
 step
   talk Mountaineer Kadrell##1340
   turnin Rat Catching##416 |goto Loch Modan 32.63,49.74
+step
+  only Shaman completed(94465)
+  note Bring 1 Fire Tar and 1 Reagent Pouch to Braldir Ashmantle in Loch Modan.
+  collect 1 Reagent Pouch##6652 |q 94466 |goto Loch Modan 35.3,82.56 |tip {dropsfrom}Stonesplinter Seer
 step
   only Shaman completed(94465)
   talk Braldir Ashmantle##257808
@@ -203,6 +203,9 @@ step
 step
   talk Captain Rugelfuss##1092
   turnin Banner of the Fallen##86585 |goto Loch Modan 23.23,73.68
+step
+  note {fp}Thorgrum Borrelson
+  goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   talk Jern Hornhelm##1105
   accept Ironband's Excavation##436 |goto Loch Modan 37.24,47.38
@@ -421,9 +424,6 @@ step
   collect Bingles' Hammer##7346 |q 2038/3 |goto Loch Modan 51.78,24.09 |tip {dropsfrom}Bingles's Toolbucket
   collect Bingles' Screwdriver##7345 |q 2038 |goto Loch Modan 48.38,20.51 |tip {dropsfrom}Bingles's Toolbucket
 step
-  talk Bingles Blastenheimer##6577
-  turnin Bingles' Missing Supplies##2038 |goto Loch Modan 63.56,47.92
-step
   note Speak with Huldar.
   goto Loch Modan 51.16,68.96 |tip Find Huldar, Miran, and Saean
 step
@@ -445,6 +445,9 @@ step
 step
   talk Prospector Ironband##1344
   turnin Protecting the Shipment##309 |goto Loch Modan 65.93,65.62
+step
+  talk Bingles Blastenheimer##6577
+  turnin Bingles' Missing Supplies##2038 |goto Loch Modan 63.56,47.92
 step
   only Dwarf Shaman completed(94465)
   note Bring the Torch of Eternal Flame to Bruegs Kindleborn in Dun Morogh.

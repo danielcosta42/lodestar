@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Winterspring (54-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Silithus (57-60)",
-	rev = "00ddd0e5",
+	rev = "ea3a5f63",
 }, [[
 step
   ding 53
+step
+  note {fp}Maethrya
+  goto Winterspring 62.33,36.61 |tip {vendor}
 step
   only completed(3908)
   talk Donova Snowden##9298
@@ -71,9 +74,6 @@ step
 step
   note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
-step
-  note {fp}Maethrya
-  goto Winterspring 62.33,36.61 |tip {vendor}
 step
   only hasitem(12771)
   use Empty Firewater Flask##12771 |tip It starts the quest.

@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "117e47c5",
+	rev = "458a4769",
 }, [[
 step
   ding 10
-step
-  note {fp}Karos Razok
-  goto Silverpine Forest 45.62,42.6 |tip {vendor}
 step
   talk Dalar Dawnweaver##1938
   accept Prove Your Worth##421 |goto Silverpine Forest 44.2,39.81
@@ -174,6 +171,9 @@ step
 step
   talk Dalar Dawnweaver##1938
   accept Arugal's Folly##424 |goto Silverpine Forest 44.2,39.81
+step
+  note {fp}Karos Razok
+  goto Silverpine Forest 45.62,42.6 |tip {vendor}
 step
   note Kill Grimson the Pale and bring his head to Dalar Dawnweaver at the Sepulcher.
   collect Head of Grimson##3634 |q 424 |goto Silverpine Forest 58.58,44.86 |tip {dropsfrom}Grimson the Pale
@@ -557,6 +557,9 @@ step
   collect Lake Creeper Moss##3257 |q 451/2 |goto Silverpine Forest 77.03,26.58 |tip {dropsfrom}Lake Creeper, Elder Lake Creeper
   collect Hardened Tumor##3258 |q 451 |goto Silverpine Forest 60.46,15.55 |tip {dropsfrom}Vile Fin Shredder, Vile Fin Tidehunter, Vile Fin Lakestalker
 step
+  talk Master Apothecary Faranell##2055
+  turnin A Recipe For Death##451 |goto Undercity 48.82,69.28 |tip {turninat}Undercity
+step
   only Undead Rogue
   talk Mennet Carkad##6467
   turnin The Deathstalkers##1886 |goto Undercity 83.51,69.11 |tip {turninat}Undercity
@@ -585,9 +588,6 @@ step
   only Undead Rogue
   note Bring Andron's Ledger to Mennet Carkad in the Rogues' Quarter of Undercity.
   collect Andron's Ledger##7294 |q 1899 |goto Undercity 55.4,76.96 |tip {dropsfrom}Andron's Bookshelf
-step
-  talk Master Apothecary Faranell##2055
-  turnin A Recipe For Death##451 |goto Undercity 48.82,69.28 |tip {turninat}Undercity
 step
   only Undead Rogue
   talk Mennet Carkad##6467

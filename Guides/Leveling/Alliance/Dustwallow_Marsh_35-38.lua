@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (35-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Thousand Needles (30-41)",
-	rev = "63a9276f",
+	rev = "c0516fa2",
 }, [[
 step
   ding 34
@@ -27,9 +27,6 @@ step
   note Speak with Captain Garran Vimes on the top floor of Foothold Citadel.
   talk Captain Garran Vimes##4944
   turnin They Call Him Smiling Jim##1282 |goto Dustwallow Marsh 68.21,48.62
-step
-  note {fp}Baldruc
-  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
 step
   only completed(1264)
   note Search Sentry Point for any sign of Private Hendel.
@@ -203,6 +200,9 @@ step
   note Speak with Captain Garran Vimes in Theramore about Reethe.
   talk Captain Garran Vimes##4944
   turnin The Deserters##1287 |goto Dustwallow Marsh 68.21,48.62
+step
+  note {fp}Baldruc
+  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
 step
   note Bring 10 Highperch Venom Sacs to Fiora Longears in Theramore.
   collect 10 Highperch Venom Sac##5809 |q 1135 |goto Thousand Needles 11.8,37.8 |tip {dropsfrom}Highperch Wyvern, Highperch Consort, Highperch Patriarch

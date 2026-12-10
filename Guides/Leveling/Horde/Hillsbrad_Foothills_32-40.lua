@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "9b3dca7e",
+	rev = "9be39692",
 }, [[
 step
   ding 31
@@ -13,9 +13,6 @@ step
   only Rogue completed(6681)
   talk Myrokos Silentform##13085
   accept Syndicate Sabotage##96779 |goto Alterac Mountains 84.93,80.38
-step
-  note {fp}Zarise
-  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
   only completed(539)
   talk High Executor Darthalia##2215
@@ -164,6 +161,15 @@ step
   talk Myrokos Silentform##13085
   turnin What's the Big Idea?##96781 |goto Alterac Mountains 84.93,80.38 |tip {turninat}Alterac Mountains
 step
+  only completed(539)
+  note Take Darthalia's Sealed Commendation to Varimathras in the Undercity.
+  talk Varimathras##2425
+  turnin Battle of Hillsbrad##550 |goto Undercity 56.25,92.2 |tip {turninat}Undercity
+step
+  only level>=34
+  talk Sharlindra##2227
+  accept The Crown of Will##495 |goto Undercity 57.63,93.8
+step
   only haveq(513)
   note Take the Mudsnout Composite to Master Apothecary Faranell in the Undercity.
   talk Master Apothecary Faranell##2055
@@ -173,15 +179,6 @@ step
   note Find Parqual Fintallas in Undercity.
   talk Parqual Fintallas##4488
   turnin Test of Lore##1159 |goto Undercity 57.8,65.42 |tip {turninat}Undercity
-step
-  only completed(539)
-  note Take Darthalia's Sealed Commendation to Varimathras in the Undercity.
-  talk Varimathras##2425
-  turnin Battle of Hillsbrad##550 |goto Undercity 56.25,92.2 |tip {turninat}Undercity
-step
-  only level>=34
-  talk Sharlindra##2227
-  accept The Crown of Will##495 |goto Undercity 57.63,93.8
 step
   only Rogue completed(6681)
   note Steal a Syndicate uniform from Northfold Manor to infiltrate Stromgarde Keep.
@@ -310,6 +307,9 @@ step
   only completed(498)
   talk Krusk##2229
   accept Lord Aliden Perenolde##507 |goto Hillsbrad Foothills 63.24,20.66
+step
+  note {fp}Zarise
+  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
   note Find a way into Dalaran along the Lordamere Lake.
   talk Image of Archmage Modera##269127 |q 92434 |goto Silverpine Forest 68.62,45.13

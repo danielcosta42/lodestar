@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (30-35)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (29-32)",
-	rev = "bcc99a11",
+	rev = "2e11c640",
 }, [[
 step
   ding 29
@@ -62,9 +62,6 @@ step
   only completed(57)
   talk Commander Althea Ebonlocke##264
   accept The Night Watch##58 |goto Duskwood 73.54,46.82
-step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   only completed(177)
   talk Viktori Prism'Antras##276
@@ -131,21 +128,17 @@ step
   kill Nightbane Tainted One##920 |q 222/2 |goto Duskwood 63.14,80.34
   kill Nightbane Vile Fang##206 |q 222 |goto Duskwood 71.94,72.31
 step
+  only completed(133) haveq(253)
+  talk Lord Ello Ebonlocke##263
+  turnin Bride of the Embalmer##253 |goto Duskwood 71.93,46.42
+step
   only completed(57)
   talk Commander Althea Ebonlocke##264
   turnin The Night Watch##58 |goto Duskwood 73.54,46.82
 step
-  only completed(177)
-  talk Viktori Prism'Antras##276
-  turnin Look To The Stars##181 |goto Duskwood 79.8,48.02
-step
   only completed(221)
   talk Calor##663
   turnin Worgen in the Woods##222 |goto Duskwood 75.75,47.57
-step
-  only completed(133) haveq(253)
-  talk Lord Ello Ebonlocke##263
-  turnin Bride of the Embalmer##253 |goto Duskwood 71.93,46.42
 step
   only completed(1243)
   talk Watcher Backus##840
@@ -163,6 +156,10 @@ step
   note Bring Calor's note to Jonathan Carevin.
   talk Jonathan Carevin##661
   turnin Worgen in the Woods##223 |goto Duskwood 75.32,49.02
+step
+  only completed(177)
+  talk Viktori Prism'Antras##276
+  turnin Look To The Stars##181 |goto Duskwood 79.8,48.02
 step
   only completed(322)
   note Bring Morbent's Bane to Sven in Duskwood.
@@ -215,6 +212,9 @@ step
   only completed(97)
   talk Madame Eva##265
   turnin The Legend of Stalvan##98 |goto Duskwood 75.79,45.32
+step
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   only haveq(228)
   talk Commander Althea Ebonlocke##264

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (43-48)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Feralas (43-50)",
-	rev = "7d7970ed",
+	rev = "c8ba3831",
 }, [[
 step
   ding 41
@@ -25,9 +25,6 @@ step
   only completed(95296)
   talk Tazzik##260857
   accept Coming to Collect##95312 |goto Tanaris 67.35,23.98
-step
-  note {fp}Bulkrek Ragefist
-  goto Tanaris 51.6,25.44 |tip {vendor}
 step
   only completed(95296)
   note Speak with Fizbuz Mithril in Gadgetzan.
@@ -112,6 +109,9 @@ step
 step
   talk Senior Surveyor Fizzledowser##7724
   turnin Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
+step
+  note {fp}Bulkrek Ragefist
+  goto Tanaris 51.6,25.44 |tip {vendor}
 step
   click Wanted Poster##142122
   accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29

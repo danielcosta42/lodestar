@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Durotar (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "662c7780",
+	rev = "c2c0e850",
 }, [[
 step
   only level>=1
@@ -484,18 +484,24 @@ step
   talk Master Gadrin##3188
   turnin Zalazane##826 |goto Durotar 55.95,74.72
 step
-  talk Furl Scornbrow##3147
-  turnin Carry Your Weight##791 |goto Durotar 49.88,40.39
-step
-  talk Cook Torka##3191
-  turnin Break a Few Eggs##815 |goto Durotar 51.11,42.45
+  talk Gar'Thok##3139
+  turnin From The Wreckage....##825 |goto Durotar 51.95,43.5
 step
   note Speak with Orgnil Soulscar in Razor Hill.
   talk Orgnil Soulscar##3142
   turnin Report to Orgnil##823 |goto Durotar 52.24,43.15
 step
-  talk Gar'Thok##3139
-  turnin From The Wreckage....##825 |goto Durotar 51.95,43.5
+  talk Orgnil Soulscar##3142
+  accept Dark Storms##806 |goto Durotar 52.24,43.15
+step
+  talk Cook Torka##3191
+  turnin This Fruit Could Bite Back##96825 |goto Durotar 51.11,42.45
+step
+  talk Furl Scornbrow##3147
+  turnin Carry Your Weight##791 |goto Durotar 49.88,40.39
+step
+  talk Cook Torka##3191
+  turnin Break a Few Eggs##815 |goto Durotar 51.11,42.45
 step
   note Bring Ukor's Burden to Innkeeper Grosk in Razor Hill.
   talk Innkeeper Grosk##6928
@@ -505,9 +511,6 @@ step
   note Speak to Tai'jin in Durotar.
   talk Tai'jin##3706
   turnin In Favor of Spirituality##5649 |goto Durotar 54.26,42.93
-step
-  talk Cook Torka##3191
-  turnin This Fruit Could Bite Back##96825 |goto Durotar 51.11,42.45
 step
   only Troll Priest
   talk Tai'jin##3706
@@ -613,9 +616,6 @@ step
   only level>=11
   talk Orgnil Soulscar##3142
   accept Threat from Below##99052 |goto Durotar 52.24,43.15
-step
-  talk Orgnil Soulscar##3142
-  accept Dark Storms##806 |goto Durotar 52.24,43.15
 step
   talk Takrin Pathseeker##3336
   accept Conscript of the Horde##840 |goto Durotar 50.84,43.59
@@ -821,12 +821,6 @@ step
   talk Un'Thuwa##5880
   turnin Ju-Ju Heaps##1884 |goto Durotar 56.31,75.11
 step
-  talk Thrall##4949
-  turnin Hidden Enemies##5726 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
-step
-  talk Thrall##4949
-  accept Hidden Enemies##5727 |goto Orgrimmar 31.73,37.82
-step
   only Orc Warlock
   talk Gan'rul Bloodeye##5875
   turnin Creature of the Void##1501 |goto Orgrimmar 48.25,45.28 |tip {turninat}Orgrimmar
@@ -834,6 +828,12 @@ step
   only Orc Warlock
   talk Gan'rul Bloodeye##5875
   accept The Binding##1504 |goto Orgrimmar 48.25,45.28
+step
+  talk Thrall##4949
+  turnin Hidden Enemies##5726 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
+step
+  talk Thrall##4949
+  accept Hidden Enemies##5727 |goto Orgrimmar 31.73,37.82
 step
   only Orc Warlock
   note Using the Glyphs of Summoning, summon and subdue a voidwalker, then return the Glyphs of Summoning to Gan'rul Bloodeye in Orgrimmar.

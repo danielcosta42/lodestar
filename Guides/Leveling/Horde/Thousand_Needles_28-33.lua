@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (28-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (32-40)",
-	rev = "c6c98575",
+	rev = "7e38532c",
 }, [[
 step
   ding 27
@@ -75,9 +75,6 @@ step
   talk Motega Firemane##10428
   turnin Homeward Bound##4770 |goto Thousand Needles 21.54,32.35
 step
-  note {fp}Nyse
-  goto Thousand Needles 45.14,49.11 |tip {vendor}
-step
   only completed(1195)
   note Deliver the Filled Etched Phial to Rau Cliffrunner at the Freewind Post.
   talk Rau Cliffrunner##4722
@@ -102,6 +99,9 @@ step
 step
   talk Elu##10377
   accept Wind Rider##4767 |goto Thousand Needles 44.93,48.92
+step
+  note {fp}Nyse
+  goto Thousand Needles 45.14,49.11 |tip {vendor}
 step
   click Wanted Poster - Arnak Grimtotem##176115
   accept WANTED: Arnak Grimtotem##5147 |goto Thousand Needles 46,50.86

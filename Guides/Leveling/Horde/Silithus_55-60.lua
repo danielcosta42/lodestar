@@ -4,10 +4,13 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Silithus (55-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "e9e4b032",
+	rev = "ed68bc96",
 }, [[
 step
   ding 54
+step
+  note {fp}Runk Windtamer
+  goto Silithus 48.68,36.67 |tip {vendor}
 step
   only level>=54
   talk Cenarion Emissary Blackhoof##15188
@@ -69,9 +72,6 @@ step
   only completed(8280) level>=54
   talk Windcaller Proudhorn##15191
   accept Stepping Up Security##8281 |goto Silithus 51.15,38.29
-step
-  note {fp}Runk Windtamer
-  goto Silithus 48.68,36.67 |tip {vendor}
 step
   only haveq(8281)
   note Windcaller Proudhorn at Cenarion Hold in Silithus wants you to slay 20 Dredge Crushers.

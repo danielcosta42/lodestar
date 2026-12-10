@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Zephras Isle (5-12)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "92248189",
+	rev = "b74e0966",
 }, [[
 step
   only level>=1
@@ -229,6 +229,12 @@ step
   note Have a seat and speak with Rathiril Sunlance.
   talk Rathiril Sunlance##251903 |q 92596 |goto Zephras Isle 44.98,46.36
 step
+  talk Rathiril Sunlance##251903
+  turnin The High Order##92596 |goto Zephras Isle 44.98,46.36
+step
+  talk Rathiril Sunlance##251903
+  accept A Magical Affront##94413 |goto Zephras Isle 44.98,46.36
+step
   note Speak with Rathiril Sunlance and Coriella Calmbreeze in Shen'dar Village.
   talk Rathiril Sunlance##251903 |q 93461/1 |goto Zephras Isle 44.98,46.36
   talk Coriella Calmbreeze##254089 |q 93461 |goto Zephras Isle 43.01,43.23
@@ -237,28 +243,22 @@ step
   note Sit near Raan's Basic Campfire and wait until you receive the Boosted Rest buff.
   click Basic Campfire##460003 |q 96101 |goto Zephras Isle 41.73,44.78
 step
-  talk Rathiril Sunlance##251903
-  turnin The High Order##92596 |goto Zephras Isle 44.98,46.36
-step
-  talk Constable Aonda##251523
-  turnin Welcome to Shen'dar Village##93461 |goto Zephras Isle 45.67,45.5
-step
   only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   talk Raan Wildwind##263664
   turnin The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
+step
+  only not completed(96626) not completed(96629) not completed(96634) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96655) not haveq(96658) not haveq(96661)
+  talk Raan Wildwind##263664
+  accept Camping 101: Cooking##96646 |goto Zephras Isle 41.66,44.8
+step
+  talk Constable Aonda##251523
+  turnin Welcome to Shen'dar Village##93461 |goto Zephras Isle 45.67,45.5
 step
   talk Indari Sunseam##251993
   accept The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
 step
   talk Zerril Softbreeze##251905
   accept Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
-step
-  talk Rathiril Sunlance##251903
-  accept A Magical Affront##94413 |goto Zephras Isle 44.98,46.36
-step
-  only not completed(96626) not completed(96629) not completed(96634) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96655) not haveq(96658) not haveq(96661)
-  talk Raan Wildwind##263664
-  accept Camping 101: Cooking##96646 |goto Zephras Isle 41.66,44.8
 step
   talk Teeri Wellwind##251906
   accept Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
@@ -545,6 +545,11 @@ step
   talk Fillion Flamebreeze##253285
   accept Fillion's Mission##99260 |goto Zephras Isle 66.22,79.93
 step
+  only not Dwarf not Gnome not Human not NightElf
+  note Speak with Elaadrin Evengale in Valanaar.
+  talk Elaadrin Evengale##252475
+  turnin Fillion's Mission##99260 |goto Zephras Isle 66.63,79.94
+step
   talk Elaadrin Evengale##252475
   accept A Grand Adventure##92709 |goto Zephras Isle 66.63,79.94
 step
@@ -566,11 +571,6 @@ step
   note Speak with Belann Windwood in Valanaar.
   talk Belann Windwood##256507
   turnin Speak with Belann##93791 |goto Zephras Isle 62.89,77.44
-step
-  only not Dwarf not Gnome not Human not NightElf
-  note Speak with Elaadrin Evengale in Valanaar.
-  talk Elaadrin Evengale##252475
-  turnin Fillion's Mission##99260 |goto Zephras Isle 66.63,79.94
 step
   only Mage
   talk Belann Windwood##256507
@@ -732,10 +732,6 @@ step
   note Find the cultist turncoat at the house just inside the highlands northwest of Valanaar.
   talk Dead Cultist##253372 |q 92643 |goto Zephras Isle 56.29,59.2
 step
-  only Skyborne Druid
-  note Find and kill Ur'endra in the Shen'dar Highlands.
-  kill Ur'endra##258443 |q 94638 |goto Zephras Isle 53.98,64.58
-step
   only not Dwarf not Gnome not Human not NightElf
   talk Dead Cultist##253372
   turnin The Turncoat##92643 |goto Zephras Isle 56.29,59.2
@@ -743,6 +739,10 @@ step
   only not Dwarf not Gnome not Human not NightElf
   talk Dead Cultist##253372
   accept Unfortunate News##92644 |goto Zephras Isle 56.29,59.2
+step
+  only Skyborne Druid
+  note Find and kill Ur'endra in the Shen'dar Highlands.
+  kill Ur'endra##258443 |q 94638 |goto Zephras Isle 53.98,64.58
 step
   only Skyborne Warrior
   note Reclaim the Skybreaker Bulwark from Zaal Stormshield at the Shrine of Akir.
@@ -883,6 +883,10 @@ step
   talk Quel'dora Quickgale##254411
   turnin Training the Beast##94050 |goto Zephras Isle 59.92,72.87
 step
+  note Give the missive to Lotheluum in Valanaar and tell him what has transpired.
+  talk Lotheluum Starbreeze##252359
+  turnin The Fate of the Den##94491 |goto Zephras Isle 63.99,75.08
+step
   only not Dwarf not Gnome not Human not NightElf
   note Deliver the glowing crystal to Talanaanis Shadowsong in Valanaar.
   talk Talaanis Shadowsong##252476
@@ -894,10 +898,6 @@ step
   only not Dwarf not Gnome not Human not NightElf
   talk Elaadrin Evengale##252475
   turnin Avenged Tenfold##92834 |goto Zephras Isle 66.63,79.94
-step
-  note Give the missive to Lotheluum in Valanaar and tell him what has transpired.
-  talk Lotheluum Starbreeze##252359
-  turnin The Fate of the Den##94491 |goto Zephras Isle 63.99,75.08
 step
   talk Ealaane Nimbuswalker##259012
   turnin Aid For The Refugees##94896 |goto Zephras Isle 65.96,74.31

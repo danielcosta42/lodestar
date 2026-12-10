@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-51)",
-	rev = "407df754",
+	rev = "10e0dd88",
 }, [[
 step
   ding 42
@@ -122,12 +122,12 @@ step
   note Free Raschal from the Zukk'ash hive.
   goto Feralas 72.13,63.84 |tip Free Raschal.
 step
-  note {fp}Thyssiana
-  goto Feralas 89.5,45.85 |tip {vendor}
-step
   note Bring the Undelivered Parcel to Falfindel Waywarder in Thalanaar.
   talk Falfindel Waywarder##4048
   turnin Thalanaar Delivery##4281 |goto Feralas 89.64,46.57
+step
+  note {fp}Thyssiana
+  goto Feralas 89.5,45.85 |tip {vendor}
 step
   only hasitem(8705)
   use OOX-22/FE Distress Beacon##8705 |tip It starts the quest.

@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Arathi Highlands (34-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (35-41)",
-	rev = "c45615bb",
+	rev = "28ffa331",
 }, [[
 step
   ding 31
-step
-  note {fp}Urda
-  goto Arathi Highlands 73.02,32.7 |tip {vendor}
 step
   talk Drum Fel##2771
   accept Call to Arms##677 |goto Arathi Highlands 74.24,33.92
@@ -164,6 +161,9 @@ step
 step
   talk Drum Fel##2771
   turnin Call to Arms##678 |goto Arathi Highlands 74.24,33.92
+step
+  note {fp}Urda
+  goto Arathi Highlands 73.02,32.7 |tip {vendor}
 step
   only Rogue completed(96783)
   click Syndicate Footlocker##656157

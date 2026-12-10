@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Westfall (10-16)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dun Morogh (13-26)",
-	rev = "e11b9ab5",
+	rev = "b65d208d",
 }, [[
 step
   ding 9
@@ -38,9 +38,6 @@ step
   only level>=9
   talk Gryan Stoutmantle##234
   accept The People's Militia##12 |goto Westfall 56.33,47.52
-step
-  note {fp}Thor
-  goto Westfall 56.55,52.64 |tip {vendor}
 step
   only level>=9
   talk Alba Fairmoon##253092
@@ -247,6 +244,9 @@ step
   only completed(13)
   talk Gryan Stoutmantle##234
   accept The People's Militia##14 |goto Westfall 56.33,47.52
+step
+  note {fp}Thor
+  goto Westfall 56.55,52.64 |tip {vendor}
 step
   only haveq(14)
   note Gryan Stoutmantle wants you to kill 15 Defias Highwaymen, 5 Defias Pathstalkers and 5 Defias Knuckledusters then return to him on Sentinel Hill.

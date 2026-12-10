@@ -5,13 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Searing Gorge (48-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (50-54)",
-	rev = "68d67839",
+	rev = "f7b19844",
 }, [[
 step
   ding 46
-step
-  note {fp}Grisha
-  goto Searing Gorge 34.84,30.87 |tip {vendor}
 step
   talk Kalaran Windblade##8479
   accept Divine Retribution##3441 |goto Searing Gorge 39.06,38.99
@@ -161,6 +158,9 @@ step
 step
   talk Taskmaster Scrange##14626
   turnin JOB OPPORTUNITY: Culling the Competition##7729 |goto Searing Gorge 38.97,27.51
+step
+  note {fp}Grisha
+  goto Searing Gorge 34.84,30.87 |tip {vendor}
 step
   only completed(3462)
   talk Squire Maltrake##8509

@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/The Hinterlands (43-51)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Searing Gorge (48-50)",
-	rev = "32242e2b",
+	rev = "765f43ad",
 }, [[
 step
   ding 41
+step
+  note {fp}Guthrum Thunderfist
+  goto The Hinterlands 11.07,46.15 |tip {vendor}
 step
   only completed(1448)
   talk Brohann Caskbelly##5384
@@ -18,9 +21,6 @@ step
   note Bring the news to Matthias Shaw in Stormwind.
   talk Master Mathias Shaw##332
   turnin Shaw Needs To Know##95264 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
-step
-  note {fp}Guthrum Thunderfist
-  goto The Hinterlands 11.07,46.15 |tip {vendor}
 step
   only completed(1448)
   note Speak with High Thane Falstad Wildhammer at Aerie Peak in the Hinterlands.
@@ -119,16 +119,16 @@ step
   talk Fraggar Thundermantle##7884
   turnin Skulk Rock Clean-up##2877 |goto The Hinterlands 14.83,44.57
 step
+  only haveq(86616)
+  talk Farseer Maret Firetend##270263
+  turnin Repurposed Totems##86616 |goto The Hinterlands 14.4,42.6
+step
   talk Gryphon Master Talonaxe##5636
   turnin The Altar of Zul##2989 |goto The Hinterlands 9.75,44.47
 step
   only completed(3843)
   talk Agnar Beastamer##9660
   turnin Food for Baby##4297 |goto The Hinterlands 14.16,43.62
-step
-  only haveq(86616)
-  talk Farseer Maret Firetend##270263
-  turnin Repurposed Totems##86616 |goto The Hinterlands 14.4,42.6
 step
   talk Gryphon Master Talonaxe##5636
   accept Thadius Grimshade##2990 |goto The Hinterlands 9.75,44.47

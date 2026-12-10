@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "e5a2f61f",
+	rev = "54aa9b75",
 }, [[
 step
   ding 52
+step
+  note {fp}Bibilfaz Featherwhistle
+  goto Western Plaguelands 42.92,85.06 |tip {vendor}
 step
   only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
   talk Crier Goodman##2198
@@ -34,9 +37,6 @@ step
   only not NightElf not Gnome not Skyborne Paladin
   talk Commander Ashlam Valorfist##10838
   accept Dispelling Evil##8414 |goto Western Plaguelands 42.7,84.03
-step
-  note {fp}Bibilfaz Featherwhistle
-  goto Western Plaguelands 42.92,85.06 |tip {vendor}
 step
   talk Janice Felstone##10778
   accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05

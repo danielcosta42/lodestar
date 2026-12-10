@@ -2504,8 +2504,11 @@ class Router:
                 pts = [w for w in (mundo(*p) for p in pontos[k]) if w]
                 if de_alguns(k) or not pts:
                     continue
-                da, db, dab = (dist_mundo(ant, alvo) if ant else 0), dist_mundo(alvo, pts[0]), \
-                    (dist_mundo(ant, pts[0]) if ant else 0)
+                # no primeiro passo, de onde o jogador chega não se sabe: ida e volta (o de Searing Gorge ia no
+                # começo, a 153 jd de Kalaran, por onde o guia de antes acaba). A passada final (`voo_no_lugar`)
+                # prova o lugar com quem anda cada passo e de onde chega
+                db = dist_mundo(alvo, pts[0])
+                da, dab = (dist_mundo(ant, alvo), dist_mundo(ant, pts[0])) if ant else (db, 0)
                 if alvo and None not in (da, db, dab):
                     lugar.append((da + db - dab, k))
                 ant = pts[-1]

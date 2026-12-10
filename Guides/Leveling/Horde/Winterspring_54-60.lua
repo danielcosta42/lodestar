@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "e9fe3012",
+	rev = "d4de0b81",
 }, [[
 step
   ding 53
@@ -13,9 +13,6 @@ step
   only completed(3908)
   talk Donova Snowden##9298
   accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
-step
-  note {fp}Yugrek
-  goto Winterspring 60.47,36.3 |tip {vendor}
 step
   only completed(4808)
   talk Felnok Steelspring##10468
@@ -126,6 +123,9 @@ step
 step
   talk Umi Rumplesnicker##10305
   turnin Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
+step
+  note {fp}Yugrek
+  goto Winterspring 60.47,36.3 |tip {vendor}
 step
   only haveq(5055)
   talk Storm Shadowhoof##10303

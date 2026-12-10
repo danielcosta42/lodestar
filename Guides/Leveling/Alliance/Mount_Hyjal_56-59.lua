@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Mount Hyjal (56-59)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Winterspring (54-60)",
-	rev = "4e4bd336",
+	rev = "196bce16",
 }, [[
 step
   ding 55
@@ -298,6 +298,20 @@ step
   note Speak to Felflick.
   goto Mount Hyjal 49.31,77.24 |tip Decide What to do with Felflick
 step
+  talk Curious Crow##257753
+  turnin A Prolific Source##95380 |goto Mount Hyjal 48.26,85.72
+step
+  note Find someone on Mount Hyjal who may be interested in the Faintly Glowing Staff.
+  talk Curious Crow##257753
+  turnin The Dying God##96321 |goto Mount Hyjal 48.26,85.72
+step
+  only haveq(96322)
+  talk Curious Crow##257753
+  turnin A Revenge Now Bitter##96322 |goto Mount Hyjal 48.26,85.72
+step
+  talk Curious Crow##257753
+  accept An Oldstone But An Old Friend##96131 |goto Mount Hyjal 48.26,85.72
+step
   note Travel west from the hermit's cave to find an outpost of ancients and dryads on the lower slopes of Mount Hyjal.
   talk Fraxinus##248366
   turnin Ancient Allies##90487 |goto Mount Hyjal 53.33,84.26
@@ -312,22 +326,8 @@ step
   talk Thylaen##265586
   turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
 step
-  talk Curious Crow##257753
-  turnin A Prolific Source##95380 |goto Mount Hyjal 48.26,85.72
-step
-  note Find someone on Mount Hyjal who may be interested in the Faintly Glowing Staff.
-  talk Curious Crow##257753
-  turnin The Dying God##96321 |goto Mount Hyjal 48.26,85.72
-step
-  only haveq(96322)
-  talk Curious Crow##257753
-  turnin A Revenge Now Bitter##96322 |goto Mount Hyjal 48.26,85.72
-step
   talk Hyacinth##248367
   accept Bark Bite##91770 |goto Mount Hyjal 54.05,84.39
-step
-  talk Curious Crow##257753
-  accept An Oldstone But An Old Friend##96131 |goto Mount Hyjal 48.26,85.72
 step
   note Apply the poultice to Fraxinus.
   talk Fraxinus##248366 |q 91770 |goto Mount Hyjal 53.33,84.26
@@ -368,10 +368,16 @@ step
   get Herbs of the Hollow |q 93828
 step
   talk Fennar Mossmane##256626
+  turnin Herbs of the Hollow##93828 |goto Mount Hyjal 20.16,77.99
+step
+  talk Fennar Mossmane##256626
   accept Water of Hyjal##93830 |goto Mount Hyjal 20.16,77.99
 step
   note Fill a waterskin provided by Fennar Mossmane at the pond outside of the Deadwood Furbolg den.
   collect Filled Hyjal Waterskin##263030 |q 93830 |goto Mount Hyjal 20.16,77.99
+step
+  talk Fennar Mossmane##256626
+  turnin Water of Hyjal##93830 |goto Mount Hyjal 20.16,77.99
 step
   talk Elder Pinespeaker##256650
   accept Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
@@ -391,17 +397,11 @@ step
   note Gather 10 Burrow Beetle Bits for Dala Fairmaw.
   collect 10 Burrow Beetle Bits##262803 |q 93834 |goto Mount Hyjal 21.71,78.87 |tip {dropsfrom}Burrow Beetle
 step
-  talk Fenwick Togglespring##249549
-  turnin Branch Out##92702 |goto Mount Hyjal 25.31,75.87
-step
-  talk Fennar Mossmane##256626
-  turnin Herbs of the Hollow##93828 |goto Mount Hyjal 20.16,77.99
-step
-  talk Fennar Mossmane##256626
-  turnin Water of Hyjal##93830 |goto Mount Hyjal 20.16,77.99
-step
   talk Dala Fairmaw##256629
   turnin Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
+step
+  talk Fenwick Togglespring##249549
+  turnin Branch Out##92702 |goto Mount Hyjal 25.31,75.87
 step
   note Raise your reputation with the Barkskin Burrow to Neutral.
   talk Elder Mistpaw##256627
