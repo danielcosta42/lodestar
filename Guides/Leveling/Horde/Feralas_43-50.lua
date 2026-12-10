@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Feralas (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (43-47)",
-	rev = "2a7eb7e7",
+	rev = "664a87d8",
 }, [[
 step
   ding 41
@@ -247,6 +247,10 @@ step
   talk Talo Thornhoof##7776
   accept The Strength of Corruption##4120 |goto Feralas 76.18,43.83
 step
+  note Bring the Gordunni Orb to Uthel'nay in the Darkbriar Lodge in Orgrimmar.
+  talk Uthel'nay##7311
+  turnin The Gordunni Orb##3002 |goto Orgrimmar 39.16,86.27 |tip {turninat}Orgrimmar
+step
   note Take the Shrunken Head to Neeru Fireblade in Orgrimmar.
   talk Neeru Fireblade##3216
   turnin A Strange Request##3121 |goto Orgrimmar 49.47,50.59 |tip {turninat}Orgrimmar
@@ -261,10 +265,6 @@ step
   note Bring the Crate of Grimtotem Horns to Belgrom Rockmaul in Orgrimmar.
   talk Belgrom Rockmaul##4485
   turnin A Grim Discovery##2976 |goto Orgrimmar 75.23,34.24 |tip {turninat}Orgrimmar
-step
-  note Bring the Gordunni Orb to Uthel'nay in the Darkbriar Lodge in Orgrimmar.
-  talk Uthel'nay##7311
-  turnin The Gordunni Orb##3002 |goto Orgrimmar 39.16,86.27 |tip {turninat}Orgrimmar
 step
   only completed(2440) level>=45
   talk Sage Truthseeker##3978

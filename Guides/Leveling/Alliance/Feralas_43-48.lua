@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-51)",
-	rev = "72dbf137",
+	rev = "407df754",
 }, [[
 step
   ding 42
@@ -37,27 +37,6 @@ step
   click Wrecked Row Boat##164909
   accept Boat Wreckage##4127 |goto Feralas 45.44,64.96
 step
-  note Return to Feathermoon Stronghold and show Ginro Hearthkindle the Discarded Knife you have found.
-  talk Ginro Hearthkindle##7880
-  turnin Boat Wreckage##4127 |goto Feralas 31.86,45.13
-step
-  talk Ginro Hearthkindle##7880
-  accept The Knife Revealed##4129 |goto Feralas 31.86,45.13
-step
-  note Take the Discarded Knife to Quintis Jonespyre in Feathermoon Stronghold.
-  talk Quintis Jonespyre##7879
-  turnin The Knife Revealed##4129 |goto Feralas 32.45,43.79
-step
-  talk Quintis Jonespyre##7879
-  accept Psychometric Reading##4130 |goto Feralas 32.45,43.79
-step
-  note Speak with Ginro Hearthkindle in Feathermoon Stronghold.
-  talk Ginro Hearthkindle##7880
-  turnin Psychometric Reading##4130 |goto Feralas 31.86,45.13
-step
-  talk Ginro Hearthkindle##7880
-  accept The Woodpaw Gnolls##4131 |goto Feralas 31.86,45.13
-step
   note Explore the Ruins of Solarsal and investigate the presence of the naga there.
   click Solarsal Gazebo##142179
   turnin The Ruins of Solarsal##2866 |goto Feralas 26.31,52.34
@@ -78,6 +57,27 @@ step
 step
   talk Latronicus Moonspear##7877
   accept Against the Hatecrest##2869 |goto Feralas 30.38,46.17
+step
+  note Return to Feathermoon Stronghold and show Ginro Hearthkindle the Discarded Knife you have found.
+  talk Ginro Hearthkindle##7880
+  turnin Boat Wreckage##4127 |goto Feralas 31.86,45.13
+step
+  talk Ginro Hearthkindle##7880
+  accept The Knife Revealed##4129 |goto Feralas 31.86,45.13
+step
+  note Take the Discarded Knife to Quintis Jonespyre in Feathermoon Stronghold.
+  talk Quintis Jonespyre##7879
+  turnin The Knife Revealed##4129 |goto Feralas 32.45,43.79
+step
+  talk Quintis Jonespyre##7879
+  accept Psychometric Reading##4130 |goto Feralas 32.45,43.79
+step
+  note Speak with Ginro Hearthkindle in Feathermoon Stronghold.
+  talk Ginro Hearthkindle##7880
+  turnin Psychometric Reading##4130 |goto Feralas 31.86,45.13
+step
+  talk Ginro Hearthkindle##7880
+  accept The Woodpaw Gnolls##4131 |goto Feralas 31.86,45.13
 step
   talk Pratt McGrubben##7852
   accept The Mark of Quality##2821 |goto Feralas 30.63,42.71

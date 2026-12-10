@@ -348,14 +348,14 @@ def escolta(q):
 
 # ("five minutes", "1 hour", "timer runs out", "before the stone expires": Scalding Mornbrew,
 # The Newest Member of the Family, Call of Fire, The Demon Seed)
-_TEMPO = re.compile(r"time limit|time(?:r)? runs out|\bbefore\b[^.]{0,40}\bexpires\b"
+_TEMPO = re.compile(r"time limit|time(?:r)? runs out|\bbefore\b[^.]{0,40}\bexpires\b|within the time allowed"
                     r"|\b(?:\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|"
                     r"forty|forty-five|sixty)\s+(?:minutes?|hours?)\b", re.I)
 
 
 def com_tempo(q):
-    """Quest com tempo ("within 12 minutes", "before the time limit is up"): falha se esperar —
-    A Hunter's Challenge tinha a ida a Thelsamar e à escavação no meio."""
+    """Quest com tempo ("within 12 minutes", "before the time limit is up", "within the time allowed"): falha se
+    esperar — A Hunter's Challenge tinha a ida a Thelsamar e à escavação no meio."""
     return bool(_TEMPO.search(" ".join(q["objText"])))
 
 

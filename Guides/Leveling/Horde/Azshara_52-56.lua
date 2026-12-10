@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "d449b0bd",
+	rev = "12adee78",
 }, [[
 step
   ding 51
@@ -35,6 +35,10 @@ step
 step
   talk Eitrigg##3144
   accept The Missing Kor'kron##95283 |goto Orgrimmar 34.28,39.35
+step
+  note Speak with Nazeer Bloodspike in Brackenwall Village.
+  talk Nazeer Bloodpike##4791
+  turnin The Missing Kor'kron##95283 |goto Dustwallow Marsh 35.21,30.66 |tip {turninat}Dustwallow Marsh
 step
   talk Nazeer Bloodpike##4791
   accept The Elite of the Elite##95284 |goto Dustwallow Marsh 35.21,30.66
@@ -281,6 +285,18 @@ step
   talk Korsa##236770
   turnin Later, Satyr##86796 |goto Azshara 63.01,21.43
 step
+  click Legashi Cauldron##506307
+  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
+step
+  click Legashi Cauldron##506307
+  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
+step
+  talk Kim'jael##8420
+  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
+step
+  talk Kim'jael##8420
+  accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
+step
   note Speak with Gatekeeper Rageroar at Ursolan.
   talk Gatekeeper Rageroar##236573
   turnin Report to Rageroar##86752 |goto Azshara 42.28,20.13
@@ -321,21 +337,9 @@ step
   talk Gatekeeper Rageroar##236573
   accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
 step
-  talk Kim'jael##8420
-  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
-step
   note Find a way to get Legashi Firewater in the Legashi Encampment.
   click Legashi Cauldron##506307
   turnin An Unlikely Source##86804 |goto Azshara 57.7,21.02
-step
-  click Legashi Cauldron##506307
-  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
-step
-  click Legashi Cauldron##506307
-  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
-step
-  talk Kim'jael##8420
-  accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
 step
   note Find the Blackmaw scouting party near the Legashi camps east of Ursolan.
   talk Korsa##236770
@@ -498,10 +502,6 @@ step
   only Warlock not completed(8420) not haveq(8420)
   talk Impsy##14470
   turnin An Imp's Request##8419 |goto Felwood 41.36,45.02 |tip {turninat}Felwood
-step
-  note Speak with Nazeer Bloodspike in Brackenwall Village.
-  talk Nazeer Bloodpike##4791
-  turnin The Missing Kor'kron##95283 |goto Dustwallow Marsh 35.21,30.66 |tip {turninat}Dustwallow Marsh
 step
   note Find the missing Kor'kron Elites.
   talk Sergeant Ulka##260383

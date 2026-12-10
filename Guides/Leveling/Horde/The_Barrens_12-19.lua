@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "875e7a3d",
+	rev = "ce532ede",
 }, [[
 step
   ding 11
@@ -114,15 +114,6 @@ step
   talk Kranal Fiss##5907
   accept Call of Fire##1524 |goto The Barrens 56.03,19.89
 step
-  only Shaman not completed(97243) not haveq(97243)
-  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
-  talk Telf Joolam##5900
-  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
-step
-  only Shaman not completed(97243) not haveq(97243)
-  talk Telf Joolam##5900
-  accept Call of Fire##1525 |goto Durotar 38.55,58.96
-step
   only completed(829)
   note Speak with Ak'Zeloth in the Barrens.
   talk Ak'Zeloth##3521
@@ -135,6 +126,15 @@ step
   only Warrior not completed(1819) not haveq(1819)
   talk Uzzek##5810
   accept Path of Defense##1498 |goto The Barrens 61.38,21.12
+step
+  only Shaman not completed(97243) not haveq(97243)
+  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
+  talk Telf Joolam##5900
+  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
+step
+  only Shaman not completed(97243) not haveq(97243)
+  talk Telf Joolam##5900
+  accept Call of Fire##1525 |goto Durotar 38.55,58.96
 step
   note Find and return Crossroads' Supply Crates to Thork in the Barrens.
   collect Crossroads' Supply Crates##12708 |q 5041 |goto The Barrens 58.55,25.86
@@ -192,6 +192,29 @@ step
   note Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet.
   collect 5 Handful of Complicated Parts##277331 |q 97253 |goto The Barrens 62.28,46.21 |tip {dropsfrom}Pile of Complicated Parts
 step
+  talk Gazlowe##3391
+  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
+step
+  talk Wrenix the Wretched##7161
+  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
+  talk Gazlowe##3391
+  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
+step
+  note Bring Gazlowe's Ledger to Wharfmaster Dizzywig.
+  talk Wharfmaster Dizzywig##3453
+  turnin The Missing Shipment##890 |goto The Barrens 63.35,38.45
+step
+  talk Wharfmaster Dizzywig##3453
+  accept The Missing Shipment##892 |goto The Barrens 63.35,38.45
+step
+  note Return Gazlowe's Ledger to Gazlowe in Ratchet.
+  talk Gazlowe##3391
+  turnin The Missing Shipment##892 |goto The Barrens 62.68,36.23
+step
+  talk Gazlowe##3391
+  accept Stolen Booty##888 |goto The Barrens 62.68,36.23
+step
   collect Chen's Empty Keg##3238 |goto The Barrens 55.7,27.3 |tip Loot the quest item here — it starts the quest.
   accept Chen's Empty Keg##819 |goto The Barrens 55.7,27.3
 step
@@ -220,28 +243,8 @@ step
   talk Brewmaster Drohn##3292
   turnin Chen's Empty Keg##819 |goto The Barrens 62.26,38.39
 step
-  talk Gazlowe##3391
-  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
-step
-  talk Wrenix the Wretched##7161
-  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
-step
-  talk Gazlowe##3391
-  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
-step
   talk Brewmaster Drohn##3292
   accept Chen's Empty Keg##821 |goto The Barrens 62.26,38.39
-step
-  note Bring Gazlowe's Ledger to Wharfmaster Dizzywig.
-  talk Wharfmaster Dizzywig##3453
-  turnin The Missing Shipment##890 |goto The Barrens 63.35,38.45
-step
-  talk Wharfmaster Dizzywig##3453
-  accept The Missing Shipment##892 |goto The Barrens 63.35,38.45
-step
-  note Return Gazlowe's Ledger to Gazlowe in Ratchet.
-  talk Gazlowe##3391
-  turnin The Missing Shipment##892 |goto The Barrens 62.68,36.23
 step
   note Access the control console at the Venture Company research site.
   click Control Console##4141
@@ -309,9 +312,6 @@ step
 step
   talk Sputtervalve##3442
   accept Wenikee Boltbucket##3921 |goto The Barrens 62.98,37.22
-step
-  talk Gazlowe##3391
-  accept Stolen Booty##888 |goto The Barrens 62.68,36.23
 step
   click WANTED##3972
   accept WANTED: Baron Longshore##895 |goto The Barrens 62.59,37.47
@@ -482,11 +482,11 @@ step
   note Get the Ignition Key and bring it to Wizzlecrank.
   collect Ignition Key##5050 |q 858 |goto The Barrens 56.27,8.58 |tip {dropsfrom}Supervisor Lugwizzle
 step
-  note Retrieve the Cats Eye Emerald from one of the Venture Co. Overseers or Enforcers for Wharfmaster Dizzywig at Ratchet.
-  collect Cats Eye Emerald##5097 |q 896 |goto The Barrens 60.81,3.79 |tip {dropsfrom}Venture Co. Enforcer, Venture Co. Overseer, Boss Copperplug
-step
   talk Wizzlecrank's Shredder##3439
   turnin Ignition##858 |goto The Barrens 56.52,7.45
+step
+  note Retrieve the Cats Eye Emerald from one of the Venture Co. Overseers or Enforcers for Wharfmaster Dizzywig at Ratchet.
+  collect Cats Eye Emerald##5097 |q 896 |goto The Barrens 60.81,3.79 |tip {dropsfrom}Venture Co. Enforcer, Venture Co. Overseer, Boss Copperplug
 step
   talk Wizzlecrank's Shredder##3439
   accept The Escape##863 |goto The Barrens 56.52,7.45
@@ -753,6 +753,11 @@ step
   note Bring 5 Singed Scales to Uzzek at Far Watch Post in the Barrens.
   collect 5 Singed Scale##6486 |q 1498 |goto Durotar 39.15,29.29 |tip {dropsfrom}Thunder Lizard, Lightning Hide
 step
+  only Tauren not Warrior
+  note Buy a wind rider to the Crossroads from the wind rider master Tal, then bring Ahanu's Leather Goods to Jahan Hawkwing.
+  talk Jahan Hawkwing##3483
+  turnin Return to Jahan##6364 |goto The Barrens 51.21,29.05
+step
   only Shaman not completed(97243) not haveq(97243)
   note Bring 1 Fire Tar and 1 Reagent Pouch to Telf Joolam in Durotar.
   collect 1 Fire Tar##5026 |q 1525/1 |goto The Barrens 54.94,26.74 |tip {dropsfrom}Razormane Water Seeker, Razormane Thornweaver, Razormane Geomancer
@@ -844,6 +849,13 @@ step
   talk Borstan##3368
   accept Favorite Food##97249 |goto Orgrimmar 57.2,53.32
 step
+  note Bring Migi's Lunch to him behind Grommash Hold.
+  talk Migi##268682
+  turnin Favorite Food##97249 |goto Orgrimmar 36.54,29.09 |tip {turninat}Orgrimmar
+step
+  talk Thra##268684
+  accept Rocks to Rests##97326 |goto Orgrimmar 36.54,28.49
+step
   only not Undead not Tauren not Skyborne Rogue
   talk Therzok##6446
   turnin The Shattered Hand##1963 |goto Orgrimmar 42.73,53.55 |tip {turninat}Orgrimmar
@@ -915,13 +927,6 @@ step
   note Speak to Thrall in Orgrimmar and tell him what you've learned.
   talk Thrall##4949
   turnin Hidden Enemies##5730 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
-step
-  note Bring Migi's Lunch to him behind Grommash Hold.
-  talk Migi##268682
-  turnin Favorite Food##97249 |goto Orgrimmar 36.54,29.09 |tip {turninat}Orgrimmar
-step
-  talk Thra##268684
-  accept Rocks to Rests##97326 |goto Orgrimmar 36.54,28.49
 step
   note Return 8 Smooth Boulders to Thra behind Grommash Hold.
   collect 8 Smooth Boulder##277952 |q 97326 |goto Orgrimmar 45.33,32.69

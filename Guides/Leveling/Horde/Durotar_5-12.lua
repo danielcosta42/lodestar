@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Durotar (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "09ada382",
+	rev = "662c7780",
 }, [[
 step
   only level>=1
@@ -782,17 +782,17 @@ step
   talk Uthel'nay##7311
   accept Speak with Un'thuwa##1883 |goto Orgrimmar 39.16,86.27
 step
-  only Troll Priest not completed(5652) not completed(5655) not completed(5656) not completed(5657) not haveq(5652) not haveq(5655) not haveq(5656) not haveq(5657)
-  note Speak to Ur'kyo in Orgrimmar.
-  talk Ur'kyo##6018
-  turnin Hex of Weakness##5654 |goto Orgrimmar 35.59,87.82 |tip {turninat}Orgrimmar
-step
   talk Thrall##4949
   accept Hidden Enemies##5726 |goto Orgrimmar 31.73,37.82
 step
   note Deliver Admiral Proudmoore's Orders to Nazgrel in Thrall's chamber in Orgrimmar.
   talk Nazgrel##3230
   turnin The Admiral's Orders##831 |goto Orgrimmar 32.3,35.75 |tip {turninat}Orgrimmar
+step
+  only Troll Priest not completed(5652) not completed(5655) not completed(5656) not completed(5657) not haveq(5652) not haveq(5655) not haveq(5656) not haveq(5657)
+  note Speak to Ur'kyo in Orgrimmar.
+  talk Ur'kyo##6018
+  turnin Hex of Weakness##5654 |goto Orgrimmar 35.59,87.82 |tip {turninat}Orgrimmar
 step
   talk Rhinag##3190
   turnin Need for a Cure##812 |goto Durotar 41.54,18.6

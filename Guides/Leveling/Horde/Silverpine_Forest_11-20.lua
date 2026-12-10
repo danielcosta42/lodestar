@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "62bf44f5",
+	rev = "53192711",
 }, [[
 step
   ding 10
@@ -634,6 +634,13 @@ step
   talk Anastasia Hartwell##4568
   accept Gathering Materials##1961 |goto Undercity 85.14,10.03
 step
+  note Bring Deliah's Ring to Raleigh.
+  talk Raleigh Andrean##2050
+  turnin Raleigh and the Undercity##441 |goto Undercity 62.01,42.75 |tip {turninat}Undercity
+step
+  talk Raleigh Andrean##2050
+  accept A Husband's Revenge##530 |goto Undercity 62.01,42.75
+step
   only not Tauren not Skyborne Mage
   note Bring 10 Linen Cloth and 6 Dalaran Mana Gems to Josef Gregorian.
   collect 10 Linen Cloth##2589 |q 1961/1 |tip {dropsfrom}humanoids
@@ -650,13 +657,6 @@ step
   only not Orc not Tauren not Skyborne Mage
   talk Josef Gregorian##4576
   turnin Spellfire Robes##1962 |goto Undercity 70.76,30.69 |tip {turninat}Undercity
-step
-  note Bring Deliah's Ring to Raleigh.
-  talk Raleigh Andrean##2050
-  turnin Raleigh and the Undercity##441 |goto Undercity 62.01,42.75 |tip {turninat}Undercity
-step
-  talk Raleigh Andrean##2050
-  accept A Husband's Revenge##530 |goto Undercity 62.01,42.75
 step
   only Undead Rogue haveq(1999)
   note Find the Dalaran Status Report and return it to Mennet Carkad in the Rogues' Quarter of the Undercity.

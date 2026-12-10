@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-47)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "b644473c",
+	rev = "967ef0d9",
 }, [[
 step
   ding 41
@@ -116,6 +116,23 @@ step
   note Bring 10 Bundles of Akiris Reed to Privateer Bloads in Booty Bay.
   collect 10 Akiris Reed##4029 |q 617 |goto Stranglethorn Vale 26.2,62.42 |tip {dropsfrom}Naga Explorer
 step
+  talk Privateer Bloads##2494
+  turnin Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
+step
+  talk Crank Fizzlebub##2498
+  turnin Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
+step
+  only completed(607)
+  talk "Sea Wolf" MacKinley##2501
+  turnin Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
+step
+  only completed(607) level>=44
+  talk "Sea Wolf" MacKinley##2501
+  accept Cracking Maury's Foot##613 |goto Stranglethorn Vale 27.78,77.07
+step
+  talk Fin Fizracket##2486
+  turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
+step
   collect Cortello's Riddle##2554 |goto Stranglethorn Vale 29.19,88.6 |tip Loot the quest item here — it starts the quest.
   accept Cortello's Riddle##624 |goto Stranglethorn Vale 29.19,88.6
 step
@@ -125,9 +142,6 @@ step
   kill Fleet Master Firallon##2546 |q 608/3 |goto Stranglethorn Vale 30.58,90.63
   kill Captain Stillwater##2550 |q 608 |goto Stranglethorn Vale 32.87,88.2
 step
-  talk Fin Fizracket##2486
-  turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
-step
   only completed(597)
   talk Dizzy One-Eye##2493
   turnin Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
@@ -135,20 +149,6 @@ step
   only completed(599)
   talk Fleet Master Seahorn##2487
   turnin The Bloodsail Buccaneers##608 |goto Stranglethorn Vale 27.17,77.01
-step
-  only completed(607)
-  talk "Sea Wolf" MacKinley##2501
-  turnin Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
-step
-  talk Privateer Bloads##2494
-  turnin Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
-step
-  talk Crank Fizzlebub##2498
-  turnin Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
-step
-  only completed(607) level>=44
-  talk "Sea Wolf" MacKinley##2501
-  accept Cracking Maury's Foot##613 |goto Stranglethorn Vale 27.78,77.07
 step
   only not completed(614) not haveq(614) level>=47
   talk Captain Hecklebury Smotts##2500
@@ -163,10 +163,6 @@ step
   talk Princess Poobah##2634
   turnin Message in a Bottle##594 |goto Stranglethorn Vale 38.53,80.58
 step
-  only completed(189)
-  note Acquire 18 Skullsplitter Tusks and return them to Kebok.
-  collect 18 Skullsplitter Tusk##1524 |q 209 |goto Stranglethorn Vale 45.92,38 |tip {dropsfrom}Skullsplitter Warrior, Skullsplitter Hunter, Skullsplitter Witch Doctor
-step
   only completed(571)
   talk Far Seer Mok'thardin##2465
   turnin Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
@@ -174,6 +170,10 @@ step
   only completed(584)
   click Bubbling Cauldron##2076
   accept Speaking with Gan'zulah##586 |goto Stranglethorn Vale 32.22,27.6
+step
+  only completed(189)
+  note Acquire 18 Skullsplitter Tusks and return them to Kebok.
+  collect 18 Skullsplitter Tusk##1524 |q 209 |goto Stranglethorn Vale 45.92,38 |tip {dropsfrom}Skullsplitter Warrior, Skullsplitter Hunter, Skullsplitter Witch Doctor
 step
   only completed(584)
   note Kill 8 Skullsplitter Hunters, 6 Skullsplitter Headhunters, and 4 Skullsplitter Berserkers.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Redridge Mountains (15-24)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "1a3c59c8",
+	rev = "15f3a00d",
 }, [[
 step
   ding 14
@@ -326,11 +326,6 @@ step
   talk Magistrate Solomon##344
   turnin WANTED: Lieutenant Fangore##180 |goto Redridge Mountains 24.9,44.45
 step
-  only haveq(118)
-  note Take Verner's Note to Smith Argus in Goldshire.
-  talk Smith Argus##514
-  turnin The Price of Shoes##118 |goto Elwynn Forest 41.71,65.54 |tip {turninat}Elwynn Forest
-step
   only haveq(120)
   note Magistrate Solomon has given you a report which must be delivered to General Marcus Jonathan in Stormwind. The judge wants you to return to him as soon as the delivery has been made.
   talk General Marcus Jonathan##466
@@ -415,24 +410,15 @@ step
   talk Gakin the Darkbinder##6122
   turnin The Binding##65603 |goto Stormwind City 39.22,85.23 |tip {turninat}Stormwind City
 step
+  only haveq(118)
+  note Take Verner's Note to Smith Argus in Goldshire.
+  talk Smith Argus##514
+  turnin The Price of Shoes##118 |goto Elwynn Forest 41.71,65.54 |tip {turninat}Elwynn Forest
+step
   only haveq(178)
   note Bring the Faded Shadowhide Pendant to Theocritus the Mage.
   talk Theocritus##313
   turnin Theocritus' Retrieval##178 |goto Elwynn Forest 65.22,69.71 |tip {turninat}Elwynn Forest
-step
-  only haveq(121) not Rogue
-  note Take General Marcus Jonathan's letter of response to Magistrate Solomon in Lakeshire.
-  talk Magistrate Solomon##344
-  turnin Messenger to Stormwind##121 |goto Redridge Mountains 24.9,44.45
-step
-  only completed(121) not Rogue
-  talk Magistrate Solomon##344
-  accept Messenger to Westfall##143 |goto Redridge Mountains 24.9,44.45
-step
-  only Dwarf Priest not completed(5641) not completed(5647) not haveq(5641) not haveq(5647) haveq(5645)
-  note Speak to High Priest Rohan in Ironforge.
-  talk High Priest Rohan##11406
-  turnin A Lack of Fear##5645 |goto Ironforge 24.73,8.16 |tip {turninat}Ironforge
 step
   only haveq(161)
   note Chief Engineer Hinderweir wants you to take the strange smelling powder to Ashlan Stonesmirk, the explosives expert in Dun Modr.
@@ -447,6 +433,11 @@ step
   only Rogue
   talk Lucius##6966
   accept Alther's Mill##2282 |goto Redridge Mountains 22.97,52.04
+step
+  only Dwarf Priest not completed(5641) not completed(5647) not haveq(5641) not haveq(5647) haveq(5645)
+  note Speak to High Priest Rohan in Ironforge.
+  talk High Priest Rohan##11406
+  turnin A Lack of Fear##5645 |goto Ironforge 24.73,8.16 |tip {turninat}Ironforge
 step
   only haveq(121)
   note Take General Marcus Jonathan's letter of response to Magistrate Solomon in Lakeshire.
@@ -561,6 +552,15 @@ step
   talk Valstag Ironjaw##2086
   turnin The Algaz Gauntlet##455 |goto Wetlands 10.1,56.9 |tip {turninat}Wetlands
 step
+  only haveq(144)
+  note Return to Magistrate Solomon with Gryan Stoutmantle's response.
+  talk Magistrate Solomon##344
+  turnin Messenger to Westfall##144 |goto Redridge Mountains 24.9,44.45
+step
+  only completed(144) level>=18
+  talk Magistrate Solomon##344
+  accept Messenger to Darkshire##145 |goto Redridge Mountains 24.9,44.45
+step
   only Warrior haveq(1702)
   note Bring the Cask of Scalder to Furen Longbeard.
   talk Furen Longbeard##5413
@@ -574,15 +574,6 @@ step
   only completed(65) completed(135)
   talk Master Mathias Shaw##332
   accept The Defias Brotherhood##141 |goto Stormwind City 78.31,70.74
-step
-  only haveq(144)
-  note Return to Magistrate Solomon with Gryan Stoutmantle's response.
-  talk Magistrate Solomon##344
-  turnin Messenger to Westfall##144 |goto Redridge Mountains 24.9,44.45
-step
-  only completed(144) level>=18
-  talk Magistrate Solomon##344
-  accept Messenger to Darkshire##145 |goto Redridge Mountains 24.9,44.45
 step
   only completed(65) haveq(141)
   note Take Shaw's report to Gryan Stoutmantle in Westfall.

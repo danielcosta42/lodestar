@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "a11a11a8",
+	rev = "7ee7982d",
 }, [[
 step
   ding 34
@@ -281,6 +281,15 @@ step
   talk Wendel Mathers##218230
   accept Returning to Port##97048 |goto Stranglethorn Vale 44.27,7.9
 step
+  talk Nimboya##2497
+  turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
+step
+  talk Kin'weelay##2519
+  accept The Gurubashi Legends of Old##95748 |goto Stranglethorn Vale 32.27,27.71
+step
+  talk Nimboya##2497
+  accept Bloodscalp Clan Heads##584 |goto Stranglethorn Vale 32.16,27.72
+step
   talk Kebok##737
   turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
 step
@@ -310,12 +319,6 @@ step
   only completed(669)
   talk Fleet Master Seahorn##2487
   accept Sunken Treasure##670 |goto Stranglethorn Vale 27.17,77.01
-step
-  talk Nimboya##2497
-  turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
-step
-  talk Kin'weelay##2519
-  accept The Gurubashi Legends of Old##95748 |goto Stranglethorn Vale 32.27,27.71
 step
   note Use the hide and charcoal to create a rubbing of the Third Troll Legend tablet.
   collect The Third Troll Legend##2007 |q 95748 |goto Stranglethorn Vale 22.95,12.02 |tip {dropsfrom}Fall of Gurubashi
@@ -410,9 +413,6 @@ step
 step
   talk Far Seer Mok'thardin##2465
   accept Mok'thardin's Enchantment##572 |goto Stranglethorn Vale 32.12,29.24
-step
-  talk Nimboya##2497
-  accept Bloodscalp Clan Heads##584 |goto Stranglethorn Vale 32.16,27.72
 step
   note Hemet Nesingwary wants you to kill 10 Jungle Stalkers.
   kill Jungle Stalker##687 |q 196 |goto Stranglethorn Vale 28.91,44.16

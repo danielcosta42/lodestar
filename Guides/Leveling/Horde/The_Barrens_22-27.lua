@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "f5b6568b",
+	rev = "f0631958",
 }, [[
 step
   ding 21
@@ -43,6 +43,10 @@ step
   kill Lakota'mani##3474 |goto The Barrens 47.41,51.29 |tip Loot the quest item here — it starts the quest.
   accept Lakota'mani##883 |goto The Barrens 47.41,51.29
 step
+  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
+  talk Jorn Skyseer##3387
+  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
+step
   note {fp}Omusa Thunderhorn
   goto The Barrens 44.45,59.15 |tip {vendor}
 step
@@ -55,10 +59,6 @@ step
 step
   talk Tatternack Steelforge##3433
   accept Weapons of Choice##893 |goto The Barrens 45.1,57.68
-step
-  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
-  talk Jorn Skyseer##3387
-  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
 step
   note Bring Owatanka's Tailspike to Jorn at Camp Taurajo.
   talk Jorn Skyseer##3387
@@ -113,6 +113,12 @@ step
   note Gann Stonespire wants you to kill 15 Bael'dun Excavators and 5 Bael'dun Foremen.
   kill Bael'dun Excavator##3374 |q 843 |goto The Barrens 47.61,85.33
 step
+  talk Gann Stonespire##3341
+  turnin Gann's Reclamation##843 |goto The Barrens 45.89,77
+step
+  talk Gann Stonespire##3341
+  accept Revenge of Gann##846 |goto The Barrens 45.89,77
+step
   note Bring Washte Pawne's Feather to Jorn Skyseer at Camp Taurajo.
   talk Jorn Skyseer##3387
   turnin Washte Pawne##885 |goto The Barrens 44.86,59.14
@@ -127,12 +133,6 @@ step
   only completed(5052)
   talk Mangletooth##3430
   accept Betrayal from Within##879 |goto The Barrens 44.55,59.26
-step
-  talk Gann Stonespire##3341
-  turnin Gann's Reclamation##843 |goto The Barrens 45.89,77
-step
-  talk Gann Stonespire##3341
-  accept Revenge of Gann##846 |goto The Barrens 45.89,77
 step
   only completed(5052)
   note Kill Nak, Kuz, and Lok Orcbane and bring their skulls to Mangletooth at Camp Taurajo in the Barrens.
@@ -166,13 +166,6 @@ step
   only completed(913)
   talk Jorn Skyseer##3387
   accept Mahren Skyseer##874 |goto The Barrens 44.86,59.14
-step
-  only level>=25
-  talk Tatternack Steelforge##3433
-  accept A New Ore Sample##1153 |goto The Barrens 45.1,57.68
-step
-  talk Jorn Skyseer##3387
-  accept Melor Sends Word##1130 |goto The Barrens 44.86,59.14
 step
   only completed(5052)
   note Bring Lok's Skull to Thork at the Crossroads in the Barrens.
@@ -222,6 +215,13 @@ step
   only Rogue completed(2458) haveq(2478)
   talk Shenthul##3401
   turnin Mission: Possible But Not Probable##2478 |goto Orgrimmar 43.05,53.74 |tip {turninat}Orgrimmar
+step
+  only level>=25
+  talk Tatternack Steelforge##3433
+  accept A New Ore Sample##1153 |goto The Barrens 45.1,57.68
+step
+  talk Jorn Skyseer##3387
+  accept Melor Sends Word##1130 |goto The Barrens 44.86,59.14
 step
   talk Feegly the Exiled##3421
   accept The Tear of the Moons##857 |goto The Barrens 48.97,86.31

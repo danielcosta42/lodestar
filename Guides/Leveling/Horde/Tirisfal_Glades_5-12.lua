@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silverpine Forest (11-20)",
-	rev = "bfb13e25",
+	rev = "1d427727",
 }, [[
 step
   only Undead level>=1
@@ -329,29 +329,36 @@ step
   note Follow the road east out of Deathknell to find the town of Brill. Report to Shari Stilwell to continue your training.
   talk Shari Stilwell##246152 |q 91209 |goto Tirisfal Glades 60.22,52.66
 step
+  only not Troll not Skyborne
+  talk Eleanor Shackleton##265812
+  turnin Sticks and Bones##86784 |goto Tirisfal Glades 57.28,55.49
+step
+  talk Apothecary Johaan##1518
+  turnin A New Plague##367 |goto Tirisfal Glades 59.45,52.4
+step
+  talk Apothecary Johaan##1518
+  accept A New Plague##368 |goto Tirisfal Glades 59.45,52.4
+step
+  note Take the Laced Pumpkin to the Captured Scarlet Zealot who is being held in the cellar of the Gallow's End Tavern.
+  talk Captured Scarlet Zealot##1931
+  turnin Fields of Grief##407 |goto Tirisfal Glades 61.97,51.29
+step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96661)
   note Speak with William Pickman in Brill to learn to become a cook.
   talk William Pickman##265944 |q 96658 |goto Tirisfal Glades 61.75,51.44
+step
+  only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96661)
+  talk William Pickman##265944
+  turnin Camping 101: Cooking##96658 |goto Tirisfal Glades 61.75,51.44
 step
   note Obtain reports from Deathguard Dillinger, Deathguard Kristof, and Gordo for Executor Zygand.
   collect Dillinger's Report##286200 |q 99141/1 |goto Tirisfal Glades 58.2,51.45 |tip {dropsfrom}Deathguard Dillinger
   collect Kristof's Report##286201 |q 99141/2 |goto Tirisfal Glades 65.25,60.2 |tip {dropsfrom}Deathguard Kristof
   collect Gordo's Report##286202 |q 99141 |goto Tirisfal Glades 43.06,54.69 |tip {dropsfrom}Gordo
 step
-  talk Apothecary Johaan##1518
-  turnin A New Plague##367 |goto Tirisfal Glades 59.45,52.4
-step
-  note Take the Laced Pumpkin to the Captured Scarlet Zealot who is being held in the cellar of the Gallow's End Tavern.
-  talk Captured Scarlet Zealot##1931
-  turnin Fields of Grief##407 |goto Tirisfal Glades 61.97,51.29
-step
   only Undead Paladin
   talk Shari Stilwell##246152
   turnin Continue Your Training##91209 |goto Tirisfal Glades 60.22,52.66
-step
-  only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96661)
-  talk William Pickman##265944
-  turnin Camping 101: Cooking##96658 |goto Tirisfal Glades 61.75,51.44
 step
   note Punish 5 Deathguards for Executor Zygand.
   talk Executor Zygand##1515
@@ -360,15 +367,8 @@ step
   talk Executor Zygand##1515
   turnin Patience##99141 |goto Tirisfal Glades 60.59,51.76
 step
-  talk Apothecary Johaan##1518
-  accept A New Plague##368 |goto Tirisfal Glades 59.45,52.4
-step
   talk Gretchen Dedmar##1521
   accept The Chill of Death##375 |goto Tirisfal Glades 61.89,52.73
-step
-  only not Troll not Skyborne
-  talk Eleanor Shackleton##265812
-  turnin Sticks and Bones##86784 |goto Tirisfal Glades 57.28,55.49
 step
   note Bring five Duskbat Pelts and some Coarse Thread to Gretchen Dedmar in Brill.
   talk Abigail Shiel##2118

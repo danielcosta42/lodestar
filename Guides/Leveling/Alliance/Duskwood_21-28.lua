@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "90cad01a",
+	rev = "f316d18f",
 }, [[
 step
   ding 20
@@ -91,11 +91,14 @@ step
   kill Skeletal Warrior##48 |q 56/1 |goto Duskwood 80.57,70.2
   kill Skeletal Mage##203 |q 56 |goto Duskwood 79.54,71.24
 step
-  note Gather 6 Gooey Spider Legs and bring them to Chef Grual in Darkshire.
-  collect 6 Gooey Spider Leg##2251 |q 93 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
-step
   talk Commander Althea Ebonlocke##264
   turnin The Night Watch##56 |goto Duskwood 73.54,46.82
+step
+  talk Commander Althea Ebonlocke##264
+  accept The Night Watch##57 |goto Duskwood 73.54,46.82
+step
+  note Gather 6 Gooey Spider Legs and bring them to Chef Grual in Darkshire.
+  collect 6 Gooey Spider Leg##2251 |q 93 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
 step
   talk Chef Grual##272
   turnin Dusky Crab Cakes##93 |goto Duskwood 73.75,43.48
@@ -165,9 +168,6 @@ step
 step
   talk Madame Eva##265
   accept Ghost Hair Thread##149 |goto Duskwood 75.79,45.32
-step
-  talk Commander Althea Ebonlocke##264
-  accept The Night Watch##57 |goto Duskwood 73.54,46.82
 step
   note Bring the Spectral Comb to Blind Mary.
   talk Blind Mary##302

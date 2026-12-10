@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Winterspring (54-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Silithus (57-60)",
-	rev = "633dbd63",
+	rev = "00ddd0e5",
 }, [[
 step
   ding 53
@@ -58,10 +58,6 @@ step
   note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Totemic##7441 |q 5082/3 |goto Winterspring 39.75,42.66
   kill Winterfall Pathfinder##7442 |q 5082/1 |goto Winterspring 34.72,36.96
-  kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
-step
-  note {fp}Maethrya
-  goto Winterspring 62.33,36.61 |tip {vendor}
 step
   talk Umi Rumplesnicker##10305
   turnin Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
@@ -69,6 +65,15 @@ step
   only completed(92008) level>=54
   talk Nami##228216
   accept Crate Expectations##92009 |goto Winterspring 61.33,36.92
+step
+  talk Umi Rumplesnicker##10305
+  accept Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
+step
+  note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
+  kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
+step
+  note {fp}Maethrya
+  goto Winterspring 62.33,36.61 |tip {vendor}
 step
   only hasitem(12771)
   use Empty Firewater Flask##12771 |tip It starts the quest.
@@ -109,9 +114,6 @@ step
   only completed(5248) completed(5252) level>=53
   talk Wynd Nightchaser##11079
   accept The Crystal of Zin-Malor##5253 |goto Winterspring 51.97,30.39
-step
-  talk Umi Rumplesnicker##10305
-  accept Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
 step
   note Collect 2 Pristine Yeti Horns for Umi Rumplesnicker in Everlook.
   collect 2 Pristine Yeti Horn##12367 |q 977 |goto Winterspring 70.01,41.24 |tip {dropsfrom}Ice Thistle Matriarch, Ice Thistle Patriarch

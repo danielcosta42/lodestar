@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Riverglades (38-44)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (43-50)",
-	rev = "0b2319ae",
+	rev = "58ab282d",
 }, [[
 step
   ding 37
@@ -646,7 +646,6 @@ step
 step
   note Gather 3 Crawler Spittle, Fresh Chum, Goblin Degreaser, and Expired Poison for Innkeeper Zizplink in Powderfuse Port.
   collect 3 Crawler Spittle##271650 |q 95988/1 |goto Riverglades 86.16,34.12 |tip {dropsfrom}Shore Crawler
-  talk Kor'gar##260565
 step
   talk Argo Brinewhistle##260231
   turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
@@ -655,6 +654,7 @@ step
   accept The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
 step
   note Gather 3 Crawler Spittle, Fresh Chum, Goblin Degreaser, and Expired Poison for Innkeeper Zizplink in Powderfuse Port.
+  talk Kor'gar##260565
   buy Goblin Degreaser##271653 |q 95988/3 |goto Riverglades 77.62,50.92
   talk Krikshank##260560
   buy Expired Poison##271654 |q 95988/4 |goto Riverglades 76.8,51.14

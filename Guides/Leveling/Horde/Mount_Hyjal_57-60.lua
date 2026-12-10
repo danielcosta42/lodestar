@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mount Hyjal (57-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silithus (55-60)",
-	rev = "34aed028",
+	rev = "1da2dfa3",
 }, [[
 step
   ding 56
@@ -94,6 +94,19 @@ step
   kill Celastrus the Bitter##249051 |q 91923 |goto Mount Hyjal 65.82,72.8 |elite
   collect Broken Frond of Celastrus##282028 |q 91923 |goto Mount Hyjal 65.82,72.8
 step
+  talk Hyacinth##248367
+  turnin Rub Some Dirt In It##91754 |goto Mount Hyjal 54.05,84.39
+step
+  talk Hyacinth##248367
+  turnin Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
+step
+  only haveq(91923)
+  talk Thylaen##265586
+  turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
+step
+  talk Hyacinth##248367
+  accept Bark Bite##91770 |goto Mount Hyjal 54.05,84.39
+step
   talk Felflick##263757
   turnin Crystalline Collection##95319 |goto Mount Hyjal 48.58,73.54
 step
@@ -149,16 +162,6 @@ step
   note Speak to Felflick.
   goto Mount Hyjal 49.31,77.24 |tip Decide What to do with Felflick
 step
-  talk Hyacinth##248367
-  turnin Rub Some Dirt In It##91754 |goto Mount Hyjal 54.05,84.39
-step
-  talk Hyacinth##248367
-  turnin Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
-step
-  only haveq(91923)
-  talk Thylaen##265586
-  turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
-step
   talk Curious Crow##257753
   turnin A Prolific Source##95380 |goto Mount Hyjal 48.26,85.72
 step
@@ -169,9 +172,6 @@ step
   only haveq(96322)
   talk Curious Crow##257753
   turnin A Revenge Now Bitter##96322 |goto Mount Hyjal 48.26,85.72
-step
-  talk Hyacinth##248367
-  accept Bark Bite##91770 |goto Mount Hyjal 54.05,84.39
 step
   talk Curious Crow##257753
   accept An Oldstone But An Old Friend##96131 |goto Mount Hyjal 48.26,85.72

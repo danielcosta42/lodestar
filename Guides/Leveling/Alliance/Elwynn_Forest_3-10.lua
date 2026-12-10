@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (3-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "5c2b9e8f",
+	rev = "5f8addfe",
 }, [[
 step
   only level>=1
@@ -632,13 +632,6 @@ step
   click Rolf's corpse##56
   accept Report to Thomas##71 |goto Elwynn Forest 79.8,55.5
 step
-  note Deliver Rolf and Malakai's Medallions to Guard Thomas at the eastern Elwynn bridge.
-  talk Guard Thomas##261
-  turnin Report to Thomas##71 |goto Elwynn Forest 73.97,72.18
-step
-  talk Guard Thomas##261
-  accept Deliver Thomas' Report##39 |goto Elwynn Forest 73.97,72.18
-step
   note Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.
   kill Young Forest Bear##822 |q 52 |goto Elwynn Forest 63.4,76.8
 step
@@ -673,6 +666,13 @@ step
 step
   talk Supervisor Raelen##10616
   turnin A Bundle of Trouble##5545 |goto Elwynn Forest 81.38,66.11
+step
+  note Deliver Rolf and Malakai's Medallions to Guard Thomas at the eastern Elwynn bridge.
+  talk Guard Thomas##261
+  turnin Report to Thomas##71 |goto Elwynn Forest 73.97,72.18
+step
+  talk Guard Thomas##261
+  accept Deliver Thomas' Report##39 |goto Elwynn Forest 73.97,72.18
 step
   talk Hamish Bergwort##248242
   accept Delicate Instruments##91723 |goto Elwynn Forest 65.1,69.84
@@ -892,6 +892,11 @@ step
 step
   talk Harlan Bagley##1427
   accept Harlan Needs a Resupply##333 |goto Stormwind City 62.32,67.95
+step
+  only not Priest
+  note Speak with Grimand Elmore.
+  talk Grimand Elmore##1416
+  turnin Elmore's Task##1097 |goto Stormwind City 59.73,33.78 |tip {turninat}Stormwind City
 step
   note Go to the Canal Tailor Shop and bring Rema Schneider the Cloth Request from Harlan Bagley.
   talk Rema Schneider##1428

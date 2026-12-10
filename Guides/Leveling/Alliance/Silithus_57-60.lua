@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "b77831e9",
+	rev = "799e79ec",
 }, [[
 step
   ding 55
@@ -147,6 +147,17 @@ step
   talk Frankal Stonebridge##15171 |q 8304/1 |goto Silithus 40.81,88.86
   talk Rutgar Glyphshaper##15170 |q 8304 |goto Silithus 41.28,88.45
 step
+  talk Noggle Ficklespragg##15190
+  turnin Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
+step
+  only haveq(8304)
+  talk Commander Mar'alith##15181
+  turnin Dearest Natalia##8304 |goto Silithus 49.2,34.18
+step
+  only completed(8304) level>=60
+  talk Commander Mar'alith##15181
+  accept Into The Maw of Madness##8306 |goto Silithus 49.2,34.18
+step
   note Speak with Marshal Bluewall at the Alliance encampment near Hive'Zora.
   talk Marshal Bluewall##17080
   turnin Report to Marshal Bluewall##9415 |goto Silithus 33.29,51.06
@@ -168,17 +179,6 @@ step
   collect Twilight Lexicon - Chapter 3##20396 |q 8279/3 |goto Silithus 40.86,42.22 |tip {dropsfrom}Twilight Keeper Havunth
   collect Twilight Lexicon - Chapter 1##20394 |q 8279/1 |goto Silithus 26.35,36.62 |tip {dropsfrom}Twilight Keeper Mayna
   collect Twilight Lexicon - Chapter 2##20395 |q 8279 |goto Silithus 16.09,86.37 |tip {dropsfrom}Twilight Keeper Exeter
-step
-  talk Noggle Ficklespragg##15190
-  turnin Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
-step
-  only haveq(8304)
-  talk Commander Mar'alith##15181
-  turnin Dearest Natalia##8304 |goto Silithus 49.2,34.18
-step
-  only completed(8304) level>=60
-  talk Commander Mar'alith##15181
-  accept Into The Maw of Madness##8306 |goto Silithus 49.2,34.18
 step
   only haveq(8308)
   note Take Brann Bronzebeard's Letter to Bronzebeard's Encampment in southern Silithus.

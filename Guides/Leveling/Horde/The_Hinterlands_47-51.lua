@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Hinterlands (47-51)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Searing Gorge (48-50)",
-	rev = "d7842393",
+	rev = "fb8339cc",
 }, [[
 step
   ding 46
@@ -262,19 +262,6 @@ step
   talk Apothecary Lydon##2216
   accept Undamaged Venom Sac##2934 |goto Hillsbrad Foothills 61.44,19.06
 step
-  talk Oran Snakewrithe##7825
-  turnin Lines of Communication##2995 |goto Undercity 73.06,32.85 |tip {turninat}Undercity
-step
-  note Oran Snakewrithe, a well known scholar on matters concerning the Witherbark trolls, may be able to decipher the tablet. She is known to reside within the Magic Quarter of the Undercity.
-  talk Oran Snakewrithe##7825
-  turnin Rin'ji's Secret##2782 |goto Undercity 73.06,32.85 |tip {turninat}Undercity
-step
-  talk Oran Snakewrithe##7825
-  accept Oran's Gratitude##8273 |goto Undercity 73.06,32.85
-step
-  talk Oran Snakewrithe##7825
-  turnin Oran's Gratitude##8273 |goto Undercity 73.06,32.85 |tip {turninat}Undercity
-step
   talk Otho Moji'ko##14738
   turnin The Final Message to the Wildhammer##7843 |goto The Hinterlands 79.38,79.08
 step
@@ -295,6 +282,19 @@ step
   note Return to Fel'Zerul in Stonard.
   talk Fel'zerul##1443
   turnin Return to Fel'Zerul##1444 |goto Swamp of Sorrows 47.93,54.78 |tip {turninat}Swamp of Sorrows
+step
+  talk Oran Snakewrithe##7825
+  turnin Lines of Communication##2995 |goto Undercity 73.06,32.85 |tip {turninat}Undercity
+step
+  note Oran Snakewrithe, a well known scholar on matters concerning the Witherbark trolls, may be able to decipher the tablet. She is known to reside within the Magic Quarter of the Undercity.
+  talk Oran Snakewrithe##7825
+  turnin Rin'ji's Secret##2782 |goto Undercity 73.06,32.85 |tip {turninat}Undercity
+step
+  talk Oran Snakewrithe##7825
+  accept Oran's Gratitude##8273 |goto Undercity 73.06,32.85
+step
+  talk Oran Snakewrithe##7825
+  turnin Oran's Gratitude##8273 |goto Undercity 73.06,32.85 |tip {turninat}Undercity
 step
   only Rogue level>=50
   talk Miles Dexter##4583

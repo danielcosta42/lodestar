@@ -142,3 +142,33 @@ def trecho(a, za, b, zb, faccao=None, voos=None):
     if na is not None and nb is not None and na != nb:
         d = min(d, da + db + (dist(_pt(na), _pt(nb)) * VOO_FATOR / VOA + VOO_PARADA) * ANDA)
     return d
+
+
+_CAIS = []                     # (cais de um lado, cais do outro, facção que embarca nos dois)
+
+
+def _transportes():
+    """Os pares de cais em continentes diferentes que um barco ou zepelim do TravelData liga."""
+    src = open(os.path.join(HERE, "..", "TravelData.lua"), encoding="utf-8").read()
+    for ln in src[src.index("\tships = {"):].splitlines():
+        if not re.search(r'k = "(?:boat|zeppelin)"', ln):
+            continue
+        cais = [((int(c), float(x), float(y)), f) for c, x, y, f in
+                re.findall(r'\{ c = (\d+), x = (-?[\d.]+), y = (-?[\d.]+), f = "(\w+)"', ln)]
+        for a, fa in cais:
+            for b, fb in cais:
+                if a[0] != b[0]:
+                    _CAIS.append((a, b, "".join(x for x in fa if x in fb)))
+    if not _CAIS:
+        raise RuntimeError("TravelData.lua sem barco nem zepelim entre continentes")
+
+
+def travessia(a, za, b, zb, faccao=None, voos=None):
+    """De `a` a `b` em continentes diferentes, em jardas de caminhada: até o cais de um barco ou zepelim que os liga e
+    do cais do outro lado até `b`, pelo `trecho` (a viagem em si não conta: é a mesma por qualquer caminho). None se
+    nenhum os liga."""
+    if not _CAIS:
+        _transportes()
+    custos = [trecho(a, za, x, za, faccao, voos) + trecho(y, zb, b, zb, faccao, voos)
+              for x, y, f in _CAIS if x[0] == a[0] and y[0] == b[0] and (not faccao or faccao[0] in f)]
+    return min(custos, default=None)

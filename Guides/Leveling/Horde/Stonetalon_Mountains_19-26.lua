@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "847dd3d0",
+	rev = "4d031264",
 }, [[
 step
   ding 18
@@ -358,7 +358,7 @@ step
   talk Orm Stonehoof##6410
   turnin Brutal Helm##1845 |goto Thunder Bluff 38.99,55.98 |tip {turninat}Thunder Bluff
 step
-  only completed(882) not completed(235) not completed(742) not haveq(235) not haveq(742)
+  only completed(882) not completed(235) not completed(742) not haveq(235) not haveq(742) not Warlock
   note Speak with Senani Thunderheart at Splintertree Post, Ashenvale.
   talk Senani Thunderheart##12696
   turnin The Ashenvale Hunt##6382 |goto Ashenvale 73.78,61.46 |tip {turninat}Ashenvale
@@ -419,6 +419,11 @@ step
   only Warlock completed(1508) not completed(1472) not haveq(1472)
   talk Gan'rul Bloodeye##5875
   turnin The Binding##1513 |goto Orgrimmar 48.25,45.28 |tip {turninat}Orgrimmar
+step
+  only completed(882) not completed(235) not completed(742) not haveq(235) not haveq(742)
+  note Speak with Senani Thunderheart at Splintertree Post, Ashenvale.
+  talk Senani Thunderheart##12696
+  turnin The Ashenvale Hunt##6382 |goto Ashenvale 73.78,61.46 |tip {turninat}Ashenvale
 step
   note Speak to Je'neu Sancrea in Ashenvale.
   talk Je'neu Sancrea##12736

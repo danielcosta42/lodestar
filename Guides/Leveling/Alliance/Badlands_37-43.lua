@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Badlands (37-43)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Riverglades (38-44)",
-	rev = "caf1223e",
+	rev = "0c22c4ad",
 }, [[
 step
   ding 36
@@ -151,6 +151,15 @@ step
 step
   note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
   collect Explorers' League Mining Helmet##278403 |q 97617/2 |goto Badlands 53.07,34.48 |tip {dropsfrom}Explorers' League Supplies
+step
+  talk Rigglefuzz##2817
+  turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
+step
+  only haveq(2418)
+  talk Rigglefuzz##2817
+  turnin Power Stones##2418 |goto Badlands 42.39,52.93
+step
+  note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
   collect Pristine Mattock##278404 |q 97617 |goto Badlands 49.24,68.36
 step
   note Get 7 pieces of Scrap Metal for Sigrun.
@@ -161,13 +170,6 @@ step
 step
   talk Theldurin the Lost##2785
   accept To Ironforge for Yagyin's Digest##727 |goto Badlands 51.22,76.78
-step
-  talk Rigglefuzz##2817
-  turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
-step
-  only haveq(2418)
-  talk Rigglefuzz##2817
-  turnin Power Stones##2418 |goto Badlands 42.39,52.93
 step
   talk Sigrun Ironhew##2860
   turnin Scrounging##733 |goto Badlands 53.8,43.3
@@ -367,6 +369,14 @@ step
   note Get Krom Stoutarm's treasured possession from his chest in the North Common Hall of Uldaman, and bring it to him in Ironforge.
   collect Krom Stoutarm's Treasure##8027 |q 1360 |goto Badlands 35.56,23.51 |tip {dropsfrom}Krom Stoutarm's Chest
 step
+  only completed(738)
+  talk Prospector Ironband##1344
+  turnin Murdaloc##739 |goto Loch Modan 65.93,65.62 |tip {turninat}Loch Modan
+step
+  only completed(738)
+  talk Prospector Ironband##1344
+  accept Agmond's Fate##704 |goto Loch Modan 65.93,65.62
+step
   talk Krom Stoutarm##6294
   turnin Reclaimed Treasures##1360 |goto Ironforge 74.19,9.39 |tip {turninat}Ironforge
 step
@@ -400,14 +410,6 @@ step
 step
   note Retrieve Khadgar's Essays on Dimensional Convergence and deliver them to Watcher Mahar Ba in Nethergarde Keep.
   collect Khadgar's Essays on Dimensional Convergence##6065 |q 1364 |goto Swamp of Sorrows 15.81,36.55 |tip {dropsfrom}Swampwalker, Swampwalker Elder, Tangled Horror
-step
-  only completed(738)
-  talk Prospector Ironband##1344
-  turnin Murdaloc##739 |goto Loch Modan 65.93,65.62 |tip {turninat}Loch Modan
-step
-  only completed(738)
-  talk Prospector Ironband##1344
-  accept Agmond's Fate##704 |goto Loch Modan 65.93,65.62
 step
   only completed(738)
   note Bring 4 Carved Stone Urns to Prospector Ironband in Loch Modan.

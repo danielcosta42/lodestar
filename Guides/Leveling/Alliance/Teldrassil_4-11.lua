@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Teldrassil (4-11)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Darkshore (13-20)",
-	rev = "b0523490",
+	rev = "f6bcf25b",
 }, [[
 step
   only level>=1
@@ -111,6 +111,16 @@ step
   talk Porthannius##6780
   accept Dolanaar Delivery##2159 |goto Teldrassil 61.16,47.64
 step
+  only NightElf Warrior haveq(3116)
+  note Read the Simple Sigil and speak to Alyissia in Shadowglen.
+  talk Alyissia##3593
+  turnin Simple Sigil##3116 |goto Teldrassil 59.64,38.44
+step
+  only NightElf Rogue haveq(3118)
+  note Read the Encrypted Sigil and speak to Frahun Shadewhisper in Shadowglen.
+  talk Frahun Shadewhisper##3594
+  turnin Encrypted Sigil##3118 |goto Teldrassil 59.64,38.66
+step
   note Find Iverron by the cave to the north.
   talk Iverron##8584
   turnin A Good Friend##4495 |goto Teldrassil 54.59,32.99
@@ -123,16 +133,6 @@ step
 step
   note Bring 10 Webwood Venom Sacs to Gilshalan Windwalker at Aldrassil.
   collect 10 Webwood Venom Sac##5166 |q 916 |goto Teldrassil 56.9,28.42 |tip {dropsfrom}Webwood Spider
-step
-  only NightElf Warrior haveq(3116)
-  note Read the Simple Sigil and speak to Alyissia in Shadowglen.
-  talk Alyissia##3593
-  turnin Simple Sigil##3116 |goto Teldrassil 59.64,38.44
-step
-  only NightElf Rogue haveq(3118)
-  note Read the Encrypted Sigil and speak to Frahun Shadewhisper in Shadowglen.
-  talk Frahun Shadewhisper##3594
-  turnin Encrypted Sigil##3118 |goto Teldrassil 59.64,38.66
 step
   only haveq(457)
   note Conservator Ilthalaine needs you to kill 7 Mangy Nightsabers and 7 Thistle Boars.
@@ -421,8 +421,20 @@ step
   talk Corithras Moonrage##3515
   turnin Crown of the Earth##933 |goto Teldrassil 56.14,61.71
 step
+  talk Sentinel Kyra Starsong##2081
+  turnin Escaping Ban'ethil##99053 |goto Teldrassil 56,59.52
+step
+  talk Athridas Bearmantle##2078
+  turnin The Relics of Wakening##483 |goto Teldrassil 55.96,57.27
+step
+  talk Athridas Bearmantle##2078
+  accept Ursal the Mauler##486 |goto Teldrassil 55.96,57.27
+step
   note Tallonkai Swiftroot in Dolanaar wants you to kill 7 Gnarlpine Mystics and find the Missing Jewel.
   kill Gnarlpine Mystic##7235 |q 2459 |goto Teldrassil 68.64,52.3
+step
+  talk Tallonkai Swiftroot##3567
+  turnin Ferocitas the Dream Eater##2459 |goto Teldrassil 55.57,56.95
 step
   talk Sentinel Shayla Nightbreeze##2155
   accept Bounty: Gnarlpine Furbolg##490 |goto Teldrassil 40.46,50.73
@@ -437,18 +449,9 @@ step
   click Strange Fronded Plant##6752
   accept The Shimmering Frond##931 |goto Teldrassil 34.61,28.76
 step
-  talk Athridas Bearmantle##2078
-  turnin The Relics of Wakening##483 |goto Teldrassil 55.96,57.27
-step
-  talk Tallonkai Swiftroot##3567
-  turnin Ferocitas the Dream Eater##2459 |goto Teldrassil 55.57,56.95
-step
   note Seek aid from Byancie in Dolanaar for Sentinel Eralya Leafshadow.
   talk Byancie##6094
   turnin Not Dead Yet##99047 |goto Teldrassil 55.29,56.82
-step
-  talk Sentinel Kyra Starsong##2081
-  turnin Escaping Ban'ethil##99053 |goto Teldrassil 56,59.52
 step
   only not Human not Dwarf not Gnome
   talk Byancie##6094
@@ -546,9 +549,6 @@ step
   note Speak with Dazalar in Dolanaar.
   talk Dazalar##3601
   turnin The Hunter's Path##6072 |goto Teldrassil 56.68,59.49
-step
-  talk Athridas Bearmantle##2078
-  accept Ursal the Mauler##486 |goto Teldrassil 55.96,57.27
 step
   only Warrior not completed(1639) not completed(1678) not completed(1683) not haveq(1639) not haveq(1678) not haveq(1683)
   talk Moon Priestess Amara##2151
@@ -739,6 +739,11 @@ step
   talk Sentinel Dalia Sunblade##8396
   accept Eyes of the Sentinels##98067 |goto Darnassus 39.65,89.54
 step
+  only NightElf not completed(934) not haveq(934)
+  note Bring the Moonwell Remnants to Tyrande Whisperwind in the Temple of the Moon in Darnassus.
+  talk Tyrande Whisperwind##7999
+  turnin Crown of the Earth##98065 |goto Darnassus 39.1,81.59 |tip {turninat}Darnassus
+step
   note Place Sentinel Owls at the entrance to the Cenarion Hold depths, the Darnassus Bank, the Craftsman's Terrace Inn, and the City Gate for Sentinel Dalia Sunblade in the Temple of the Moon in Darnassus.
   goto Darnassus 41.04,43.55 |q 98067/2
   goto Darnassus 33.39,16.77 |q 98067/1
@@ -747,11 +752,6 @@ step
 step
   talk Sentinel Dalia Sunblade##8396
   turnin Eyes of the Sentinels##98067 |goto Darnassus 39.65,89.54 |tip {turninat}Darnassus
-step
-  only NightElf not completed(934) not haveq(934)
-  note Bring the Moonwell Remnants to Tyrande Whisperwind in the Temple of the Moon in Darnassus.
-  talk Tyrande Whisperwind##7999
-  turnin Crown of the Earth##98065 |goto Darnassus 39.1,81.59 |tip {turninat}Darnassus
 step
   only NightElf
   note Speak with Nessa Shadowsong.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (28-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (32-40)",
-	rev = "e38134a4",
+	rev = "8f0839ed",
 }, [[
 step
   ding 27
@@ -62,11 +62,18 @@ step
   talk Brave Moonhorn##10079
   accept Message to Freewind Post##4542 |goto Thousand Needles 32.24,22.17
 step
+  note Warn Kanati Greycloud at Whitereach Post of the plot to kill him.
+  talk Kanati Greycloud##10638
+  turnin Assassination Plot##4881 |goto Thousand Needles 21.25,32.06
+step
   talk Pao'ka Swiftmountain##10427
   accept Homeward Bound##4770 |goto Thousand Needles 17.89,40.57
 step
   note Escort Pao'ka Swiftmountain from Highperch, and then talk to Motega Firemane in Whitereach Post.
   goto Thousand Needles 15.15,32.65 |tip Escort Pao'ka from Highperch
+step
+  talk Motega Firemane##10428
+  turnin Homeward Bound##4770 |goto Thousand Needles 21.54,32.35
 step
   note {fp}Nyse
   goto Thousand Needles 45.14,49.11 |tip {vendor}
@@ -126,16 +133,9 @@ step
   kill Galak Windchaser##4096 |q 4841/3 |goto Thousand Needles 44.44,38.41
   kill Galak Wrangler##4093 |q 4841 |goto Thousand Needles 43.65,39.34
 step
-  talk Motega Firemane##10428
-  turnin Homeward Bound##4770 |goto Thousand Needles 21.54,32.35
-step
   note Report your findings to Motega Firemane.
   talk Motega Firemane##10428
   turnin Serpent Wild##4865 |goto Thousand Needles 21.54,32.35
-step
-  note Warn Kanati Greycloud at Whitereach Post of the plot to kill him.
-  talk Kanati Greycloud##10638
-  turnin Assassination Plot##4881 |goto Thousand Needles 21.25,32.06
 step
   talk Motega Firemane##10428
   accept Sacred Fire##5062 |goto Thousand Needles 21.54,32.35
@@ -445,6 +445,11 @@ step
   talk Strahad Farsan##6251
   turnin Seeking Strahad##2996 |goto The Barrens 62.63,35.5 |tip {turninat}The Barrens
 step
+  only Warlock not completed(4736) not completed(4738) not completed(4739) not haveq(4736) not haveq(4738) not haveq(4739) haveq(4737)
+  note Speak to Menara Voidrender in the Barrens.
+  talk Menara Voidrender##6266
+  turnin In Search of Menara Voidrender##4737 |goto The Barrens 62.51,35.45 |tip {turninat}The Barrens
+step
   only haveq(1146)
   note Deliver Belgrom's Sealed Note to Moktar Krin in Thousand Needles.
   talk Moktar Krin##4483
@@ -511,11 +516,6 @@ step
   only Warrior haveq(1719)
   talk Klannoc Macleod##6236
   turnin The Affray##1719 |goto The Barrens 68.62,49.16 |tip {turninat}The Barrens
-step
-  only Warlock not completed(4736) not completed(4738) not completed(4739) not haveq(4736) not haveq(4738) not haveq(4739) haveq(4737)
-  note Speak to Menara Voidrender in the Barrens.
-  talk Menara Voidrender##6266
-  turnin In Search of Menara Voidrender##4737 |goto The Barrens 62.51,35.45 |tip {turninat}The Barrens
 step
   only Warlock completed(4782) haveq(4783)
   note Bring 10 Vials of Hatefury Blood and 1 Lesser Infernal Stone to Menara Voidrender in the Barrens.

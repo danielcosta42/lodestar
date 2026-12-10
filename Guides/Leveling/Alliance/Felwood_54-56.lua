@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Western Plaguelands (53-60)",
-	rev = "3578b7da",
+	rev = "0f5317d9",
 }, [[
 step
   ding 53
@@ -47,6 +47,12 @@ step
   kill Deadwood Pathfinder##7155 |q 8460/2 |goto Felwood 48.3,89.46
   kill Deadwood Gardener##7154 |q 8460/3 |goto Felwood 48.42,89.84
   kill Deadwood Warrior##7153 |q 8460 |goto Felwood 48.39,91.4
+step
+  talk Grazle##11554
+  turnin Timbermaw Ally##8460 |goto Felwood 50.93,85.01
+step
+  talk Grazle##11554
+  accept Speak to Nafien##8462 |goto Felwood 50.93,85.01
 step
   note Kill 11 Jadefire Felsworns, 9 Jadefire Shadowstalkers, 9 Jadefire Rogues, and Xavathras. Return to Eridan Bluewind in Felwood when the task has been completed.
   kill Jadefire Felsworn##7109 |q 4421/1 |goto Felwood 38.85,83.2
@@ -108,17 +114,11 @@ step
   talk Greta Mosshoof##10922
   turnin Dousing the Flames of Protection##5165 |goto Felwood 51.21,82.11
 step
-  talk Grazle##11554
-  turnin Timbermaw Ally##8460 |goto Felwood 50.93,85.01
-step
   talk Greta Mosshoof##10922
   accept Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
 step
   talk Eridan Bluewind##9116
   accept Further Corruption##4906 |goto Felwood 51.35,81.51
-step
-  talk Grazle##11554
-  accept Speak to Nafien##8462 |goto Felwood 50.93,85.01
 step
   only haveq(5202)
   note Search through Jaedenar to discover what the Blood Red Key is used for.

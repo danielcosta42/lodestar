@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (4-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "27fecee3",
+	rev = "b1305d42",
 }, [[
 step
   only level>=1
@@ -411,7 +411,20 @@ step
   note Kill 6 Ice Claw Bears, 8 Elder Crag Boars, and 8 Snow Leopards, and then return to Rejold Barleybrew in Brewnall Village.
   kill Ice Claw Bear##1196 |q 319/1 |goto Dun Morogh 35.9,46.93
   kill Elder Crag Boar##1127 |q 319/2 |goto Dun Morogh 40.46,47.22
+step
+  note In the basement of the Thunderbrew Distillery in Kharanos, replace a barrel of Thunder Ale with a Barrel of Barleybrew Scalder.
+  click Unguarded Thunder Ale Barrel##270
+  turnin Bitter Rivals##310 |goto Dun Morogh 47.72,52.7
+step
+  click Unguarded Thunder Ale Barrel##270
+  accept Return to Marleth##311 |goto Dun Morogh 47.72,52.7
+step
+  note Kill 6 Ice Claw Bears, 8 Elder Crag Boars, and 8 Snow Leopards, and then return to Rejold Barleybrew in Brewnall Village.
   kill Snow Leopard##1201 |q 319 |goto Dun Morogh 48.29,56.53
+step
+  note Bring the barrel of Thunder Ale to Marleth Barleybrew at the Brewnall Village.
+  talk Marleth Barleybrew##1375
+  turnin Return to Marleth##311 |goto Dun Morogh 30.19,45.53
 step
   talk Rejold Barleybrew##1374
   turnin A Favor for Evershine##319 |goto Dun Morogh 30.19,45.73
@@ -434,19 +447,12 @@ step
   note Slay Frosthowl and collect the Sack of Fish for Gretta Ganter in Brewnall Village.
   collect Sack of Fish##280426 |q 98326 |goto Dun Morogh 39.33,48.79 |tip {dropsfrom}Frosthowl
 step
-  note In the basement of the Thunderbrew Distillery in Kharanos, replace a barrel of Thunder Ale with a Barrel of Barleybrew Scalder.
-  click Unguarded Thunder Ale Barrel##270
-  turnin Bitter Rivals##310 |goto Dun Morogh 47.72,52.7
-step
   note Give the cask of Evershine to Pilot Bellowfiz at Steelgrill's Depot.
   talk Pilot Bellowfiz##1378
   turnin Return to Bellowfiz##320 |goto Dun Morogh 49.43,48.41
 step
   talk Tognus Flintfire##1241
   turnin Flintfire's Shipment##98321 |goto Dun Morogh 45.34,51.94
-step
-  click Unguarded Thunder Ale Barrel##270
-  accept Return to Marleth##311 |goto Dun Morogh 47.72,52.7
 step
   talk Senir Whitebeard##1252
   accept Frostmane Hold##287 |goto Dun Morogh 46.73,53.83
@@ -460,10 +466,6 @@ step
 step
   note Bring 6 Shimmerweeds to Rejold Barleybrew in the Brewnall Village.
   collect 6 Shimmerweed##2676 |q 315 |goto Dun Morogh 41.85,35.84 |tip {dropsfrom}Frostmane Seer, Shimmerweed Basket
-step
-  note Bring the barrel of Thunder Ale to Marleth Barleybrew at the Brewnall Village.
-  talk Marleth Barleybrew##1375
-  turnin Return to Marleth##311 |goto Dun Morogh 30.19,45.53
 step
   talk Rejold Barleybrew##1374
   turnin The Perfect Stout##315 |goto Dun Morogh 30.19,45.73
