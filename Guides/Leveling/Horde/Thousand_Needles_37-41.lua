@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (37-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Swamp of Sorrows (35-44)",
-	rev = "cae080b0",
+	rev = "783263cb",
 }, [[
 step
   ding 36
@@ -42,6 +42,7 @@ step
 step
   only completed(1137)
   note Have Zamek create a diversion, then steal Rizzle's plans for Pozzik on the Shimmering Flats.
+  click Rizzle's Unguarded Plans##20805
   turnin Keeping Pace##1190 |goto Thousand Needles 77.21,77.39
 step
   only completed(1137)

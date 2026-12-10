@@ -16,7 +16,10 @@ tools/*
 !tools/travel-tests.lua
 !tools/logroute-tests.lua
 !tools/sets-tests.lua
+!tools/cmangos.py
 !tools/gen_sets.py
+!tools/gen_profs.py
+!tools/profs-tests.lua
 !tools/danger-tests.lua
 !tools/race-tests.lua
 !tools/splits-tests.lua
@@ -49,6 +52,9 @@ tools/*
 !tools/validate_guides.py
 !tools/check_special.py
 !tools/guide_integrity.py
+# A rota andada por raça × classe (#151): auditoria e passada final do generate_all.
+!tools/route_audit.py
+!tools/mundo.py
 
 # Internal documentation (not shipped) — specs, plans, design notes stay LOCAL
 DSL.md

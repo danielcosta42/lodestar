@@ -133,6 +133,9 @@ Nearby.lua
 AreaGoals.lua
 # Rota do diário (issue #144): as quests fora da rota que valem, as para abandonar, e o guia dinâmico.
 LogRoute.lua
+# Profissões (issue #149): os dados (tools/gen_profs.py) e a página com a rota viva.
+ProfData.lua
+Professions.lua
 TargetButton.lua
 PartySync.lua
 Updates.lua

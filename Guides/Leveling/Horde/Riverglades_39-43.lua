@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Riverglades (39-43)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (40-45)",
-	rev = "5d9038d7",
+	rev = "e139eb2e",
 }, [[
 step
   ding 38
@@ -16,22 +16,25 @@ step
   talk Sleebo Fizzlespout##263367
   accept Gaseous Gold##96063 |goto Riverglades 68.15,48.57
 step
+  talk Friz Frazzlespark##255897
+  accept Frazzlespark's Crate##95062 |goto Riverglades 77.1,52.9
+step
+  talk Wharfmaster Whizzbuzz##259961
+  accept Saltwater Savages##95118 |goto Riverglades 79.45,52.71
+step
   only haveq(97332)
   note Deliver the Twice Reordered Package to Wharfmaster Whizzbuzz at Powderfuse Port in the Riverglades.
   talk Wharfmaster Whizzbuzz##259961
   turnin Twice Misplaced Trust##97332 |goto Riverglades 79.45,52.71
 step
-  talk Friz Frazzlespark##255897
-  accept Frazzlespark's Crate##95062 |goto Riverglades 77.1,52.9
-step
   talk Fimbo Greasemitz##259962
   accept A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
 step
-  talk Picked Carcass##263316
-  accept A Feast for Buzzards##96103 |goto Riverglades 61.64,58.82
-step
   note Gather 8 Marsh Gas Vials for Sleebo Fizzlespout.
   collect 8 Marsh Gas Vial##272004 |q 96063 |goto Riverglades 62.34,59.01 |tip {dropsfrom}Marsh Gas Vent
+step
+  talk Picked Carcass##263316
+  accept A Feast for Buzzards##96103 |goto Riverglades 61.64,58.82
 step
   talk Sleebo Fizzlespout##263367
   turnin Gaseous Gold##96063 |goto Riverglades 68.15,48.57
@@ -44,6 +47,9 @@ step
 step
   talk Sleebo Fizzlespout##263367
   turnin Rock 'em and Sock 'em##96067 |goto Riverglades 68.15,48.57
+step
+  talk Kreza Darkthorn##256657
+  accept Borrowed Blades##93788 |goto Riverglades 59.92,45.97
 step
   note Deliver Frazzlespark's Crate to Krom'rosh at Rog'mar.
   talk Krom'rosh##256418
@@ -63,26 +69,23 @@ step
   talk Neza Bloodsnout##258031
   turnin A Feast for Buzzards##96103 |goto Riverglades 60.46,47.86
 step
+  talk Neza Bloodsnout##258031
+  accept Song of the Strider##96104 |goto Riverglades 60.46,47.86
+step
+  talk Neza Bloodsnout##258031
+  accept Feathers for Fletching##96107 |goto Riverglades 60.46,47.86
+step
   talk Krom'rosh##256418
   accept A Message in Blood##93786 |goto Riverglades 59.39,45.63
 step
   talk Krom'rosh##256418
   accept Food for the Taking##93787 |goto Riverglades 59.39,45.63
 step
-  talk Kreza Darkthorn##256657
-  accept Borrowed Blades##93788 |goto Riverglades 59.92,45.97
-step
   talk Tan'jani##263190
   accept Fetch 'n' Fletch##95951 |goto Riverglades 58.13,45.32
 step
   note Collect Wood Bundles from Peasant Woodpiles in Turner's Logging Camp then fletch them into 20 Makeshift Stickin' Spears.
   collect 20 Makeshift Stickin' Spear##271630 |q 95951 |goto Riverglades 58.13,45.32
-step
-  talk Neza Bloodsnout##258031
-  accept Song of the Strider##96104 |goto Riverglades 60.46,47.86
-step
-  talk Neza Bloodsnout##258031
-  accept Feathers for Fletching##96107 |goto Riverglades 60.46,47.86
 step
   talk Tan'jani##263190
   turnin Fetch 'n' Fletch##95951 |goto Riverglades 58.13,45.32
@@ -111,6 +114,7 @@ step
   note <Fuzzle snarls.>
   goto Riverglades 41.62,47.73 |tip Help Fuzzle escape Sunnyglade.
 step
+  click Fuzzle's Treasure##625582
   turnin Biting the Hand##94963 |goto Riverglades 41.59,47.73
 step
   note Retrieve 10 Woodworker's Axe from the lumberjacks at Turner's Logging Camp for Kreza Darkthorn in Rog'mar.
@@ -137,6 +141,9 @@ step
   talk Kreza Darkthorn##256657
   turnin Borrowed Blades##93788 |goto Riverglades 59.92,45.97
 step
+  talk Kreza Darkthorn##256657
+  accept The Goblin Trader##93976 |goto Riverglades 59.92,45.97
+step
   talk Tan'jani##263190
   turnin Stick 'Em##95955 |goto Riverglades 58.13,45.32
 step
@@ -145,9 +152,6 @@ step
 step
   talk Neza Bloodsnout##258031
   turnin Feathers for Fletching##96107 |goto Riverglades 60.46,47.86
-step
-  talk Kreza Darkthorn##256657
-  accept The Goblin Trader##93976 |goto Riverglades 59.92,45.97
 step
   talk Krom'rosh##256418
   accept A Gift From Our Enemies##94480 |goto Riverglades 59.39,45.63
@@ -223,8 +227,15 @@ step
   talk Tran'gul##256710
   turnin Twilight Missives##94680 |goto Riverglades 59.51,43.96
 step
+  talk Tran'gul##256710
+  accept Digging for Answers##94727 |goto Riverglades 59.51,43.96
+step
   talk Neza Bloodsnout##258031
   turnin A Hunter's Quiver##96109 |goto Riverglades 60.46,47.86
+step
+  only not completed(94679) not haveq(94679) level>=40
+  talk Neza Bloodsnout##258031
+  accept Snargl's Snout##94533 |goto Riverglades 60.46,47.86
 step
   only not completed(94678) not haveq(94678)
   talk Neza Bloodsnout##258031
@@ -232,13 +243,6 @@ step
 step
   talk Kreza Darkthorn##256657
   accept Bristle Hills Bandits##94535 |goto Riverglades 59.92,45.97
-step
-  only not completed(94679) not haveq(94679) level>=40
-  talk Neza Bloodsnout##258031
-  accept Snargl's Snout##94533 |goto Riverglades 60.46,47.86
-step
-  talk Tran'gul##256710
-  accept Digging for Answers##94727 |goto Riverglades 59.51,43.96
 step
   only level>=42
   click WANTED!##645164
@@ -261,18 +265,18 @@ step
   talk Clubtoe##260931
   accept Sickening Lights##95602 |goto Riverglades 49.95,46.99
 step
-  note Destroy 5 Twilight Ritual Circles found throughout the caves underneath Sunnyglade.
-  kill Twilight Ritual Circle##262006 |q 95602 |goto Riverglades 48.17,49.94
-step
-  talk Clubtoe##260931
-  turnin Sickening Lights##95602 |goto Riverglades 49.95,46.99
-step
   note Find missing ogres in the caves beneath Sunnyglade for Clubtoe.
   talk Twilight Brute##261208
   turnin The Purple Ones##95417 |goto Riverglades 47.19,49.2
 step
   talk Twilight Brute##261208
   accept The Purple Ones##95601 |goto Riverglades 47.19,49.2
+step
+  note Destroy 5 Twilight Ritual Circles found throughout the caves underneath Sunnyglade.
+  kill Twilight Ritual Circle##262006 |q 95602 |goto Riverglades 48.17,49.94
+step
+  talk Clubtoe##260931
+  turnin Sickening Lights##95602 |goto Riverglades 49.95,46.99
 step
   note Kill 5 Empowered Brutes and 10 Twilight Ritualists then return to Clubtoe in Sunnyglade.
   kill Twilight Ritualist##262169 |q 95601/2 |goto Riverglades 48.19,49.48
@@ -298,12 +302,6 @@ step
   talk Clubtoe##260931
   accept Spread the Word##95418 |goto Riverglades 49.95,46.99
 step
-  talk Gelinda Coppergleam##262399
-  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
-step
-  talk Gelinda Coppergleam##262399
-  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
-step
   only not completed(94678) not haveq(94678)
   note Kill 8 Redridge Mystics, 8 Redridge Trappers, and 6 Redridge Brutes for Neza Bloodsnout at Rog'mar.
   kill Redridge Trapper##255772 |q 94532/2 |goto Riverglades 29.17,65.93
@@ -312,6 +310,12 @@ step
 step
   note Gather 40 Stolen Ore from gnolls in the Bristle Hills for Kreza Darkthorn.
   collect 40 Stolen Ore##265358 |q 94535 |goto Riverglades 29.37,65.55 |tip {dropsfrom}Redridge Brute, Redridge Mystic, Redridge Trapper
+step
+  talk Gelinda Coppergleam##262399
+  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
+step
+  talk Gelinda Coppergleam##262399
+  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
 step
   note Kill 8 Cinderscale Whelps and 4 Cinderscale Warriors for Gelinda Coppergleam.
   kill Cinderscale Whelp##262473 |q 95792/1 |goto Riverglades 30,73.04
@@ -331,33 +335,33 @@ step
   kill Snargl##255906 |q 94533 |goto Riverglades 16,73.2 |elite
   collect Snargl's Snout##265357 |q 94533 |goto Riverglades 16,73.2
 step
-  click Painted Hide##629761
-  accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
-step
   note Gather 12 Murloc Eyes and 6 pieces of Sand Crawler Meat for Fimbo Greasemitz.
   collect Saltwater Murloc Eye##268344 |q 95121/1 |goto Riverglades 73.76,69.78 |tip {dropsfrom}Murloc Oracle, Murloc Tideskimmer, Murloc Warrior
   collect Sand Crawler Meat##268345 |q 95121 |goto Riverglades 70.57,71.82 |tip {dropsfrom}Sand Crawler, Shore Crawler
+step
+  click Painted Hide##629761
+  accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
 step
   note Deliver the blade to Kreza Darkthorn's acquaintance at the docks east of Rog'mar.
   talk Friz Frazzlespark##255897
   turnin The Goblin Trader##93976 |goto Riverglades 77.1,52.9
 step
+  talk Friz Frazzlespark##255897
+  accept Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
+step
+  click WANTED!##628948
+  accept WANTED: Trapclaw##95254 |goto Riverglades 78.49,53.94
+step
   talk Fimbo Greasemitz##259962
   turnin A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
-step
-  note Find someone at Powderfuse Port who can identify the monster from the painted hide.
-  talk Argo Brinewhistle##260231
-  turnin Terrors From the Deep##95260 |goto Riverglades 79.95,52.49
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Saltwater Savages##95118 |goto Riverglades 79.45,52.71
 step
   only level>=42
   click WANTED!##628948
   accept WANTED: Old Rot-Chum##95120 |goto Riverglades 78.49,53.94
 step
-  click WANTED!##628948
-  accept WANTED: Trapclaw##95254 |goto Riverglades 78.49,53.94
+  note Find someone at Powderfuse Port who can identify the monster from the painted hide.
+  talk Argo Brinewhistle##260231
+  turnin Terrors From the Deep##95260 |goto Riverglades 79.95,52.49
 step
   talk Argo Brinewhistle##260231
   accept It Takes Guts##95261 |goto Riverglades 79.95,52.49
@@ -379,10 +383,12 @@ step
 step
   note Collect 15 Beast Entrails and 8 Rotflesh Mushrooms for Argo Brinewhistle.
   collect 15 Beast Entrails##268632 |q 95261/1 |goto Riverglades 70.77,32.1 |tip {dropsfrom}Mature Paletusk, Sand Crawler, Shore Crawler
-  collect 8 Rotflesh Mushroom##268664 |q 95261 |goto Riverglades 74.76,25.66
 step
   talk Na'zok##256728
   turnin Paletusk Harvesting##95162 |goto Riverglades 70.73,28.09
+step
+  note Collect 15 Beast Entrails and 8 Rotflesh Mushrooms for Argo Brinewhistle.
+  collect 8 Rotflesh Mushroom##268664 |q 95261 |goto Riverglades 74.76,25.66
 step
   talk Argo Brinewhistle##260231
   turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
@@ -421,13 +427,13 @@ step
   talk Tran'gul##256710
   turnin Spread the Word##95418 |goto Riverglades 59.51,43.96
 step
-  only haveq(95992)
-  talk Tan'jani##263190
-  turnin WANTED: Ghostmaw##95992 |goto Riverglades 58.13,45.32
-step
   only completed(95418)
   talk Tran'gul##256710
   accept Land of Giants##95420 |goto Riverglades 59.51,43.96
+step
+  only haveq(95992)
+  talk Tan'jani##263190
+  turnin WANTED: Ghostmaw##95992 |goto Riverglades 58.13,45.32
 step
   only level>=43
   click Wanted##707249
@@ -442,6 +448,9 @@ step
   collect Scoutmaster's Eye##268581 |q 95882 |goto Riverglades 75.51,34.37
 step
   talk Wharfmaster Whizzbuzz##259961
+  accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
   turnin Saltwater Savages##95118 |goto Riverglades 79.45,52.71
 step
   only haveq(95120)
@@ -450,12 +459,6 @@ step
 step
   talk Argo Brinewhistle##260231
   turnin The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
-step
-  talk Friz Frazzlespark##255897
-  accept Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
 step
   note Kill 10 Eastsea Buccaneers and 10 Eastsea Musketeers along the Eastwind Shore, north of Powderfuse Port.
   kill Eastsea Musketeer##257910 |q 95119/2 |goto Riverglades 86.34,36.95
@@ -466,6 +469,12 @@ step
 step
   talk Wharfmaster Whizzbuzz##259961
   turnin Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
+  accept Unchecked Expansion##95122 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
+  accept A Blast Ye Scurvy Dogs!##95123 |goto Riverglades 79.45,52.71
 step
   talk Friz Frazzlespark##255897
   turnin Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
@@ -560,13 +569,13 @@ step
   talk Jezap Jinglesprocket##257062
   turnin Pay to Play##94669 |goto Riverglades 65.59,21.32
 step
-  only haveq(95183)
-  talk Hamur##263440
-  turnin Step One: Rock##95183 |goto Riverglades 67.24,21.75
-step
   only completed(94669) level>=41
   talk Jezap Jinglesprocket##257062
   accept Bloodmaster's Ring##94670 |goto Riverglades 65.59,21.32
+step
+  only haveq(95183)
+  talk Hamur##263440
+  turnin Step One: Rock##95183 |goto Riverglades 67.24,21.75
 step
   only haveq(94670)
   note Defeat Buzzbeak in the Bloodmaster's Ring.
@@ -628,6 +637,18 @@ step
   only haveq(94734)
   note Gather 8 Sweetberry and 12 Riverweed for Gobam.
   collect 8 Sweetberry##265808 |q 94734/1 |goto Riverglades 79.2,37.29 |tip {dropsfrom}Freshly Picked Berries
+step
+  only haveq(95428)
+  note Report to Krom'rosh in Rog'mar.
+  talk Krom'rosh##256418
+  turnin Clugfist's Decree##95428 |goto Riverglades 59.39,45.63
+step
+  only completed(95428)
+  talk Krom'rosh##256418
+  accept The Wayward Warrior##94744 |goto Riverglades 59.39,45.63
+step
+  only haveq(94734)
+  note Gather 8 Sweetberry and 12 Riverweed for Gobam.
   collect 12 Riverweed##265806 |q 94734 |goto Riverglades 51.64,52.77
 step
   only haveq(94734)
@@ -655,21 +676,6 @@ step
   talk Jezap Jinglesprocket##257062
   turnin Bloodmaster's Ring##94965 |goto Riverglades 65.59,21.32
 step
-  only haveq(95428)
-  note Report to Krom'rosh in Rog'mar.
-  talk Krom'rosh##256418
-  turnin Clugfist's Decree##95428 |goto Riverglades 59.39,45.63
-step
-  only completed(95428)
-  talk Krom'rosh##256418
-  accept The Wayward Warrior##94744 |goto Riverglades 59.39,45.63
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Unchecked Expansion##95122 |goto Riverglades 79.45,52.71
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept A Blast Ye Scurvy Dogs!##95123 |goto Riverglades 79.45,52.71
-step
   note Kill 8 Eastsea Raiders and 8 Eastsea Bombardiers for Wharfmaster Whizzbuzz.
   kill Eastsea Bombardier##257916 |q 95122/2 |goto Riverglades 79.15,33.34
   kill Eastsea Raider##257915 |q 95122 |goto Riverglades 79.14,33.34
@@ -685,6 +691,9 @@ step
 step
   talk Wharfmaster Whizzbuzz##259961
   accept See Ya, Scallywags!##95165 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
+  accept Admiral Lamora##95124 |goto Riverglades 79.45,52.71
 step
   note Plant a remote explosive charge on each of the Eastsea's three boats.
   click Cannon Ammunition##629427 |q 95165/3 |goto Riverglades 90.87,39.35
@@ -758,9 +767,6 @@ step
   talk Clugfist##255829
   turnin Bloodmaster's Ring##95063 |goto Riverglades 64.5,14.69
 step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Admiral Lamora##95124 |goto Riverglades 79.45,52.71
-step
   note Slay Admiral Lamora, locate his stash of loot, and return it to Wharfmaster Whizzbuzz.
   kill Admiral Lamora##257861 |q 95124 |goto Riverglades 90.6,30.32
 step
@@ -822,6 +828,7 @@ step
   accept We've Been Robbed!##95325 |goto Stranglethorn Vale 27.37,74.08
 step
   note Find the Venture Co. Ledger in the Venture Co. Camp near Lake Nezferiti in Stranglethorn.
+  click Venture Co. Ledger##630887
   turnin We've Been Robbed!##95325 |goto Stranglethorn Vale 42.77,18.54 |tip {turninat}Stranglethorn Vale
 step
   click Venture Co. Ledger##630887

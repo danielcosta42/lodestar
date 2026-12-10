@@ -5,10 +5,19 @@ ns:RegisterGuide("Leveling/Alliance/The Hinterlands (43-51)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Searing Gorge (48-50)",
-	rev = "cc7971bd",
+	rev = "7c8ce949",
 }, [[
 step
   ding 41
+step
+  talk Fraggar Thundermantle##7884
+  accept Skulk Rock Clean-up##2877 |goto The Hinterlands 14.83,44.57
+step
+  talk Fraggar Thundermantle##7884
+  accept Troll Necklace Bounty##2880 |goto The Hinterlands 14.83,44.57
+step
+  note {fp}Guthrum Thunderfist
+  goto The Hinterlands 11.07,46.15 |tip {vendor}
 step
   only completed(1448)
   talk Brohann Caskbelly##5384
@@ -19,9 +28,6 @@ step
   talk Master Mathias Shaw##332
   turnin Shaw Needs To Know##95264 |goto Stormwind City 78.31,70.74 |tip {turninat}Stormwind City
 step
-  note {fp}Guthrum Thunderfist
-  goto The Hinterlands 11.07,46.15 |tip {vendor}
-step
   only completed(1448)
   note Speak with High Thane Falstad Wildhammer at Aerie Peak in the Hinterlands.
   talk Falstad Wildhammer##5635
@@ -31,8 +37,11 @@ step
   talk Falstad Wildhammer##5635
   accept Gryphon Master Talonaxe##1450 |goto The Hinterlands 11.81,46.76
 step
-  talk Fraggar Thundermantle##7884
-  accept Troll Necklace Bounty##2880 |goto The Hinterlands 14.83,44.57
+  talk Tove Redstone##270054
+  accept Treaty Obligations##86615 |goto The Hinterlands 11.84,46.7
+step
+  talk Gryphon Master Talonaxe##5636
+  accept Fledgling Rescue##86620 |goto The Hinterlands 9.75,44.47
 step
   talk Gryphon Master Talonaxe##5636
   accept Witherbark Cages##2988 |goto The Hinterlands 9.75,44.47
@@ -45,6 +54,10 @@ step
   only completed(1448)
   talk Gryphon Master Talonaxe##5636
   accept Rhapsody Shindigger##1451 |goto The Hinterlands 9.75,44.47
+step
+  only level>=45
+  talk Farseer Maret Firetend##270263
+  accept Repurposed Totems##86616 |goto The Hinterlands 14.4,42.6
 step
   only completed(1448)
   note Seek out Rhapsody Shindigger in The Hinterlands.
@@ -69,15 +82,8 @@ step
   talk Agnar Beastamer##9660
   accept Food for Baby##4297 |goto The Hinterlands 14.16,43.62
 step
-  talk Fraggar Thundermantle##7884
-  accept Skulk Rock Clean-up##2877 |goto The Hinterlands 14.83,44.57
-step
   talk Gryphon Master Talonaxe##5636
   accept The Altar of Zul##2989 |goto The Hinterlands 9.75,44.47
-step
-  only level>=45
-  talk Farseer Maret Firetend##270263
-  accept Repurposed Totems##86616 |goto The Hinterlands 14.4,42.6
 step
   note Check the top of the Altar of Zul, then return to Gryphon Master Talonaxe.
   goto The Hinterlands 48.98,68.66 |tip Search the Altar of Zul
@@ -88,6 +94,7 @@ step
 step
   only haveq(626)
   note Solve the riddle!
+  click Cortello's Treasure##2556
   turnin Cortello's Riddle##626 |goto The Hinterlands 80.79,46.82
 step
   only completed(3843)
@@ -115,22 +122,22 @@ step
   note Escort OOX-09/HL to the shoreline beyond Overlook Cliff, then report to Oglethorpe Obnoticus in Booty Bay.
   goto The Hinterlands 79.14,61.36 |tip Escort OOX-09/HL to the shoreline beyond Overlook Cliff
 step
+  only haveq(86616)
+  talk Farseer Maret Firetend##270263
+  turnin Repurposed Totems##86616 |goto The Hinterlands 14.4,42.6
+step
   talk Fraggar Thundermantle##7884
   turnin Skulk Rock Clean-up##2877 |goto The Hinterlands 14.83,44.57
 step
   talk Gryphon Master Talonaxe##5636
   turnin The Altar of Zul##2989 |goto The Hinterlands 9.75,44.47
 step
+  talk Gryphon Master Talonaxe##5636
+  accept Thadius Grimshade##2990 |goto The Hinterlands 9.75,44.47
+step
   only completed(3843)
   talk Agnar Beastamer##9660
   turnin Food for Baby##4297 |goto The Hinterlands 14.16,43.62
-step
-  only haveq(86616)
-  talk Farseer Maret Firetend##270263
-  turnin Repurposed Totems##86616 |goto The Hinterlands 14.4,42.6
-step
-  talk Gryphon Master Talonaxe##5636
-  accept Thadius Grimshade##2990 |goto The Hinterlands 9.75,44.47
 step
   only completed(3843)
   talk Agnar Beastamer##9660
@@ -144,12 +151,6 @@ step
   only completed(2993)
   talk Gryphon Master Talonaxe##5636
   accept Saving Sharpbeak##2994 |goto The Hinterlands 9.75,44.47
-step
-  talk Tove Redstone##270054
-  accept Treaty Obligations##86615 |goto The Hinterlands 11.84,46.7
-step
-  talk Gryphon Master Talonaxe##5636
-  accept Fledgling Rescue##86620 |goto The Hinterlands 9.75,44.47
 step
   note Find Ambassador Redstone's missing diplomatic satchel in Wildhammer Keep.
   collect Diplomatic Satchel##279171 |q 86615 |goto The Hinterlands 13.53,42.59

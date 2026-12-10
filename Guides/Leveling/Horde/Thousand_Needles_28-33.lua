@@ -5,23 +5,23 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (28-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (32-40)",
-	rev = "20909ddd",
+	rev = "93cda2f1",
 }, [[
 step
   ding 27
 step
-  only completed(1195)
-  talk Zangen Stonehoof##4721
-  accept The Sacred Flame##1196 |goto Thunder Bluff 54.97,51.41
-step
   talk Mazu'kon##264074
   accept Talkin' bout Toxins, Mon##96241 |goto Mulgore 32.5,20.66
+step
+  talk Yorn Grimtotem##264072
+  accept Stronger than Steel##96260 |goto Mulgore 32.47,19.98
 step
   talk Muln Earthfury##259118
   accept Defending the Dead##96259 |goto Mulgore 33.41,22.59
 step
-  talk Yorn Grimtotem##264072
-  accept Stronger than Steel##96260 |goto Mulgore 32.47,19.98
+  only completed(1195)
+  talk Zangen Stonehoof##4721
+  accept The Sacred Flame##1196 |goto Thunder Bluff 54.97,51.41
 step
   only haveq(1067)
   note Bring Lydon's Toxin to Apothecary Zamah in Thunder Bluff.
@@ -37,6 +37,14 @@ step
   note Bring the Nightmare Shard to Hamuul Runetotem on Elder Rise.
   talk Arch Druid Hamuul Runetotem##5769
   turnin In Nightmares##3369 |goto Thunder Bluff 78.62,28.56 |tip {turninat}Thunder Bluff
+step
+  only haveq(5881)
+  note Maggran wishes you to deliver a letter to Grish Longrunner at the Great Lift in the Barrens.
+  talk Grish Longrunner##12576
+  turnin Calling in the Reserves##5881 |goto Thousand Needles 31.86,21.66
+step
+  talk Brave Moonhorn##10079
+  accept Message to Freewind Post##4542 |goto Thousand Needles 32.24,22.17
 step
   talk Dorn Plainstalker##2986
   accept Test of Faith##1149 |goto Thousand Needles 53.95,41.49
@@ -54,27 +62,39 @@ step
   note Escort Lakota Windsong from the Darkcloud Pinnacle, and then talk to Thalia Amberhide at Freewind Post.
   goto Thousand Needles 30.93,37.12 |tip Escort Lakota Windsong from the Darkcloud Pinnacle.
 step
-  only haveq(5881)
-  note Maggran wishes you to deliver a letter to Grish Longrunner at the Great Lift in the Barrens.
-  talk Grish Longrunner##12576
-  turnin Calling in the Reserves##5881 |goto Thousand Needles 31.86,21.66
-step
-  talk Brave Moonhorn##10079
-  accept Message to Freewind Post##4542 |goto Thousand Needles 32.24,22.17
-step
   talk Pao'ka Swiftmountain##10427
   accept Homeward Bound##4770 |goto Thousand Needles 17.89,40.57
 step
   note Escort Pao'ka Swiftmountain from Highperch, and then talk to Motega Firemane in Whitereach Post.
   goto Thousand Needles 15.15,32.65 |tip Escort Pao'ka from Highperch
 step
+  note Warn Kanati Greycloud at Whitereach Post of the plot to kill him.
+  talk Kanati Greycloud##10638
+  turnin Assassination Plot##4881 |goto Thousand Needles 21.25,32.06
+step
+  talk Motega Firemane##10428
+  turnin Homeward Bound##4770 |goto Thousand Needles 21.54,32.35
+step
+  talk Elu##10377
+  accept Wind Rider##4767 |goto Thousand Needles 44.93,48.92
+step
   note {fp}Nyse
   goto Thousand Needles 45.14,49.11 |tip {vendor}
+step
+  talk Hagar Lightninghoof##10539
+  accept Alien Egg##4821 |goto Thousand Needles 44.64,50.29
 step
   only completed(1195)
   note Deliver the Filled Etched Phial to Rau Cliffrunner at the Freewind Post.
   talk Rau Cliffrunner##4722
   turnin The Sacred Flame##1196 |goto Thousand Needles 46.14,51.71
+step
+  only completed(1195)
+  talk Rau Cliffrunner##4722
+  accept The Sacred Flame##1197 |goto Thousand Needles 46.14,51.71
+step
+  talk Cliffwatcher Longhorn##10537
+  accept Pacify the Centaur##4841 |goto Thousand Needles 45.67,50.74
 step
   note Bring the Urgent Message to Cliffwatcher Longhorn at Freewind Post.
   talk Cliffwatcher Longhorn##10537
@@ -82,22 +102,6 @@ step
 step
   talk Thalia Amberhide##10645
   turnin Free at Last##4904 |goto Thousand Needles 45.97,51.61
-step
-  talk Cliffwatcher Longhorn##10537
-  accept Pacify the Centaur##4841 |goto Thousand Needles 45.67,50.74
-step
-  talk Hagar Lightninghoof##10539
-  accept Alien Egg##4821 |goto Thousand Needles 44.64,50.29
-step
-  only completed(1195)
-  talk Rau Cliffrunner##4722
-  accept The Sacred Flame##1197 |goto Thousand Needles 46.14,51.71
-step
-  talk Elu##10377
-  accept Wind Rider##4767 |goto Thousand Needles 44.93,48.92
-step
-  click Wanted Poster - Arnak Grimtotem##176115
-  accept WANTED: Arnak Grimtotem##5147 |goto Thousand Needles 46,50.86
 step
   talk Jandia##4877
   accept Stolen Freewind Supplies##98069 |goto Thousand Needles 46.21,51.51
@@ -107,6 +111,9 @@ step
 step
   note Return the Alien Egg to Hagar Lightninghoof in Freewind Post.
   collect Alien Egg##12467 |q 4821 |goto Thousand Needles 52.34,55.25
+step
+  click Wanted Poster - Arnak Grimtotem##176115
+  accept WANTED: Arnak Grimtotem##5147 |goto Thousand Needles 46,50.86
 step
   talk Hagar Lightninghoof##10539
   turnin Alien Egg##4821 |goto Thousand Needles 44.64,50.29
@@ -126,16 +133,9 @@ step
   kill Galak Windchaser##4096 |q 4841/3 |goto Thousand Needles 44.44,38.41
   kill Galak Wrangler##4093 |q 4841 |goto Thousand Needles 43.65,39.34
 step
-  talk Motega Firemane##10428
-  turnin Homeward Bound##4770 |goto Thousand Needles 21.54,32.35
-step
   note Report your findings to Motega Firemane.
   talk Motega Firemane##10428
   turnin Serpent Wild##4865 |goto Thousand Needles 21.54,32.35
-step
-  note Warn Kanati Greycloud at Whitereach Post of the plot to kill him.
-  talk Kanati Greycloud##10638
-  turnin Assassination Plot##4881 |goto Thousand Needles 21.25,32.06
 step
   talk Motega Firemane##10428
   accept Sacred Fire##5062 |goto Thousand Needles 21.54,32.35
@@ -186,14 +186,14 @@ step
   talk Cliffwatcher Longhorn##10537
   turnin Pacify the Centaur##4841 |goto Thousand Needles 45.67,50.74
 step
+  talk Cliffwatcher Longhorn##10537
+  accept Grimtotem Spying##5064 |goto Thousand Needles 45.67,50.74
+step
   talk Jandia##4877
   turnin Stolen Freewind Supplies##98069 |goto Thousand Needles 46.21,51.51
 step
   talk Jandia##4877
   turnin Stop the Screeching##98070 |goto Thousand Needles 46.21,51.51
-step
-  talk Cliffwatcher Longhorn##10537
-  accept Grimtotem Spying##5064 |goto Thousand Needles 45.67,50.74
 step
   talk Dorn Plainstalker##2986
   turnin Test of Endurance##1150 |goto Thousand Needles 53.95,41.49
@@ -233,6 +233,10 @@ step
   accept Test of Lore##1152 |goto Thousand Needles 53.95,41.49
 step
   only level>=28
+  talk Kravel Koalbeard##4452
+  accept Rocket Car Parts##1110 |goto Thousand Needles 77.79,77.27
+step
+  only level>=28
   talk Fizzle Brassbolts##4454
   accept Salt Flat Venom##1104 |goto Thousand Needles 78.06,77.13
 step
@@ -240,13 +244,12 @@ step
   talk Wizzle Brassbolts##4453
   accept Hardened Shells##1105 |goto Thousand Needles 78.14,77.12
 step
-  only level>=28
-  talk Kravel Koalbeard##4452
-  accept Rocket Car Parts##1110 |goto Thousand Needles 77.79,77.27
-step
   only level>=29
   talk Pozzik##4630
   accept Load Lightening##1176 |goto Thousand Needles 80.18,75.88
+step
+  talk Trackmaster Zherin##4629
+  accept A Bump in the Road##1175 |goto Thousand Needles 81.63,77.95
 step
   only haveq(1176)
   note Get 10 Hollow Vulture Bones for Pozzik in the Shimmering Flats.
@@ -272,6 +275,10 @@ step
   talk Wizzle Brassbolts##4453
   turnin Hardened Shells##1105 |goto Thousand Needles 78.14,77.12
 step
+  only level>=30
+  talk Kravel Koalbeard##4452
+  accept Wharfmaster Dizzywig##1111 |goto Thousand Needles 77.79,77.27
+step
   only haveq(1110)
   talk Kravel Koalbeard##4452
   turnin Rocket Car Parts##1110 |goto Thousand Needles 77.79,77.27
@@ -279,9 +286,6 @@ step
   only haveq(1176)
   talk Pozzik##4630
   turnin Load Lightening##1176 |goto Thousand Needles 80.18,75.88
-step
-  talk Trackmaster Zherin##4629
-  accept A Bump in the Road##1175 |goto Thousand Needles 81.63,77.95
 step
   note Kill 10 Saltstone Basilisks, 10 Saltstone Crystalhides and 6 Saltstone Gazers for Trackmaster Zherin on the Shimmering Flats.
   kill Saltstone Crystalhide##4151 |q 1175/2 |goto Thousand Needles 73.81,76.19
@@ -302,10 +306,6 @@ step
   only level>=32
   talk Cliffwatcher Longhorn##10537
   accept Family Tree##5361 |goto Thousand Needles 45.67,50.74
-step
-  only level>=30
-  talk Kravel Koalbeard##4452
-  accept Wharfmaster Dizzywig##1111 |goto Thousand Needles 77.79,77.27
 step
   note Use the Toxin Extractor to gather 5 Gloomrise Toxin Samples from the Gnawed Corpses at Gloomrise.
   collect 5 Gloomrise Toxin Sample##273001 |q 96241 |goto Mulgore 33.78,10.27 |tip {dropsfrom}Gnawed Corpse
@@ -347,6 +347,10 @@ step
   talk Muln Earthfury##259118
   turnin The Broodmother##96261 |goto Mulgore 33.41,22.59 |tip {turninat}Mulgore
 step
+  only level>=30
+  talk Regthar Deathgate##3389
+  accept The Kolkar of Desolace##1362 |goto The Barrens 45.34,28.41
+step
   only haveq(1148)
   talk Korran##3428
   turnin Parts of the Swarm##1148 |goto The Barrens 51.07,29.63 |tip {turninat}The Barrens
@@ -358,10 +362,6 @@ step
   only completed(1148)
   talk Korran##3428
   accept Parts of the Swarm##1184 |goto The Barrens 51.07,29.63
-step
-  only level>=30
-  talk Regthar Deathgate##3389
-  accept The Kolkar of Desolace##1362 |goto The Barrens 45.34,28.41
 step
   only Warlock completed(4782) level>=31
   talk Menara Voidrender##6266

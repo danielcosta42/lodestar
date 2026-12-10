@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "223b189e",
+	rev = "4b314a77",
 }, [[
 step
   ding 55
@@ -35,17 +35,25 @@ step
   note Scale the tower of Southwind Village and locate a means to stir the silithid hive into activity. Bring back anything unusual you may uncover when doing so to Layo Starstrike at the Valor's Rest graveyard of Silithus.
   collect Encrusted Silithid Object##17346 |q 1126 |goto Silithus 60.2,52.6 |tip {dropsfrom}Hive'Ashi Ambusher
 step
-  note {fp}Cloud Skydancer
-  goto Silithus 50.58,34.45 |tip {vendor}
-step
   talk Beetix Ficklespragg##15189
   accept Deadly Desert Venom##8277 |goto Silithus 51.61,38.63
+step
+  only level>=59
+  click Wanted Poster: Deathclasp##180448
+  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
 step
   talk Windcaller Proudhorn##15191
   accept Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
 step
   talk Geologist Larksbane##15183
   accept The Twilight Mystery##8284 |goto Silithus 49.67,37.46
+step
+  note {fp}Cloud Skydancer
+  goto Silithus 50.58,34.45 |tip {vendor}
+step
+  only level>=58
+  talk Commander Mar'alith##15181
+  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
 step
   only completed(1124)
   talk Layo Starstrike##13220
@@ -68,21 +76,17 @@ step
   talk Beetix Ficklespragg##15189
   turnin Deadly Desert Venom##8277 |goto Silithus 51.61,38.63
 step
-  talk Windcaller Proudhorn##15191
-  turnin Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
-step
-  talk Geologist Larksbane##15183
-  turnin The Twilight Mystery##8284 |goto Silithus 49.67,37.46
-step
   talk Beetix Ficklespragg##15189
   accept Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
 step
   talk Windcaller Proudhorn##15191
+  turnin Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
+step
+  talk Windcaller Proudhorn##15191
   accept Stepping Up Security##8281 |goto Silithus 51.15,38.29
 step
-  only level>=59
-  click Wanted Poster: Deathclasp##180448
-  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
+  talk Geologist Larksbane##15183
+  turnin The Twilight Mystery##8284 |goto Silithus 49.67,37.46
 step
   talk Geologist Larksbane##15183
   accept The Deserter##8285 |goto Silithus 49.67,37.46
@@ -90,6 +94,9 @@ step
   note Take the restored tablet to Hermit Ortell in Silithus.
   talk Hermit Ortell##15194
   turnin The Deserter##8285 |goto Silithus 67.19,69.76
+step
+  talk Hermit Ortell##15194
+  accept The Twilight Lexicon##8279 |goto Silithus 67.19,69.76
 step
   only haveq(8283)
   note Bring Deathclasp's Pincer to Vish Kozus, Captain of the Guard.
@@ -107,26 +114,22 @@ step
   talk Beetix Ficklespragg##15189
   turnin Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
 step
+  talk Noggle Ficklespragg##15190
+  accept Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
+step
   talk Windcaller Proudhorn##15191
   turnin Stepping Up Security##8281 |goto Silithus 51.15,38.29
+step
+  talk Rifleman Torrig##17082
+  accept Report to Marshal Bluewall##9415 |goto Silithus 50.68,34.71
 step
   only haveq(8283)
   talk Vish Kozus##15182
   turnin Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 50.75,33.65
 step
-  talk Noggle Ficklespragg##15190
-  accept Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
-step
-  only level>=58
-  talk Commander Mar'alith##15181
-  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
-step
   only level>=57
   talk Bor Wildmane##15306
   accept Secret Communication##8318 |goto Silithus 48.57,37.78
-step
-  talk Rifleman Torrig##17082
-  accept Report to Marshal Bluewall##9415 |goto Silithus 50.68,34.71
 step
   only haveq(8318)
   note Bring 10 Encrypted Twilight Texts to Bor Wildmane in Cenarion Hold.
@@ -136,9 +139,6 @@ step
   talk Bor Wildmane##15306
   turnin Secret Communication##8318 |goto Silithus 48.57,37.78
 step
-  talk Hermit Ortell##15194
-  accept The Twilight Lexicon##8279 |goto Silithus 67.19,69.76
-step
   note Retrieve Noggle's Satchel from the mountains in the south of Silithus and return it to him at Cenarion Hold.
   collect Noggle's Satchel##20379 |q 8282 |goto Silithus 44.56,91.38
 step
@@ -146,6 +146,17 @@ step
   note Commander Mar'alith at Cenarion Hold in Silithus wants you to question the inhabitants of Bronzebeard's Encampment. You will find Bronzebeard's Encampment south of Cenarion Hold.
   talk Frankal Stonebridge##15171 |q 8304/1 |goto Silithus 40.81,88.86
   talk Rutgar Glyphshaper##15170 |q 8304 |goto Silithus 41.28,88.45
+step
+  talk Noggle Ficklespragg##15190
+  turnin Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
+step
+  only haveq(8304)
+  talk Commander Mar'alith##15181
+  turnin Dearest Natalia##8304 |goto Silithus 49.2,34.18
+step
+  only completed(8304) level>=60
+  talk Commander Mar'alith##15181
+  accept Into The Maw of Madness##8306 |goto Silithus 49.2,34.18
 step
   note Speak with Marshal Bluewall at the Alliance encampment near Hive'Zora.
   talk Marshal Bluewall##17080
@@ -169,16 +180,9 @@ step
   collect Twilight Lexicon - Chapter 1##20394 |q 8279/1 |goto Silithus 26.35,36.62 |tip {dropsfrom}Twilight Keeper Mayna
   collect Twilight Lexicon - Chapter 2##20395 |q 8279 |goto Silithus 16.09,86.37 |tip {dropsfrom}Twilight Keeper Exeter
 step
-  talk Noggle Ficklespragg##15190
-  turnin Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
-step
-  only haveq(8304)
-  talk Commander Mar'alith##15181
-  turnin Dearest Natalia##8304 |goto Silithus 49.2,34.18
-step
   only completed(8304) level>=60
-  talk Commander Mar'alith##15181
-  accept Into The Maw of Madness##8306 |goto Silithus 49.2,34.18
+  talk Frankal Stonebridge##15171
+  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
 step
   only haveq(8308)
   note Take Brann Bronzebeard's Letter to Bronzebeard's Encampment in southern Silithus.
@@ -188,10 +192,6 @@ step
   only completed(8304) level>=58
   talk Rutgar Glyphshaper##15170
   accept Glyph Chasing##8309 |goto Silithus 41.28,88.45
-step
-  only completed(8304) level>=60
-  talk Frankal Stonebridge##15171
-  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
 step
   talk Hermit Ortell##15194
   turnin The Twilight Lexicon##8279 |goto Silithus 67.19,69.76
@@ -219,9 +219,6 @@ step
   collect Hive'Zora Rubbing##20454 |q 8309/2 |goto Silithus 37.27,62.5 |tip {dropsfrom}Hive'Zora Glyphed Crystal
   collect Hive'Regal Rubbing##20456 |q 8309 |goto Kalimdor - the continent map 44.4,86.1 |tip {dropsfrom}Hive'Regal Glyphed Crystal
 step
-  note Hermit Ortell wants you to bring him 10 Encrypted Twilight Texts
-  collect 10 Encrypted Twilight Text##20404 |q 8323 |goto Silithus 26.31,37.02 |tip {dropsfrom}Twilight Avenger, Twilight Geolord, Twilight Stonecaller
-step
   only haveq(8309)
   talk Rutgar Glyphshaper##15170
   turnin Glyph Chasing##8309 |goto Silithus 41.28,88.45
@@ -234,13 +231,16 @@ step
   talk Rutgar Glyphshaper##15170
   accept Unraveling the Mystery##8314 |goto Silithus 41.28,88.45
 step
-  talk Hermit Ortell##15194
-  turnin True Believers##8323 |goto Silithus 67.19,69.76
+  note Hermit Ortell wants you to bring him 10 Encrypted Twilight Texts
+  collect 10 Encrypted Twilight Text##20404 |q 8323 |goto Silithus 26.31,37.02 |tip {dropsfrom}Twilight Avenger, Twilight Geolord, Twilight Stonecaller
 step
   only haveq(8314)
   note Rutgar Glyphshaper at Bronzebeard's Encampment wants you to deliver the Glyphed Crystal Prism to Geologist Larksbane at the Cenarion Hold in Silithus.
   talk Geologist Larksbane##15183
   turnin Unraveling the Mystery##8314 |goto Silithus 49.67,37.46
+step
+  talk Hermit Ortell##15194
+  turnin True Believers##8323 |goto Silithus 67.19,69.76
 step
   only haveq(8306)
   note Commander Mar'alith at Cenarion Hold in Silithus wants you to find his beloved Natalia. The information that you gathered points to Hive'Regal in the south as being the area in which you may find Mistress Natalia Mar'alith.

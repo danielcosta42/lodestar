@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "039652d5",
+	rev = "1b1eb414",
 }, [[
 step
   ding 20
+step
+  talk Lars##893
+  accept Wolves at Our Heels##226 |goto Duskwood 7.71,33.2
 step
   only completed(92415)
   talk Orphan Matron Nightingale##14450
@@ -19,12 +22,13 @@ step
   talk Collin Mauren##4078
   turnin A Scroll from Mauren##1075 |goto Stormwind City 53.02,86.64 |tip {turninat}Stormwind City
 step
+  only completed(1075)
+  talk Collin Mauren##4078
+  accept Devils in Westfall##1076 |goto Stormwind City 53.02,86.64
+step
   only Paladin
   talk Ada Gelhardt##205153
   accept A Taste of Darkness##95771 |goto Duskwood 4.4,28.39
-step
-  talk Lars##893
-  accept Wolves at Our Heels##226 |goto Duskwood 7.71,33.2
 step
   only Paladin
   talk Ada Gelhardt##205153
@@ -40,8 +44,8 @@ step
   talk Watcher Dodds##888
   accept Eight-Legged Menaces##245 |goto Duskwood 45.12,67.03
 step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
+  talk Elaine Carevin##633
+  accept The Hermit##165 |goto Duskwood 75.34,48.75
 step
   only completed(92415)
   note Deliver the Blood-Stained Letter to Avette Fellwood in Duskwood.
@@ -57,8 +61,18 @@ step
   talk Sirra Von'Indi##268
   accept The Valor Family##96139 |goto Duskwood 72.62,47.62
 step
+  note Check on the old man in the shack near Raven Hill cemetery.
+  talk Abercrombie##289
+  turnin The Hermit##165 |goto Duskwood 28.11,31.46
+step
+  talk Abercrombie##289
+  accept Supplies from Darkshire##148 |goto Duskwood 28.11,31.46
+step
   note Kill 15 Pygmy Venom Web Spiders, and then report back to Watcher Dodds in Duskwood.
   kill Pygmy Venom Web Spider##539 |q 245 |goto Duskwood 23.85,27.8
+step
+  talk Sven Yorgen##311
+  accept Sven's Revenge##95 |goto Duskwood 7.78,34.07
 step
   note Deliver the supplies to Sven.
   talk Sven Yorgen##311
@@ -77,28 +91,89 @@ step
   talk Watcher Dodds##888
   turnin Eight-Legged Menaces##245 |goto Duskwood 45.12,67.03
 step
+  note Go to Sven's Farm and find what was buried behind the old stump.
+  click Mound of loose dirt##59
+  turnin Sven's Revenge##95 |goto Duskwood 49.85,77.71
+step
+  click Mound of loose dirt##59
+  accept Sven's Camp##230 |goto Duskwood 49.85,77.71
+step
   note Speak with Chef Grual.
   talk Chef Grual##272
   turnin Jitters' Growling Gut##5 |goto Duskwood 73.75,43.48
 step
-  talk Sirra Von'Indi##268
-  turnin The Valor Family##96139 |goto Duskwood 72.62,47.62
-step
   talk Chef Grual##272
   accept Dusky Crab Cakes##93 |goto Duskwood 73.75,43.48
 step
+  talk Sirra Von'Indi##268
+  turnin The Valor Family##96139 |goto Duskwood 72.62,47.62
+step
   talk Commander Althea Ebonlocke##264
   accept The Night Watch##56 |goto Duskwood 73.54,46.82
+step
+  note Speak with Madame Eva.
+  talk Madame Eva##265
+  turnin Supplies from Darkshire##148 |goto Duskwood 75.79,45.32
+step
+  talk Madame Eva##265
+  accept Ghost Hair Thread##149 |goto Duskwood 75.79,45.32
+step
+  note Bring the Spectral Comb to Blind Mary.
+  talk Blind Mary##302
+  turnin Ghost Hair Thread##149 |goto Duskwood 81.99,59.09
+step
+  talk Blind Mary##302
+  accept Return the Comb##154 |goto Duskwood 81.99,59.09
+step
+  note Return the Ghost Hair Comb to Madame Eva in Darkshire.
+  talk Madame Eva##265
+  turnin Return the Comb##154 |goto Duskwood 75.79,45.32
+step
+  talk Madame Eva##265
+  accept Deliver the Thread##157 |goto Duskwood 75.79,45.32
+step
+  talk Madame Eva##265
+  accept The Totem of Infliction##101 |goto Duskwood 75.79,45.32
+step
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
+step
+  talk Viktori Prism'Antras##276
+  accept Look To The Stars##174 |goto Duskwood 79.8,48.02
 step
   note Commander Althea Ebonlocke of Darkshire wants you to kill 8 Skeletal Warriors and 6 Skeletal Mages.
   kill Skeletal Warrior##48 |q 56/1 |goto Duskwood 80.57,70.2
   kill Skeletal Mage##203 |q 56 |goto Duskwood 79.54,71.24
 step
+  note Bring the Book from Sven's Farm to Sven.
+  talk Sven Yorgen##311
+  turnin Sven's Camp##230 |goto Duskwood 7.78,34.07
+step
+  talk Sven Yorgen##311
+  accept The Shadowy Figure##262 |goto Duskwood 7.78,34.07
+step
+  note Bring the Ghost Hair Thread to Abercrombie, in his shack north of the Raven Hill Cemetery.
+  talk Abercrombie##289
+  turnin Deliver the Thread##157 |goto Duskwood 28.11,31.46
+step
+  talk Abercrombie##289
+  accept Zombie Juice##158 |goto Duskwood 28.11,31.46
+step
   note Gather 6 Gooey Spider Legs and bring them to Chef Grual in Darkshire.
   collect 6 Gooey Spider Leg##2251 |q 93 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
 step
+  note Speak with Tavernkeep Smitts.
+  talk Tavernkeep Smitts##273
+  turnin Zombie Juice##158 |goto Duskwood 73.78,44.49
+step
+  talk Tavernkeep Smitts##273
+  accept Gather Rot Blossoms##156 |goto Duskwood 73.78,44.49
+step
   talk Commander Althea Ebonlocke##264
   turnin The Night Watch##56 |goto Duskwood 73.54,46.82
+step
+  talk Commander Althea Ebonlocke##264
+  accept The Night Watch##57 |goto Duskwood 73.54,46.82
 step
   talk Chef Grual##272
   turnin Dusky Crab Cakes##93 |goto Duskwood 73.75,43.48
@@ -123,87 +198,19 @@ step
   talk Sirra Von'Indi##268
   turnin Ira's Dagger##96137 |goto Duskwood 72.62,47.62
 step
-  talk Madame Eva##265
-  accept The Totem of Infliction##101 |goto Duskwood 75.79,45.32
-step
-  talk Elaine Carevin##633
-  accept The Hermit##165 |goto Duskwood 75.34,48.75
-step
-  talk Viktori Prism'Antras##276
-  accept Look To The Stars##174 |goto Duskwood 79.8,48.02
-step
-  note Check on the old man in the shack near Raven Hill cemetery.
-  talk Abercrombie##289
-  turnin The Hermit##165 |goto Duskwood 28.11,31.46
-step
-  talk Abercrombie##289
-  accept Supplies from Darkshire##148 |goto Duskwood 28.11,31.46
-step
-  talk Sven Yorgen##311
-  accept Sven's Revenge##95 |goto Duskwood 7.78,34.07
-step
   note Bring 10 Ghoul Fangs, 10 Skeleton Fingers and 5 Vials of Spider Venom to Madame Eva in Darkshire.
   collect 10 Ghoul Fang##1129 |q 101/1 |goto Duskwood 23.81,39.21 |tip {dropsfrom}Flesh Eater, Rotted One, Bone Chewer
+step
+  note Bring 10 Ghoul Fangs, 10 Skeleton Fingers and 5 Vials of Spider Venom to Madame Eva in Darkshire.
   collect 5 Vial of Spider Venom##1130 |q 101/2 |goto Duskwood 41.79,20.83 |tip {dropsfrom}Venom Web Spider, Pygmy Venom Web Spider, Green Recluse
   collect 10 Skeleton Finger##2378 |q 101 |goto Duskwood 80.57,70.2 |tip {dropsfrom}Skeletal Warrior, Skeletal Horror, Skeletal Mage
-step
-  note Go to Sven's Farm and find what was buried behind the old stump.
-  turnin Sven's Revenge##95 |goto Duskwood 49.85,77.71
-step
-  click Mound of loose dirt##59
-  accept Sven's Camp##230 |goto Duskwood 49.85,77.71
 step
   talk Madame Eva##265
   turnin The Totem of Infliction##101 |goto Duskwood 75.79,45.32
 step
-  note Speak with Madame Eva.
-  talk Madame Eva##265
-  turnin Supplies from Darkshire##148 |goto Duskwood 75.79,45.32
-step
-  talk Madame Eva##265
-  accept Ghost Hair Thread##149 |goto Duskwood 75.79,45.32
-step
-  talk Commander Althea Ebonlocke##264
-  accept The Night Watch##57 |goto Duskwood 73.54,46.82
-step
-  note Bring the Spectral Comb to Blind Mary.
-  talk Blind Mary##302
-  turnin Ghost Hair Thread##149 |goto Duskwood 81.99,59.09
-step
-  talk Blind Mary##302
-  accept Return the Comb##154 |goto Duskwood 81.99,59.09
-step
-  note Return the Ghost Hair Comb to Madame Eva in Darkshire.
-  talk Madame Eva##265
-  turnin Return the Comb##154 |goto Duskwood 75.79,45.32
-step
-  talk Madame Eva##265
-  accept Deliver the Thread##157 |goto Duskwood 75.79,45.32
-step
-  note Bring the Ghost Hair Thread to Abercrombie, in his shack north of the Raven Hill Cemetery.
-  talk Abercrombie##289
-  turnin Deliver the Thread##157 |goto Duskwood 28.11,31.46
-step
-  talk Abercrombie##289
-  accept Zombie Juice##158 |goto Duskwood 28.11,31.46
-step
-  note Bring the Book from Sven's Farm to Sven.
-  talk Sven Yorgen##311
-  turnin Sven's Camp##230 |goto Duskwood 7.78,34.07
-step
-  talk Sven Yorgen##311
-  accept The Shadowy Figure##262 |goto Duskwood 7.78,34.07
-step
-  note Speak with Tavernkeep Smitts.
-  talk Tavernkeep Smitts##273
-  turnin Zombie Juice##158 |goto Duskwood 73.78,44.49
-step
   note Take the book you found at Sven's farm and show it to townsfolk in Darkshire.
   talk Madame Eva##265
   turnin The Shadowy Figure##262 |goto Duskwood 75.79,45.32
-step
-  talk Tavernkeep Smitts##273
-  accept Gather Rot Blossoms##156 |goto Duskwood 73.78,44.49
 step
   talk Madame Eva##265
   accept The Shadowy Search Continues##265 |goto Duskwood 75.79,45.32
@@ -243,6 +250,23 @@ step
   talk Commander Althea Ebonlocke##264
   turnin The Night Watch##57 |goto Duskwood 73.54,46.82
 step
+  only level>=22
+  talk Madame Eva##265
+  accept The Legend of Stalvan##66 |goto Duskwood 75.79,45.32
+step
+  only level>=23
+  talk Calor##663
+  accept Worgen in the Woods##173 |goto Duskwood 75.75,47.57
+step
+  only haveq(66)
+  note Seek out the Clerk Daltry in the Darkshire Town Hall.
+  talk Clerk Daltry##267
+  turnin The Legend of Stalvan##66 |goto Duskwood 72.54,46.87
+step
+  only completed(66) level>=22
+  talk Clerk Daltry##267
+  accept The Legend of Stalvan##67 |goto Duskwood 72.54,46.87
+step
   talk Tavernkeep Smitts##273
   turnin Gather Rot Blossoms##156 |goto Duskwood 73.78,44.49
 step
@@ -273,23 +297,6 @@ step
   talk Abercrombie##289
   turnin Ghoulish Effigy##133 |goto Duskwood 28.11,31.46
 step
-  only level>=22
-  talk Madame Eva##265
-  accept The Legend of Stalvan##66 |goto Duskwood 75.79,45.32
-step
-  only level>=23
-  talk Calor##663
-  accept Worgen in the Woods##173 |goto Duskwood 75.75,47.57
-step
-  only haveq(66)
-  note Seek out the Clerk Daltry in the Darkshire Town Hall.
-  talk Clerk Daltry##267
-  turnin The Legend of Stalvan##66 |goto Duskwood 72.54,46.87
-step
-  only completed(66) level>=22
-  talk Clerk Daltry##267
-  accept The Legend of Stalvan##67 |goto Duskwood 72.54,46.87
-step
   only haveq(173)
   note Kill 6 Nightbane Shadow Weaver worgen for Calor in Darkshire.
   kill Nightbane Shadow Weaver##533 |q 173 |goto Duskwood 61.94,52.05
@@ -315,6 +322,7 @@ step
 step
   only haveq(67)
   note Travel to the Moonbrook Schoolhouse and bring back any updated information about Stalvan to Clerk Daltry.
+  click Old Footlocker##3643
   turnin The Legend of Stalvan##67 |goto Westfall 41.51,66.73 |tip {turninat}Westfall
 step
   only completed(67)
@@ -324,12 +332,6 @@ step
   note Viktori Prism'Antras of Darkshire wants you to bring him a bronze tube.
   collect Bronze Tube##4371 |q 174 |goto Westfall 41.27,66.41 |tip {dropsfrom}Box of Assorted Parts
 step
-  talk Viktori Prism'Antras##276
-  turnin Look To The Stars##174 |goto Duskwood 79.8,48.02
-step
-  talk Viktori Prism'Antras##276
-  accept Look To The Stars##175 |goto Duskwood 79.8,48.02
-step
   only haveq(68)
   note Take the Dusty Unsent Letter to Clerk Daltry.
   talk Clerk Daltry##267
@@ -338,6 +340,12 @@ step
   only completed(68)
   talk Clerk Daltry##267
   accept The Legend of Stalvan##69 |goto Duskwood 72.54,46.87
+step
+  talk Viktori Prism'Antras##276
+  turnin Look To The Stars##174 |goto Duskwood 79.8,48.02
+step
+  talk Viktori Prism'Antras##276
+  accept Look To The Stars##175 |goto Duskwood 79.8,48.02
 step
   note Locate Mary and persuade her to give up a reflective surface for Viktori's project.
   talk Blind Mary##302
@@ -364,10 +372,6 @@ step
   note Give Jitters' Completed Journal to Bishop Farthing in Stormwind.
   talk Bishop Farthing##1212
   turnin Seeking Wisdom##269 |goto Stormwind City 49.93,45.99 |tip {turninat}Stormwind City
-step
-  only completed(1075)
-  talk Collin Mauren##4078
-  accept Devils in Westfall##1076 |goto Stormwind City 53.02,86.64
 step
   only not Dwarf not NightElf Mage level>=26
   talk High Sorcerer Andromath##5694

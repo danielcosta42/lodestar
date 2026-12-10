@@ -104,12 +104,33 @@ local function evalToken(tok, sim)
 		elseif fn == "collected" then           -- collected(books:12): o colecionável já foi pego (Collect.lua)
 			local kind, id = arg:match("^(%a+):([%w_]+)$")
 			result = kind and ns.Collect and ns.Collect.IsDoneKey and ns.Collect:IsDoneKey(kind, id) or false
+		elseif fn == "knows" then              -- knows(3275): o jogador sabe o feitiço (a receita; #149)
+			local n = tonumber(arg)
+			result = n and ((IsPlayerSpell and IsPlayerSpell(n)) or (ns.IsSpellKnown and ns.IsSpellKnown(n))) and true
+				or false
 		elseif fn == "hasitem" then
 			local id, n = arg:match("^(%d+),?(%d*)$")
-			result = ItemCount(tonumber(id)) >= (tonumber(n) or 1)
+			-- `sim.items` (o "a seguir" das rotas de profissão, #149): o jogador junta o que o plano pede — o material,
+			-- sempre com a quantidade; a ferramenta (`hasitem(id)`, sem ela) é a bolsa de verdade
+			if sim and sim.items and n ~= "" then result = true
+			else result = ItemCount(tonumber(id)) >= (tonumber(n) or 1) end
 		else result = false end
 	elseif tok == "isdead" then
 		result = UnitIsDeadOrGhost("player")
+	elseif tok:match("^skill%a*%(%d+%)[<>=]") then
+		-- skill(186)<125, skillmax(186)>=150: a perícia da linha (Professions.lua, #149); não aprendida fica abaixo
+		local which, id, op, n = tok:match("^(skill%a*)%((%d+)%)([<>=]=?)(%d+)$")
+		local s, m
+		if ns.ProfSkill then s, m = ns.ProfSkill(tonumber(id)) end
+		local v = which == "skillmax" and m or s
+		n = tonumber(n)
+		if not (op and n) then result = false
+		elseif not v then result = op == "<" or op == "<="
+		elseif op == ">=" then result = v >= n
+		elseif op == "<=" then result = v <= n
+		elseif op == ">" then result = v > n
+		elseif op == "<" then result = v < n
+		else result = v == n end
 	elseif tok:match("^level%s*[<>=]") then
 		local op, n = tok:match("^level%s*([<>=]=?)%s*(%d+)$")
 		local lvl = UnitLevel("player")

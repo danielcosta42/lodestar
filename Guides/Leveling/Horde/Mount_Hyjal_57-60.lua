@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mount Hyjal (57-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silithus (55-60)",
-	rev = "ea6d00d7",
+	rev = "5ec11160",
 }, [[
 step
   ding 56
@@ -15,10 +15,6 @@ step
 step
   talk Hyacinth##248367
   accept Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
-step
-  only level>=57
-  talk Thylaen##265586
-  accept Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
 step
   only completed(95316) not completed(91881) not haveq(91881)
   talk Curious Crow##257753
@@ -68,6 +64,10 @@ step
   talk Curious Crow##257753
   turnin Prickly Pinecones##96262 |goto Mount Hyjal 48.26,85.72
 step
+  only level>=57
+  talk Thylaen##265586
+  accept Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
+step
   note Collect 6 samples of Untainted Soil from around the foothills of Mount Hyjal.
   collect 6 Untainted Soil##247889 |q 91754 |goto Mount Hyjal 61.54,83.43
 step
@@ -76,11 +76,11 @@ step
   talk Ketharas##256222
   turnin The Source of the Corruption##91952 |goto Mount Hyjal 73.34,81.88
 step
-  click Loose Cog##650234
-  accept One Person's Trash##94479 |goto Mount Hyjal 75.27,77.39
-step
   note Gather 8 Fel-Slime Ooze.
   collect 8 Fel-Slime Ooze##273008 |q 95380 |goto Mount Hyjal 71.05,77.5 |tip {dropsfrom}Noxious Slime
+step
+  click Loose Cog##650234
+  accept One Person's Trash##94479 |goto Mount Hyjal 75.27,77.39
 step
   note Search the Tainted Foothills for someone interested in the metallic piece you found.
   talk Ketharas##256222
@@ -120,12 +120,10 @@ step
   talk Felflick##263757
   accept A Fitting End##96435 |goto Mount Hyjal 48.58,73.54
 step
-  talk Velician##278305
-  accept The Dying God##96321 |goto Mount Hyjal 36.68,78.23
-step
   note Throw the warlock bones onto the bone pile near the slime pools.
   goto Mount Hyjal 40.76,80.23 |tip Warlock Bones Thrown on Slime Altar
 step
+  click Bone Pile##652449
   turnin A Fitting End##96435 |goto Mount Hyjal 40.83,80.26
 step
   only level>=58
@@ -135,6 +133,9 @@ step
   only haveq(96255)
   note Slay the Awakened Fel Ash Slime.
   kill Awakened Fel Ash Slime##264306 |q 96255 |goto Mount Hyjal 40.71,80.36 |elite
+step
+  talk Velician##278305
+  accept The Dying God##96321 |goto Mount Hyjal 36.68,78.23
 step
   only haveq(96255)
   talk Felflick##263757
@@ -154,6 +155,9 @@ step
   talk Hyacinth##248367
   turnin Leaves to Ligatures##91755 |goto Mount Hyjal 54.05,84.39
 step
+  talk Hyacinth##248367
+  accept Bark Bite##91770 |goto Mount Hyjal 54.05,84.39
+step
   only haveq(91923)
   talk Thylaen##265586
   turnin Celastrus the Bitter##91923 |goto Mount Hyjal 54.83,84.56
@@ -168,9 +172,6 @@ step
   only haveq(96322)
   talk Curious Crow##257753
   turnin A Revenge Now Bitter##96322 |goto Mount Hyjal 48.26,85.72
-step
-  talk Hyacinth##248367
-  accept Bark Bite##91770 |goto Mount Hyjal 54.05,84.39
 step
   talk Curious Crow##257753
   accept An Oldstone But An Old Friend##96131 |goto Mount Hyjal 48.26,85.72
@@ -194,12 +195,6 @@ step
   note Hunt down and destroy the corrupted ancient Sunderbark, then plant a seed in his remains.
   goto Mount Hyjal 63.49,74.29 |tip Seed planted in Sunderbark's remains
 step
-  talk Kaylaena Springwhisper##249235
-  accept Premiere Parts##92008 |goto Mount Hyjal 60.1,61.18
-step
-  talk Kaylaena Springwhisper##249235
-  accept Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
-step
   talk Phoebe Highfeather##260825
   accept Highfeather Helper##92147 |goto Mount Hyjal 54.48,63.91
 step
@@ -208,9 +203,6 @@ step
 step
   talk Skylord Omnuron##254131
   accept Spear of the Skylord##91883 |goto Mount Hyjal 54.31,63.95
-step
-  click Corrupted Growth##651409
-  accept Fetid Corruption##96296 |goto Mount Hyjal 48.54,56.33
 step
   note Slay Zarrat Wormwing and return Omnuron's Spear.
   collect Omnuron's Spear##268998 |q 91883 |goto Mount Hyjal 50.63,57.66 |tip {dropsfrom}Zarrat Wormwing
@@ -221,6 +213,9 @@ step
   note Collect 8 Tarnished Highfeather Bangles from Wormwing Harpy nests.
   collect 8 Tarnished Highfeather Bangle##273164 |q 96252 |goto Mount Hyjal 47.73,59.38
 step
+  click Corrupted Growth##651409
+  accept Fetid Corruption##96296 |goto Mount Hyjal 48.54,56.33
+step
   note Find and remove 6 Corrupted Knots from the trees nearby.
   click Corrupted Growth##651409 |q 96296 |goto Mount Hyjal 48.54,56.33
 step
@@ -230,12 +225,12 @@ step
   talk Shalla'kal##255683
   accept Kits and Cats##93615 |goto Mount Hyjal 31.3,50.3
 step
-  talk Galvinquam Leafsyre##267109
-  accept Sacred Refreshment##96979 |goto Mount Hyjal 32.89,54.44
-step
   note Find Shalla'kal's kittens in the wilds of Mount Hyjal.
   talk Shalla'kal##255683
   turnin Kits and Cats##93615 |goto Mount Hyjal 31.3,50.3
+step
+  talk Galvinquam Leafsyre##267109
+  accept Sacred Refreshment##96979 |goto Mount Hyjal 32.89,54.44
 step
   only completed(92102)
   talk Veteran of the Third War##265375
@@ -262,6 +257,9 @@ step
   talk Brerufa##256978
   turnin Open Season##91696 |goto Mount Hyjal 20.56,71.73
 step
+  talk Brerufa##256978
+  accept Balance Through Strength##93952 |goto Mount Hyjal 20.56,71.73
+step
   talk Eluneth##264089
   accept Eyes of the Watchers##90865 |goto Mount Hyjal 18.78,62.01
 step
@@ -277,9 +275,6 @@ step
   talk Zet'gan##244511
   accept Feathers in Flight##92609 |goto Mount Hyjal 13.82,54.75
 step
-  talk Ortak Lomgok##244512
-  accept Herbs for the Bruised and Weary##96616 |goto Mount Hyjal 12.93,52.85
-step
   only not completed(92449) not haveq(92449)
   talk Zet'gan##244511
   accept Blight No More##95026 |goto Mount Hyjal 13.82,54.75
@@ -287,7 +282,11 @@ step
   talk Kal'tinzan##265788
   accept Flags of Our Forebears##91794 |goto Mount Hyjal 13.77,53.06
 step
+  talk Ortak Lomgok##244512
+  accept Herbs for the Bruised and Weary##96616 |goto Mount Hyjal 12.93,52.85
+step
   note Find the Veteran of the Third War's scabbard near Elderwild.
+  click Embroidered Scabbard##654121
   turnin Anywhere But Here##92100 |goto Mount Hyjal 8.75,46.48
 step
   click Embroidered Scabbard##654121
@@ -323,9 +322,6 @@ step
   note Use the Survivor's Torch on the Bone Pile, then collect the Reanimator's Amulet.
   collect Reanimator's Amulet##268573 |q 92592 |goto Mount Hyjal 26.67,54.13 |tip {dropsfrom}Scourge Reanimator
 step
-  click Old Wardrobe##656815
-  accept Sawyer's Legacy##97001 |goto Mount Hyjal 33.29,40.96
-step
   note Collect 12 Hyjal Silphium.
   collect 12 Hyjal Silphium##274979 |q 96616 |goto Mount Hyjal 34.24,44.19
 step
@@ -358,8 +354,17 @@ step
   talk Phoebe Highfeather##260825
   turnin Fetid Corruption##96296 |goto Mount Hyjal 54.48,63.91
 step
+  talk Kaylaena Springwhisper##249235
+  accept Premiere Parts##92008 |goto Mount Hyjal 60.1,61.18
+step
+  talk Kaylaena Springwhisper##249235
+  accept Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
+step
   note Destroy 15 Tainted Shrubbery for Kaylaena Springwhisper at the workshop in the Tainted Foothills.
   kill Tainted Shrubbery##248395 |q 92594 |goto Mount Hyjal 62.8,70.02
+step
+  talk Kaylaena Springwhisper##249235
+  turnin Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
 step
   note Take the Faintly Glowing Branch to Ketharas.
   talk Ketharas##256222
@@ -369,33 +374,33 @@ step
   talk Thark Gorax##266802
   accept Farsight Guided##96830 |goto Mount Hyjal 79.94,70.69
 step
-  talk Kaylaena Springwhisper##249235
-  turnin Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
+  talk Sebelia##243815
+  accept Mending Communications##93197 |goto Mount Hyjal 70.87,51.55
+step
+  only level>=57
+  talk Tiala Whitemane##40833
+  accept A Thorn in the Paw##93407 |goto Mount Hyjal 68.85,50.6
+step
+  talk Tiala Whitemane##40833
+  accept Return to Jereman##99670 |goto Mount Hyjal 68.85,50.6
 step
   only haveq(92020)
   note Take Hol'anyee's Big Book of Big Lizards to a druid at the summit of Mount Hyjal.
   talk Tiala Whitemane##40833
   turnin Hol'anyee's Big Book of Big Lizards##92020 |goto Mount Hyjal 68.85,50.6
 step
-  note Deliver Galvinquam's Belongings to Marn Euhron in the Summit.
-  talk Marn Euhorn##264795
-  turnin Trail Assist##96991 |goto Mount Hyjal 68.3,46.71
-step
-  talk Sebelia##243815
-  accept Mending Communications##93197 |goto Mount Hyjal 70.87,51.55
-step
-  talk Marn Euhorn##264795
-  accept Cleansing Winds##92017 |goto Mount Hyjal 68.3,46.71
+  talk Thisalee Crow##254915
+  accept Cult Closure##93584 |goto Mount Hyjal 68.99,49.99
 step
   talk Toron Rockhoof##243855
   accept Twisted Tools##92533 |goto Mount Hyjal 68.88,48.35
 step
-  only level>=57
-  talk Tiala Whitemane##40833
-  accept A Thorn in the Paw##93407 |goto Mount Hyjal 68.85,50.6
+  note Deliver Galvinquam's Belongings to Marn Euhron in the Summit.
+  talk Marn Euhorn##264795
+  turnin Trail Assist##96991 |goto Mount Hyjal 68.3,46.71
 step
-  talk Thisalee Crow##254915
-  accept Cult Closure##93584 |goto Mount Hyjal 68.99,49.99
+  talk Marn Euhorn##264795
+  accept Cleansing Winds##92017 |goto Mount Hyjal 68.3,46.71
 step
   talk Marn Euhorn##264795
   accept Power Wash##96301 |goto Mount Hyjal 68.3,46.71
@@ -403,15 +408,8 @@ step
   note Enter the Well of Eternity and observe its effects on the Venom-dripping Heart.
   collect Vacant Heart##274163 |q 96301 |goto Mount Hyjal 68.3,46.71
 step
-  talk Tiala Whitemane##40833
-  accept Return to Jereman##99670 |goto Mount Hyjal 68.85,50.6
-step
   talk Marn Euhorn##264795
   turnin Power Wash##96301 |goto Mount Hyjal 68.3,46.71
-step
-  only level>=57
-  click Bookshelf##710894
-  accept Challenger of the Gods##93521 |goto Mount Hyjal 76.93,35.44
 step
   note Recover a Wicked Ritualist's Kris and a Recoiling Gnarlybark Staff from Blackthorne cultists.
   collect Recoiling Gnarlybark Staff##273828 |q 92533/2 |goto Mount Hyjal 73.01,34.16 |tip {dropsfrom}Blackthorne Adept, Blackthorne Priest
@@ -424,6 +422,10 @@ step
   note Kill 10 Blackthorne Adepts and 10 Wild-branded Cultists.
   kill Blackthorne Cultist##249551 |q 93584/1 |goto Mount Hyjal 72.35,40.4
   kill Blackthorne Adept##264570 |q 93584 |goto Mount Hyjal 73.01,34.16
+step
+  only level>=57
+  click Bookshelf##710894
+  accept Challenger of the Gods##93521 |goto Mount Hyjal 76.93,35.44
 step
   talk Toron Rockhoof##243855
   turnin Twisted Tools##92533 |goto Mount Hyjal 68.88,48.35
@@ -440,6 +442,9 @@ step
   talk Thisalee Crow##254915
   turnin Cult Closure##93584 |goto Mount Hyjal 68.99,49.99
 step
+  talk Thisalee Crow##254915
+  accept Memory Mist##96303 |goto Mount Hyjal 68.99,49.99
+step
   only completed(93407)
   talk Tiala Whitemane##40833
   accept Summit Sentries##93127 |goto Mount Hyjal 68.85,50.6
@@ -447,9 +452,6 @@ step
   only completed(93407) level>=57
   talk Tiala Whitemane##40833
   accept A Thorny Solution##93547 |goto Mount Hyjal 68.85,50.6
-step
-  talk Thisalee Crow##254915
-  accept Memory Mist##96303 |goto Mount Hyjal 68.99,49.99
 step
   only haveq(93127)
   note Reactivate the sentinel stones north, west, and south around the Blackthorne cultists.
@@ -494,6 +496,9 @@ step
   talk Jereman##267158
   turnin Return to Jereman##99670 |goto Mount Hyjal 41.15,45.16
 step
+  click Old Wardrobe##656815
+  accept Sawyer's Legacy##97001 |goto Mount Hyjal 33.29,40.96
+step
   only completed(92102)
   talk Veteran of the Third War##265375
   accept Soldier's Solace##96558 |goto Mount Hyjal 27.5,50.9
@@ -503,6 +508,7 @@ step
   goto Mount Hyjal 28.8,52.68 |tip Spirits put to rest
 step
   only completed(92102)
+  click Battle Cache##613848
   turnin Soldier's Solace##96558 |goto Mount Hyjal 29,52.8
 step
   talk Kal'tinzan##265788
@@ -519,6 +525,9 @@ step
   talk Ortak Lomgok##244512
   turnin Herbs for the Bruised and Weary##96616 |goto Mount Hyjal 12.93,52.85
 step
+  talk Ortak Lomgok##244512
+  accept A Rest Without Pain##96622 |goto Mount Hyjal 12.93,52.85
+step
   only not completed(96833) not haveq(96833)
   note Look for signs of Horde in the northwest of Mount Hyjal.
   talk Ortak Lomgok##244512
@@ -527,9 +536,6 @@ step
   note Take the War Paint Wrap to someone who may recognize it.
   talk Zet'gan##244511
   turnin Tribal Colors##96998 |goto Mount Hyjal 13.82,54.75
-step
-  talk Ortak Lomgok##244512
-  accept A Rest Without Pain##96622 |goto Mount Hyjal 12.93,52.85
 step
   talk Zet'gan##244511
   accept Wrap Return##96999 |goto Mount Hyjal 13.82,54.75
@@ -546,8 +552,8 @@ step
   talk Ortak Lomgok##244512
   turnin A Rest Without Pain##96622 |goto Mount Hyjal 12.93,52.85
 step
-  talk Brerufa##256978
-  accept Balance Through Strength##93952 |goto Mount Hyjal 20.56,71.73
+  talk Fennar Mossmane##256626
+  accept Water of Hyjal##95273 |goto Mount Hyjal 20.16,77.99
 step
   talk Fennar Mossmane##256626
   accept Herbs of the Hollow##93828 |goto Mount Hyjal 20.16,77.99
@@ -560,9 +566,6 @@ step
 step
   note Fill a waterskin provided by Fennar Mossmane at the pond outside of the Deadwood Furbolg den.
   collect Filled Hyjal Waterskin##263030 |q 93830 |goto Mount Hyjal 20.16,77.99
-step
-  talk Elder Pinespeaker##256650
-  accept Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
 step
   talk Dala Fairmaw##256629
   accept Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
@@ -580,7 +583,13 @@ step
   turnin Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
 step
   talk Elder Mistpaw##256627
+  accept Deeproar Down##95107 |goto Mount Hyjal 21.77,78.98
+step
+  talk Elder Mistpaw##256627
   accept Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
+step
+  talk Elder Pinespeaker##256650
+  accept Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
 step
   talk Elder Pinespeaker##256650
   accept Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
@@ -596,18 +605,12 @@ step
   talk Elder Pinespeaker##256650
   turnin Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
 step
-  talk Elder Mistpaw##256627
-  accept Deeproar Down##95107 |goto Mount Hyjal 21.77,78.98
-step
   talk Elder Pinespeaker##256650
   accept Mystic Mix##95108 |goto Mount Hyjal 21.77,79.37
 step
   note Kill two Deadwood Death Mystics and destroy two Deadwood Cauldrons within Deadwood Den.
   talk Elder Mistpaw##256627
   turnin Mystic Mix##95108 |goto Mount Hyjal 21.77,78.98
-step
-  talk Fennar Mossmane##256626
-  accept Water of Hyjal##95273 |goto Mount Hyjal 20.16,77.99
 step
   note Collect 5 Grand Hippogryph Feathers and 3 Oily Chimaera Hair for Marn.
   collect 5 Grand Hippogryph Feather##274287 |q 92017/1 |goto Mount Hyjal 36.48,66.77 |tip {dropsfrom}Mountain Squallclimber
@@ -640,6 +643,9 @@ step
   talk Osi Mistpaw##256646
   turnin Of Friend and Fur##92111 |goto Mount Hyjal 21.08,80.19
 step
+  talk Osi Mistpaw##256646
+  accept Sweetpaw Jam##93831 |goto Mount Hyjal 21.08,80.19
+step
   talk Elder Pinespeaker##256650
   turnin Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
 step
@@ -648,9 +654,6 @@ step
 step
   talk Fennar Mossmane##256626
   turnin Water of Hyjal##95273 |goto Mount Hyjal 20.16,77.99
-step
-  talk Osi Mistpaw##256646
-  accept Sweetpaw Jam##93831 |goto Mount Hyjal 21.08,80.19
 step
   note Gather 30 Bear Berries from Hyjal and return to Osi Mistpaw.
   collect 30 Bear Berries##262818 |q 93831 |goto Mount Hyjal 30.65,73.42
@@ -668,14 +671,11 @@ step
   talk Elder Mistpaw##256627
   turnin Meet the Elders##91697 |goto Mount Hyjal 21.77,78.98
 step
-  talk Suma Mossmane##260661
-  accept Barkbound Blessings##93825 |goto Mount Hyjal 20.82,79.81
-step
   talk Elder Mistpaw##256627
   accept Deal Dread to Deadwood##93826 |goto Mount Hyjal 21.77,78.98
 step
-  talk Thobon Sapclaw##256660
-  accept Windswept Wards##93827 |goto Mount Hyjal 18.52,78.6
+  talk Suma Mossmane##260661
+  accept Barkbound Blessings##93825 |goto Mount Hyjal 20.82,79.81
 step
   note Gather 12 clumps of Moonveil Moss and return to Suma Mossmane.
   collect 12 Moonveil Moss##262802 |q 93825 |goto Mount Hyjal 32.28,68.02
@@ -689,6 +689,9 @@ step
 step
   talk Elder Pinespeaker##256650
   turnin Deal Dread to Deadwood##93826 |goto Mount Hyjal 21.77,79.37
+step
+  talk Thobon Sapclaw##256660
+  accept Windswept Wards##93827 |goto Mount Hyjal 18.52,78.6
 step
   only not completed(95027) not haveq(95027) haveq(92446)
   talk Zet'gan##244511
@@ -871,6 +874,7 @@ step
   note Find the Veteran of the Third War's markings of significance on the Great Lift.
   goto Thousand Needles 31.93,24.01 |tip Tobin's spot visited
 step
+  click Carving##652438
   turnin Lifted by Legacy##92101 |goto Thousand Needles 31.93,24.06 |tip {turninat}Thousand Needles
 step
   note Take the Sawyer Family Ledger to Abigail Sawyer in Undercity's War Quarter.

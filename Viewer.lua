@@ -22,6 +22,7 @@ local EMPTY_H = 236
 
 local frame
 local rowPool, distRows, timedRows, previewPool, tabPool = {}, {}, {}, {}, {}
+V._preview = previewPool                  -- a fila "a seguir" (o ui-smoke lê)
 
 local function verbLabel(verb)
 	if verb == "note" then return "" end
@@ -53,6 +54,7 @@ local function guideTitle(key)
 	local name = shortName(key)
 	if key and key:match("^Leveling/") then name = localizedZone(name) end
 	if ns.LogRoute and key == ns.LogRoute.KEY then name = ns.L.LOGR_GUIDE end      -- a aba da rota do diário (#144)
+	if ns.Profs and ns.Profs.TitleOf then name = ns.Profs.TitleOf(key) or name end      -- a rota de profissão (#149)
 	return name
 end
 
@@ -936,13 +938,27 @@ function V:Refresh()
 		by = by + 30 + 10
 	end
 
-	-- a seguir
+	-- a seguir. Nas rotas de profissão (#149) como se o jogador seguisse o plano: o material que ele junta está na
+	-- bolsa (`hasitem` vale; o "juntar mais", `not hasitem`, não entra), e o "criar de novo" do mesmo lote (o mesmo
+	-- `complete`, skill(id)>=fim, do criar atual ou do último mostrado) não se repete
 	local shown = 0
 	local idx = cur + 1
 	local py = by + 16
+	local plano = ns.Profs and ns.Profs.IsRoute and ns.Profs.IsRoute(guide.key)
+		and { haveq = {}, completed = {}, items = true } or nil
+	local function fimDe(st)
+		for _, g in ipairs(st and st.goals or {}) do if g.verb == "craft" then return g.complete end end
+	end
+	local ultimoFim = fimDe(guide.steps[cur])
+	-- no meio do juntar mais (o material acabou), os outros juntar mais seguidos valem pela bolsa de verdade
+	local function juntar(st) return ((st and st.only) or ""):find("not hasitem(", 1, true) ~= nil end
+	local juntando = plano and juntar(guide.steps[cur])
 	while shown < 2 and guide.steps[idx] do
 		local s = guide.steps[idx]
-		if ns:IsStepActive(s) then
+		local fim = fimDe(s)
+		if not juntar(s) then juntando = false end
+		if ns:IsStepActive(s, not juntando and plano or nil) and not (fim and fim == ultimoFim) then
+			if fim then ultimoFim = fim end
 			shown = shown + 1
 			local p = previewPool[shown]
 			if not p then

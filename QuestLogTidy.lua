@@ -26,10 +26,12 @@ local function routeLists()
 			lists[#lists + 1] = { steps = ns.ensureParsed(g), from = from }
 		end
 	end
+	-- a aba da rota do diário e a de profissão (#149) não são a rota: conta o guia de antes (a cadeia inteira)
 	local g, from = ns.currentGuide, ns.char.currentStep
-	if g and g.key == dyn then
+	local n0 = 0
+	while g and n0 < 10 and (g.key == dyn or (ns.Profs and ns.Profs.IsRoute(g.key))) do
 		local prev = g.meta and g.meta.next
-		g, from = prev and ns.guides[prev], prev and ns.char.steps[prev] or 1
+		g, from, n0 = prev and ns.guides[prev], prev and ns.char.steps[prev] or 1, n0 + 1
 	end
 	if g then
 		add(g, from)

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Teldrassil (48-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Tanaris (50-54)",
-	rev = "5048c460",
+	rev = "d4b4acd0",
 }, [[
 step
   ding 43
@@ -58,6 +58,7 @@ step
   collect Stave of Equinex##9306 |q 2879 |goto Feralas 38.83,13.17 |tip {dropsfrom}Equinex Monolith
 step
   only completed(2944)
+  click Equinex Monolith##144063
   turnin The Stave of Equinex##2879 |goto Feralas 38.83,13.17 |tip {turninat}Feralas
 step
   only completed(2944)

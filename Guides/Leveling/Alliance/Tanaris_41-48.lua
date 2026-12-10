@@ -5,10 +5,36 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (41-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Feralas (43-48)",
-	rev = "d564a6ce",
+	rev = "e86099ca",
 }, [[
 step
   ding 40
+step
+  click Wanted Poster##142122
+  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
+step
+  only level>=40
+  click Wanted Poster##142122
+  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
+step
+  only level>=40
+  talk Haughty Modiste##15165
+  accept Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
+step
+  only level>=40
+  talk Yeh'kinya##8579
+  accept Screecher Spirits##3520 |goto Tanaris 66.99,22.36
+step
+  talk Security Chief Bilgewhizzle##7882
+  accept Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
+step
+  only level>=40
+  talk Security Chief Bilgewhizzle##7882
+  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
+step
+  only level>=40
+  talk Stoley##7881
+  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
 step
   only completed(95296)
   talk Wharfmaster Steamfizzle##260405
@@ -23,8 +49,9 @@ step
   talk Tazzik##260857
   accept Coming to Collect##95312 |goto Tanaris 67.35,23.98
 step
-  note {fp}Bera Stonehammer
-  goto Tanaris 51.01,29.34 |tip {vendor}
+  only level>=40
+  talk Spigot Operator Luglunket##7408
+  accept Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
 step
   only haveq(1188)
   note Bring the Seaforium Booster to Shreev in Gadgetzan.
@@ -61,10 +88,6 @@ step
   talk Chief Engineer Bilgewhizzle##7407
   accept More Wastewander Justice##1691 |goto Tanaris 52.46,28.51
 step
-  only level>=40
-  talk Spigot Operator Luglunket##7408
-  accept Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
-step
   only haveq(1691)
   note Take down 10 Wastewander Shadow Mages, 8 Wastewander Rogues, and 6 Wastewander Assassins for Chief Engineer Bilgewhizzle in Gadgetzan.
   kill Wastewander Shadow Mage##5617 |q 1691/3 |goto Tanaris 61.97,35.46
@@ -92,25 +115,13 @@ step
   talk Jhordy Lapforge##14743
   turnin Gnomish Garbage##97536 |goto Tanaris 52.3,26.89
 step
-  only level>=40
-  talk Yeh'kinya##8579
-  accept Screecher Spirits##3520 |goto Tanaris 66.99,22.36
+  only level>=42
+  talk Curgle Cranklehop##7763
+  accept Handle With Care##3022 |goto Tanaris 52.36,26.91
 step
-  only level>=40
-  talk Stoley##7881
-  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
-step
-  only level>=40
-  click Wanted Poster##142122
-  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
-step
-  only level>=40
-  talk Haughty Modiste##15165
-  accept Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
-step
-  only level>=40
-  talk Security Chief Bilgewhizzle##7882
-  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
+  only level>=44
+  talk Andi Lynn##11758
+  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
 step
   only completed(95296)
   note Confront Tazzik in Steamwheedle Port in Tanaris.
@@ -155,21 +166,21 @@ step
   talk Security Chief Bilgewhizzle##7882
   turnin Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
 step
-  click Wanted Poster##142122
-  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
-step
   note Bring the head of Caliph Scorpidsting to Chief Engineer Bilgewhizzle in Gadgetzan.
   collect Caliph Scorpidsting's Head##8723 |q 2781 |goto Tanaris 61.77,38.17 |tip {dropsfrom}Caliph Scorpidsting
 step
   talk Chief Engineer Bilgewhizzle##7407
   turnin WANTED: Caliph Scorpidsting##2781 |goto Tanaris 52.46,28.51
 step
+  only level>=44
+  talk Marin Noggenfogger##7564
+  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
+step
+  note {fp}Bera Stonehammer
+  goto Tanaris 51.01,29.34 |tip {vendor}
+step
   talk Senior Surveyor Fizzledowser##7724
   accept Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
-step
-  only level>=42
-  talk Curgle Cranklehop##7763
-  accept Handle With Care##3022 |goto Tanaris 52.36,26.91
 step
   note Use the untapped dowsing widget near the pool of water by Sandsorrow Watch. Once you have collected the sample, return the tapped dowsing widget to Senior Surveyor Fizzledowser in Gadgetzan.
   collect Tapped Dowsing Widget##8585 |q 992 |goto Tanaris 39,29 |tip {dropsfrom}Sandsorrow Watch Water Hole
@@ -195,17 +206,18 @@ step
   talk Alchemist Pestlezugg##5594
   turnin Noxious Lair Investigation##82 |goto Tanaris 50.89,26.96
 step
-  talk Security Chief Bilgewhizzle##7882
-  accept Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
+  talk Senior Surveyor Fizzledowser##7724
+  accept The Scrimshank Redemption##10 |goto Tanaris 50.21,27.48
 step
   note Security Chief Bilgewhizzle of Steamwheedle Port in Tanaris wants you to recover a particularly shiny bangle bracelet lost near the Dunemaul ogre compound.
   collect Brilliantly Polished Bangle##278186 |q 97530 |goto Tanaris 41.99,72.66 |tip {dropsfrom}Dunemaul Ogre, Dunemaul Enforcer, Dunemaul Ogre Mage
 step
+  only level>=43
+  talk Marvon Rivetseeker##7771
+  accept Gahz'ridian##3161 |goto Tanaris 52.71,45.92
+step
   talk Security Chief Bilgewhizzle##7882
   turnin Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
-step
-  talk Senior Surveyor Fizzledowser##7724
-  accept The Scrimshank Redemption##10 |goto Tanaris 50.21,27.48
 step
   only level>=43 hasitem(8623)
   use OOX-17/TN Distress Beacon##8623 |tip It starts the quest.
@@ -218,10 +230,6 @@ step
 step
   note Discover the fate of Junior Surveyor Scrimshank, and bring either him or his surveying equipment to Senior Surveyor Fizzledowser in Gadgetzan.
   collect Scrimshank's Surveying Gear##8593 |q 10 |goto Tanaris 55.96,71.17
-step
-  only level>=43
-  talk Marvon Rivetseeker##7771
-  accept Gahz'ridian##3161 |goto Tanaris 52.71,45.92
 step
   only haveq(3161)
   note Marvon Rivetseeker in Tanaris wants you to collect 30 Gahz'ridian Ornaments.
@@ -244,14 +252,6 @@ step
   talk Alchemist Pestlezugg##5594
   accept Insect Part Analysis##113 |goto Tanaris 50.89,26.96
 step
-  only level>=44
-  talk Marin Noggenfogger##7564
-  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
-step
-  only level>=44
-  talk Andi Lynn##11758
-  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
-step
   note Deliver the report to Senior Surveyor Fizzledowser in Gadgetzan. Be sure he gives you a copy of the report, as Alchemist Pestlezugg has requested.
   talk Senior Surveyor Fizzledowser##7724
   turnin Insect Part Analysis##113 |goto Tanaris 50.21,27.48
@@ -273,13 +273,13 @@ step
   talk Marin Noggenfogger##7564
   turnin The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
 step
-  only haveq(5863)
-  talk Andi Lynn##11758
-  turnin The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
-step
   only completed(2605) level>=44
   talk Marin Noggenfogger##7564
   accept In Good Taste##2606 |goto Tanaris 51.81,28.66
+step
+  only haveq(5863)
+  talk Andi Lynn##11758
+  turnin The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
 step
   only haveq(2606)
   note Marin Noggenfogger wants you to speak with Sprinkle in Gadgetzan.

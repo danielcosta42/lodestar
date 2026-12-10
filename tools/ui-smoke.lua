@@ -186,7 +186,9 @@ G.C_QuestLog = {
 }
 G.C_Item = {
 	GetItemInfo = function() return nil end, GetItemInfoInstant = function(id) return id, nil, nil, nil end,
-	GetItemCount = function() return 0 end, RequestLoadItemDataByID = noop, GetItemStats = function() return nil end,
+	-- a bolsa de mentira (FAKE_BAG[item] = n): o Guide lê a função na carga, então a tabela muda e a função fica
+	GetItemCount = function(id) return G.FAKE_BAG and G.FAKE_BAG[id] or 0 end, RequestLoadItemDataByID = noop,
+	GetItemStats = function() return nil end,
 	IsEquippableItem = function() return false end, GetItemIconByID = function() return 134400 end,
 	IsEquippedItem = function() return false end,
 }
@@ -654,7 +656,7 @@ step("TravelPanel height", function()
 end)
 for _, id in ipairs({ "home", "leveling", "dungeons", "gear", "collections", "legacy", "rares", "characters",
 	"class", "dungeonguides", "reputation",
-	"attunements", "events" }) do
+	"attunements", "events", "professions" }) do
 	step("Hub:" .. id, function() ns.Hub:Show(id); ns.Hub:Show(id) end)
 end
 -- o modo Sets do Equipamento (#147): a lista da classe (guerreiro, Aliança), o detalhe com as peças e onde fazer
@@ -692,6 +694,897 @@ step("GearSets", function()
 		"o 0.5 do guerreiro da Aliança não abre o Dungeon Set 2: " .. tostring(g8937 and g8937.key))
 	page.mode.buttons[1]:Click()
 	assert(page.table:IsShown() and not page.sets:IsShown(), "voltar ao modo Agora")
+end)
+-- Profissões (#149): a página com o plano de cada uma, a rota viva (treino, circuito, criação) e as condições de skill
+step("Professions", function()
+	local P = ns.Profs
+	local n0, s0 = ns.NumSkillLines, ns.SkillLine
+	local skills = { { name = "Mining", rank = 60, maxRank = 75 }, { name = "Blacksmithing", rank = 30, maxRank = 75 } }
+	ns.NumSkillLines = function() return #skills end
+	ns.SkillLine = function(i) return skills[i] end
+	local s, m = P.Skill(186)
+	assert(s == 60 and m == 75 and P.Skill(171) == nil, "o skill lido do cliente")
+	assert(ns:EvalCondition("skill(186)<65") and not ns:EvalCondition("skill(186)>=65")
+		and ns:EvalCondition("skillmax(186)>=75") and not ns:EvalCondition("skill(171)>=1")
+		and ns:EvalCondition("skill(171)<1"), "as condições de skill no guia")
+	for _, l in ipairs(P.LINES) do
+		local plan = P:Build(l.id)
+		assert(plan and plan.itens and plan.linhas, "o plano de " .. l.en)
+	end
+	local mine = P:Build(186)
+	local temLoop, temTreino
+	for _, it in ipairs(mine.itens) do
+		if it.kind == "loop" then temLoop = true end
+		if it.kind == "train" and it.cap == 150 then temTreino = true end
+	end
+	assert(temLoop and temTreino, "Mineração 60/75: o treino de Jornaleiro e o circuito")
+	-- os treinos especiais: o livro de Culinária de Especialista e o Artesão da Ferraria (Brikk Keencraft)
+	skills[3] = { name = "Cooking", rank = 140, maxRank = 150 }
+	local fac = UnitFactionGroup("player") == "Horde" and "H" or "A"
+	local livro
+	for _, it in ipairs(P:Build(185).itens) do
+		if it.kind == "train" and it.cap == 225 then livro = it end
+	end
+	assert(livro and livro.npc == ns.profSpecial[185].EXPERT[fac].id and livro.note:find("Expert Cookbook", 1, true),
+		"Culinária 140/150: o livro de Especialista no vendedor da facção")
+	skills[2] = { name = "Blacksmithing", rank = 210, maxRank = 225 }
+	local mestre
+	for _, it in ipairs(P:Build(164).itens) do
+		if it.kind == "train" and it.cap == 300 then mestre = it end
+	end
+	assert(mestre and mestre.npc == 2836, "Ferraria 210/225: o Artesão com Brikk Keencraft")
+	skills[2], skills[3] = { name = "Blacksmithing", rank = 30, maxRank = 75 }, nil
+	local bs = P:Build(164)
+	local temCraft, ultimo, refaz = false, 30, false
+	local SHORT = ns.L.PROF_CRAFT_SHORT:format(0):match("^[^0]+")
+	-- o próximo passo que não é material (a compra da receita conta: é aprender)
+	local function proximo(lista, i)
+		for j = i + 1, #lista do
+			local o = lista[j]
+			if not ((o.kind == "buy" or o.kind == "collect") and not o.spell) then return o end
+		end
+	end
+	for i, it in ipairs(bs.itens) do
+		if it.kind == "craft" then
+			temCraft = true
+			-- o de criar de novo (depois de juntar mais) repete o fim do lote; os outros, não se sobrepõem
+			assert(it.to > ultimo or (refaz and it.to == ultimo),
+				"Ferraria: as faixas não se sobrepõem (" .. it.to .. " depois de " .. ultimo .. ")")
+			-- no meio da receita, o criar sai sem o material (need: o lote seguinte cobre); no fim dela, espera o
+			-- skill (a receita seguinte pode pedir o skill que falta)
+			local o = proximo(bs.itens, i)
+			local meio = o and o.kind == "craft" and o.name == it.name
+			assert((meio and it.need and #it.need > 0) or (not meio and not it.need),
+				it.name .. " até " .. it.to .. ": need " .. tostring(it.need ~= nil) .. " (meio " .. tostring(meio) .. ")")
+			ultimo, refaz = it.to, false
+		elseif (it.kind == "buy" or it.kind == "collect") and not it.sem then      -- a ferramenta não tem faixa
+			local junta = it.note and it.note:find(SHORT, 1, true)
+			assert(it.to and (it.to > ultimo or (junta and it.to == ultimo)), "o material vale só até o fim da faixa dele")
+			assert(not junta == not it.ifless, "juntar mais só com menos que o pedido na bolsa (ifless)")
+			if junta then refaz = true end
+		end
+	end
+	assert(temCraft and ultimo == 300, "Ferraria: do 30 ao 300 (" .. ultimo .. ")")
+	-- cada receita de treinador que o plano usa tem o passo de aprender antes do primeiro "fazer" dela
+	local aprende, ok2 = {}, true
+	for _, it in ipairs(bs.itens) do
+		if it.kind == "learnrc" then aprende[it.spell] = true end
+		if it.kind == "craft" then
+			for _, r in ipairs(ns.profRecipes[164]) do
+				if r.n == it.name and r.src == 0 and not r.a and not aprende[r.id] then ok2 = false end
+			end
+		end
+	end
+	assert(ok2, "Ferraria: aprender a receita no treinador antes de fazê-la")
+	-- As ferramentas (#149): o cliente pede a ferramenta na bolsa para criar (o martelo, o bastão rúnico, a chave) e
+	-- para colher (a picareta, a faca; a vara equipada). Sem ela, a rota compra (ou cria) antes do primeiro passo que
+	-- pede; o passo sai com qualquer item que serve na bolsa.
+	local function comFerramentas(id, itens)
+		local tem, viu = {}, {}
+		local function serve(cat)
+			for _, x in ipairs(ns.profTools[cat].sat) do
+				if tem[x] or (G.FAKE_BAG and G.FAKE_BAG[x]) then return true end
+			end
+		end
+		for i, it in ipairs(itens) do
+			-- minerar (o minério, a barra) e esfolar da parceira pedem a picareta e a faca
+			if it.kind == "collect" then
+				local k = (ns.profReagents[it.item][3] or ""):match("^(%a+)")
+				local c = (k == "m" or k == "smelt") and 165 or k == "s" and 166 or nil
+				assert(not c or serve(c), id .. ": " .. it.name .. " sem a ferramenta da parceira")
+			end
+			if it.sem then
+				-- o passo da ferramenta: some com qualquer item que serve (o `only` com not hasitem de cada um)
+				assert(it.kind ~= "loop" and #it.sem > 0, id .. ": a ferramenta sem a lista do que serve")
+				local propria = false                 -- a compra da ferramenta (o item está na lista do que serve)
+				for _, x in ipairs(it.sem) do if x == it.item then propria = true end end
+				if it.kind == "buy" and propria then tem[it.item] = true; viu[#viu + 1] = it end
+				if it.kind == "craft" then
+					assert(it.tool and it.n == 1 and not it.to, id .. ": criar 1 ferramenta, até tê-la na bolsa")
+					tem[it.tool] = true; viu[#viu + 1] = it
+				end
+			elseif it.kind == "craft" then
+				for _, rc in ipairs(ns.profRecipes[id]) do
+					if rc.n == it.name then
+						for _, c in ipairs(rc.tl or {}) do
+							assert(serve(c), id .. ": " .. it.name .. " sem a ferramenta " .. ns.profTools[c].n)
+						end
+					end
+				end
+			elseif it.kind == "loop" then
+				local c = ns.profLineTools[id]
+				assert(not c or serve(c), id .. ": colher sem a ferramenta")
+			end
+		end
+		return viu
+	end
+	local vbs = comFerramentas(164, bs.itens)
+	-- (com Mineração 60, a barra vem de minerar: a picareta antes, e o martelo)
+	local martelo, picareta = nil, nil
+	for k, v in ipairs(vbs) do
+		if v.item == 5956 then martelo = v end
+		if v.item == 2901 then picareta = k end
+	end
+	assert(martelo and martelo.note == ns.L.PROF_TOOL_BUY and martelo.zone, "Ferraria: comprar o Blacksmith Hammer no vendedor")
+	assert(picareta, "Ferraria com Mineração: a picareta para minerar o material")
+	local corpo = P.Body(164, bs.itens)
+	assert(corpo:find("only not hasitem(5956) not hasitem(260811)", 1, true)
+		and corpo:find("buy 1 Blacksmith Hammer##5956", 1, true), "o passo do martelo some com ele na bolsa")
+	local pagina = false
+	for _, l in ipairs(bs.linhas) do if l.title == ns.L.PROF_TOOL_T:format("Blacksmith Hammer") then pagina = true end end
+	assert(pagina, "a página mostra o martelo")
+	-- já com o martelo (ou o que serve) na bolsa: nenhum passo
+	G.FAKE_BAG = { [260811] = 1 }
+	assert(#comFerramentas(164, P:Build(164).itens) == 0, "Ferraria com a ferramenta: sem comprar o martelo")
+	G.FAKE_BAG = nil
+	-- Encantamento do zero: o Runed Copper Rod (receita automática) antes do primeiro encantamento, com o material
+	local enc = P:Build(333)
+	local venc = comFerramentas(333, enc.itens)
+	assert(venc[1] and venc[1].tool == 6218, "Encantamento: criar o Runed Copper Rod")
+	local ce = P.Body(333, enc.itens)
+	local soRod = ce:match("  only ([^\n]*)\n[^\n]*\n  craft 1× Runed Copper Rod |complete hasitem%(6218%)")
+	assert(soRod and soRod:find("not hasitem(6218) not hasitem(6339)", 1, true), "o criar do bastão: " .. tostring(soRod))
+	assert(ns:EvalCondition(soRod), "sem o bastão, o passo vale")
+	G.FAKE_BAG = { [6339] = 1 }
+	assert(not ns:EvalCondition(soRod), "com o bastão de prata, o de cobre não se cria")
+	G.FAKE_BAG = nil
+	local temSilver = false
+	for _, v in ipairs(venc) do if v.tool == 6339 then temSilver = true end end
+	assert(temSilver, "Encantamento: o Runed Silver Rod para as receitas do 110 em diante")
+	-- a receita da ferramenta se aprende na mesma visita ao treinador (com as receitas que o skill já deixa)
+	local function mesmaVisita(itens, sp, nome)
+		for k, it in ipairs(itens) do
+			if it.kind == "learnrc" and it.spell == sp then
+				local a = itens[k - 1]
+				return it.note == ns.L.PROF_LEARN_TOOL:format(nome) and a and a.kind == "learnrc" and a.npc == it.npc
+			end
+		end
+	end
+	assert(mesmaVisita(enc.itens, 7795, "Runed Silver Rod"), "Encantamento: o Runed Silver Rod na mesma visita ao treinador")
+	-- a ferramenta da primeira receita da visita também (o Truesilver Rod com o Enchant Cloak - Greater Defense)
+	for k, it in ipairs(enc.itens) do
+		if it.kind == "learnrc" and it.sem then
+			local a, d = enc.itens[k - 1], enc.itens[k + 1]
+			assert((a and a.kind == "learnrc" and a.npc == it.npc) or (d and d.kind == "learnrc" and d.npc == it.npc),
+				"Encantamento: a receita da ferramenta " .. it.spell .. " numa volta só ao treinador")
+		end
+	end
+	-- a receita que pede a ferramenta que não dá para ter no skill dela (o Runed Arcanite Rod só no 290, de item
+	-- que não se vende) fica fora do plano, por mais barata que seja
+	local barata = { id = 999001, n = "Teste Arcanite", item = 0, c = 1, min = 1, y = 300, g = 300, src = 0, a = 1,
+		tl = { 377 }, r = { 247786, 1 } }
+	table.insert(ns.profRecipes[333], barata)
+	local usou = false
+	for _, it in ipairs(P:Build(333).itens) do if it.name == barata.n then usou = true end end
+	table.remove(ns.profRecipes[333])
+	assert(not usou, "Encantamento: a receita sem o bastão que dá para ter ficou no plano")
+	-- Engenharia do zero: o martelo (vendedor), depois a Arclight Spanner (aprender e criar)
+	local eng = P:Build(202)
+	-- (a chave também é receita de skill: a rota a aprende e cria antes; o passo da ferramenta pede só uma na bolsa,
+	-- e o "limpar a bolsa" manda guardar uma)
+	local veng, aprendeChave, guarda = comFerramentas(202, eng.itens), nil, false
+	for k, it in ipairs(eng.itens) do
+		if it.kind == "learnrc" and it.spell == 7430 then aprendeChave = aprendeChave or k end
+		if it.tool == 6219 then assert(aprendeChave and aprendeChave < k, "Engenharia: aprender a chave antes de criá-la") end
+		if it.kind == "craft" and it.name == "Arclight Spanner" and not it.tool and it.note then
+			guarda = it.note:find(ns.L.PROF_CRAFT_KEEP, 1, true) ~= nil
+		end
+	end
+	local iM, iC = nil, nil                       -- (com Mineração, a picareta vem antes: a pedra é minerada)
+	for k, v in ipairs(veng) do
+		if v.item == 5956 then iM = k end
+		if v.tool == 6219 then iC = k end
+	end
+	assert(iM and iC and iM < iC and guarda, "Engenharia: o martelo, depois a Arclight Spanner (guardar uma das feitas)")
+	-- sem Mineração (a barra na AH), a chave não é receita de skill: só ferramenta, aprendida na visita de antes
+	local s1 = skills[1]
+	skills[1] = { name = "Herbalism", rank = 1, maxRank = 75 }
+	assert(mesmaVisita(P:Build(202).itens, 7430, "Arclight Spanner"),
+		"Engenharia: a Arclight Spanner na mesma visita ao treinador")
+	skills[1] = s1
+	-- a fundição do treinador que o jogador não sabe (só a do cobre vem com a Mineração): a rota a ensina no
+	-- treinador de Mineração antes do primeiro `collect` da barra — e a das barras que entram nela (o estanho no
+	-- bronze, o ferro no aço), na mesma visita; o que entra do vendedor (o carvão), comprar; a de quest (Dark Iron),
+	-- só sabida. O custo da barra é o do que entra.
+	local s1, s2 = skills[1], skills[2]
+	assert(P.Source(3860, { [186] = { s = 200, m = 225 } }) == "gather"
+		and P.Source(3860, { [186] = { s = 150, m = 150 } }) ~= "gather", "o Mithril: a rota ensina a fundição com a Mineração 175")
+	assert(P.Source(11371, { [186] = { s = 250, m = 300 } }) ~= "gather", "a Dark Iron: só sabendo a fundição de quest")
+	local m300 = { [186] = { s = 300, m = 300 } }
+	local _, cAco = P.Source(3859, m300)
+	local _, cFerro = P.Source(3575, m300)
+	local _, cCarvao = P.Source(3857, m300)
+	assert(cAco >= cFerro + cCarvao, "o aço custa o ferro e o carvão (" .. cAco .. ")")
+	local porSp = {}
+	for _, f in pairs(ns.profSmelt) do porSp[f.sp] = f end
+	local function fundicoes(linha, mineracao, sk)
+		skills[1], skills[2] = { name = "Mining", rank = mineracao, maxRank = 300 },
+			{ name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
+		local sabeF, comprou, fundiu, coletou, zonas = {}, {}, {}, false, {}
+		for k, it in ipairs(P:Build(linha).itens) do
+			local fs = it.kind == "learnrc" and porSp[it.spell]
+			if it.kind == "craft" then coletou = false end
+			-- as fundições do material de uma receita numa visita (bronze e prata: não volta ao treinador no meio)
+			assert(not (fs and coletou), "a fundição " .. (fs and fs.n or "") .. " depois de juntar o material da receita")
+			if it.kind == "collect" then coletou = true; if it.zone then zonas[#zonas + 1] = it.zone end end
+			if fs then
+				sabeF[it.spell] = true
+				assert(it.note == ns.L.PROF_LEARN_SMELT:format(fs.n), "a nota de aprender a fundição")
+				local ok = false
+				for _, x in ipairs(fs.t) do if x == it.npc then ok = true end end
+				assert(ok, fs.n .. ": num treinador que a ensina")
+				local a = P:Build(linha).itens[k - 1]
+				if a and a.kind == "learnrc" and porSp[a.spell] then
+					assert(a.npc == it.npc, fs.n .. ": as fundições da mesma barra numa visita")
+				end
+			elseif it.kind == "buy" then
+				comprou[it.item] = true
+			elseif it.kind == "collect" and ns.profSmelt[it.item] then
+				fundiu[it.item] = true
+				local function anda(b)
+					local f = ns.profSmelt[b]
+					if not f then return end
+					assert(not f.t or sabeF[f.sp], it.name .. ": fundir sem aprender " .. f.n)
+					for i = 1, #f.r - 1, 2 do
+						if ns.profReagents[f.r[i]][2] == 1 then
+							assert(comprou[f.r[i]], it.name .. ": sem comprar " .. ns.profReagents[f.r[i]][1])
+						else anda(f.r[i]) end
+					end
+				end
+				anda(it.item)
+				assert(it.note:find(ns.L.PROF_MAT_SMELT:match("^[^%(]+"), 1, true) and it.zone, it.name .. ": minerar e fundir, no minério")
+				-- a zona tem todos os minérios da barra (o bronze: cobre e estanho), e a nota diz quais
+				local function minas(b)
+					local f = ns.profSmelt[b]
+					for i = 1, #f.r - 1, 2 do
+						local rr = ns.profReagents[f.r[i]]
+						local no = rr[3]:match("^m:([^:]+)")
+						if no then
+							assert(it.note:find(rr[1], 1, true), it.name .. ": a nota sem " .. rr[1])
+							local tem = false
+							for _, n in ipairs(ns.profNodes[186]) do
+								if n.n == no and #(n.z[it.zone] or "") > 0 then tem = true end
+							end
+							assert(tem, it.name .. ": " .. it.zone .. " sem " .. no)
+						elseif rr[2] ~= 1 and rr[2] ~= (UnitFactionGroup("player") == "Horde" and "H" or "A") then
+							minas(f.r[i])
+						end
+					end
+				end
+				minas(it.item)
+			end
+		end
+		return fundiu, sabeF, zonas
+	end
+	local fb, sb = fundicoes(164, 200, 100)
+	assert(fb[2841] and sb[3304], "Ferraria 100 com Mineração 200: o bronze, com a fundição do estanho")
+	-- na Horda em Kalimdor, o melhor cobre (Durotar) não tem estanho: o bronze vai aonde há os dois
+	-- (o cliente falso não tem mapas: o continente pelo nome da zona)
+	local KAL = { Durotar = 1, Mulgore = 1, ["The Barrens"] = 1, Darkshore = 1, Ashenvale = 1, ["Thousand Needles"] = 1,
+		Desolace = 1, ["Stonetalon Mountains"] = 1, Teldrassil = 1, Orgrimmar = 1, ["Thunder Bluff"] = 1, Tanaris = 1,
+		Feralas = 1, ["Dustwallow Marsh"] = 1, Azshara = 1, Felwood = 1, ["Un'Goro Crater"] = 1, Silithus = 1,
+		Winterspring = 1, Moonglade = 1, Darnassus = 1 }
+	local fg0, pw0, w0 = G.UnitFactionGroup, ns.Travel.PlayerWorld, ns.Travel.World
+	G.UnitFactionGroup = function() return "Horde", "Horda" end
+	ns.Travel.PlayerWorld = function() return { c = 1, x = 50, y = 50 } end
+	ns.Travel.World = function(z, x, y) return { c = KAL[z] and 1 or 0, x = x, y = y } end
+	local okH, fh, _, zh = pcall(fundicoes, 164, 200, 100)
+	local okC, _, _, zc = pcall(fundicoes, 164, 150, 60)          -- a Coarse Stone (o melhor nó é o de Arathi)
+	assert(okC, zc)
+	for _, z in ipairs(zc) do zh[#zh + 1] = z end
+	-- o material de colher no continente do jogador (a erva da Alquimia também)
+	local herbasK = {}
+	if okH then
+		skills[3] = { name = "Herbalism", rank = 150, maxRank = 150 }
+		skills[2] = { name = "Alchemy", rank = 60, maxRank = 75 }
+		for _, it in ipairs(P:Build(171).itens) do
+			if it.kind == "collect" and (ns.profReagents[it.item][3]):match("^h:") then herbasK[#herbasK + 1] = it.zone end
+		end
+		skills[3] = nil
+	end
+	G.UnitFactionGroup, ns.Travel.PlayerWorld, ns.Travel.World = fg0, pw0, w0
+	assert(okH, fh)
+	assert(fh[2841], "Horda em Kalimdor: o bronze")
+	-- (todo material de colher: as barras, a pedra da Mineração)
+	for _, z in ipairs(zh) do assert(KAL[z], "Horda em Kalimdor: o material em " .. z .. " (outro continente)") end
+	assert(#herbasK > 0, "Alquimia em Kalimdor: colher as ervas")
+	for _, z in ipairs(herbasK) do assert(KAL[z], "Horda em Kalimdor: a erva em " .. z .. " (outro continente)") end
+	local fg = fundicoes(164, 300, 140)
+	assert(fg[2841] and fg[2842], "Ferraria 140 com Mineração 300: bronze e prata (Silvered Bronze Gauntlets)")
+	local fa = fundicoes(164, 300, 186)
+	local fe = fundicoes(202, 300, 171)
+	assert(fa[3859] or fe[3859], "o aço: o ferro e o carvão")
+	skills[1], skills[2] = s1, s2
+	-- no 300, nada a subir: sem rota só para comprar a ferramenta
+	local s1b = skills[1]
+	skills[1] = { name = "Mining", rank = 300, maxRank = 300 }
+	local m300 = P:Build(186)
+	skills[1] = s1b
+	assert(#m300.itens == 0 and #m300.linhas == 0, "Mineração 300 sem a picareta: nada (" .. #m300.itens .. ")")
+	skills[1] = { name = "Skinning", rank = 255, maxRank = 300 }
+	local sk255 = P:Build(393)
+	skills[1] = s1b
+	-- sem lugar para o nível (Esfolamento 255 no 18): nada a colher, nem a faca
+	assert(#sk255.itens == 0 and #sk255.linhas == 1, "Esfolamento 255 no 18: só o aviso de sem lugar (" .. #sk255.itens .. ")")
+	-- nem o treino da faixa sem lugar (o de Artesão pede o nível 35): Esfolamento 225/225 no 18, a rota vazia
+	skills[1] = { name = "Skinning", rank = 225, maxRank = 225 }
+	local sk225 = P:Build(393)
+	skills[1] = s1b
+	assert(#sk225.itens == 0, "Esfolamento 225/225 no 18: sem o treino que o nível não deixa (" .. #sk225.itens .. ")")
+	-- a coleta: a ferramenta logo depois de aprender e antes do treino da faixa (a pesca: equipar a vara)
+	local function ferrPrimeiro(c, pl)
+		comFerramentas(c[1], pl.itens)
+		local k = 1
+		while pl.itens[k] and pl.itens[k].kind == "learn" do k = k + 1 end
+		local it = pl.itens[k]
+		assert(it and it.kind == "buy" and it.item == c[2] and it.zone, c[1] .. ": a ferramenta depois de aprender")
+		assert((c[1] == 356) == (it.note == ns.L.PROF_TOOL_POLE), c[1] .. ": a nota da vara")
+	end
+	for _, c in ipairs({ { 186, 2901 }, { 393, 7005 }, { 356, 6256 } }) do ferrPrimeiro(c, P:Build(c[1])) end
+	-- a Dwarven Fishing Pole (arma de fogo) e a Primitive Fishing Pole (arma de haste) na bolsa não pescam: a vara
+	-- continua; a Fishing Pole na bolsa, sim (sem a compra)
+	for _, x in ipairs({ 3567, 276203 }) do
+		G.FAKE_BAG = { [x] = 1 }
+		ferrPrimeiro({ 356, 6256 }, P:Build(356))
+	end
+	G.FAKE_BAG = { [6256] = 1 }
+	for _, it in ipairs(P:Build(356).itens) do assert(not (it.kind == "buy" and it.item == 6256), "com a vara: sem a compra") end
+	G.FAKE_BAG = nil
+	-- o reagente que só a Aliança vende (Thunder Ale): de vendedor para a Aliança; para a Horda, não
+	assert(P.Source(2686, {}) == "vendor", "Thunder Ale: vendedor da Aliança")
+	local fgV = G.UnitFactionGroup
+	G.UnitFactionGroup = function() return "Horde", "Horda" end
+	local srcH = P.Source(2686, {})
+	G.UnitFactionGroup = fgV
+	assert(srcH ~= "vendor", "Thunder Ale: nenhum vendedor da Horda (" .. tostring(srcH) .. ")")
+	-- o Artesão da Pesca é a quest de pescar (Nat Pagle): a vara antes dela (Pesca 225/225 no 60)
+	local lvlF = _G.UnitLevel
+	_G.UnitLevel = function() return 60 end
+	skills[1] = { name = "Fishing", rank = 225, maxRank = 225 }
+	local pesca = P:Build(356)
+	skills[1] = s1b
+	_G.UnitLevel = lvlF
+	ferrPrimeiro({ 356, 6256 }, pesca)
+	assert(pesca.itens[2] and pesca.itens[2].kind == "train", "Pesca 225: a quest de Artesão depois da vara")
+	-- a Horda treina o Artesão de Pesca com o Katoom the Angler (o treinador ensina: sem a quest do Nat Pagle)
+	local fgK = G.UnitFactionGroup
+	G.UnitFactionGroup = function() return "Horde", "Horda" end
+	_G.UnitLevel = function() return 60 end
+	skills[1] = { name = "Fishing", rank = 225, maxRank = 225 }
+	local pescaH = P:Build(356)
+	skills[1] = s1b
+	_G.UnitLevel = lvlF
+	G.UnitFactionGroup = fgK
+	local trH = pescaH.itens[2]
+	assert(trH and trH.kind == "train" and trH.npc == 14740 and not (trH.note or ""):find("Nat Pagle", 1, true),
+		"Pesca 225 da Horda: o Katoom the Angler (" .. tostring(trH and trH.n) .. ")")
+	-- a Culinária com a Pesca (a parceira): o peixe cru se pesca — a vara antes, a zona da facção —, não se compra
+	_G.UnitLevel = function() return 60 end
+	-- a rota de Pesca: cada circuito com pontos para a facção (o NPC de pesca da vila dela; o da outra, não)
+	for _, lado in ipairs({ "Alliance", "Horde" }) do
+		local fgP = G.UnitFactionGroup
+		G.UnitFactionGroup = function() return lado, lado end
+		skills[1] = { name = "Fishing", rank = 1, maxRank = 75 }
+		local loops = 0
+		for _, it in ipairs(P:Build(356).itens) do
+			if it.kind == "loop" then
+				loops = loops + 1
+				assert(#it.pts > 0, lado .. ": o circuito de pesca em " .. it.zone .. " sem ponto")
+			end
+		end
+		G.UnitFactionGroup = fgP
+		skills[1] = s1b
+		assert(loops > 0, lado .. ": a rota de Pesca")
+	end
+	for _, caso in ipairs({ { "Alliance", 300 }, { "Horde", 300 }, { "Alliance", 100 }, { "Horde", 100 } }) do
+		local lado, pv = caso[1], caso[2]
+		local fgC = G.UnitFactionGroup
+		G.UnitFactionGroup = function() return lado, lado end
+		skills[1] = { name = "Fishing", rank = pv, maxRank = 300 }
+		local co = P:Build(185)
+		local inimiga = P.ENEMY[lado == "Horde" and "H" or "A"]
+		local pescou, vara = 0, nil
+		for k, it in ipairs(co.itens) do
+			local r = it.item and ns.profReagents[it.item]
+			local peixe = r and r[3]:match("^f:")
+			if it.kind == "buy" and it.item == 6256 then vara = vara or k end
+			-- o peixe que a Pesca do jogador alcança (o skill da fonte) não se compra
+			local req = peixe and tonumber(r[3]:match("(%d+)$"))
+			assert(not (peixe and it.kind == "buy" and req <= pv), lado .. ": " .. tostring(it.name) .. " comprado com a Pesca " .. pv)
+			if peixe and it.kind == "collect" then
+				pescou = pescou + 1
+				assert(vara and vara < k, lado .. ": a vara antes de pescar " .. it.name)
+				assert(it.zone and not inimiga[it.zone], lado .. ": onde pescar " .. it.name .. " (" .. tostring(it.zone) .. ")")
+				-- o lugar da nota: o cardume (com o ponto), a subzona, ou a água aberta da zona (sem ponto)
+				local nota, esc = it.note or "", nil
+				for _, o in ipairs(ns.profFishFor[it.item]) do
+					if o.z == it.zone and (o.pool or o.sub) and nota:find(o.pool or o.sub, 1, true) then esc = esc or o end
+				end
+				for _, o in ipairs(ns.profFishFor[it.item]) do
+					if o.z == it.zone and not (o.pool or o.sub) then esc = esc or o end
+				end
+				assert(esc and nota:find(ns.LocalizedZone(it.zone), 1, true), it.name .. " não sai em " .. it.zone .. ": " .. nota)
+				assert((it.x ~= nil) == (esc.pts ~= nil), it.name .. ": o ponto só no cardume")
+				-- o lugar que a Pesca do jogador pesca sem escapar (o nível + 95, até 300); a vila dela ou nenhuma
+				assert(math.min(300, esc.r + 95) <= pv, it.name .. ": " .. it.zone .. " pede mais que " .. pv)
+				assert(not esc.f or esc.f == (lado == "Horde" and "H" or "A"), it.name .. ": a vila da outra facção")
+			end
+		end
+		assert(pcall(P.Body, 185, co.itens), lado .. ": o guia da Culinária com a Pesca " .. pv)
+		G.UnitFactionGroup = fgC
+		assert(pescou > 0, lado .. ": a Culinária com a Pesca " .. pv .. " pesca o peixe (" .. pescou .. ")")
+		-- sem a Pesca: o peixe cru não tem fonte (nem vendedor nem pesca)
+		skills[1] = s1b
+		for _, it in ipairs(P:Build(185).itens) do
+			local r = it.item and ns.profReagents[it.item]
+			assert(not (r and r[3]:match("^f:") and it.kind == "collect"), "sem a Pesca, nada de pescar")
+		end
+	end
+	-- onde pescar (a Brilliant Smallfish, só neste lugar): o cardume (o ponto), a subzona, a zona longe das subzonas
+	-- sem ele, a zona inteira (sem ponto: a nota diz, e o guia sem |goto); a vila da Horda, nada para a Aliança
+	local ff = ns.profFishFor[6291]
+	skills[1] = { name = "Fishing", rank = 300, maxRank = 300 }
+	local L_ = ns.L
+	for _, c in ipairs({
+		{ { z = "Elwynn Forest", p = 85, r = -70, pool = "X School", pts = "8080" }, L_.PROF_FISH_POOL:format("X School", ns.LocalizedZone("Elwynn Forest")) },
+		{ { z = "Elwynn Forest", p = 59, r = -70, sub = "Y Sub" }, L_.PROF_FISH_IN:format("Y Sub", ns.LocalizedZone("Elwynn Forest")) },
+		{ { z = "Teldrassil", p = 59, r = -70, fora = { "Rut'theran Village", "W" } },
+			L_.PROF_FISH_ZONE_BUT:format(ns.LocalizedZone("Teldrassil"), "Rut'theran Village, W") },
+		{ { z = "Elwynn Forest", p = 59, r = -70 }, L_.PROF_FISH_ZONE:format(ns.LocalizedZone("Elwynn Forest")) },
+		{ { z = "Elwynn Forest", p = 59, r = -70, sub = "Z Sub", f = "H" }, L_.PROF_MAT_FISH },
+	}) do
+		ns.profFishFor[6291] = { c[1] }
+		local co = P:Build(185)
+		local achou
+		for _, it in ipairs(co.itens) do
+			if it.kind == "collect" and it.item == 6291 then
+				achou = true
+				assert((it.note or ""):sub(-#c[2]) == c[2], "Smallfish: " .. tostring(it.note) .. " ~= " .. c[2])
+				assert((it.x ~= nil) == (c[1].pts ~= nil), "Smallfish: o ponto só no cardume")
+			end
+		end
+		assert(achou, "Smallfish pescada")
+		local ok, body = pcall(P.Body, 185, co.itens)
+		assert(ok, "o guia com o peixe: " .. tostring(body))
+		local linha = body:match("collect %d+ Raw Brilliant Smallfish##6291[^\n]*")
+		assert(linha and (linha:find("|goto", 1, true) ~= nil) == (c[1].pts ~= nil), "o |goto só com o ponto: " .. tostring(linha))
+	end
+	-- o continente do jogador antes da chance; o skill antes do continente
+	local pwF, wF = ns.Travel.PlayerWorld, ns.Travel.World
+	ns.Travel.PlayerWorld = function() return { c = 1, x = 0, y = 0 } end
+	ns.Travel.World = function(z, x, y) return { c = (z == "Teldrassil" or z == "Darkshore") and 1 or 0, x = x, y = y } end
+	local function ondePesca(pv, lista)
+		skills[1] = { name = "Fishing", rank = pv, maxRank = 300 }
+		ns.profFishFor[6291] = lista
+		for _, it in ipairs(P:Build(185).itens) do
+			if it.kind == "collect" and it.item == 6291 then return it.zone end
+		end
+	end
+	local zc = ondePesca(300, { { z = "Elwynn Forest", p = 85, r = -70 }, { z = "Teldrassil", p = 40, r = -70 } })
+	local zs = ondePesca(100, { { z = "Elwynn Forest", p = 85, r = -70 }, { z = "Teldrassil", p = 90, r = 55 } })
+	-- a de mais chance (a lista em qualquer ordem); o lugar de nível 330 (não pesca no 300) só sem outro
+	local zp = ondePesca(300, { { z = "Darkshore", p = 40, r = -70 }, { z = "Teldrassil", p = 85, r = -70 } })
+	local z3 = ondePesca(300, { { z = "Teldrassil", p = 18, r = 330 }, { z = "Darkshore", p = 15, r = 205 } })
+	local z4 = ondePesca(300, { { z = "Teldrassil", p = 18, r = 330 } })
+	ns.Travel.PlayerWorld, ns.Travel.World = pwF, wF
+	assert(zp == "Teldrassil", "pescar onde o peixe sai mais (" .. tostring(zp) .. ")")
+	assert(z3 == "Darkshore" and z4 == "Teldrassil", "o 330 só sem outro lugar (" .. tostring(z3) .. ", " .. tostring(z4) .. ")")
+	assert(zc == "Teldrassil", "pescar no continente do jogador (" .. tostring(zc) .. ")")
+	assert(zs == "Elwynn Forest", "pescar onde o skill não deixa escapar, mesmo no outro continente (" .. tostring(zs) .. ")")
+	ns.profFishFor[6291] = ff
+	skills[1] = s1b
+	_G.UnitLevel = lvlF
+	assert(not ns:EvalCondition("knows(2661)"), "knows(): a receita que o jogador não sabe")
+	-- a receita à venda se compra uma vez, mesmo usada em duas faixas (Primeiros Socorros: Mageweave)
+	skills[3] = { name = "First Aid", rank = 210, maxRank = 225 }
+	local manuais = {}
+	local fa = P:Build(129)
+	for _, it in ipairs(fa.itens) do
+		if it.kind == "buy" and ns.profRecipeItems[it.item] then
+			assert(not manuais[it.item], "a receita " .. it.name .. " comprada duas vezes")
+			assert(it.spell, "a compra da receita conclui ao aprender")
+			manuais[it.item] = true
+		end
+	end
+	assert(next(manuais) and P.Body(129, fa.itens):find("|complete knows(", 1, true), "a compra da receita: knows()")
+	-- o material de coleta aponta o melhor ponto do nó (Alquimia com Herborismo)
+	skills[3] = { name = "Herbalism", rank = 150, maxRank = 150 }
+	local herbas = 0
+	for _, it in ipairs(P:Build(171).itens) do
+		if it.kind == "collect" and (ns.profReagents[it.item][3]):match("^h:") then
+			assert(it.zone and it.x, "o collect de " .. it.name .. " sem o ponto do nó")
+			herbas = herbas + 1
+		end
+	end
+	assert(herbas > 0, "Alquimia com Herborismo: colher as ervas")
+	-- a receita de quem fica dentro de instância (Annora, em Uldaman): "dentro de"
+	skills[3] = { name = "Enchanting", rank = 250, maxRank = 300 }
+	local annora
+	for _, it in ipairs(P:Build(333).itens) do
+		if it.kind == "learnrc" and it.npc == 11073 then annora = it end
+	end
+	assert(annora and annora.note:find(ns.L.PROF_INSIDE:format("Uldaman"), 1, true), "Annora: aprender dentro de Uldaman")
+	-- e o treino de Artesão com ela (ninguém de fora ensina): "dentro de Uldaman" no passo do treino
+	skills[3] = { name = "Enchanting", rank = 225, maxRank = 225 }
+	local lvlA = _G.UnitLevel
+	_G.UnitLevel = function() return 60 end
+	local trA
+	for _, it in ipairs(P:Build(333).itens) do
+		if it.kind == "train" and it.npc == 11073 then trA = it end
+	end
+	_G.UnitLevel = lvlA
+	assert(trA and (trA.note or ""):find(ns.L.PROF_INSIDE:format("Uldaman"), 1, true), "Annora: o treino dentro de Uldaman")
+	skills[3] = { name = "Enchanting", rank = 250, maxRank = 300 }
+	-- os lotes e os avisos do passo de criar (o que o P:Build põe, não o texto à mão): cada lote cabe na bolsa, ou é
+	-- um ponto só e avisa (PROF_CRAFT_FULL); o item que não empilha avisa para limpar; a conta de chance, para juntar
+	local function receitaDe(linha, nome)
+		for _, r in ipairs(ns.profRecipes[linha]) do if r.n == nome then return r end end
+	end
+	local function lotes(linha, sk)
+		skills[3] = { name = P.BY_ID[linha].en, rank = sk, maxRank = sk < 75 and 75 or sk < 150 and 150 or sk < 225 and 225 or 300 }
+		local cheio, limpa, curta = {}, 0, 0
+		local itens = P:Build(linha).itens
+		-- limpar: o que não empilha nada (a poção empilha 5) e os passos seguintes do plano não gastam todo (o cinto
+		-- fino que nenhum passo vira escuro); de trás para a frente, o que se pede do item contra o que se faz
+		local soltoEm, pedem = {}, {}
+		for k = #itens, 1, -1 do
+			local it = itens[k]
+			if it.kind == "craft" then
+				local rc = receitaDe(linha, it.name)
+				if not it.tool and rc.item ~= 0 and (rc.ps or 20) == 1 then
+					soltoEm[k] = (pedem[rc.item] or 0) < (rc.c or 1) * it.n
+					pedem[rc.item] = math.max(0, (pedem[rc.item] or 0) - (rc.c or 1) * it.n)
+				end
+				for i = 1, #rc.r - 1, 2 do pedem[rc.r[i]] = (pedem[rc.r[i]] or 0) + rc.r[i + 1] * it.n end
+			end
+		end
+		for k, it in ipairs(itens) do
+			if it.kind == "craft" and not it.tool then           -- (criar a ferramenta: uma, até tê-la)
+				local rc = receitaDe(linha, it.name)
+				local nota = it.note or ""
+				assert(P.Slots(rc, it.n) <= P.BAG_SLOTS or nota:find(ns.L.PROF_CRAFT_FULL, 1, true),
+					it.name .. " até " .. it.to .. ": passa da bolsa sem aviso")
+				if nota:find(ns.L.PROF_CRAFT_FULL, 1, true) then cheio[it.to] = true end
+				local solto = soltoEm[k]
+				if solto and not cheio[it.to] then
+					assert(nota:find(ns.L.PROF_CRAFT_CLEAR, 1, true), it.name .. ": não empilha, sem o aviso de limpar")
+					limpa = limpa + 1
+				elseif not solto then
+					assert(not nota:find(ns.L.PROF_CRAFT_CLEAR, 1, true), it.name .. ": o aviso de limpar no que empilha ou serve")
+				end
+			elseif (it.kind == "buy" or it.kind == "collect") and (it.note or ""):find(SHORT, 1, true) then
+				curta = curta + 1
+			end
+		end
+		return cheio, limpa, curta
+	end
+	local cheio, limpa, curta = lotes(197, 250)
+	assert(cheio[295] and limpa > 0 and curta > 0, "Alfaiataria 250: Runecloth Cuffs no 295 avisa a bolsa cheia")
+	-- no guia: sem o material (a bolsa do cliente falso está vazia), o passo de criar sai e o guia cai no de juntar mais
+	local antes, antesStep = ns.currentGuide and ns.currentGuide.key, ns.char.currentStep
+	assert(P:Start(164), "a rota de Ferraria")
+	local g, idx = ns.currentGuide, nil
+	for i, st in ipairs(g.steps) do
+		local cria = false
+		for _, goal in ipairs(st.goals) do if goal.verb == "craft" then cria = true end end
+		local prox = g.steps[i + 1]
+		-- o último lote da receita: o criar de novo espera o skill (ativo sem material), e "a seguir" o esconde
+		local refazer
+		for j = i + 1, #g.steps do
+			for _, goal in ipairs(g.steps[j].goals) do if goal.verb == "craft" then refazer = g.steps[j] end end
+			if refazer then break end
+		end
+		-- (um reagente só: o juntar mais é um passo, e "a seguir" chega ao criar de novo)
+		if cria and prox and refazer == g.steps[i + 2] and not (refazer.only or ""):find("hasitem(", 1, true) then
+			for _, goal in ipairs(prox.goals) do
+				if goal.verb == "note" and (goal.text or ""):find(SHORT, 1, true) then idx = idx or i end
+			end
+		end
+	end
+	assert(idx, "Ferraria: o passo de juntar mais depois do de criar")
+	assert(g.steps[idx].only and g.steps[idx].only:find("hasitem(", 1, true), "o criar pede o material (only hasitem)")
+	-- "a seguir", como se o jogador seguisse o plano (a bolsa vazia do cliente falso não conta): no material, o criar
+	-- do lote primeiro; no criar, nem o juntar mais nem o criar de novo do mesmo lote
+	local function texto(st)
+		for _, goal in ipairs(st.goals) do
+			if goal.verb ~= "note" then return (ns.L["VERB_" .. goal.verb] or goal.verb) .. " " .. (goal.text or "") end
+		end
+	end
+	local function fila()
+		ns.Viewer:Refresh()
+		local t = {}
+		for i = 1, 2 do
+			local p = ns.Viewer._preview[i]
+			if p and p:IsShown() then t[#t + 1] = p.text:GetText() end
+		end
+		return t
+	end
+	local A, topo, B = texto(g.steps[idx]), texto(g.steps[idx + 1]), texto(g.steps[idx + 2])
+	ns.char.hold, ns.char.currentStep = nil, idx - 1
+	local f1 = fila()
+	assert(f1[1] == A and f1[2] ~= topo and f1[2] ~= B, "a seguir no material: " .. table.concat(f1, " | "))
+	ns.char.currentStep = idx
+	local f2 = fila()
+	assert(#f2 > 0 and f2[1] ~= topo and f2[1] ~= B and f2[2] ~= B, "a seguir no criar: " .. table.concat(f2, " | "))
+	-- no meio da receita (o criar de novo com hasitem, um reagente), o criar do lote seguinte aparece (os três
+	-- criar da mesma receita: não o fim de uma e o começo da outra)
+	local meio
+	local function receitaDoCriar(t) return t and t:match("× (.+)$") end
+	for i = 1, #g.steps - 4 do
+		local a, b2, a2 = texto(g.steps[i]), g.steps[i + 2], g.steps[i + 4]
+		if meio == nil and a and a:find(ns.L.VERB_craft or "craft", 1, true) and (b2.only or ""):find("hasitem(", 1, true)
+			and texto(b2):find(ns.L.VERB_craft or "craft", 1, true) and texto(a2):find(ns.L.VERB_craft or "craft", 1, true)
+			and receitaDoCriar(a) and receitaDoCriar(a) == receitaDoCriar(texto(b2))
+			and receitaDoCriar(a) == receitaDoCriar(texto(a2)) then
+			meio = i
+		end
+	end
+	if meio then
+		ns.char.currentStep = meio
+		local f3 = fila()
+		assert(f3[1] == texto(g.steps[meio + 3]) and f3[2] == texto(g.steps[meio + 4]),
+			"a seguir no meio da receita: " .. table.concat(f3, " | "))
+	end
+	assert(meio, "Ferraria: um lote no meio da receita")
+	-- no juntar mais de uma receita de dois reagentes, o juntar mais do outro vem a seguir (a bolsa de verdade)
+	skills[2] = { name = "Blacksmithing", rank = 120, maxRank = 150 }
+	assert(P:Start(164), "a rota de Ferraria 120")
+	local g2, dupla = ns.currentGuide, nil
+	for i = 1, #g2.steps - 1 do
+		local a, b3 = g2.steps[i].only or "", g2.steps[i + 1].only or ""
+		if not dupla and a:find("not hasitem(", 1, true) and b3:find("not hasitem(", 1, true) then dupla = i end
+	end
+	assert(dupla, "Ferraria 120: dois juntar mais seguidos")
+	ns.char.hold, ns.char.currentStep = nil, dupla
+	local f4 = fila()
+	assert(f4[1] == texto(g2.steps[dupla + 1]), "a seguir no juntar mais: o outro juntar mais (" .. table.concat(f4, " | ") .. ")")
+	skills[2] = { name = "Blacksmithing", rank = 30, maxRank = 75 }
+	assert(P:Start(164), "a rota de Ferraria de volta")
+	g = ns.currentGuide
+	ns.char.currentStep = idx
+	ns:CheckProgress()
+	assert(ns.char.currentStep == idx + 1, "sem material, o guia vai ao juntar mais (" .. ns.char.currentStep .. ")")
+	ns:CloseGuide(P.Key(164))
+	if antes then ns:LoadGuide(antes, true, true); ns.char.currentStep = antesStep end
+	-- "a seguir" mostra a ferramenta (a bolsa de verdade, não a do plano): Pesca do zero, no aprender, a vara
+	local s3 = skills[3]
+	skills[3] = nil
+	assert(P:Start(356), "a rota de Pesca")
+	ns.char.hold, ns.char.currentStep = nil, 1
+	local vara, fv = texto(ns.currentGuide.steps[2]), fila()
+	assert(vara and vara:find("Fishing Pole", 1, true) and fv[1] == vara,
+		"a seguir no aprender: a vara (" .. table.concat(fv, " | ") .. ")")
+	ns:CloseGuide(P.Key(356))
+	if antes then ns:LoadGuide(antes, true, true); ns.char.currentStep = antesStep end
+	skills[3] = s3
+	local _, limpa2 = lotes(197, 75)
+	assert(limpa2 > 0, "Alfaiataria 75: a capa avisa para limpar a bolsa")
+	lotes(164, 1); lotes(165, 1); lotes(202, 1); lotes(171, 1)
+	-- logo depois do treino de rank, a receita que o treinador do treino ensina é com ele (o jogador está ali), não
+	-- com outro mais perto de onde a rota foi montada (Alfaiataria 225: o Mageweave Bag com o Timothy Worthington)
+	local s3t, comEle = skills[3], 0
+	for _, linha in ipairs({ 164, 165, 171, 185, 129, 197, 202, 333 }) do
+		for _, sk in ipairs({ 75, 150, 225 }) do
+			skills[3] = { name = P.BY_ID[linha].en, rank = sk, maxRank = sk }
+			local its = P:Build(linha).itens
+			for k = 1, #its - 1 do
+				local tr, lr = its[k], its[k + 1]
+				if (tr.kind == "train" or tr.kind == "learn") and lr.kind == "learnrc" then
+					local ensinaEle = false
+					for _, r in ipairs(ns.profRecipes[linha]) do
+						if r.id == lr.spell then
+							for _, e in ipairs(r.t or {}) do if e == tr.npc then ensinaEle = true end end
+						end
+					end
+					if ensinaEle then
+						assert(lr.npc == tr.npc, linha .. " " .. sk .. ": " .. tostring(lr.spell) .. " com " .. lr.n
+							.. ", não com " .. tr.n .. " do treino")
+						comEle = comEle + 1
+					end
+				end
+			end
+		end
+	end
+	skills[3] = s3t
+	assert(comEle > 0, "a receita logo depois do treino com o treinador dele")
+	-- cada treino com quem ensina o rank (o Drakk Stonehand só o de Artesão de Couraria; o Simon Tanner só o de
+	-- Artífice): as 12, as duas facções, do aprender ao 225, de quatro lugares (um mapa falso: o ponto na zona é o
+	-- lugar, para o mais perto mudar com o jogador); o nível do livro, não o do rank
+	local salvaSk, fgT, lvlT, treinos, naVisita = {}, G.UnitFactionGroup, _G.UnitLevel, 0, 0
+	local pwT, wT = ns.Travel.PlayerWorld, ns.Travel.World
+	ns.Travel.World = function(_, x, y) return { c = 1, x = x, y = y } end
+	_G.UnitLevel = function() return 60 end
+	for i, v in ipairs(skills) do salvaSk[i] = v end
+	for _, onde in ipairs({ { 0, 0 }, { 100, 100 }, { 100, 0 }, { 59, 39 } }) do   -- (o último: junto do Twizwick)
+		ns.Travel.PlayerWorld = function() return { c = 1, x = onde[1], y = onde[2] } end
+		for _, fa in ipairs({ "Alliance", "Horde" }) do
+			G.UnitFactionGroup = function() return fa, fa end
+			local fl = fa == "Horde" and "H" or "A"
+			for _, l in ipairs(P.LINES) do
+				for _, sk in ipairs({ 0, 75, 150, 225 }) do
+					for i = #skills, 1, -1 do skills[i] = nil end
+					if sk > 0 then skills[1] = { name = l.en, rank = sk, maxRank = sk } end
+					-- (e a receita: com quem a ensina de fora da instância, se há — a Annora, dentro de Uldaman, por
+					-- último —; a que o treinador do treino ensina e o skill do começo da faixa deixa, na visita do treino)
+					local function teachers(pede)        -- (`dentro`: de instância ou da terra inicial da outra facção)
+						local fora, dentro = false, {}
+						for _, e in ipairs(ns.profTeachers[l.id] or {}) do
+							if e.f:find(fl, 1, true) and pede(e) then
+								if e.inst or P.ENEMY[fl][e.zone] then dentro[e.id] = true else fora = true end
+							end
+						end
+						return fora, dentro
+					end
+					local function daRank(cap) return function(e)
+						for _, c in ipairs(e.rk or {}) do if c == cap then return true end end
+					end end
+					local rcPor = {}
+					for _, r in ipairs(ns.profRecipes[l.id] or {}) do rcPor[r.id] = r end
+					local function ensinaRc(r) return function(e)
+						for _, x in ipairs(r.t or {}) do if x == e.id then return true end end
+					end end
+					local visita, colado                    -- o treino de agora: o treinador e o skill da faixa
+					for _, it in ipairs(P:Build(l.id).itens) do
+						colado = colado and (it.kind == "learnrc")    -- (ainda no treinador do treino)
+						if it.kind == "train" or it.kind == "learn" then
+							local key
+							for _, r in ipairs(P.RANKS) do if r.cap == it.cap then key = r.key end end
+							local esp = ns.profSpecial[l.id] and ns.profSpecial[l.id][key]
+							local especial = esp and esp[fl] and esp[fl].id == it.npc
+							local ok = especial
+							for _, e in ipairs(ns.profTeachers[l.id] or {}) do
+								if e.id == it.npc then
+									for _, c in ipairs(e.rk or {}) do if c == it.cap then ok = true end end
+								end
+							end
+							assert(ok, fa .. " " .. l.en .. " " .. sk .. ": " .. it.n .. " não ensina o " .. it.cap)
+							local fora, dentro = teachers(daRank(it.cap))
+							assert(not (dentro[it.npc] and fora), l.en .. " " .. it.cap .. ": " .. it.n .. ", dentro de instância ou na terra da outra facção")
+							visita = not especial and { npc = it.npc, n = it.n, de = math.max(sk, it.cap - 75, 1) } or nil
+							colado = true
+							treinos = treinos + 1
+						elseif it.kind == "learnrc" and rcPor[it.spell] then
+							local r = rcPor[it.spell]
+							local fora, dentro = teachers(ensinaRc(r))
+							assert(not (dentro[it.npc] and fora) or (colado and visita and visita.npc == it.npc),
+								l.en .. ": " .. r.n .. " com " .. it.n .. ", dentro de instância ou na terra da outra facção (fora da visita do treino)")
+							if visita and r.min <= visita.de and ensinaRc(r)({ id = visita.npc }) then
+								assert(it.npc == visita.npc, fa .. " " .. l.en .. " " .. sk .. ": " .. r.n .. " com " .. it.n
+									.. ", não na visita do treino a " .. visita.n)
+								naVisita = naVisita + 1
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	ns.Travel.PlayerWorld, ns.Travel.World = pwT, wT
+	assert(treinos > 100 and naVisita > 100, "os treinos conferidos (" .. treinos .. ", " .. naVisita .. ")")
+	_G.UnitLevel = function() return 14 end
+	for i = #skills, 1, -1 do skills[i] = nil end
+	local function notaDoLivro(id)
+		skills[1] = { name = P.BY_ID[id].en, rank = 140, maxRank = 150 }
+		for _, it in ipairs(P:Build(id).itens) do if it.kind == "train" and it.cap == 225 then return it.note or "" end end
+	end
+	local nivel20 = ns.L.PROF_TRAIN_LVL:format(20)
+	assert(not notaDoLivro(129):find(nivel20, 1, true), "o livro de Primeiros Socorros não pede nível")
+	assert(not notaDoLivro(185):find(nivel20, 1, true), "o Expert Cookbook não pede nível")
+	assert(notaDoLivro(356):find(nivel20, 1, true), "o livro de Pesca pede o 20")
+	for i = #skills, 1, -1 do skills[i] = nil end
+	for i, v in ipairs(salvaSk) do skills[i] = v end
+	G.UnitFactionGroup, _G.UnitLevel = fgT, lvlT
+	-- o cinto fino (reagente do escuro) que o plano não gasta: limpar a bolsa (Couraria do 1 com Esfolamento 300)
+	local s1c = skills[1]
+	skills[1] = { name = "Skinning", rank = 300, maxRank = 300 }
+	lotes(165, 1)
+	local cintos = 0
+	for _, it in ipairs(P:Build(165).itens) do
+		if it.kind == "craft" and it.name == "Fine Leather Belt" then
+			assert((it.note or ""):find(ns.L.PROF_CRAFT_CLEAR, 1, true), "Fine Leather Belt sem o aviso de limpar")
+			cintos = cintos + 1
+		end
+	end
+	assert(cintos > 0, "Couraria do 1: o Fine Leather Belt no plano")
+	skills[1] = s1c
+	-- a página: as vezes do passo com uma margem só (a sobra de cada lote serve ao seguinte)
+	skills[3] = { name = "Tailoring", rank = 250, maxRank = 300 }
+	local tl = P:Build(197)
+	local somaGuia, cuffs = 0, nil
+	for _, it in ipairs(tl.itens) do if it.kind == "craft" and it.name == "Runecloth Cuffs" then somaGuia = somaGuia + it.n end end
+	for _, li in ipairs(tl.linhas) do
+		local n = li.title:match("· (%d+)× Runecloth Cuffs$")
+		if n then cuffs = tonumber(n) end
+	end
+	assert(cuffs and cuffs < somaGuia, "a página não soma a margem de cada lote (" .. tostring(cuffs) .. " / " .. somaGuia .. ")")
+	skills[3] = nil
+	-- a fonte do reagente pede o skill da parceira: Mineração 1 não funde Mithril
+	skills[4] = { name = "Mining", rank = 1, maxRank = 75 }
+	assert(P.Source(3860, { [186] = { s = 1, m = 75 } }) ~= "gather" and
+		P.Source(3860, { [186] = { s = 200, m = 225 } }) == "gather", "fundir Mithril pede Mineração 175")
+	local _, cm = P.Source(3858, { [186] = { s = 200, m = 225 } })
+	assert(cm == 250 * 4 * P.GATHER_FACTOR, "o custo de colher segue o valor do item (" .. cm .. ")")
+	local _, cb = P.Source(3860, { [186] = { s = 200, m = 225 } })
+	assert(cb == cm, "a barra fundida custa o minério que entra (" .. cb .. ")")
+	-- sem fonte conhecida: o dobro do valor, sem piso (o pano barato não custa o mesmo que o rolo)
+	local _, linho = P.Source(2589, {})
+	local _, rolo = P.Source(2996, {})
+	assert(linho == 13 * 4 * 2 and rolo == 40 * 4 * 2, "o custo do desconhecido segue o valor (" .. linho .. ", " .. rolo .. ")")
+	-- com a AH, o custo de colher não salta nos 10 prata (só o lugar muda)
+	local A0 = _G.Auctionator
+	local precos = { [3858] = 1000 }
+	_G.Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, i) return precos[i] end } } }
+	local k1, c1 = P.Source(3858, { [186] = { s = 200, m = 225 } })
+	precos[3858] = 1001
+	local k2, c2 = P.Source(3858, { [186] = { s = 200, m = 225 } })
+	_G.Auctionator = A0
+	assert(k1 == "ah" and k2 == "gather" and c1 == 500 and math.abs(c2 - 500.5) < 1e-9, "sem salto nos 10 prata")
+	assert(P.Source(11371, { [186] = { s = 300, m = 300 } }) ~= "gather", "Dark Iron: fundir pede o feitiço (quest)")
+	skills[4] = nil
+	-- a linha pelo id direto (com o cabeçalho fechado, a lista não a mostra)
+	ns.SkillLineByID = function(i) if i == 393 then return { skillID = 393, rank = 42, maxRank = 75 } end end
+	assert(P.Skill(393) == 42, "a linha pelo GetSkillLineInfoByID")
+	ns.SkillLineByID = nil
+	-- o id da linha vale em qualquer idioma (o nome do cliente não bate)
+	skills[1] = { name = "Minería", skillID = 186, rank = 60, maxRank = 75 }
+	assert(P.Skill(186) == 60, "a linha pelo skillID")
+	skills[4] = { name = "Mining", skillID = 999, rank = 5, maxRank = 75 }
+	assert(P.Skill(186) == 60, "outra linha com o nome igual não conta")
+	skills[1], skills[4] = { name = "Mining", rank = 60, maxRank = 75 }, nil
+	-- a página
+	P:Select(186)
+	ns.Hub:Show("professions")
+	local page = P._page
+	assert(page and page.title:GetText() == ns.L.PROF_MINING and page.prows[1]:IsShown(), "a página de Mineração")
+	P:Select(171); ns.Hub:Show("professions")
+	assert(page.title:GetText() == ns.L.PROF_ALCHEMY, "a página de Alquimia (não aprendida)")
+	assert(page.cLabel:IsShown() and page.crows[1]:IsShown(), "Alquimia: combina com a Herborismo")
+	-- Primeiros Socorros não combina com nenhuma: sem o título "combina com"
+	P:Select(129); ns.Hub:Show("professions")
+	assert(not page.cLabel:IsShown() and not (page.crows[1] and page.crows[1]:IsShown()), "Primeiros Socorros: sem combinações")
+	P:Select(171); ns.Hub:Show("professions")
+	assert(page.cLabel:IsShown(), "o título das combinações volta")
+	-- a rota viva e a volta
+	local back, backStep = ns.currentGuide and ns.currentGuide.key, ns.char.currentStep
+	assert(P:Start(186), "a rota de Mineração não abriu")
+	assert(ns.currentGuide.key == P.Key(186) and #ns.currentGuide.steps > 3, "a aba da Mineração")
+	assert(P.TitleOf(P.Key(186)) == ns.L.PROF_MINING, "o nome da aba")
+	local espera
+	for _, st in ipairs(ns.currentGuide.steps) do
+		for _, goal in ipairs(st.goals) do
+			if goal.goto_ and goal.complete == "skill(186)>=150" then espera = true end
+		end
+	end
+	assert(espera, "o circuito espera o skill antes de seguir")
+	-- outra rota de profissão aberta da de Mineração volta ao guia de antes, não à Mineração
+	assert(P:Start(171), "a rota de Alquimia não abriu")
+	assert(ns.currentGuide.meta.next == back, "a cadeia pula a outra rota de profissão")
+	assert(P:Start(186), "a rota de Mineração de novo")
+	ns.char.currentStep = #ns.currentGuide.steps
+	ns:AdvanceStep(1)
+	assert(ns.currentGuide.key == back and ns.char.currentStep == backStep, "no fim, o guia de antes volta")
+	ns.NumSkillLines, ns.SkillLine = n0, s0
+	ns.Hub:Hide()
 end)
 step("GuideMenu = Hub", function() assert(ns.GuideMenu == ns.Hub, "ns.GuideMenu aponta a Central") end)
 step("Dungeons:GoToDoor", function() ns.Dungeons:GoToDoor(ns.dungeonData[3]) end)
@@ -797,7 +1690,10 @@ end)
 step("PartySync", function()
 	local q
 	for _, g in ipairs(ns:GetStep().goals) do q = q or ns.QuestState.QuestOf(g) end
-	assert(q, "passo sem quest")
+	for _, st in ipairs(q and {} or ns.currentGuide.steps) do   -- o passo de agora pode ser só o voo
+		for _, g in ipairs(st.goals or {}) do q = q or ns.QuestState.QuestOf(g) end
+	end
+	assert(q, "guia sem quest")
 	local inGroup, inParty = _G.IsInGroup, _G.UnitInParty
 	_G.IsInGroup, _G.UnitInParty = function() return true end, function() return true end
 	ns.fire("CHAT_MSG_ADDON", "LSParty", "LS3|S|" .. q .. ":x,153:3/15", "PARTY", "Ana Silva-Reino")
@@ -2180,5 +3076,24 @@ end)
 step("tickers", function()
 	local upd = ns.eventFrame and ns.eventFrame:GetScript("OnUpdate")
 	for _ = 1, 5 do if upd then upd(ns.eventFrame, 1.1) end end
+end)
+-- o menu da Central cabe acima do rodapé (Configurações e Relatório): nenhum item por baixo dele
+step("menu da Central", function()
+	local fr = _G.LodestarHub
+	assert(fr and fr.navItems, "a Central montada")
+	local fa = fr.footer._ptargs.BOTTOMLEFT
+	local topoRodape = fr._h - fa[2] - fr.footer._h
+	local vistos = 0
+	for id, it in pairs(fr.navItems) do
+		if it:IsShown() then
+			local fundo = -it._ptargs.TOPLEFT[4] + it._h
+			assert(fundo <= topoRodape, id .. ": o item até " .. fundo .. ", o rodapé no " .. topoRodape)
+			vistos = vistos + 1
+		end
+	end
+	assert(vistos >= 15, "os itens do menu (" .. vistos .. ")")
+	-- Profissões entre Colecionáveis e Segredos (sem empate na ordem: a posição não depende do registro)
+	local function y(id) return -fr.navItems[id]._ptargs.TOPLEFT[4] end
+	assert(y("collections") < y("professions") and y("professions") < y("secrets"), "a ordem do menu: Profissões")
 end)
 io.write(("ok: interface montada no tema %s\n"):format(ns.UI.theme))

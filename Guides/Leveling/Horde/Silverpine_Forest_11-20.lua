@@ -5,16 +5,16 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "ddd51362",
+	rev = "589312b4",
 }, [[
 step
   ding 10
 step
-  note {fp}Karos Razok
-  goto Silverpine Forest 45.62,42.6 |tip {vendor}
-step
   talk Dalar Dawnweaver##1938
   accept Prove Your Worth##421 |goto Silverpine Forest 44.2,39.81
+step
+  talk High Executor Hadrec##1952
+  accept The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
 step
   only level>=10
   talk High Executor Hadrec##1952
@@ -26,6 +26,9 @@ step
   only Undead level>=10
   talk Deathguard Podrig##6389
   accept Supplying the Sepulcher##6321 |goto Silverpine Forest 43.42,41.68
+step
+  note {fp}Karos Razok
+  goto Silverpine Forest 45.62,42.6 |tip {vendor}
 step
   only Undead haveq(6321)
   note Bring Podrig's Order to Karos Razok.
@@ -70,26 +73,25 @@ step
 step
   note Collect 6 Grizzled Bear Hearts and 6 samples of Skittering Blood and deliver them to Master Apothecary Faranell in the Undercity.
   collect 6 Grizzled Bear Heart##3253 |q 447/1 |goto Silverpine Forest 48.75,32.91 |tip {dropsfrom}Ferocious Grizzled Bear, Giant Grizzled Bear, Old Vicejaw
-  collect Skittering Blood##3254 |q 447 |goto Silverpine Forest 35.63,14.14 |tip {dropsfrom}Moss Stalker, Mist Creeper, Krethis Shadowspinner
 step
   talk Dalar Dawnweaver##1938
   turnin Prove Your Worth##421 |goto Silverpine Forest 44.2,39.81
+step
+  talk Dalar Dawnweaver##1938
+  accept Arugal's Folly##422 |goto Silverpine Forest 44.2,39.81
 step
   only haveq(429)
   talk Apothecary Renferrel##1937
   turnin Wild Hearts##429 |goto Silverpine Forest 42.8,40.86
 step
+  only completed(429)
+  talk Apothecary Renferrel##1937
+  accept Return to Quinn##430 |goto Silverpine Forest 42.8,40.86
+step
   only haveq(449)
   note Bring the Deathstalker Report to High Executor Hadrec at the Sepulcher.
   talk High Executor Hadrec##1952
   turnin The Deathstalkers' Report##449 |goto Silverpine Forest 43.42,40.86
-step
-  talk Dalar Dawnweaver##1938
-  accept Arugal's Folly##422 |goto Silverpine Forest 44.2,39.81
-step
-  only completed(429)
-  talk Apothecary Renferrel##1937
-  accept Return to Quinn##430 |goto Silverpine Forest 42.8,40.86
 step
   only completed(449)
   talk High Executor Hadrec##1952
@@ -99,6 +101,13 @@ step
   note Speak with Apothecary Renferrel at the Sepulcher.
   talk Apothecary Renferrel##1937
   turnin Speak with Renferrel##3221 |goto Silverpine Forest 42.8,40.86
+step
+  only completed(3221)
+  talk Apothecary Renferrel##1937
+  accept Zinge's Delivery##1359 |goto Silverpine Forest 42.8,40.86
+step
+  note Collect 6 Grizzled Bear Hearts and 6 samples of Skittering Blood and deliver them to Master Apothecary Faranell in the Undercity.
+  collect Skittering Blood##3254 |q 447 |goto Silverpine Forest 35.63,14.14 |tip {dropsfrom}Moss Stalker, Mist Creeper, Krethis Shadowspinner
 step
   only haveq(430)
   note Bring Quinn's potion to Quinn Yorick at the Ivar Patch, north of the Sepulcher.
@@ -119,6 +128,9 @@ step
   talk Dalar Dawnweaver##1938
   turnin Arugal's Folly##422 |goto Silverpine Forest 44.2,39.81
 step
+  talk Dalar Dawnweaver##1938
+  accept Arugal's Folly##423 |goto Silverpine Forest 44.2,39.81
+step
   only haveq(91920)
   talk Apothecary Renferrel##1937
   turnin Wild Eyes##91920 |goto Silverpine Forest 42.8,40.86
@@ -126,15 +138,6 @@ step
   only completed(91920)
   talk Apothecary Renferrel##1937
   accept Return to Quinn (Again)##91921 |goto Silverpine Forest 42.8,40.86
-step
-  talk Dalar Dawnweaver##1938
-  accept Arugal's Folly##423 |goto Silverpine Forest 44.2,39.81
-step
-  talk High Executor Hadrec##1952
-  accept The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
-step
-  talk Shadow Priest Allister##2121
-  accept Border Crossings##477 |goto Silverpine Forest 43.98,40.93
 step
   note Bring 6 Glutton Shackles and 3 Darksoul Shackles to Dalar Dawnweaver at the Sepulcher.
   collect 3 Darksoul Shackle##3157 |q 423/2 |goto Silverpine Forest 43.53,32.14 |tip {dropsfrom}Moonrage Darksoul
@@ -163,15 +166,24 @@ step
   talk Dalar Dawnweaver##1938
   turnin Arugal's Folly##423 |goto Silverpine Forest 44.2,39.81
 step
-  talk High Executor Hadrec##1952
-  turnin The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
-step
   talk Dalar Dawnweaver##1938
   accept Arugal's Folly##424 |goto Silverpine Forest 44.2,39.81
 step
-  only completed(3221)
-  talk Apothecary Renferrel##1937
-  accept Zinge's Delivery##1359 |goto Silverpine Forest 42.8,40.86
+  talk High Executor Hadrec##1952
+  turnin The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
+step
+  talk High Executor Hadrec##1952
+  accept The Decrepit Ferry##438 |goto Silverpine Forest 43.42,40.86
+step
+  talk Shadow Priest Allister##2121
+  accept Border Crossings##477 |goto Silverpine Forest 43.98,40.93
+step
+  note Go to the Decrepit Ferry.
+  click Corpse Laden Boat##1593
+  turnin The Decrepit Ferry##438 |goto Silverpine Forest 58.44,34.9
+step
+  click Corpse Laden Boat##1593
+  accept Rot Hide Clues##439 |goto Silverpine Forest 58.44,34.9
 step
   note Kill Grimson the Pale and bring his head to Dalar Dawnweaver at the Sepulcher.
   collect Head of Grimson##3634 |q 424 |goto Silverpine Forest 58.58,44.86 |tip {dropsfrom}Grimson the Pale
@@ -184,6 +196,7 @@ step
   accept Arugal's Folly##99 |goto Silverpine Forest 44.2,39.81
 step
   note Retrieve the contents of one of the Dalaran wizards' crates. You will find Pyrewood Village to the south.
+  click Dalaran Crate##1627
   turnin Border Crossings##477 |goto Silverpine Forest 49.89,60.33
 step
   click Dalaran Crate##1627
@@ -214,9 +227,6 @@ step
   talk Shadow Priest Allister##2121
   accept Dalar's Analysis##481 |goto Silverpine Forest 43.98,40.93
 step
-  talk High Executor Hadrec##1952
-  accept The Decrepit Ferry##438 |goto Silverpine Forest 43.42,40.86
-step
   only completed(99)
   talk Dalar Dawnweaver##1938
   accept Arugal's Folly##98298 |goto Silverpine Forest 44.2,39.81
@@ -233,13 +243,10 @@ step
   turnin Dalaran's Intentions##482 |goto Silverpine Forest 43.98,40.93
 step
   talk Shadow Priest Allister##2121
+  accept Watching the Roads##95981 |goto Silverpine Forest 43.98,40.93
+step
+  talk Shadow Priest Allister##2121
   accept Ambermill Investigations##479 |goto Silverpine Forest 43.98,40.93
-step
-  note Go to the Decrepit Ferry.
-  turnin The Decrepit Ferry##438 |goto Silverpine Forest 58.44,34.9
-step
-  click Corpse Laden Boat##1593
-  accept Rot Hide Clues##439 |goto Silverpine Forest 58.44,34.9
 step
   note Obtain 8 Dalaran Pendants for Shadow Priest Allister at the Sepulcher.
   collect 8 Dalaran Pendant##3354 |q 479 |goto Silverpine Forest 58.65,63.2 |tip {dropsfrom}Dalaran Protector, Dalaran Mage, Dalaran Conjuror
@@ -280,6 +287,7 @@ step
 step
   only haveq(460)
   note Bring Alaric's Head to his grave.
+  click Shallow Grave##1599
   turnin Resting in Pieces##460 |goto Silverpine Forest 67.87,24.85
 step
   only completed(460)
@@ -288,14 +296,12 @@ step
 step
   only haveq(461)
   note Take Alaric to the hidden alcove.
+  click Dusty Shelf##112888
   turnin The Hidden Niche##461 |goto Silverpine Forest 65.36,24.81
 step
   only completed(461)
   click Dusty Shelf##112888
   accept Wand to Bethor##491 |goto Silverpine Forest 65.36,24.81
-step
-  talk Shadow Priest Allister##2121
-  accept Watching the Roads##95981 |goto Silverpine Forest 43.98,40.93
 step
   only completed(99)
   talk Dalar Dawnweaver##1938
@@ -342,6 +348,7 @@ step
   click Charred Remains##566037 |q 91860 |goto Silverpine Forest 65.02,34.1
 step
   only Paladin completed(91858) haveq(91860)
+  click Charred Remains##566037
   turnin A Grim Fate##91860 |goto Silverpine Forest 65.02,34.1
 step
   only Undead Paladin completed(91858) completed(91860) level>=18
@@ -550,6 +557,9 @@ step
   collect Lake Creeper Moss##3257 |q 451/2 |goto Silverpine Forest 77.03,26.58 |tip {dropsfrom}Lake Creeper, Elder Lake Creeper
   collect Hardened Tumor##3258 |q 451 |goto Silverpine Forest 60.46,15.55 |tip {dropsfrom}Vile Fin Shredder, Vile Fin Tidehunter, Vile Fin Lakestalker
 step
+  talk Master Apothecary Faranell##2055
+  turnin A Recipe For Death##451 |goto Undercity 48.82,69.28 |tip {turninat}Undercity
+step
   only Undead Rogue
   talk Mennet Carkad##6467
   turnin The Deathstalkers##1886 |goto Undercity 83.51,69.11 |tip {turninat}Undercity
@@ -578,9 +588,6 @@ step
   only Undead Rogue
   note Bring Andron's Ledger to Mennet Carkad in the Rogues' Quarter of Undercity.
   collect Andron's Ledger##7294 |q 1899 |goto Undercity 55.4,76.96 |tip {dropsfrom}Andron's Bookshelf
-step
-  talk Master Apothecary Faranell##2055
-  turnin A Recipe For Death##451 |goto Undercity 48.82,69.28 |tip {turninat}Undercity
 step
   only Undead Rogue
   talk Mennet Carkad##6467
@@ -629,6 +636,13 @@ step
   talk Anastasia Hartwell##4568
   accept Gathering Materials##1961 |goto Undercity 85.14,10.03
 step
+  note Bring Deliah's Ring to Raleigh.
+  talk Raleigh Andrean##2050
+  turnin Raleigh and the Undercity##441 |goto Undercity 62.01,42.75 |tip {turninat}Undercity
+step
+  talk Raleigh Andrean##2050
+  accept A Husband's Revenge##530 |goto Undercity 62.01,42.75
+step
   only not Tauren not Skyborne Mage
   note Bring 10 Linen Cloth and 6 Dalaran Mana Gems to Josef Gregorian.
   collect 10 Linen Cloth##2589 |q 1961/1 |tip {dropsfrom}humanoids
@@ -645,13 +659,6 @@ step
   only not Orc not Tauren not Skyborne Mage
   talk Josef Gregorian##4576
   turnin Spellfire Robes##1962 |goto Undercity 70.76,30.69 |tip {turninat}Undercity
-step
-  note Bring Deliah's Ring to Raleigh.
-  talk Raleigh Andrean##2050
-  turnin Raleigh and the Undercity##441 |goto Undercity 62.01,42.75 |tip {turninat}Undercity
-step
-  talk Raleigh Andrean##2050
-  accept A Husband's Revenge##530 |goto Undercity 62.01,42.75
 step
   only Undead Rogue haveq(1999)
   note Find the Dalaran Status Report and return it to Mennet Carkad in the Rogues' Quarter of the Undercity.

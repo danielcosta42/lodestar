@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Searing Gorge (48-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (50-54)",
-	rev = "a158ad94",
+	rev = "9fda4b0b",
 }, [[
 step
   ding 46
@@ -28,6 +28,7 @@ step
 step
   only haveq(4451)
   note Search Searing Gorge and find a use for the Grimesilt Outhouse Key you have found.
+  click Wooden Outhouse##173265
   turnin The Key to Freedom##4451 |goto Searing Gorge 65.59,62.17
 step
   note Collect 4 Hearts of Flame and 4 globes of Golem Oil and return the items to Kalaran Windblade.
@@ -130,6 +131,7 @@ step
 step
   only haveq(3454)
   note Take the Torch of Retribution.
+  click Torch of Retribution##149047
   turnin The Torch of Retribution##3454 |goto Searing Gorge 39.06,39.07
 step
   only completed(3454)
@@ -181,6 +183,7 @@ step
 step
   only haveq(3481)
   note Open the chest.
+  click Hoard of the Black Dragonflight##149502
   turnin Trinkets...##3481 |goto Searing Gorge 38.85,38.99
 step
   note {travel}Tanaris

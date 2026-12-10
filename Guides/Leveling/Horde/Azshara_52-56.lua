@@ -5,10 +5,24 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "c977bff9",
+	rev = "501f3a37",
 }, [[
 step
   ding 51
+step
+  talk Belgrom Rockmaul##4485
+  accept Betrayed##3504 |goto Orgrimmar 75.23,34.24
+step
+  only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
+  talk Jes'rimon##8659
+  accept Remote Contact##91735 |goto Orgrimmar 55.52,34.08
+step
+  only Warlock not completed(8420) not haveq(8420)
+  talk Zevrost##3326
+  accept An Imp's Request##8419 |goto Orgrimmar 48.47,45.43
+step
+  talk Eitrigg##3144
+  accept The Missing Kor'kron##95283 |goto Orgrimmar 34.28,39.35
 step
   only Hunter
   talk Holt Thunderhorn##3039
@@ -21,23 +35,6 @@ step
   only Priest
   talk Malakai Cross##3045
   accept Cenarion Aid##8254 |goto Thunder Bluff 24.56,22.57
-step
-  only Warlock not completed(8420) not haveq(8420)
-  talk Zevrost##3326
-  accept An Imp's Request##8419 |goto Orgrimmar 48.47,45.43
-step
-  only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
-  talk Jes'rimon##8659
-  accept Remote Contact##91735 |goto Orgrimmar 55.52,34.08
-step
-  talk Belgrom Rockmaul##4485
-  accept Betrayed##3504 |goto Orgrimmar 75.23,34.24
-step
-  talk Eitrigg##3144
-  accept The Missing Kor'kron##95283 |goto Orgrimmar 34.28,39.35
-step
-  talk Nazeer Bloodpike##4791
-  accept The Elite of the Elite##95284 |goto Dustwallow Marsh 35.21,30.66
 step
   talk Loh'atu##11548
   accept Spiritual Unrest##5535 |goto Azshara 11.37,78.17
@@ -54,38 +51,35 @@ step
   kill Haldarr Satyr##6125 |q 5536/1 |goto Azshara 20.99,61.79
   kill Haldarr Felsworn##6127 |q 5536 |goto Azshara 20.54,61.2
 step
-  note {fp}Kroum
-  goto Azshara 21.96,49.62 |tip {vendor}
+  only not completed(89001) not haveq(89001)
+  talk Kurll##3621
+  accept Home on the Range##91488 |goto Azshara 21.82,52.1
 step
   note Deliver the Sealed Letter to Ag'tor Bloodfist in Azshara.
   talk Ag'tor Bloodfist##8576
   turnin Betrayed##3504 |goto Azshara 22.26,51.48
 step
-  only Mage
-  note Seek out Sanath Lim-yo and gain passage to see Archmage Xylem.
-  talk Sanath Lim-yo##8395
-  turnin Magecraft##8250 |goto Azshara 28.11,50.09
+  talk Ag'tor Bloodfist##8576
+  accept Betrayed##3505 |goto Azshara 22.26,51.48
 step
   only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
   note Speak to Jediga in Azshara.
   talk Jediga##8587
   turnin Remote Contact##91735 |goto Azshara 22.56,51.42
 step
-  only not completed(89001) not haveq(89001)
-  talk Kurll##3621
-  accept Home on the Range##91488 |goto Azshara 21.82,52.1
+  talk Jediga##8587
+  accept Stealing Knowledge##3517 |goto Azshara 22.56,51.42
 step
   talk Izvi Gildfizz##247473
   accept Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
 step
-  talk Jediga##8587
-  accept Stealing Knowledge##3517 |goto Azshara 22.56,51.42
-step
-  talk Ag'tor Bloodfist##8576
-  accept Betrayed##3505 |goto Azshara 22.26,51.48
-step
   talk Izvi Gildfizz##247473
   accept Blue Gold##91569 |goto Azshara 22.46,51.89
+step
+  only Mage
+  note Seek out Sanath Lim-yo and gain passage to see Archmage Xylem.
+  talk Sanath Lim-yo##8395
+  turnin Magecraft##8250 |goto Azshara 28.11,50.09
 step
   only not completed(89001) not haveq(89001)
   note Bring 5 Mosshoof Hides to Kurll at Valormok in Azshara.
@@ -128,23 +122,11 @@ step
   talk Archmage Xylem##8379
   accept Encoded Fragments##8235 |goto Azshara 29.25,40.21
 step
-  only Mage
-  talk Archmage Xylem##8379
-  accept Magic Dust##8251 |goto Azshara 29.25,40.21
+  note {fp}Kroum
+  goto Azshara 21.96,49.62 |tip {vendor}
 step
   talk Jediga##8587
   turnin Stealing Knowledge##3517 |goto Azshara 22.56,51.42
-step
-  only not completed(89001) not haveq(89001)
-  talk Kurll##3621
-  turnin Home on the Range##91488 |goto Azshara 21.82,52.1
-step
-  talk Izvi Gildfizz##247473
-  turnin Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
-step
-  only not completed(89013) not haveq(89013)
-  talk Kurll##3621
-  accept Gettin' Buzzed##91608 |goto Azshara 21.82,52.1
 step
   talk Jediga##8587
   accept Delivery to Magatha##3518 |goto Azshara 22.56,51.42
@@ -158,6 +140,17 @@ step
   talk Jediga##8587
   accept Delivery to Archmage Xylem##3561 |goto Azshara 22.56,51.42
 step
+  only not completed(89001) not haveq(89001)
+  talk Kurll##3621
+  turnin Home on the Range##91488 |goto Azshara 21.82,52.1
+step
+  only not completed(89013) not haveq(89013)
+  talk Kurll##3621
+  accept Gettin' Buzzed##91608 |goto Azshara 21.82,52.1
+step
+  talk Izvi Gildfizz##247473
+  turnin Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
+step
   only not completed(89013) not haveq(89013)
   note Gather 5 Wild Honey from Wasp Nests using Kurll's Pellet Gun.
   collect 5 Wild Honey##238503 |q 91608 |goto Azshara 19.42,55.15 |tip {dropsfrom}Honey Wasp
@@ -165,6 +158,10 @@ step
   only not completed(89013) not haveq(89013)
   talk Kurll##3621
   turnin Gettin' Buzzed##91608 |goto Azshara 21.82,52.1
+step
+  only Mage
+  talk Archmage Xylem##8379
+  accept Magic Dust##8251 |goto Azshara 29.25,40.21
 step
   note Bring the Tablet of Sael'hai to Archmage Xylem in Azshara.
   talk Archmage Xylem##8379
@@ -199,6 +196,7 @@ step
   note Bring 10 Glittering Dust to Archmage Xylem.
   collect 10 Glittering Dust##20028 |q 8251 |goto Azshara 58.02,28.18 |tip {dropsfrom}Blood Elf Surveyor, Blood Elf Reclaimer, Blood Elf Arcanist
 step
+  click Kaldorei Tome of Summoning##151286
   turnin Betrayed##3505 |goto Azshara 59.51,31.3
 step
   talk Sin'dorei Tome of Summoning##247449
@@ -234,15 +232,6 @@ step
   note Search the Thalassian Base Camp for Kim'jael's Compass, Scope, Stuffed Chicken and Wizzlegoober, then return them to him in Azshara.
   collect Kim'Jael's Compass##10717 |q 3601 |goto Azshara 58.9,28.4 |tip {dropsfrom}Kim'jael's Equipment
 step
-  talk Korsa##236770
-  accept Master Feardred##86777 |goto Azshara 63.01,21.43
-step
-  talk Korsa##236770
-  accept Return to Rageroar##86797 |goto Azshara 63.01,21.43
-step
-  talk Korsa##236770
-  accept Thinning Their Forces##86792 |goto Azshara 63.01,21.43
-step
   only Warlock not completed(8420) not haveq(8420)
   note Bring a piece of felcloth to Impsy in Felwood.
   collect Felcloth##14256 |q 8419 |goto Azshara 61.79,23.59 |tip {dropsfrom}Legashi Satyr, Legashi Rogue, Legashi Hellcaller
@@ -252,13 +241,35 @@ step
   kill Legashi Rogue##6201 |q 86746/2 |goto Azshara 61.24,23.41
   kill Legashi Hellcaller##6202 |q 86746 |goto Azshara 65.26,16.41
 step
+  talk Graal##237007
+  accept Later, Satyr##86796 |goto Azshara 66.58,14.58
+step
+  note Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold.
+  talk Korsa##236770
+  turnin Later, Satyr##86796 |goto Azshara 63.01,21.43
+step
+  talk Korsa##236770
+  accept Master Feardred##86777 |goto Azshara 63.01,21.43
+step
+  talk Korsa##236770
+  accept Return to Rageroar##86797 |goto Azshara 63.01,21.43
+step
+  talk Korsa##236770
+  accept Thinning Their Forces##86792 |goto Azshara 63.01,21.43
+step
   note Kill Master Feardred, and bring his amulet to Korsa.
   collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.44,24.87 |tip {dropsfrom}Master Feardred
+step
+  talk Korsa##236770
+  turnin Master Feardred##86777 |goto Azshara 63.01,21.43
 step
   note Kill 6 Legashi Hellraisers, 4 Legashi Soulstealers, and 2 Legashi Blackguards for Korsa outside Legashi Stronghold.
   kill Legashi Hellraiser##236874 |q 86792/1 |goto Azshara 65.75,18.65
   kill Legashi Soulstealer##236867 |q 86792/2 |goto Azshara 65.76,18.56
   kill Legashi Blackguard##236876 |q 86792 |goto Azshara 65.68,17.86
+step
+  talk Korsa##236770
+  turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
 step
   note Find a Legashi Firewater Recipe from satyr in the Legashi Encampment.
   collect Legashi Firewater Recipe##235645 |q 86925 |goto Azshara 61.79,23.59 |tip {dropsfrom}Legashi Satyr, Legashi Rogue, Legashi Hellcaller
@@ -267,18 +278,23 @@ step
   collect Fel Mote##235471 |q 86926/2 |goto Azshara 61.46,25.1
   collect 5 Satyrweed##235470 |q 86926 |goto Azshara 59.61,22.78 |tip {dropsfrom}Satyrweed Bramble
 step
-  talk Korsa##236770
-  turnin Master Feardred##86777 |goto Azshara 63.01,21.43
+  click Legashi Cauldron##506307
+  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
 step
-  talk Korsa##236770
-  turnin Thinning Their Forces##86792 |goto Azshara 63.01,21.43
+  click Legashi Cauldron##506307
+  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
 step
-  talk Graal##237007
-  accept Later, Satyr##86796 |goto Azshara 66.58,14.58
+  talk Kim'jael##8420
+  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
 step
-  note Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold.
-  talk Korsa##236770
-  turnin Later, Satyr##86796 |goto Azshara 63.01,21.43
+  talk Kim'jael##8420
+  accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
+step
+  talk Gatekeeper Rageroar##236573
+  accept Missing Blackmaw Scouts##86791 |goto Azshara 42.28,20.13
+step
+  talk Gatekeeper Rageroar##236573
+  accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
 step
   note Speak with Gatekeeper Rageroar at Ursolan.
   talk Gatekeeper Rageroar##236573
@@ -292,12 +308,6 @@ step
   talk Elder Bramblesnap##235906
   turnin Running Firewater##86927 |goto Azshara 41.67,19.54
 step
-  talk Gatekeeper Rageroar##236573
-  accept Missing Blackmaw Scouts##86791 |goto Azshara 42.28,20.13
-step
-  talk Furze##235909
-  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
-step
   talk Elder Bramblesnap##235906
   accept An Unlikely Source##86804 |goto Azshara 41.67,19.54
 step
@@ -306,6 +316,9 @@ step
 step
   talk Elder Bramblesnap##235906
   accept Potential Panacea##86813 |goto Azshara 41.67,19.54
+step
+  talk Furze##235909
+  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
 step
   note Administer Bramblesnap's Panacea to Furze.
   goto Azshara 45.26,22.31 |tip Panacea administered
@@ -317,21 +330,9 @@ step
   talk Elder Bramblesnap##235906
   turnin Potential Panacea##86813 |goto Azshara 41.67,19.54
 step
-  talk Gatekeeper Rageroar##236573
-  accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
-step
-  talk Kim'jael##8420
-  turnin Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
-step
   note Find a way to get Legashi Firewater in the Legashi Encampment.
+  click Legashi Cauldron##506307
   turnin An Unlikely Source##86804 |goto Azshara 57.7,21.02
-step
-  turnin Toil and Trouble##86925 |goto Azshara 57.7,21.02
-step
-  turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
-step
-  talk Kim'jael##8420
-  accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
 step
   note Find the Blackmaw scouting party near the Legashi camps east of Ursolan.
   talk Korsa##236770
@@ -353,20 +354,20 @@ step
   talk Ogtinc##8405
   turnin Courser Antlers##8153 |goto Azshara 42.4,42.62
 step
-  only Priest
-  talk Ogtinc##8405
-  turnin Of Coursers We Know##8255 |goto Azshara 42.4,42.62
-step
-  talk Ekkal##235903
-  turnin The Legashi Threat##86746 |goto Azshara 42,38.88
-step
   only Hunter
   talk Ogtinc##8405
   accept Wavethrashing##8231 |goto Azshara 42.4,42.62
 step
   only Priest
   talk Ogtinc##8405
+  turnin Of Coursers We Know##8255 |goto Azshara 42.4,42.62
+step
+  only Priest
+  talk Ogtinc##8405
   accept The Ichor of Undeath##8256 |goto Azshara 42.4,42.62
+step
+  talk Ekkal##235903
+  turnin The Legashi Threat##86746 |goto Azshara 42,38.88
 step
   only Rogue completed(8234)
   talk Archmage Xylem##8379
@@ -383,19 +384,12 @@ step
   talk Ag'tor Bloodfist##8576
   turnin An Explosive Gambit##91500 |goto Azshara 22.26,51.48
 step
+  talk Ag'tor Bloodfist##8576
+  accept Revenge Exacted##91531 |goto Azshara 22.26,51.48
+step
   note Bring the Sin'dorei Tome of Summoning back to Jediga in Valormok.
   talk Jediga##8587
   turnin Sin'dorei Tome of Summoning##91538 |goto Azshara 22.56,51.42
-step
-  talk Izvi Gildfizz##247473
-  turnin Blue Gold##91569 |goto Azshara 22.46,51.89
-step
-  only level>=54
-  talk Izvi Gildfizz##247473
-  accept Ley of the Land##91685 |goto Azshara 22.46,51.89
-step
-  talk Ag'tor Bloodfist##8576
-  accept Revenge Exacted##91531 |goto Azshara 22.26,51.48
 step
   talk Jediga##8587
   accept Sin'dorei Tome of Summoning##91547 |goto Azshara 22.56,51.42
@@ -403,6 +397,13 @@ step
   only not completed(92345) not haveq(92345)
   talk Jediga##8587
   accept Beneath Nordrassil##92346 |goto Azshara 22.56,51.42
+step
+  talk Izvi Gildfizz##247473
+  turnin Blue Gold##91569 |goto Azshara 22.46,51.89
+step
+  only level>=54
+  talk Izvi Gildfizz##247473
+  accept Ley of the Land##91685 |goto Azshara 22.46,51.89
 step
   only Priest
   note Acquire an Ichor of Undeath for Ogtinc in Azshara. Ogtinc resides atop the cliffs northeast the Ruins of Eldarath.
@@ -494,6 +495,9 @@ step
   only Warlock not completed(8420) not haveq(8420)
   talk Impsy##14470
   turnin An Imp's Request##8419 |goto Felwood 41.36,45.02 |tip {turninat}Felwood
+step
+  talk Nazeer Bloodpike##4791
+  accept The Elite of the Elite##95284 |goto Dustwallow Marsh 35.21,30.66
 step
   note Speak with Nazeer Bloodspike in Brackenwall Village.
   talk Nazeer Bloodpike##4791

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Ashenvale (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (22-27)",
-	rev = "5d44021c",
+	rev = "ac984d67",
 }, [[
 step
   ding 21
@@ -14,14 +14,14 @@ step
   talk Warcaller Gorlach##10880
   accept The Ashenvale Hunt##235 |goto Orgrimmar 37.68,75.16
 step
-  note {fp}Andruk
-  goto Ashenvale 12.24,33.8 |tip {vendor}
-step
   talk Marukai##12719
   accept Naga at the Zoram Strand##6442 |goto Ashenvale 11.69,34.91
 step
   talk Je'neu Sancrea##12736
   accept The Essence of Aku'Mai##6563 |goto Ashenvale 11.56,34.29
+step
+  note {fp}Andruk
+  goto Ashenvale 12.24,33.8 |tip {vendor}
 step
   talk Muglash##12717
   accept Vorsha the Lasher##6641 |goto Ashenvale 12.06,34.63
@@ -38,6 +38,9 @@ step
   note Bring 20 Wrathtail Heads to Marukai along the Zoram Strand.
   collect 20 Wrathtail Head##5490 |q 6442 |goto Ashenvale 10.48,29.74 |tip {dropsfrom}Wrathtail Razortail, Wrathtail Wave Rider, Wrathtail Sea Witch
 step
+  talk Mitsuwa##12721
+  accept Troll Charm##6462 |goto Ashenvale 11.65,34.85
+step
   talk Marukai##12719
   turnin Naga at the Zoram Strand##6442 |goto Ashenvale 11.69,34.91
 step
@@ -47,9 +50,6 @@ step
   only level>=21
   talk Karang Amakkar##12757
   accept Between a Rock and a Thistlefur##216 |goto Ashenvale 11.9,34.54
-step
-  talk Mitsuwa##12721
-  accept Troll Charm##6462 |goto Ashenvale 11.65,34.85
 step
   only haveq(216)
   note Take down 8 Thistlefur Avengers and 8 Thistlefur Shaman; most are located east of Zoram Strand in Thistlefur Village. Once completed, return to Karang Amakkar at Zoram'gar Outpost, Ashenvale.
@@ -76,12 +76,12 @@ step
   talk Yama Snowhoof##12837
   turnin Freedom to Ruul##6482 |goto Ashenvale 74.11,60.92
 step
-  talk Senani Thunderheart##12696
-  accept The Ashenvale Hunt##6383 |goto Ashenvale 73.78,61.46
-step
   only level>=23
   talk Mastok Wrilehiss##12737
   accept Stonetalon Standstill##25 |goto Ashenvale 73.67,60
+step
+  talk Senani Thunderheart##12696
+  accept The Ashenvale Hunt##6383 |goto Ashenvale 73.78,61.46
 step
   talk Senani Thunderheart##12696
   turnin The Ashenvale Hunt##6383 |goto Ashenvale 73.78,61.46
@@ -126,12 +126,12 @@ step
   talk Karang Amakkar##12757
   turnin Between a Rock and a Thistlefur##216 |goto Ashenvale 11.9,34.54
 step
-  talk Mitsuwa##12721
-  turnin Troll Charm##6462 |goto Ashenvale 11.65,34.85
-step
   only completed(216)
   talk Karang Amakkar##12757
   accept King of the Foulweald##6621 |goto Ashenvale 11.9,34.54
+step
+  talk Mitsuwa##12721
+  turnin Troll Charm##6462 |goto Ashenvale 11.65,34.85
 step
   note Bring Ursangous's Paw to Senani Thunderheart at Splintertree Post, Ashenvale.
   talk Senani Thunderheart##12696
@@ -170,12 +170,12 @@ step
   talk Mastok Wrilehiss##12737
   turnin The Befouled Element##1918 |goto Ashenvale 73.67,60
 step
-  talk Pixel##12724
-  turnin Satyr Horns##6441 |goto Ashenvale 73.06,61.48
-step
   only completed(1918) level>=23
   talk Mastok Wrilehiss##12737
   accept Je'neu of the Earthen Ring##824 |goto Ashenvale 73.67,60
+step
+  talk Pixel##12724
+  turnin Satyr Horns##6441 |goto Ashenvale 73.06,61.48
 step
   only haveq(824)
   note Bring the Befouled Water Globe to Je'neu Sancrea at Zoram'gar Outpost, Ashenvale.

@@ -5,43 +5,47 @@ ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Western Plaguelands (53-60)",
-	rev = "eeb16441",
+	rev = "78d29b30",
 }, [[
 step
   ding 53
+step
+  talk Grazle##11554
+  accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
 step
   only Druid
   talk Mathrengyl Bearwalker##4217
   accept Torwa Pathfinder##9063 |goto Darnassus 35.37,8.4
 step
-  talk Grazle##11554
-  accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
-step
   talk Greta Mosshoof##10922
   accept Forces of Jaedenar##5155 |goto Felwood 51.21,82.11
 step
-  talk Eridan Bluewind##9116
-  accept The Corruption of the Jadefire##4421 |goto Felwood 51.35,81.51
+  talk Kelek Skykeeper##10920
+  accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
 step
   talk Taronn Redfeather##10921
   accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
-step
-  talk Arathandris Silversky##9528
-  accept Cleansing Felwood##4101 |goto Felwood 54.15,86.83
 step
   only completed(5159)
   talk Greta Mosshoof##10922
   accept Dousing the Flames of Protection##5165 |goto Felwood 51.21,82.11
 step
-  talk Kelek Skykeeper##10920
-  accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
-step
   note Bring 8 Putrescent Bear Organs and 10 Putrescent Wolf Organs to Kelek Skykeeper.
   collect 10 Putrescent Wolf Organs##277959 |q 86577/2 |goto Felwood 49.62,81.94 |tip {dropsfrom}Felpaw Wolf, Felpaw Scavenger, Felpaw Ravager
   collect 8 Putrescent Bear Organs##277958 |q 86577 |goto Felwood 48.43,78.77 |tip {dropsfrom}Angerclaw Bear, Angerclaw Grizzly, Angerclaw Mauler
 step
+  only not completed(5250) not haveq(5250)
+  talk Ivy Leafrunner##10924
+  accept To Winterspring!##5249 |goto Felwood 50.96,81.58
+step
   talk Kelek Skykeeper##10920
   turnin A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
+step
+  talk Eridan Bluewind##9116
+  accept The Corruption of the Jadefire##4421 |goto Felwood 51.35,81.51
+step
+  talk Arathandris Silversky##9528
+  accept Cleansing Felwood##4101 |goto Felwood 54.15,86.83
 step
   note Grazle wants you to prove yourself by killing 6 Deadwood Warriors, 6 Deadwood Pathfinders, and 6 Deadwood Gardeners. Return to him in southern Felwood near the Emerald Sanctuary when you are done.
   kill Deadwood Pathfinder##7155 |q 8460/2 |goto Felwood 48.3,89.46
@@ -71,6 +75,11 @@ step
   talk Niby the Almighty##14469
   accept What Niby Commands##7601 |goto Felwood 41.38,44.85
 step
+  only Warlock
+  note Speak with Impsy in Felwood.
+  talk Impsy##14470
+  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
+step
   only Warlock not completed(8419) not haveq(8419)
   talk Impsy##14470
   accept Hot and Itchy##8420 |goto Felwood 41.36,45.02
@@ -79,17 +88,12 @@ step
   use Blood Red Key##13140 |tip It starts the quest.
   accept A Strange Red Key##5202
 step
-  only not completed(86612) not haveq(86612)
-  click Statue of Malorne##661778
-  accept Stag Lord's Bauble##86611 |goto Felwood 42.06,47.3
-step
   note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
   kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
 step
-  only Warlock
-  note Speak with Impsy in Felwood.
-  talk Impsy##14470
-  turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
+  only not completed(86612) not haveq(86612)
+  click Statue of Malorne##661778
+  accept Stag Lord's Bauble##86611 |goto Felwood 42.06,47.3
 step
   only Warlock not completed(8419) not haveq(8419)
   note Bring a piece of felcloth to Impsy in Felwood.
@@ -98,8 +102,14 @@ step
   talk Eridan Bluewind##9116
   turnin The Corruption of the Jadefire##4421 |goto Felwood 51.35,81.51
 step
+  talk Eridan Bluewind##9116
+  accept Further Corruption##4906 |goto Felwood 51.35,81.51
+step
   talk Greta Mosshoof##10922
   turnin Forces of Jaedenar##5155 |goto Felwood 51.21,82.11
+step
+  talk Greta Mosshoof##10922
+  accept Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
 step
   talk Taronn Redfeather##10921
   turnin Verifying the Corruption##5156 |goto Felwood 50.89,81.62
@@ -110,12 +120,6 @@ step
 step
   talk Grazle##11554
   turnin Timbermaw Ally##8460 |goto Felwood 50.93,85.01
-step
-  talk Greta Mosshoof##10922
-  accept Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
-step
-  talk Eridan Bluewind##9116
-  accept Further Corruption##4906 |goto Felwood 51.35,81.51
 step
   talk Grazle##11554
   accept Speak to Nafien##8462 |goto Felwood 50.93,85.01
@@ -158,6 +162,10 @@ step
   collect 10 Rotting Wood##20613 |q 8421/1 |goto Felwood 46.58,23.75 |tip {dropsfrom}Irontree Wanderer, Irontree Stomper, Withered Protector
   collect 4 Bloodvenom Essence##20614 |q 8421 |goto Felwood 41.4,50.23 |tip {dropsfrom}Tainted Ooze
 step
+  only Warlock
+  talk Impsy##14470
+  turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
+step
   note {fp}Mishellena
   goto Felwood 62.49,24.24 |tip {vendor}
 step
@@ -165,6 +173,9 @@ step
   note Take the Stag Lord's Bauble to someone in Talonbranch Glade who may know about it.
   talk Golhine the Hooded##9465
   turnin Stag Lord's Bauble##86611 |goto Felwood 61.93,24.54
+step
+  talk Nafien##15395
+  accept Deadwood of the North##8461 |goto Felwood 64.77,8.13
 step
   note Travel north along the main road in Felwood and speak with the furbolg named Nafien. He stands guard outside the entrance to Timbermaw Hold.
   talk Nafien##15395
@@ -174,9 +185,6 @@ step
   note Speak to Gorn One Eye in Timbermaw Hold and ask him to provide reinforcements.
   talk Gorn One Eye##11555
   turnin Timbermaw Reinforcements##86798 |goto Felwood 65.18,2.68
-step
-  talk Nafien##15395
-  accept Deadwood of the North##8461 |goto Felwood 64.77,8.13
 step
   only level>=55
   talk Gorn One Eye##11555
@@ -200,6 +208,9 @@ step
   talk Nafien##15395
   turnin Deadwood of the North##8461 |goto Felwood 64.77,8.13
 step
+  talk Nafien##15395
+  accept Speak to Salfa##8465 |goto Felwood 64.77,8.13
+step
   only haveq(8470)
   note Take the Deadwood Ritual Totem inside Timbermaw Hold and see if one of the furbolgs there will find a use for the item. The Timbermaw will not speak with you unless you are of Neutral reputation or greater with them.
   talk Kernda##11558
@@ -208,24 +219,11 @@ step
   talk Gorn One Eye##11555
   turnin Chieftain Bloodmaw##87346 |goto Felwood 65.18,2.68
 step
-  talk Nafien##15395
-  accept Speak to Salfa##8465 |goto Felwood 64.77,8.13
-step
   note Bring 15 Blood Amber to Arathandris Silversky in Felwood.
   collect 15 Blood Amber##11503 |q 4101 |goto Felwood 57.16,18.28 |tip {dropsfrom}Warpwood Moss Flayer, Warpwood Shredder, Dessecus
 step
-  only Warlock
-  talk Impsy##14470
-  turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
-step
   note Bring the Flute of Xavaric and 5 Jadefire Felbind samples to Eridan Bluewind in southern Felwood.
   collect 5 Jadefire Felbind##11674 |q 939 |goto Felwood 41.61,85.68 |tip {dropsfrom}Jadefire Satyr, Jadefire Rogue, Jadefire Trickster
-step
-  talk Eridan Bluewind##9116
-  turnin Flute of Xavaric##939 |goto Felwood 51.35,81.51
-step
-  talk Arathandris Silversky##9528
-  turnin Cleansing Felwood##4101 |goto Felwood 54.15,86.83
 step
   talk Eridan Bluewind##9116
   turnin Further Corruption##4906 |goto Felwood 51.35,81.51
@@ -240,24 +238,26 @@ step
   talk Greta Mosshoof##10922
   accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
 step
+  only completed(5203)
+  talk Jessir Moonbow##11019
+  accept Retribution of the Light##5204 |goto Felwood 51.35,82.01
+step
+  talk Eridan Bluewind##9116
+  turnin Flute of Xavaric##939 |goto Felwood 51.35,81.51
+step
   talk Eridan Bluewind##9116
   accept Felbound Ancients##4441 |goto Felwood 51.35,81.51
 step
   talk Arathandris Silversky##9528
-  accept Salve via Hunting##5882 |goto Felwood 54.15,86.83
+  turnin Cleansing Felwood##4101 |goto Felwood 54.15,86.83
 step
-  only not completed(5250) not haveq(5250)
-  talk Ivy Leafrunner##10924
-  accept To Winterspring!##5249 |goto Felwood 50.96,81.58
+  talk Arathandris Silversky##9528
+  accept Salve via Hunting##5882 |goto Felwood 54.15,86.83
 step
   collect Corrupted Soul Shard##11515 |q 5882 |goto Felwood 40.17,70.82 |tip {dropsfrom}Cursed Ooze, Tainted Ooze, Vile Ooze
 step
   talk Arathandris Silversky##9528
   turnin Salve via Hunting##5882 |goto Felwood 54.15,86.83
-step
-  only completed(5203)
-  talk Jessir Moonbow##11019
-  accept Retribution of the Light##5204 |goto Felwood 51.35,82.01
 step
   only haveq(5204)
   note Return to Jaedenar and kill the succubus Rakaiah before finding the Remains of Trey Lightforge.

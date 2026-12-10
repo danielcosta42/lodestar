@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "66c2376c",
+	rev = "7f785ef1",
 }, [[
 step
   ding 53
@@ -22,20 +22,14 @@ step
   talk Liv Rizzlefix##8496
   turnin Marvon's Workshop##4147 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
 step
-  talk Grazle##11554
-  accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
-step
   talk Greta Mosshoof##10922
   accept Forces of Jaedenar##5155 |goto Felwood 51.21,82.11
 step
-  talk Taronn Redfeather##10921
-  accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
-step
-  talk Maybess Riverbreeze##9529
-  accept Cleansing Felwood##4102 |goto Felwood 46.75,83.13
-step
   talk Kelek Skykeeper##10920
   accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
+step
+  talk Taronn Redfeather##10921
+  accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
 step
   note Bring 8 Putrescent Bear Organs and 10 Putrescent Wolf Organs to Kelek Skykeeper.
   collect 10 Putrescent Wolf Organs##277959 |q 86577/2 |goto Felwood 49.62,81.94 |tip {dropsfrom}Felpaw Wolf, Felpaw Scavenger, Felpaw Ravager
@@ -43,6 +37,9 @@ step
 step
   talk Kelek Skykeeper##10920
   turnin A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
+step
+  talk Grazle##11554
+  accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
 step
   note Grazle wants you to prove yourself by killing 6 Deadwood Warriors, 6 Deadwood Pathfinders, and 6 Deadwood Gardeners. Return to him in southern Felwood near the Emerald Sanctuary when you are done.
   kill Deadwood Pathfinder##7155 |q 8460/2 |goto Felwood 48.3,89.46
@@ -55,6 +52,13 @@ step
   talk Grazle##11554
   accept Speak to Nafien##8462 |goto Felwood 50.93,85.01
 step
+  talk Maybess Riverbreeze##9529
+  accept Cleansing Felwood##4102 |goto Felwood 46.75,83.13
+step
+  only not completed(86611) not haveq(86611)
+  click Statue of Malorne##661778
+  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
+step
   only Warlock
   talk Niby the Almighty##14469
   accept What Niby Commands##7601 |goto Felwood 41.38,44.85
@@ -63,24 +67,23 @@ step
   talk Impsy##14470
   accept Hot and Itchy##8420 |goto Felwood 41.36,45.02
 step
-  note {fp}Brakkar
-  goto Felwood 34.44,53.96 |tip {vendor}
-step
   only hasitem(13140)
   use Blood Red Key##13140 |tip It starts the quest.
   accept A Strange Red Key##5202
-step
-  only not completed(86611) not haveq(86611)
-  click Statue of Malorne##661778
-  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
-step
-  note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
-  kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
 step
   only Warlock
   note Speak with Impsy in Felwood.
   talk Impsy##14470
   turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
+step
+  note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
+  kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
+step
+  talk Dreka'Sur##9620
+  accept A Husband's Last Battle##6162 |goto Felwood 34.8,52.73
+step
+  note {fp}Brakkar
+  goto Felwood 34.44,53.96 |tip {vendor}
 step
   only haveq(5202)
   note Search through Jaedenar to discover what the Blood Red Key is used for.
@@ -91,9 +94,6 @@ step
   note Take the Stag Lord's Bauble to someone in Bloodvenom Post who may know about it.
   talk Winna Hazzard##9996
   turnin Stag Lord's Bauble##86612 |goto Felwood 34.21,52.34
-step
-  talk Dreka'Sur##9620
-  accept A Husband's Last Battle##6162 |goto Felwood 34.8,52.73
 step
   talk Winna Hazzard##9996
   accept Well of Corruption##4505 |goto Felwood 34.21,52.34
@@ -148,6 +148,9 @@ step
   note Bring 15 Blood Amber to Maybess Riverbreeze in Felwood.
   collect 15 Blood Amber##11503 |q 4102 |goto Felwood 57.16,18.28 |tip {dropsfrom}Warpwood Moss Flayer, Warpwood Shredder, Dessecus
 step
+  talk Nafien##15395
+  accept Deadwood of the North##8461 |goto Felwood 64.77,8.13
+step
   note Travel north along the main road in Felwood and speak with the furbolg named Nafien. He stands guard outside the entrance to Timbermaw Hold.
   talk Nafien##15395
   turnin Speak to Nafien##8462 |goto Felwood 64.77,8.13
@@ -156,9 +159,6 @@ step
   note Speak to Gorn One Eye in Timbermaw Hold and ask him to provide reinforcements.
   talk Gorn One Eye##11555
   turnin Timbermaw Reinforcements##86798 |goto Felwood 65.18,2.68
-step
-  talk Nafien##15395
-  accept Deadwood of the North##8461 |goto Felwood 64.77,8.13
 step
   only level>=55
   talk Gorn One Eye##11555
@@ -182,6 +182,9 @@ step
   talk Nafien##15395
   turnin Deadwood of the North##8461 |goto Felwood 64.77,8.13
 step
+  talk Nafien##15395
+  accept Speak to Salfa##8465 |goto Felwood 64.77,8.13
+step
   only haveq(8470)
   note Take the Deadwood Ritual Totem inside Timbermaw Hold and see if one of the furbolgs there will find a use for the item. The Timbermaw will not speak with you unless you are of Neutral reputation or greater with them.
   talk Kernda##11558
@@ -190,9 +193,6 @@ step
   talk Gorn One Eye##11555
   turnin Chieftain Bloodmaw##87346 |goto Felwood 65.18,2.68
 step
-  talk Nafien##15395
-  accept Speak to Salfa##8465 |goto Felwood 64.77,8.13
-step
   only Warlock
   talk Impsy##14470
   turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
@@ -200,8 +200,14 @@ step
   talk Maybess Riverbreeze##9529
   turnin Cleansing Felwood##4102 |goto Felwood 46.75,83.13
 step
+  talk Maybess Riverbreeze##9529
+  accept Salve via Hunting##5887 |goto Felwood 46.75,83.13
+step
   talk Greta Mosshoof##10922
   turnin Forces of Jaedenar##5155 |goto Felwood 51.21,82.11
+step
+  talk Greta Mosshoof##10922
+  accept Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
 step
   talk Taronn Redfeather##10921
   turnin Verifying the Corruption##5156 |goto Felwood 50.89,81.62
@@ -209,12 +215,6 @@ step
   only haveq(5203)
   talk Jessir Moonbow##11019
   turnin Rescue From Jaedenar##5203 |goto Felwood 51.35,82.01
-step
-  talk Greta Mosshoof##10922
-  accept Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
-step
-  talk Maybess Riverbreeze##9529
-  accept Salve via Hunting##5887 |goto Felwood 46.75,83.13
 step
   only completed(5203)
   talk Jessir Moonbow##11019
@@ -250,6 +250,9 @@ step
   talk Greta Mosshoof##10922
   turnin Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
 step
+  talk Greta Mosshoof##10922
+  accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
+step
   only haveq(5385)
   note Return the Remains of Trey Lightforge to Jessir Moonbow in Felwood.
   talk Jessir Moonbow##11019
@@ -257,9 +260,6 @@ step
 step
   talk Maybess Riverbreeze##9529
   turnin Salve via Hunting##5887 |goto Felwood 46.75,83.13
-step
-  talk Greta Mosshoof##10922
-  accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
 step
   only haveq(3908)
   note Take Linken's Sword to Donova Snowden in Winterspring.
@@ -287,15 +287,15 @@ step
   note Collect 9 samples of Un'Goro Ash from the fire elementals around the volcano in Un'Goro Crater, and return them to Liv Rizzlefix in Ratchet.
   collect 9 Un'Goro Ash##11829 |q 4502 |goto Un'Goro Crater 55.1,48.83 |tip {dropsfrom}Scorching Elemental, Living Blaze, Blazing Invader
 step
-  talk Liv Rizzlefix##8496
-  turnin Volcanic Activity##4502 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
-step
   note Take the Corrupt Moon Well Water to Islen Waterseer in the Barrens.
   talk Islen Waterseer##5901
   turnin Seeking Spiritual Aid##5158 |goto The Barrens 65.83,43.78 |tip {turninat}The Barrens
 step
   talk Islen Waterseer##5901
   accept Cleansed Water Returns to Felwood##5159 |goto The Barrens 65.83,43.78
+step
+  talk Liv Rizzlefix##8496
+  turnin Volcanic Activity##4502 |goto The Barrens 62.45,38.73 |tip {turninat}The Barrens
 step
   talk Gishah##256384 |tip Buy Advertising License Application: it starts the quest.
   accept Sign Me Up!##95819 |goto The Barrens 49.38,29.41

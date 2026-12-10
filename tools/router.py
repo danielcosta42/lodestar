@@ -17,6 +17,8 @@ import hashlib
 import re
 from collections import Counter, defaultdict
 
+from mundo import dist as dist_mundo, mundo
+
 # O banco do Forever (import_forever.py). O Lodestar é Forever e só; a pasta
 # build/ de cima é o Questie do Anniversary, de onde vinham as rotas antigas.
 BUILD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "forever")
@@ -169,6 +171,8 @@ LV_ACIMA = 2           # quest até 2 níveis acima do estimado (laranja); +3 é
 XP_FOLGA = 0.5         # o nível pela XP vale meio a menos: a conta é aproximada (quest nova sem XP no
                        # banco, mobs pelo texto); sem a folga, Lazy Peons e Brill saíam no "!" cinza
 ROLLOUT_LARGURA = 2    # candidatos mais perto que a rota simula até acabar o trabalho que se sabe
+VOO_FOLGA = 100        # jardas: o ponto de voo vai no primeiro lugar de desvio até isto acima do mínimo
+VOO_LONGE = 1500       # e, se o mínimo passa disto, no passo de alguns que passa por ele
 ENTRADA_QUESTS = 6     # o `ding` da entrada do guia vai até o reqLevel das 6 primeiras quests
 FONTE_MUNDO = 20       # spawns fora de instância para a fonte do mundo aberto valer mais que a de dentro: a entrada
                        # de Gnomeregan tem 9-16 (fica na masmorra); Deviate Hide 55, Dentrium 152 (mundo aberto)
@@ -344,14 +348,14 @@ def escolta(q):
 
 # ("five minutes", "1 hour", "timer runs out", "before the stone expires": Scalding Mornbrew,
 # The Newest Member of the Family, Call of Fire, The Demon Seed)
-_TEMPO = re.compile(r"time limit|time(?:r)? runs out|\bbefore\b[^.]{0,40}\bexpires\b"
+_TEMPO = re.compile(r"time limit|time(?:r)? runs out|\bbefore\b[^.]{0,40}\bexpires\b|within the time allowed"
                     r"|\b(?:\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|"
                     r"forty|forty-five|sixty)\s+(?:minutes?|hours?)\b", re.I)
 
 
 def com_tempo(q):
-    """Quest com tempo ("within 12 minutes", "before the time limit is up"): falha se esperar —
-    A Hunter's Challenge tinha a ida a Thelsamar e à escavação no meio."""
+    """Quest com tempo ("within 12 minutes", "before the time limit is up", "within the time allowed"): falha se
+    esperar — A Hunter's Challenge tinha a ida a Thelsamar e à escavação no meio."""
     return bool(_TEMPO.search(" ".join(q["objText"])))
 
 
@@ -1608,6 +1612,8 @@ class Router:
                 steps.append(("  note " + esc(q["objText"][0]), None))
             if it["ender"]:
                 steps.append(("  talk %s##%d" % (esc(it["ender"]["name"]), it["ender_id"]), None))
+            elif it["eobj"]:                 # quem recebe é um objeto: sem o `click`, o passo não dizia o quê
+                steps.append(("  click %s##%d" % (esc(it["eobj"]["name"]), it["eobj_id"]), None))   # (#151)
             tip = ""
             if area != -1 and it["ec"] and int(it["ec"][0]) != area:
                 tip = " |tip {turninat}%s" % self.zone_name(it["ec"][0])
@@ -1665,7 +1671,7 @@ class Router:
                 if cands:
                     giver_id, giver = (perto or cands)[0]
             gc = gc_o or self.best_spawn(giver, area)
-            ender = ender_id = eobj = None
+            ender = ender_id = eobj = eobj_id = None
             for n in q["endNpcs"]:                   # quem recebe: o que spawna na zona primeiro
                 cand = self.npc(n)
                 if cand and str(area) in cand.get("spawns", {}):
@@ -1681,12 +1687,12 @@ class Router:
                 for o in q["endObjects"]:
                     sp = self.best_spawn(self.obj(o), area)
                     if sp:
-                        eobj, ec = self.obj(o), sp
+                        eobj, eobj_id, ec = self.obj(o), o, sp
                         break
                 if not eobj and q["endObjects"]:    # objeto de entrega sem spawn: perto do giver
                     eo = self.obj(q["endObjects"][0])
                     if eo:
-                        eobj, ec = eo, (ec or gc)
+                        eobj, eobj_id, ec = eo, q["endObjects"][0], (ec or gc)
             otarget = ocoord = okind = oid = None
             for m in q["objCreatures"]:
                 cand = self.npc(m)
@@ -1723,6 +1729,7 @@ class Router:
                 ic = fora_[0] if fora_ and len(fora_) < len([p for p in ics if p]) else (ics[0] if ics else None)
             info[qid] = {"q": q, "giver": giver, "giver_id": giver_id, "giver_kind": giver_kind,
                          "item_verb": item_verb, "ender": ender, "ender_id": ender_id, "eobj": eobj,
+                         "eobj_id": eobj_id,
                          "gc": gc, "ec": ec, "oc": ocoord, "ic": ic, "ics": ics, "otarget": otarget,
                          "okind": okind, "oid": oid}
         # item que a quest anterior dá de recompensa (Tome of Divinity): começa onde
@@ -2472,19 +2479,55 @@ class Router:
         for qid in sorted(adiadas, key=lambda q: (self.zone_name(info[q]["ec"][0]), q)):
             emit_turnin(qid)
 
-        # ponto de voo: no primeiro passo que passa perto dele, não no começo (o de
-        # Elwynn fica em Goldshire, longe de Northshire)
+        # ponto de voo: onde a rota de todos passa mais perto dele, não no começo (o de Elwynn fica em Goldshire,
+        # longe de Northshire) nem no passo de uma quest de alguns (#151): no de Journey to the Crossroads, só de
+        # Tauren, em Camp Taurajo, o voo levava o orc do norte da Barrens a Taurajo e de volta à Crossroads. Entre
+        # os lugares de desvio quase mínimo (VOO_FOLGA), o primeiro. Se todo lugar de todos fica longe e um passo de
+        # alguns passa por ele, o voo vai lá com a condição dele (só quem vai lá).
         fm = self.flight_master_in(area, faction) if fp else None
         if fm:
             npc, coord = fm
-            perto = re.compile(r"\|goto %s (-?[\d.]+),(-?[\d.]+)" % re.escape(zname))
-            for i, (txt, _) in enumerate(steps):
-                m = perto.search(txt) if txt != "step" else None
-                if m and dist2((float(m.group(1)), float(m.group(2))), coord) <= 8 ** 2:
-                    j = max(k for k in range(i + 1) if steps[k][0] == "step")
-                    steps[j:j] = [("step", None), ("  note {fp}%s" % esc(npc["name"]), None),
-                                  ("  goto %s %s,%s |tip {vendor}" % (zname, coord[0], coord[1]), None)]
-                    break
+            alvo = mundo(zname, coord[0], coord[1])
+            goto = re.compile(r"(?:^\s*goto |\|goto )(.+?) (-?[\d.]+),(-?[\d.]+)")
+            inicio = [k for k, (t, _) in enumerate(steps) if t == "step"]
+            pontos = {}
+            for n, k in enumerate(inicio):
+                fim = inicio[n + 1] if n + 1 < len(inicio) else len(steps)
+                ms = [goto.search(t) for t, _ in steps[k + 1:fim]]
+                pontos[k] = [(m.group(1), float(m.group(2)), float(m.group(3))) for m in ms if m]
+            perto = [k for k in inicio if any(z == zname and dist2((x, y), coord) <= 8 ** 2 for z, x, y in pontos[k])]
+
+            def de_alguns(k):                # o `only` de classe/raça: o de nível ou de quest é de quem segue o guia
+                return any(w in PUBLICOS for w in (steps[k][1] or "").split())
+            lugares, ant = [], None
+            for k in inicio:
+                pts = [w for w in (mundo(*p) for p in pontos[k]) if w]
+                if de_alguns(k) or not pts:
+                    continue
+                # no primeiro passo, de onde o jogador chega não se sabe: ida e volta (o de Searing Gorge ia no
+                # começo, a 153 jd de Kalaran, por onde o guia de antes acaba). A passada final (`voo_no_lugar`)
+                # prova o lugar com quem anda cada passo e de onde chega
+                db = dist_mundo(alvo, pts[0])
+                da, dab = (dist_mundo(ant, alvo), dist_mundo(ant, pts[0])) if ant else (db, 0)
+                if alvo and None not in (da, db, dab):
+                    lugares.append((da + db - dab, k))
+                ant = pts[-1]
+            melhor = min((d for d, _ in lugares), default=None)
+            if perto and melhor is not None and (melhor <= VOO_LONGE or not any(de_alguns(k) for k in perto)):
+                j = next(k for d, k in lugares if d <= melhor + VOO_FOLGA)
+                cond = None
+            elif perto:
+                comuns = [k for k in perto if not de_alguns(k)]
+                if melhor is None and comuns:    # sem medida de desvio: no primeiro passo de todos que passa lá
+                    j, cond = comuns[0], None
+                else:                            # todo lugar de todos fica longe: no de alguns que passa lá
+                    j = next((k for k in perto if de_alguns(k)), perto[0])
+                    cond = steps[j][1]
+            else:
+                j = None
+            if j is not None:
+                steps[j:j] = [("step", cond), ("  note {fp}%s" % esc(npc["name"]), None),
+                              ("  goto %s %s,%s |tip {vendor}" % (zname, coord[0], coord[1]), None)]
 
         # entrada: o nível de quem o guia supõe (a XP das quests fica atrás da faixa
         # nos 50: Western Plaguelands 53-57 chegava no 51 e o NPC não dava as quests), até o

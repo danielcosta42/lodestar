@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Badlands (37-43)",
-	rev = "a748d024",
+	rev = "4b38192e",
 }, [[
 step
   ding 32
@@ -17,6 +17,9 @@ step
   talk Smeed Scrabblescrew##11596
   turnin Kodo Roundup##5561 |goto Desolace 60.86,61.86
 step
+  click Rackmore's Log##177787
+  accept Claim Rackmore's Treasure!##6161 |goto Desolace 36.07,30.41
+step
   talk Azore Aldamort##11863
   accept Sceptre of Light##5741 |goto Desolace 38.88,27.16
 step
@@ -26,17 +29,21 @@ step
   talk Azore Aldamort##11863
   turnin Sceptre of Light##5741 |goto Desolace 38.88,27.16
 step
+  talk Azore Aldamort##11863
+  accept Book of the Ancients##6027 |goto Desolace 38.88,27.16
+step
   talk Cork Gizelton##11625
   accept Bodyguard for Hire##5821 |goto Desolace 66.54,37.51
 step
   note Escort the Gizelton Caravan past the Kolkar Centaur village. Talk with Smeed at Scrabblescrew's Camp for your reward.
   goto Desolace 67.17,56.62 |tip Escort Gizelton Caravan past Kolkar Centaur Village
 step
-  note {fp}Baritanas Skyriver
-  goto Desolace 64.66,10.54 |tip {vendor}
-step
   talk Vahlarriel Demonslayer##5642
   accept Vahlarriel's Search##1437 |goto Desolace 66.44,11.82
+step
+  only not completed(93225) not haveq(93225)
+  talk Captain Pentigast##5396
+  accept Carved Centaur Totems##93224 |goto Desolace 66.66,10.93
 step
   only completed(1453)
   talk Kreldig Ungor##5638
@@ -48,7 +55,15 @@ step
   talk Captain Pentigast##5396
   accept Brutal Politics##1385 |goto Desolace 66.66,10.93
 step
+  only level>=34
+  talk Brother Anton##1182
+  accept Down the Scarlet Path##261 |goto Desolace 66.52,7.91
+step
+  note {fp}Baritanas Skyriver
+  goto Desolace 64.66,10.54 |tip {vendor}
+step
   note Find and search Tyranis and Dalinda Malem's wagon in Desolace.
+  click Malem Chest##50961
   turnin Vahlarriel's Search##1437 |goto Desolace 56.52,17.84
 step
   click Malem Chest##50961
@@ -116,9 +131,6 @@ step
   talk Vahlarriel Demonslayer##5642
   turnin Vahlarriel's Vengeance##97284 |goto Desolace 66.44,11.82
 step
-  click Rackmore's Log##177787
-  accept Claim Rackmore's Treasure!##6161 |goto Desolace 36.07,30.41
-step
   talk Smeed Scrabblescrew##11596
   turnin Bodyguard for Hire##5821 |goto Desolace 60.86,61.86
 step
@@ -172,9 +184,11 @@ step
   note Maintain your reputation with the Gelkis, and bring 10 Crude Charms to Uthek the Wise in the Gelkis Village in Desolace.
   collect 10 Crude Charm##6079 |q 1384 |goto Desolace 69.35,46.87 |tip {dropsfrom}Kolkar Centaur, Kolkar Scout, Kolkar Mauler
 step
-  talk Azore Aldamort##11863
-  accept Book of the Ancients##6027 |goto Desolace 38.88,27.16
+  only level>=33
+  talk Bibbly F'utzbuckle##11438
+  accept Bone Collector##5501 |goto Desolace 62.33,38.99
 step
+  click Rackmore's Chest##177786
   turnin Claim Rackmore's Treasure!##6161 |goto Desolace 30,8.71
 step
   note Get the Book of the Ancients and return it to Azore Aldamort at the tower in Ethel Rethor.
@@ -203,16 +217,16 @@ step
   turnin Gizelton Caravan##5943 |goto Desolace 60.86,61.86
 step
   only level>=34
-  talk Hornizz Brimbuzzle##6019
-  accept Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
-step
-  only level>=34
   talk Melizza Brimbuzzle##12277
   accept Get Me Out of Here!##6132 |goto Desolace 33.95,53.5
 step
   only haveq(6132)
   note Escort Melizza Brimbuzzle, then speak with Hornizz Brimbuzzle at the Kodo Graveyard in Desolace.
   goto Desolace 40.15,61.58 |tip Melizza Brimbuzzle escorted to safety
+step
+  only level>=34
+  talk Hornizz Brimbuzzle##6019
+  accept Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
 step
   only haveq(6132)
   talk Hornizz Brimbuzzle##6019
@@ -236,10 +250,6 @@ step
   talk Uthek the Wise##5397
   turnin A Cleansing Cry##93044 |goto Desolace 36.22,79.25
 step
-  only level>=33
-  talk Bibbly F'utzbuckle##11438
-  accept Bone Collector##5501 |goto Desolace 62.33,38.99
-step
   only haveq(6134)
   talk Hornizz Brimbuzzle##6019
   turnin Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
@@ -252,16 +262,13 @@ step
   talk Bibbly F'utzbuckle##11438
   turnin Bone Collector##5501 |goto Desolace 62.33,38.99
 step
-  only level>=34
-  talk Brother Anton##1182
-  accept Down the Scarlet Path##261 |goto Desolace 66.52,7.91
-step
   only completed(1453)
   talk Kreldig Ungor##5638
   accept The Karnitol Shipwreck##1454 |goto Desolace 66.2,9.63
 step
   only completed(1453)
   note Find Karnitol's Chest in Desolace.
+  click Karnitol's Chest##35251
   turnin The Karnitol Shipwreck##1454 |goto Desolace 36.11,30.45
 step
   only completed(1453)
@@ -284,10 +291,6 @@ step
   only completed(1453)
   talk Kreldig Ungor##5638
   accept Reagents for Reclaimers Inc.##1466 |goto Desolace 66.2,9.63
-step
-  only not completed(93225) not haveq(93225)
-  talk Captain Pentigast##5396
-  accept Carved Centaur Totems##93224 |goto Desolace 66.66,10.93
 step
   only not completed(93225) not haveq(93225)
   note Acquire 5 Carved Centaur Totems by slaying centaur of any clan throughout Desolace, then return them to Captain Pentigast at Nijel's Point.

@@ -5,22 +5,22 @@ ns:RegisterGuide("Leveling/Horde/Arathi Highlands (34-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (35-41)",
-	rev = "67dbaeea",
+	rev = "f840b1a2",
 }, [[
 step
   ding 31
 step
-  note {fp}Urda
-  goto Arathi Highlands 73.02,32.7 |tip {vendor}
-step
   talk Drum Fel##2771
   accept Call to Arms##677 |goto Arathi Highlands 74.24,33.92
 step
-  talk Tor'gan##2706
-  accept Foul Magics##671 |goto Arathi Highlands 74.72,36.29
+  note {fp}Urda
+  goto Arathi Highlands 73.02,32.7 |tip {vendor}
 step
   talk Gor'mul##2792
   accept Hammerfall##655 |goto Arathi Highlands 72.64,33.93
+step
+  talk Tor'gan##2706
+  accept Foul Magics##671 |goto Arathi Highlands 74.72,36.29
 step
   note Speak with Tor'gan in Hammerfall.
   talk Tor'gan##2706
@@ -40,20 +40,23 @@ step
   note Get 10 Bloodstone Amulets for Tor'gan in Hammerfall.
   collect 10 Bloodstone Amulet##4495 |q 671 |goto Arathi Highlands 30.97,29.79 |tip {dropsfrom}Syndicate Highwayman, Syndicate Pathstalker, Syndicate Mercenary
 step
+  click Shards of Myzrael##138492
+  accept The Princess Trapped##642 |goto Arathi Highlands 62.5,33.73
+step
   talk Tor'gan##2706
   turnin Foul Magics##671 |goto Arathi Highlands 74.72,36.29
 step
   talk Tor'gan##2706
   turnin Raising Spirits##672 |goto Arathi Highlands 74.72,36.29
 step
-  talk Drum Fel##2771
-  turnin Call to Arms##677 |goto Arathi Highlands 74.24,33.92
-step
   talk Tor'gan##2706
   accept Raising Spirits##674 |goto Arathi Highlands 74.72,36.29
 step
-  talk Doctor Gregory Victor##12920
-  accept Silky Sutures##97539 |goto Arathi Highlands 73.41,36.89
+  talk Drum Fel##2771
+  turnin Call to Arms##677 |goto Arathi Highlands 74.24,33.92
+step
+  talk Drum Fel##2771
+  accept Call to Arms##678 |goto Arathi Highlands 74.24,33.92
 step
   note Give the Raptor Talon Amulet to Gor'mul.
   talk Gor'mul##2792
@@ -65,6 +68,12 @@ step
   note Speak with Tor'gan.
   talk Tor'gan##2706
   turnin Raising Spirits##675 |goto Arathi Highlands 74.72,36.29
+step
+  talk Tor'gan##2706
+  accept Guile of the Raptor##701 |goto Arathi Highlands 74.72,36.29
+step
+  talk Doctor Gregory Victor##12920
+  accept Silky Sutures##97539 |goto Arathi Highlands 73.41,36.89
 step
   note Return 12 Surgical Spidersilk to Doctor Gregory Victor in Hammerfall, Arathi Highlands.
   collect 12 Surgical Spidersilk##278225 |q 97539 |goto Arathi Highlands 48.69,50.83 |tip {dropsfrom}Plains Creeper, Giant Plains Creeper
@@ -78,12 +87,6 @@ step
   only level>=37
   talk Zengu##2703
   accept Sigil of Strom##639 |goto Arathi Highlands 73.8,33.96
-step
-  talk Tor'gan##2706
-  accept Guile of the Raptor##701 |goto Arathi Highlands 74.72,36.29
-step
-  click Shards of Myzrael##138492
-  accept The Princess Trapped##642 |goto Arathi Highlands 62.5,33.73
 step
   note Pick up a case of Packaged Tonics at Jorell's lab in Go'shek Farm and return to Doctor Gregory Victor in Hammerfall.
   collect Packaged Tonics##278462 |q 92519 |goto Arathi Highlands 60.19,58.87
@@ -121,27 +124,11 @@ step
   talk Tor'gan##2706
   turnin Guile of the Raptor##701 |goto Arathi Highlands 74.72,36.29
 step
-  talk Doctor Gregory Victor##12920
-  turnin Ward Restocking##92519 |goto Arathi Highlands 73.41,36.89
-step
-  only haveq(92707)
-  talk Drum Fel##2771
-  turnin The Giant in the Den##92707 |goto Arathi Highlands 74.24,33.92
-step
   talk Tor'gan##2706
   accept Guile of the Raptor##702 |goto Arathi Highlands 74.72,36.29
 step
-  talk Drum Fel##2771
-  accept Call to Arms##678 |goto Arathi Highlands 74.24,33.92
-step
-  only level>=36
-  talk Tor'gan##2706
-  accept Finding Tan'jani##95143 |goto Arathi Highlands 74.72,36.29
-step
-  note Gather 12 Motes of Myzrael, then bring them to the Iridescent Shards in Drywhisker Gorge.
-  collect 12 Mote of Myzrael##4435 |q 642 |goto Arathi Highlands 78.55,37.77 |tip {dropsfrom}Drywhisker Kobold, Drywhisker Surveyor, Drywhisker Digger
-step
-  turnin The Princess Trapped##642 |goto Arathi Highlands 84.31,30.95
+  talk Doctor Gregory Victor##12920
+  turnin Ward Restocking##92519 |goto Arathi Highlands 73.41,36.89
 step
   note Give Tor'gan's Orb to Gor'mul.
   talk Gor'mul##2792
@@ -150,12 +137,26 @@ step
   talk Gor'mul##2792
   accept Guile of the Raptor##847 |goto Arathi Highlands 72.64,33.93
 step
-  click Iridescent Shards##2701
-  accept Stones of Binding##651 |goto Arathi Highlands 84.31,30.95
-step
   note Speak with Tor'gan.
   talk Tor'gan##2706
   turnin Guile of the Raptor##847 |goto Arathi Highlands 74.72,36.29
+step
+  only haveq(92707)
+  talk Drum Fel##2771
+  turnin The Giant in the Den##92707 |goto Arathi Highlands 74.24,33.92
+step
+  only level>=36
+  talk Tor'gan##2706
+  accept Finding Tan'jani##95143 |goto Arathi Highlands 74.72,36.29
+step
+  note Gather 12 Motes of Myzrael, then bring them to the Iridescent Shards in Drywhisker Gorge.
+  collect 12 Mote of Myzrael##4435 |q 642 |goto Arathi Highlands 78.55,37.77 |tip {dropsfrom}Drywhisker Kobold, Drywhisker Surveyor, Drywhisker Digger
+step
+  click Iridescent Shards##2701
+  turnin The Princess Trapped##642 |goto Arathi Highlands 84.31,30.95
+step
+  click Iridescent Shards##2701
+  accept Stones of Binding##651 |goto Arathi Highlands 84.31,30.95
 step
   note Kill 10 Boulderfist Brutes and 4 Boulderfist Magi, and return to Drum Fel in the Hammerfall outpost.
   kill Boulderfist Brute##2566 |q 678/1 |goto Arathi Highlands 53.1,75.93
@@ -173,6 +174,7 @@ step
   collect Thundering Key##4485 |q 651/3 |goto Arathi Highlands 52.04,50.73 |tip {dropsfrom}Stone of Outer Binding
   collect Burning Key##4483 |q 651 |goto Arathi Highlands 25.46,30.11 |tip {dropsfrom}Stone of West Binding
 step
+  click Stone of Inner Binding##2702
   turnin Stones of Binding##651 |goto Arathi Highlands 36.23,57.38
 step
   only Rogue completed(96783)
@@ -366,6 +368,7 @@ step
   accept Trol'kalar##645 |goto Arathi Highlands 73.8,33.96
 step
   only haveq(652)
+  click Keystone##2688
   turnin Breaking the Keystone##652 |goto Arathi Highlands 36.08,58.09
 step
   only completed(652)
@@ -374,6 +377,7 @@ step
 step
   only haveq(645)
   note Retrieve Trol'kalar from Trollbane's tomb in Stromgarde.
+  click Trollbane's Tomb##2703
   turnin Trol'kalar##645 |goto Arathi Highlands 28.86,59.62
 step
   only completed(645)

@@ -5,33 +5,30 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "8d1a8469",
+	rev = "c6bdbcfa",
 }, [[
 step
   ding 20
 step
-  note {fp}Daelyshia
-  goto Ashenvale 34.41,47.99 |tip {vendor}
-step
   talk Shindrell Swiftfire##3845
   accept The Zoram Strand##1008 |goto Ashenvale 34.67,48.84
 step
-  talk Raene Wolfrunner##3691
-  accept Raene's Cleansing##991 |goto Ashenvale 36.62,49.58
+  note {fp}Daelyshia
+  goto Ashenvale 34.41,47.99 |tip {vendor}
 step
   talk Faldreas Goeth'Shael##3996
   accept Journey to Stonetalon Peak##1056 |goto Ashenvale 35.77,49.1
 step
-  talk Sentinel Thenysil##4079
-  accept On Guard in Stonetalon##1070 |goto Ashenvale 34.89,49.79
-step
-  only completed(967)
-  talk Delgren the Purifier##3663
-  accept The Tower of Althalaxx##970 |goto Ashenvale 26.2,38.7
+  talk Raene Wolfrunner##3691
+  accept Raene's Cleansing##991 |goto Ashenvale 36.62,49.58
 step
   only level>=20
   talk Orendil Broadleaf##3847
   accept Bathran's Hair##1010 |goto Ashenvale 26.44,38.59
+step
+  only completed(967)
+  talk Delgren the Purifier##3663
+  accept The Tower of Althalaxx##970 |goto Ashenvale 26.2,38.7
 step
   note Find Teronis in Ashenvale.
   talk Teronis' Corpse##3891
@@ -43,11 +40,11 @@ step
   note Find the Glowing Gem and return to Raene Wolfrunner in Astranaar with Teronis' Journal.
   collect Glowing Gem##5463 |q 1023 |goto Ashenvale 19.3,43.14 |tip {dropsfrom}Saltspittle Puddlejumper, Saltspittle Warrior, Saltspittle Muckdweller
 step
-  talk Talen##3846
-  accept The Ancient Statuette##1007 |goto Ashenvale 14.79,31.29
-step
   note Bring 20 Wrathtail Heads to Shindrell Swiftfire in Astranaar.
   collect 20 Wrathtail Head##5490 |q 1008 |goto Ashenvale 10.48,29.74 |tip {dropsfrom}Wrathtail Razortail, Wrathtail Wave Rider, Wrathtail Sea Witch
+step
+  talk Talen##3846
+  accept The Ancient Statuette##1007 |goto Ashenvale 14.79,31.29
 step
   only completed(967)
   note Collect a Glowing Soul Gem and return it to Delgren the Purifier at Maestra's Post.
@@ -72,23 +69,23 @@ step
   talk Shindrell Swiftfire##3845
   turnin The Zoram Strand##1008 |goto Ashenvale 34.67,48.84
 step
+  talk Shindrell Swiftfire##3845
+  accept Pridewings of Stonetalon##1134 |goto Ashenvale 34.67,48.84
+step
   only haveq(1020)
   note Bring Orendil's Cure to Pelturas Whitemoon in Astranaar.
   talk Pelturas Whitemoon##3894
   turnin Orendil's Cure##1020 |goto Ashenvale 37.37,51.79
+step
+  only completed(1020)
+  talk Pelturas Whitemoon##3894
+  accept Elune's Tear##1033 |goto Ashenvale 37.37,51.79
 step
   talk Raene Wolfrunner##3691
   turnin Raene's Cleansing##1023 |goto Ashenvale 36.62,49.58
 step
   talk Raene Wolfrunner##3691
   accept Raene's Cleansing##1024 |goto Ashenvale 36.62,49.58
-step
-  talk Shindrell Swiftfire##3845
-  accept Pridewings of Stonetalon##1134 |goto Ashenvale 34.67,48.84
-step
-  only completed(1020)
-  talk Pelturas Whitemoon##3894
-  accept Elune's Tear##1033 |goto Ashenvale 37.37,51.79
 step
   talk Raene Wolfrunner##3691
   accept An Aggressive Defense##1025 |goto Ashenvale 36.62,49.58
@@ -108,6 +105,9 @@ step
   kill Foulweald Warrior##3743 |q 1025 |goto Ashenvale 54.12,62.98
 step
   talk Raene Wolfrunner##3691
+  accept Culling the Threat##1054 |goto Ashenvale 36.62,49.58
+step
+  talk Raene Wolfrunner##3691
   turnin An Aggressive Defense##1025 |goto Ashenvale 36.62,49.58
 step
   only haveq(1033)
@@ -118,8 +118,8 @@ step
   talk Pelturas Whitemoon##3894
   accept The Ruins of Stardust##1034 |goto Ashenvale 37.37,51.79
 step
-  talk Raene Wolfrunner##3691
-  accept Culling the Threat##1054 |goto Ashenvale 36.62,49.58
+  talk Sentinel Thenysil##4079
+  accept On Guard in Stonetalon##1070 |goto Ashenvale 34.89,49.79
 step
   only completed(967)
   talk Delgren the Purifier##3663
@@ -143,6 +143,9 @@ step
   note Bring Dal Bloodclaw's Skull to Raene Wolfrunner in Astranaar.
   collect Dal Bloodclaw's Skull##5544 |q 1054 |goto Ashenvale 39.61,36.31 |tip {dropsfrom}Dal Bloodclaw
 step
+  talk Raene Wolfrunner##3691
+  turnin Culling the Threat##1054 |goto Ashenvale 36.62,49.58
+step
   only completed(967)
   note Bring Ilkrud Magthrull's Tome to Delgren the Purifier at Maestra's Post.
   collect Ilkrud Magthrull's Tome##5533 |q 973 |goto Ashenvale 25.28,60.69 |tip {dropsfrom}Ilkrud Magthrull
@@ -155,8 +158,9 @@ step
   talk Pelturas Whitemoon##3894
   turnin The Ruins of Stardust##1034 |goto Ashenvale 37.37,51.79
 step
-  talk Raene Wolfrunner##3691
-  turnin Culling the Threat##1054 |goto Ashenvale 36.62,49.58
+  only completed(1034)
+  talk Pelturas Whitemoon##3894
+  accept Fallen Sky Lake##1035 |goto Ashenvale 37.37,51.79
 step
   talk Sentinel Velene Starstrike##3885
   accept Elemental Bracers##1016 |goto Ashenvale 49.8,67.21
@@ -184,6 +188,10 @@ step
   turnin The Tower of Althalaxx##973 |goto Ashenvale 26.2,38.7
 step
   only completed(967)
+  talk Delgren the Purifier##3663
+  accept The Tower of Althalaxx##1140 |goto Ashenvale 26.2,38.7
+step
+  only completed(967)
   talk Feero Ironhand##4484
   accept Supplies to Auberdine##976 |goto Ashenvale 26.21,38.88
 step
@@ -208,10 +216,6 @@ step
   accept Raene's Cleansing##1027 |goto Ashenvale 53.54,46.22
 step
   only completed(967)
-  talk Delgren the Purifier##3663
-  accept The Tower of Althalaxx##1140 |goto Ashenvale 26.2,38.7
-step
-  only completed(967)
   note Free the trapped Highborne souls in Night Run and Satyrnaar, then return to Delgren the Purifier at Maestra's Post.
   click Circle of Imprisonment##19901 |q 1140/1 |goto Ashenvale 66.62,57
   click Circle of Imprisonment##20352 |q 1140 |goto Ashenvale 81.6,48.57
@@ -227,6 +231,10 @@ step
   only haveq(98417)
   talk Maseara Autumnmoon##221269
   turnin Vengeful Trail##98417 |goto Ashenvale 86.24,45.86
+step
+  only completed(98417) level>=23
+  talk Maseara Autumnmoon##221269
+  accept Shared Fury##98418 |goto Ashenvale 86.24,45.86
 step
   only level>=24
   talk Kayneth Stillwind##3848
@@ -246,6 +254,7 @@ step
   accept Raene's Cleansing##1028 |goto Ashenvale 53.54,46.22
 step
   note Find the hidden shrine and re-enchant Dartol's Rod.
+  click Hidden Shrine##19024
   turnin Raene's Cleansing##1028 |goto Ashenvale 56.35,49.2
 step
   click Hidden Shrine##19024
@@ -281,13 +290,13 @@ step
   talk Shindrell Swiftfire##3845
   accept Kayneth Stillwind##4581 |goto Ashenvale 34.67,48.84
 step
-  only completed(1034)
-  talk Pelturas Whitemoon##3894
-  accept Fallen Sky Lake##1035 |goto Ashenvale 37.37,51.79
-step
   only level>=25
   talk Sentinel Melyria Frostshadow##3880
   accept The Howling Vale##1022 |goto Ashenvale 22.23,52.98
+step
+  only level>=25
+  talk Shandrina##3955
+  accept Slowing the Orc Advance##86757 |goto Ashenvale 49.48,67.09
 step
   note Find an uncorrupted furbolg, and using the power of Dartol's Rod of Transformation, speak to him.
   talk Krolg##3897
@@ -308,10 +317,6 @@ step
   note Bring Ran Bloodtooth's Skull and Dartol's Rod of Transformation to Raene Wolfrunner in Astranaar.
   collect Dartol's Rod of Transformation##5462 |q 1046 |goto Ashenvale 50.84,75.08
 step
-  only level>=25
-  talk Shandrina##3955
-  accept Slowing the Orc Advance##86757 |goto Ashenvale 49.48,67.09
-step
   only haveq(1035)
   note Retrieve a Fallen Moonstone from the Shadethicket Oracle, then bring it to Pelturas in Astranaar.
   collect Fallen Moonstone##5508 |q 1035 |goto Ashenvale 66.66,82.17 |tip {dropsfrom}Shadethicket Oracle
@@ -325,14 +330,14 @@ step
   talk Kayneth Stillwind##3848
   turnin Forsaken Diseases##1011 |goto Ashenvale 85.24,44.71
 step
+  only completed(1011) level>=24
+  talk Kayneth Stillwind##3848
+  accept Insane Druids##1012 |goto Ashenvale 85.24,44.71
+step
   only haveq(4581)
   note Take Shindrell's Note to Kayneth Stillwind in Forest Song.
   talk Kayneth Stillwind##3848
   turnin Kayneth Stillwind##4581 |goto Ashenvale 85.24,44.71
-step
-  only completed(98417) level>=23
-  talk Maseara Autumnmoon##221269
-  accept Shared Fury##98418 |goto Ashenvale 86.24,45.86
 step
   only haveq(98418)
   note Kill 5 Xavian Rogues, 5 Felsworn, 5 Betrayers, and 5 Hellcallers.
@@ -344,6 +349,10 @@ step
   only haveq(98418)
   talk Maseara Autumnmoon##221269
   turnin Shared Fury##98418 |goto Ashenvale 86.24,45.86
+step
+  only haveq(86757)
+  talk Shandrina##3955
+  turnin Slowing the Orc Advance##86757 |goto Ashenvale 49.48,67.09
 step
   only haveq(1022)
   note Go to the Howling Vale and study the Tome of Mel'Thandris, then return to Sentinel Melyria Frostshadow at Forest Song.
@@ -363,10 +372,6 @@ step
   only completed(1022) level>=25
   talk Sentinel Melyria Frostshadow##3880
   accept Velinde Starsong##1037 |goto Ashenvale 22.23,52.98
-step
-  only haveq(86757)
-  talk Shandrina##3955
-  turnin Slowing the Orc Advance##86757 |goto Ashenvale 49.48,67.09
 step
   only level>=26
   talk Illiyana##3901
@@ -396,10 +401,6 @@ step
   only haveq(1032)
   note Bring 16 Satyr Horns to Illiyana in Forest Song.
   collect 16 Satyr Horns##5481 |q 1032 |goto Ashenvale 78.4,45.12 |tip {dropsfrom}Xavian Rogue, Xavian Betrayer, Xavian Felsworn
-step
-  only completed(1011) level>=24
-  talk Kayneth Stillwind##3848
-  accept Insane Druids##1012 |goto Ashenvale 85.24,44.71
 step
   only haveq(1012)
   note Kill the druids: Taneel Darkwood, Uthil Mooncall, Mavoris Cloudsbreak; then return to Kayneth Stillwind in Forest Song.
@@ -477,11 +478,11 @@ step
   note Slay Sarilus Foulborne and bring his head to Sentinel Velene Starstrike in Silverwind Refuge.
   collect Sarilus Foulborne's Head##5537 |q 1017 |goto The Barrens 48.22,19.15 |tip {dropsfrom}Sarilus Foulborne
 step
-  talk Shindrell Swiftfire##3845
-  turnin Pridewings of Stonetalon##1134 |goto Ashenvale 34.67,48.84
-step
   talk Sentinel Velene Starstrike##3885
   turnin Mage Summoner##1017 |goto Ashenvale 49.8,67.21
+step
+  talk Shindrell Swiftfire##3845
+  turnin Pridewings of Stonetalon##1134 |goto Ashenvale 34.67,48.84
 step
   only completed(967)
   note Speak with Balthule Shadowstrike near the Tower of Althalaxx.

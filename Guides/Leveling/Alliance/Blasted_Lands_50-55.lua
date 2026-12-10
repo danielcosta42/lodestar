@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Blasted Lands (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Burning Steppes (52-54)",
-	rev = "742c8769",
+	rev = "2a5be90e",
 }, [[
 step
   ding 48
@@ -24,9 +24,6 @@ step
 step
   talk Bloodmage Lynnore##7506
   accept Vulture's Vigor##2603 |goto Blasted Lands 50.64,14.3
-step
-  note {fp}Alexandra Constantine
-  goto Blasted Lands 65.54,24.34 |tip {vendor}
 step
   note Bring three Blasted Boar Lungs, two Scorpok Pincers, and one Basilisk Brain to Bloodmage Drazial.
   collect Scorpok Pincer##8393 |q 2583/2 |goto Blasted Lands 47.8,22.4 |tip {dropsfrom}Scorpok Stinger, Clack the Reaver
@@ -69,8 +66,19 @@ step
   talk Bernie Heisten##3546
   accept Deflective Surface##87295 |goto Blasted Lands 63.51,17.01
 step
+  only level>=50
+  talk Ambassador Ardalan##7826
+  accept Petty Squabbles##2783 |goto Blasted Lands 67.57,19.29
+step
+  note {fp}Alexandra Constantine
+  goto Blasted Lands 65.54,24.34 |tip {vendor}
+step
   note Bring 10 Redstone Basilisk Scales to Bernie Heisten.
   collect 10 Redstone Basilisk Scale##280181 |q 87295 |goto Blasted Lands 60.94,27.83 |tip {dropsfrom}Redstone Basilisk, Redstone Crystalhide
+step
+  only level>=50
+  talk Enohar Thunderbrew##9540
+  accept Ragnar Thunderbrew##4128 |goto Blasted Lands 63.63,20.63
 step
   talk Bernie Heisten##3546
   turnin Deflective Surface##87295 |goto Blasted Lands 63.51,17.01
@@ -96,10 +104,6 @@ step
   only completed(96797)
   talk Lieutenant Connar##266524
   accept A Heavy Responsibility##96799 |goto Blasted Lands 66.07,19.4
-step
-  only level>=50
-  talk Enohar Thunderbrew##9540
-  accept Ragnar Thunderbrew##4128 |goto Blasted Lands 63.63,20.63
 step
   only completed(96797)
   note Speak with Sergeant Danneth at Nethergarde Keep.
@@ -136,10 +140,6 @@ step
 step
   talk Kum'isha the Collector##7363
   turnin Kum'isha's Endeavors##93686 |goto Blasted Lands 51.98,35.65
-step
-  only level>=50
-  talk Ambassador Ardalan##7826
-  accept Petty Squabbles##2783 |goto Blasted Lands 67.57,19.29
 step
   only haveq(2977)
   note Speak with Historian Karnik in Ironforge.

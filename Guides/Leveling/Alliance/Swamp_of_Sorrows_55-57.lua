@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Swamp of Sorrows (55-57)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Eastern Plaguelands (56-60)",
-	rev = "083ed24c",
+	rev = "93341eee",
 }, [[
 step
   ding 51
@@ -129,6 +129,7 @@ step
 step
   only completed(2623,2783)
   note Open the chest and claim your reward.
+  click Spectral Lockbox##141980
   turnin Heroes of Old##2701 |goto Swamp of Sorrows 33.26,66.22
 step
   only completed(2623,2783)

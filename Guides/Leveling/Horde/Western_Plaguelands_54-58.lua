@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Western Plaguelands (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Eastern Plaguelands (56-60)",
-	rev = "7b198886",
+	rev = "959acbe6",
 }, [[
 step
   ding 53
@@ -13,18 +13,20 @@ step
   talk Janice Felstone##10778
   accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
 step
-  only completed(5229)
-  click Scourge Cauldron##176361
-  accept Return to the Bulwark##5230 |goto Western Plaguelands 37.25,56.78
-step
   note The ramblings of the ghostly woman indicated that she needed a package delivered. She claimed that it was where her horse was. As to where the horse is or where the package was to be delivered - the ghost remains incomprehensible.
+  click Janice's Parcel##175894
   turnin Better Late Than Never##5021 |goto Western Plaguelands 38.73,55.24
 step
   click Janice's Parcel##175894
   accept Better Late Than Never##5023 |goto Western Plaguelands 38.73,55.24
 step
-  talk Mulgris Deepriver##10739
-  accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
+  only completed(5229)
+  click Scourge Cauldron##176361
+  accept Return to the Bulwark##5230 |goto Western Plaguelands 37.25,56.78
+step
+  only level>=53
+  talk Chromie##10667
+  accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
 step
   only not completed(5601) not haveq(5601)
   talk Marlene Redpath##10927
@@ -38,8 +40,14 @@ step
   talk Argent Officer Pureheart##10840
   turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
 step
+  talk Mulgris Deepriver##10739
+  accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
+step
   click Mrs. Dalson's Diary##175926
   accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
+step
+  click Mrs. Dalson's Diary##175926
+  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
   click Locked Cabinet##175924
   accept Locked Away##5060 |goto Western Plaguelands 47.35,49.63
@@ -49,16 +57,17 @@ step
 step
   collect Dalson Cabinet Key##12739 |q 5060 |goto Western Plaguelands 48.23,49.67 |tip {dropsfrom}Farmer Dalson
 step
-  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
-step
+  click Locked Cabinet##175924
   turnin Locked Away##5060 |goto Western Plaguelands 47.35,49.63
 step
   talk Mulgris Deepriver##10739
   turnin The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
 step
-  only completed(5902)
-  click Termite Barrel##177491
-  accept A Plague Upon Thee##6390 |goto Western Plaguelands 48.34,31.99
+  talk Mulgris Deepriver##10739
+  accept The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
+step
+  talk Kirsta Deepshadow##11610
+  accept Unfinished Business##6004 |goto Western Plaguelands 51.92,28.06
 step
   talk Lord Tirion Fordring##12126
   accept Demon Dogs##5542 |goto Western Plaguelands 53.95,24.45
@@ -69,21 +78,11 @@ step
   talk Lord Tirion Fordring##12126
   accept Carrion Grubbage##5544 |goto Western Plaguelands 53.95,24.45
 step
-  talk Kirsta Deepshadow##11610
-  accept Unfinished Business##6004 |goto Western Plaguelands 51.92,28.06
-step
   note Kill 2 Scarlet Medics, 2 Scarlet Hunters, 2 Scarlet Magi and 2 Scarlet Knights before returning to Kirsta Deepshadow in Western Plaguelands.
   kill Scarlet Knight##1833 |q 6004/4 |goto Western Plaguelands 53.18,36.97
   kill Scarlet Mage##1826 |q 6004/3 |goto Western Plaguelands 52.77,37.56
   kill Scarlet Hunter##1831 |q 6004/2 |goto Western Plaguelands 47.33,51.38
   kill Scarlet Medic##10605 |q 6004 |goto Western Plaguelands 41.03,51.91
-step
-  only level>=53
-  talk Chromie##10667
-  accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
-step
-  talk Mulgris Deepriver##10739
-  accept The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
 step
   only haveq(4971)
   note Use the Temporal Displacer near one of Andorhal's silos and uncover Temporal Parasites.
@@ -120,6 +119,7 @@ step
 step
   only haveq(7790)
   note Look for the cause of the Skyborne struggle along Thondroril River.
+  click Argent Wayfinder##668183
   turnin River Ends##7790 |goto Western Plaguelands 70.09,44.12
 step
   talk Kirsta Deepshadow##11610
@@ -144,12 +144,17 @@ step
   talk Kirsta Deepshadow##11610
   turnin Unfinished Business##6025 |goto Western Plaguelands 51.92,28.06
 step
+  only completed(5902)
+  click Termite Barrel##177491
+  accept A Plague Upon Thee##6390 |goto Western Plaguelands 48.34,31.99
+step
   only completed(5162) level>=57
   talk Jeziba##10976
   accept Catalogue of the Wayward##5164 |goto Western Plaguelands 39.37,66.78
 step
   only completed(5162) haveq(5164)
   note Read from the Catalogue of the Wayward.
+  click Catalogue of the Wayward##176192
   turnin Catalogue of the Wayward##5164 |goto Western Plaguelands 39.35,66.6
 step
   only completed(5229)
@@ -223,6 +228,7 @@ step
   collect Dalson's Tears Cauldron Key##13195 |q 5231 |goto Western Plaguelands 46.11,52.61 |tip {dropsfrom}Cauldron Lord Malvinious
 step
   only completed(5229)
+  click Scourge Cauldron##177289
   turnin Target: Dalson's Tears##5231 |goto Western Plaguelands 46.18,51.9
 step
   only completed(5229)
@@ -243,6 +249,7 @@ step
   collect Writhing Haunt Cauldron Key##13197 |q 5233 |goto Western Plaguelands 52.88,66.08 |tip {dropsfrom}Cauldron Lord Razarch
 step
   only completed(5229)
+  click Scourge Cauldron##176393
   turnin Target: Writhing Haunt##5233 |goto Western Plaguelands 53.02,65.61
 step
   only completed(5229)
@@ -263,6 +270,7 @@ step
   collect Gahrron's Withering Cauldron Key##13196 |q 5235 |goto Western Plaguelands 62.18,59.06 |tip {dropsfrom}Cauldron Lord Soulwrath
 step
   only completed(5229)
+  click Scourge Cauldron##176392
   turnin Target: Gahrron's Withering##5235 |goto Western Plaguelands 62.54,58.47
 step
   only completed(5229)

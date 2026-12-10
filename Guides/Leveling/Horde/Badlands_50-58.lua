@@ -5,32 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Badlands (50-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Blasted Lands (50-55)",
-	rev = "47708b29",
+	rev = "0550bc76",
 }, [[
 step
   ding 49
-step
-  only completed(692)
-  talk Theldurin the Lost##2785
-  accept Summoning the Princess##656 |goto Badlands 51.22,76.78
-step
-  note {fp}Gorrik
-  goto Badlands 3.99,44.78 |tip {vendor}
-step
-  only completed(782) level>=50
-  talk Gorn##1068
-  accept Broken Alliances##793 |goto Badlands 2.91,45.6
-step
-  only completed(782) haveq(793)
-  note Use the Sign of the Earth to activate the Pillars of Diamond, Opal, and Amethyst and obtain the Runestones.
-  kill Blacklash##2757 |q 793/1 |goto Badlands 81.88,49.46 |elite
-  collect Blacklash's Bindings##4615 |q 793/1 |goto Badlands 81.88,49.46
-  kill Hematus##2759 |q 793 |goto Badlands 82.03,49.93 |elite
-  collect Chains of Hematus##4645 |q 793 |goto Badlands 82.03,49.93
-step
-  only completed(782) haveq(793)
-  talk Gorn##1068
-  turnin Broken Alliances##793 |goto Badlands 2.91,45.6
 step
   talk Thal'trak Proudtusk##9082
   accept Dreadmaul Rock##3821 |goto Badlands 3.36,48.06
@@ -42,6 +20,28 @@ step
   only level>=52
   talk Hierophant Theodora Mulvadania##9079
   accept The Rise of the Machines##4061 |goto Badlands 3.02,47.81
+step
+  only completed(782) level>=50
+  talk Gorn##1068
+  accept Broken Alliances##793 |goto Badlands 2.91,45.6
+step
+  note {fp}Gorrik
+  goto Badlands 3.99,44.78 |tip {vendor}
+step
+  only completed(692)
+  talk Theldurin the Lost##2785
+  accept Summoning the Princess##656 |goto Badlands 51.22,76.78
+step
+  only completed(782) haveq(793)
+  note Use the Sign of the Earth to activate the Pillars of Diamond, Opal, and Amethyst and obtain the Runestones.
+  kill Blacklash##2757 |q 793/1 |goto Badlands 81.88,49.46 |elite
+  collect Blacklash's Bindings##4615 |q 793/1 |goto Badlands 81.88,49.46
+  kill Hematus##2759 |q 793 |goto Badlands 82.03,49.93 |elite
+  collect Chains of Hematus##4645 |q 793 |goto Badlands 82.03,49.93
+step
+  only completed(782) haveq(793)
+  talk Gorn##1068
+  turnin Broken Alliances##793 |goto Badlands 2.91,45.6
 step
   only completed(4082) level>=52
   talk Lexlort##9080
@@ -61,6 +61,7 @@ step
   collect Eldritch Shackles##4473 |q 656 |goto Arathi Highlands 62.62,34.06 |tip {dropsfrom}Myzrael
 step
   only completed(692)
+  click Shards of Myzrael##138492
   turnin Summoning the Princess##656 |goto Arathi Highlands 62.5,33.73 |tip {turninat}Arathi Highlands
 step
   only haveq(3542)

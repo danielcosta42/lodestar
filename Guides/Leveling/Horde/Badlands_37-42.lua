@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Badlands (37-42)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Riverglades (39-43)",
-	rev = "5e034800",
+	rev = "15b6539e",
 }, [[
 step
   ding 36
@@ -60,12 +60,12 @@ step
   talk Lotwil Veriatus##2921
   turnin Study of the Elements: Rock##711 |goto Badlands 25.95,44.87
 step
-  note {fp}Gorrik
-  goto Badlands 3.99,44.78 |tip {vendor}
-step
   only level>=36
   talk Jarkal Mossmeld##6868
   accept Badlands Reagent Run##2258 |goto Badlands 2.42,46.06
+step
+  note {fp}Gorrik
+  goto Badlands 3.99,44.78 |tip {vendor}
 step
   only haveq(2418)
   note Bring 8 Dentrium Power Stones and 8 An'Alleum Power Stones to Rigglefuzz in the Badlands.
@@ -86,7 +86,6 @@ step
   note Bring 5 Buzzard Gizzards, 10 Crag Coyote Fangs, and 5 Rock Elemental Shards to Jarkal Mossmeld in Kargath, Badlands.
   collect 5 Buzzard Gizzard##7847 |q 2258/1 |goto Badlands 57.46,28.59 |tip {dropsfrom}Starving Buzzard, Buzzard, Giant Buzzard
   collect 10 Crag Coyote Fang##7846 |q 2258/2 |goto Badlands 49.87,41.92 |tip {dropsfrom}Crag Coyote, Feral Crag Coyote, Elder Crag Coyote
-  collect 5 Rock Elemental Shard##7848 |q 2258 |goto Badlands 40.51,78.29 |tip {dropsfrom}Rock Elemental, Lesser Rock Elemental, Ambassador Infernus
 step
   talk Rigglefuzz##2817
   turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
@@ -95,8 +94,16 @@ step
   accept Solution to Doom##709 |goto Badlands 51.22,76.78
 step
   only haveq(2258)
+  note Bring 5 Buzzard Gizzards, 10 Crag Coyote Fangs, and 5 Rock Elemental Shards to Jarkal Mossmeld in Kargath, Badlands.
+  collect 5 Rock Elemental Shard##7848 |q 2258 |goto Badlands 40.51,78.29 |tip {dropsfrom}Rock Elemental, Lesser Rock Elemental, Ambassador Infernus
+step
+  only haveq(2258)
   talk Jarkal Mossmeld##6868
   turnin Badlands Reagent Run##2258 |goto Badlands 2.42,46.06
+step
+  only completed(2258)
+  talk Jarkal Mossmeld##6868
+  accept Uldaman Reagent Run##2202 |goto Badlands 2.42,46.06
 step
   talk Neeka Bloodscar##5394
   accept Coyote Thieves##1419 |goto Badlands 6.49,47.2
@@ -135,12 +142,11 @@ step
   talk Theldurin the Lost##2785
   turnin The Lost Fragments##692 |goto Badlands 51.22,76.78
 step
+  talk Lotwil Veriatus##2921
+  accept Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
+step
   talk Neeka Bloodscar##5394
   turnin Coyote Thieves##1419 |goto Badlands 6.49,47.2
-step
-  only completed(2258)
-  talk Jarkal Mossmeld##6868
-  accept Uldaman Reagent Run##2202 |goto Badlands 2.42,46.06
 step
   only completed(2318) level>=37
   talk Jarkal Mossmeld##6868
@@ -150,9 +156,6 @@ step
   note Let Jarkal borrow the necklace. In exchange, he will translate the journal for you.
   talk Jarkal Mossmeld##6868
   turnin Translating the Journal##2338 |goto Badlands 2.42,46.06
-step
-  talk Lotwil Veriatus##2921
-  accept Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
 step
   only haveq(2202)
   note Bring 12 Magenta Fungus Caps to Jarkal Mossmeld in Kargath.

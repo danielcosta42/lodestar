@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Searing Gorge (48-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Teldrassil (48-55)",
-	rev = "9de2339e",
+	rev = "a16ad166",
 }, [[
 step
   ding 46
@@ -21,33 +21,6 @@ step
 step
   talk Kalaran Windblade##8479
   accept The Flawless Flame##3442 |goto Searing Gorge 39.06,38.99
-step
-  only hasitem(11818)
-  use Grimesilt Outhouse Key##11818 |tip It starts the quest.
-  accept The Key to Freedom##4451
-step
-  only haveq(4451)
-  note Search Searing Gorge and find a use for the Grimesilt Outhouse Key you have found.
-  turnin The Key to Freedom##4451 |goto Searing Gorge 65.59,62.17
-step
-  only level>=48
-  kill Margol the Rager##5833 |goto Searing Gorge 73.52,82.31 |elite |tip Loot the quest item here — it starts the quest.
-  accept The Horn of the Beast##3181 |goto Searing Gorge 73.52,82.31
-step
-  talk Dorius Stonetender##8284
-  accept Suntara Stones##3367 |goto Searing Gorge 63.92,60.99
-step
-  note Help Dorius get back to Ironforge.
-  goto Searing Gorge 74.47,19.44 |tip Dorius Escort
-step
-  turnin Suntara Stones##3367 |goto Searing Gorge 74.45,19.29
-step
-  click Singed Letter##175704
-  accept Suntara Stones##3368 |goto Searing Gorge 74.45,19.29
-step
-  note Collect 4 Hearts of Flame and 4 globes of Golem Oil and return the items to Kalaran Windblade.
-  collect 4 Heart of Flame##10509 |q 3442/1 |goto Searing Gorge 57.56,46.7 |tip {dropsfrom}Blazing Elemental, Inferno Elemental, Magma Elemental
-  collect Golem Oil##10511 |q 3442 |goto Searing Gorge 62.56,59.8 |tip {dropsfrom}Tempered War Golem, Heavy War Golem, Magma Elemental
 step
   note {fp}Lanie Reed
   goto Searing Gorge 37.94,30.86 |tip {vendor}
@@ -67,11 +40,43 @@ step
   talk Hansel Heavyhands##14627
   accept Incendosaurs? Whateverosaur is More Like It##7727 |goto Searing Gorge 38.58,27.81
 step
+  talk Dorius Stonetender##8284
+  accept Suntara Stones##3367 |goto Searing Gorge 63.92,60.99
+step
+  only hasitem(11818)
+  use Grimesilt Outhouse Key##11818 |tip It starts the quest.
+  accept The Key to Freedom##4451
+step
+  only haveq(4451)
+  note Search Searing Gorge and find a use for the Grimesilt Outhouse Key you have found.
+  click Wooden Outhouse##173265
+  turnin The Key to Freedom##4451 |goto Searing Gorge 65.59,62.17
+step
+  only level>=48
+  kill Margol the Rager##5833 |goto Searing Gorge 73.52,82.31 |elite |tip Loot the quest item here — it starts the quest.
+  accept The Horn of the Beast##3181 |goto Searing Gorge 73.52,82.31
+step
+  note Help Dorius get back to Ironforge.
+  goto Searing Gorge 74.47,19.44 |tip Dorius Escort
+step
+  click Singed Letter##175704
+  turnin Suntara Stones##3367 |goto Searing Gorge 74.45,19.29
+step
+  click Singed Letter##175704
+  accept Suntara Stones##3368 |goto Searing Gorge 74.45,19.29
+step
+  note Collect 4 Hearts of Flame and 4 globes of Golem Oil and return the items to Kalaran Windblade.
+  collect 4 Heart of Flame##10509 |q 3442/1 |goto Searing Gorge 57.56,46.7 |tip {dropsfrom}Blazing Elemental, Inferno Elemental, Magma Elemental
+  collect Golem Oil##10511 |q 3442 |goto Searing Gorge 62.56,59.8 |tip {dropsfrom}Tempered War Golem, Heavy War Golem, Magma Elemental
+step
   note Hansel Heavyhands wants you to kill 20 Incendosaurs.
   kill Incendosaur##9318 |q 7727 |goto Searing Gorge 48.46,26.48
 step
   talk Hansel Heavyhands##14627
   turnin Incendosaurs? Whateverosaur is More Like It##7727 |goto Searing Gorge 38.58,27.81
+step
+  talk Master Smith Burninate##14624
+  accept What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   talk Kalaran Windblade##8479
   turnin The Flawless Flame##3442 |goto Searing Gorge 39.06,38.99
@@ -118,9 +123,6 @@ step
   only level>=50
   click Wanted/Missing/Lost & Found##179827
   accept WANTED: Overseer Maltorius##7701 |goto Searing Gorge 37.65,26.47
-step
-  talk Master Smith Burninate##14624
-  accept What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   talk Zamael Lunthistle##8436
   accept Prayer to Elune##3377 |goto Searing Gorge 29.57,26.29
@@ -175,6 +177,7 @@ step
 step
   only haveq(3454)
   note Take the Torch of Retribution.
+  click Torch of Retribution##149047
   turnin The Torch of Retribution##3454 |goto Searing Gorge 39.06,39.07
 step
   only completed(3454)
@@ -214,6 +217,7 @@ step
 step
   only haveq(3481)
   note Open the chest.
+  click Hoard of the Black Dragonflight##149502
   turnin Trinkets...##3481 |goto Searing Gorge 38.85,38.99
 step
   only haveq(3181)
@@ -265,6 +269,7 @@ step
   note Find the Mysterious Artifact being guarded by the Twilight's Hammer Idolaters in the northwest quadrant of the Searing Gorge and bring it to the Altar of Suntara in the Slag Pit.
   collect Mysterious Artifact##10442 |q 3372 |goto Searing Gorge 29.14,25.87 |tip {dropsfrom}Twilight Artifact
 step
+  click Altar of Suntara##148498
   turnin Release Them##3372 |goto Searing Gorge 41.25,25.41
 step
   only level>=52

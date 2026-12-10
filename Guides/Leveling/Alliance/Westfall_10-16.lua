@@ -5,10 +5,25 @@ ns:RegisterGuide("Leveling/Alliance/Westfall (10-16)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dun Morogh (13-26)",
-	rev = "2e1974d6",
+	rev = "b1dce0e6",
 }, [[
 step
   ding 9
+step
+  only level>=9
+  talk Gryan Stoutmantle##234
+  accept The People's Militia##12 |goto Westfall 56.33,47.52
+step
+  note {fp}Thor
+  goto Westfall 56.55,52.64 |tip {vendor}
+step
+  only Human
+  talk Quartermaster Lewis##491
+  accept A Swift Message##6181 |goto Westfall 57,47.17
+step
+  only level>=9
+  talk Farmer Furlbrow##237
+  accept The Forgotten Heirloom##64 |goto Westfall 59.95,19.36
 step
   only level>=9
   talk Verna Furlbrow##238
@@ -23,10 +38,6 @@ step
   talk Salma Saldean##235
   accept Goretusk Liver Pie##22 |goto Westfall 56.42,30.52
 step
-  only level>=9
-  talk Farmer Furlbrow##237
-  accept The Forgotten Heirloom##64 |goto Westfall 59.95,19.36
-step
   only haveq(64)
   note Farmer Furlbrow wants you to retrieve his pocket watch from the wardrobe in his farmhouse at the pumpkin farm to the West.
   collect Furlbrow's Pocket Watch##841 |q 64 |goto Westfall 49.33,19.28 |tip {dropsfrom}Furlbrow's Wardrobe
@@ -34,21 +45,6 @@ step
   only haveq(64)
   talk Farmer Furlbrow##237
   turnin The Forgotten Heirloom##64 |goto Westfall 59.95,19.36
-step
-  note {fp}Thor
-  goto Westfall 56.55,52.64 |tip {vendor}
-step
-  only level>=9
-  talk Gryan Stoutmantle##234
-  accept The People's Militia##12 |goto Westfall 56.33,47.52
-step
-  only level>=9
-  talk Alba Fairmoon##253092
-  accept Testing the Wells##92742 |goto Westfall 52.48,52.97
-step
-  only level>=9
-  talk Alba Fairmoon##253092
-  accept Murloc Gills##92744 |goto Westfall 52.48,52.97
 step
   only haveq(12)
   note Gryan Stoutmantle wants you to kill 15 Defias Trappers and 15 Defias Smugglers then return to him on Sentinel Hill.
@@ -83,10 +79,6 @@ step
   turnin The People's Militia##12 |goto Westfall 56.33,47.52
 step
   only Human
-  talk Quartermaster Lewis##491
-  accept A Swift Message##6181 |goto Westfall 57,47.17
-step
-  only Human
   note Bring Lewis' Note to Thor the gryphon master.
   talk Thor##523
   turnin A Swift Message##6181 |goto Westfall 56.55,52.64
@@ -106,6 +98,14 @@ step
   note Gryan Stoutmantle wants you to kill 15 Defias Pillagers and 15 Defias Looters and return to him on Sentinel Hill.
   kill Defias Looter##590 |q 13/2 |goto Westfall 38.65,58.11
   kill Defias Pillager##589 |q 13 |goto Westfall 38.76,69.61
+step
+  only level>=9
+  talk Alba Fairmoon##253092
+  accept Testing the Wells##92742 |goto Westfall 52.48,52.97
+step
+  only level>=9
+  talk Alba Fairmoon##253092
+  accept Murloc Gills##92744 |goto Westfall 52.48,52.97
 step
   only haveq(13)
   talk Gryan Stoutmantle##234
@@ -211,6 +211,7 @@ step
 step
   only haveq(136)
   note Find Captain Sanders' footlocker and search it for the next clue.
+  click Captain's Footlocker##35
   turnin Captain Sander's Hidden Treasure##136 |goto Westfall 25.91,47.75
 step
   only completed(136)
@@ -219,6 +220,7 @@ step
 step
   only haveq(138)
   note Find the old barrel near the ruined chimney and search it for your next clue.
+  click Broken Barrel##36
   turnin Captain Sander's Hidden Treasure##138 |goto Westfall 40.52,47.79
 step
   only completed(138)
@@ -228,8 +230,12 @@ step
   talk Captain Grayson##392
   turnin Keeper of the Flame##103 |goto Westfall 30.01,86.02
 step
+  talk Captain Grayson##392
+  accept The Coast Isn't Clear##152 |goto Westfall 30.01,86.02
+step
   only haveq(139)
   note Search the empty jug next to the windmill for the next clue.
+  click Old Jug##34
   turnin Captain Sander's Hidden Treasure##139 |goto Westfall 40.63,17.03
 step
   only completed(139)
@@ -238,6 +244,7 @@ step
 step
   only haveq(140)
   note Locate Captain Sanders' chest and open it for your reward.
+  click Locked Chest##33
   turnin Captain Sander's Hidden Treasure##140 |goto Westfall 25.97,16.91
 step
   only completed(13)
@@ -257,9 +264,6 @@ step
   only level>=14
   talk Gryan Stoutmantle##234
   accept The Defias Brotherhood##65 |goto Westfall 56.33,47.52
-step
-  talk Captain Grayson##392
-  accept The Coast Isn't Clear##152 |goto Westfall 30.01,86.02
 step
   only level>=15
   talk Captain Grayson##392
@@ -291,15 +295,15 @@ step
   talk Sprite Jumpsprocket##11026
   turnin Explosive Consultation##92748 |goto Stormwind City 61.88,30.56 |tip {turninat}Stormwind City
 step
-  talk Baros Alexston##1646
-  accept Humble Beginnings##399 |goto Stormwind City 57.74,47.86
-step
   only Human Paladin completed(1642)
   talk Duthorian Rall##6171
   accept The Tome of Divinity##1643 |goto Stormwind City 50.48,47.49
 step
   talk Manifest Clerk Philmor##268511
   accept Philmor's Favor##97220 |goto Stormwind City 30.49,28.75
+step
+  talk Baros Alexston##1646
+  accept Humble Beginnings##399 |goto Stormwind City 57.74,47.86
 step
   only Human Paladin completed(1642)
   note Search the Trade District of Stormwind for Stephanie Turner.

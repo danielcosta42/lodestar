@@ -5,16 +5,28 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (37-42)",
-	rev = "48b995b6",
+	rev = "9171dedc",
 }, [[
 step
   ding 31
 step
+  talk Helgrum the Swift##1442
+  accept Neeka Bloodscar##1418 |goto Swamp of Sorrows 47.74,55.2
+step
+  only level>=38
+  talk Fel'zerul##1443
+  accept Pool of Tears##1424 |goto Swamp of Sorrows 47.93,54.78
+step
   note {fp}Breyk
   goto Swamp of Sorrows 46.07,54.83 |tip {vendor}
 step
-  talk Helgrum the Swift##1442
-  accept Neeka Bloodscar##1418 |goto Swamp of Sorrows 47.74,55.2
+  only level>=35
+  talk Dar##5591
+  accept Fresh Meat##1430 |goto Swamp of Sorrows 44.7,57.21
+step
+  only level>=35
+  talk Dar##5591
+  accept Lack of Surplus##698 |goto Swamp of Sorrows 44.7,57.21
 step
   talk Dar##5591
   accept Lost in Transit##93663 |goto Swamp of Sorrows 44.7,57.21
@@ -34,11 +46,11 @@ step
   note Slay 10 Lost Ones in the Fallow Sanctuary.
   get Blood of My Blood |q 93429
 step
-  talk Pelluk##254770
-  accept Taking the Bait Back##93430 |goto Swamp of Sorrows 26.51,30.35
-step
   talk Karana##254775
   turnin Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
+step
+  talk Pelluk##254770
+  accept Taking the Bait Back##93430 |goto Swamp of Sorrows 26.51,30.35
 step
   note Bring 6 Draenethyst crystals to Magtoor at The Harborage in the Swamp of Sorrows.
   collect 6 Draenethyst Crystal##6071 |q 1389 |goto Swamp of Sorrows 62.08,22.45 |tip {dropsfrom}Draenethyst Crystals
@@ -52,6 +64,7 @@ step
   note Find the Lost One Fisherman who stole Pelluk's lure, and take it back.
   collect Lucky Lure##258530 |q 93430 |goto Swamp of Sorrows 53.73,30.65 |tip {dropsfrom}Lost One Fisherman
 step
+  click Galen's Strongbox##32569
   turnin Galen's Escape##1393 |goto Swamp of Sorrows 47.81,39.76
 step
   talk Magtoor##1776
@@ -66,10 +79,6 @@ step
   note Bring Noboru's Cudgel to the leader of The Harborage in the Swamp of Sorrows.
   talk Magtoor##1776
   turnin Noboru the Cudgel##1392 |goto Swamp of Sorrows 25.98,31.4
-step
-  only level>=35
-  talk Dar##5591
-  accept Lack of Surplus##698 |goto Swamp of Sorrows 44.7,57.21
 step
   only haveq(698)
   note Bring 8 Unprepared Sawtooth Flanks to Tok'Kar in Swamp of Sorrows.
@@ -91,10 +100,6 @@ step
   talk Tok'Kar##5592
   turnin Lack of Surplus##699 |goto Swamp of Sorrows 81.32,80.97
 step
-  only level>=38
-  talk Fel'zerul##1443
-  accept Pool of Tears##1424 |goto Swamp of Sorrows 47.93,54.78
-step
   only haveq(1424)
   note Fel'zerul in Stonard wants you to gather 10 Atal'ai Artifacts.
   collect 10 Atal'ai Artifact##6175 |q 1424 |goto Swamp of Sorrows 72.53,53.11
@@ -106,10 +111,6 @@ step
   only completed(1424) level>=38
   talk Fel'zerul##1443
   accept The Atal'ai Exile##1429 |goto Swamp of Sorrows 47.93,54.78
-step
-  only level>=35
-  talk Dar##5591
-  accept Fresh Meat##1430 |goto Swamp of Sorrows 44.7,57.21
 step
   only haveq(1430)
   note Bring 10 Monstrous Crawler Legs to Dar in the Swamp of Sorrows.

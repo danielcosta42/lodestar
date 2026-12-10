@@ -5,10 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (29-32)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (30-33)",
-	rev = "ccf98276",
+	rev = "dca4d551",
 }, [[
 step
   ding 28
+step
+  note {fp}Darla Harris
+  goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
+step
+  only completed(1245)
+  talk Elling Trias##482
+  accept The Missing Diplomat##1246 |goto Stormwind City 66.03,74.1
 step
   only completed(391)
   talk Warden Thelwater##1719
@@ -17,9 +24,6 @@ step
   only completed(98191)
   talk Lord Grayson Shadowbreaker##928
   accept The Shamed Lieutenant##98219 |goto Stormwind City 48.43,50.22
-step
-  note {fp}Darla Harris
-  goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
 step
   talk Captain McManus##251493
   accept Hillsbrad's Hoard##98059 |goto Hillsbrad Foothills 46.43,50.2
@@ -35,11 +39,11 @@ step
   talk Lieutenant Farren Orinelle##2228
   turnin The Shamed Lieutenant##98219 |goto Hillsbrad Foothills 51.46,58.39
 step
-  talk Brewmeister Bilger##2705
-  accept Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
-step
   talk Lieutenant Farren Orinelle##2228
   accept Down the Coast##536 |goto Hillsbrad Foothills 51.46,58.39
+step
+  talk Brewmeister Bilger##2705
+  accept Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
 step
   note Kill 10 Torn Fin Tidehunters and 10 Torn Fin Oracles for Lieutenant Farren Orinelle in Southshore.
   kill Torn Fin Oracle##2376 |q 536/2 |goto Hillsbrad Foothills 43.95,68.65
@@ -58,6 +62,9 @@ step
   talk Chef Jessen##2430
   accept Soothing Turtle Bisque##555 |goto Hillsbrad Foothills 51.89,58.68
 step
+  talk Lieutenant Farren Orinelle##2228
+  accept Farren's Proof##559 |goto Hillsbrad Foothills 51.46,58.39
+step
   only not completed(7321) not haveq(7321) haveq(555)
   note Bring 10 pieces of Turtle Meat and some Soothing Spices to Chef Jessen in Southshore.
   talk Micha Yance##2381
@@ -67,9 +74,6 @@ step
   only not completed(7321) not haveq(7321) haveq(555)
   talk Chef Jessen##2430
   turnin Soothing Turtle Bisque##555 |goto Hillsbrad Foothills 51.89,58.68
-step
-  talk Lieutenant Farren Orinelle##2228
-  accept Farren's Proof##559 |goto Hillsbrad Foothills 51.46,58.39
 step
   note Collect 10 Murloc Heads from the murlocs on the Western Strand for Lieutenant Farren Orinelle in Southshore.
   collect 10 Murloc Head##3716 |q 559 |goto Hillsbrad Foothills 25.32,72.79 |tip {dropsfrom}Torn Fin Muckdweller, Torn Fin Coastrunner, Torn Fin Oracle
@@ -130,10 +134,6 @@ step
   note Speak to Elling Trias in Stormwind.
   talk Elling Trias##482
   turnin Look to an Old Friend##350 |goto Stormwind City 66.03,74.1 |tip {turninat}Stormwind City
-step
-  only completed(1245)
-  talk Elling Trias##482
-  accept The Missing Diplomat##1246 |goto Stormwind City 66.03,74.1
 step
   only completed(391)
   talk Elling Trias##482

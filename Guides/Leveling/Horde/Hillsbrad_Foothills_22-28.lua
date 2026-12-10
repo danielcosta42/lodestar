@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (22-28)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (28-33)",
-	rev = "2b8c2969",
+	rev = "25bab2bf",
 }, [[
 step
   ding 21
@@ -21,20 +21,20 @@ step
   note Using the Pure Hearts, summon and subdue a succubus, then return the Pure Hearts to Carendin Halgar in the Magic Quarter of the Undercity.
   use Summoned Succubus##5677 |q 1474 |tip {useit}
 step
-  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
-  talk Aelthalyste##4606
-  accept Dark Sacrifice##5679 |goto Undercity 49.26,17.12
-step
   only Shaman completed(63)
   click Brazier of Everfount##113791
   accept Call of Water##100 |goto Silverpine Forest 38.26,44.56
 step
+  note {fp}Zarise
+  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
+step
+  only level>=21
+  talk Apothecary Lydon##2216
+  accept Elixir of Pain##501 |goto Hillsbrad Foothills 61.44,19.06
+step
   only hasitem(271343)
   use Note Scrap##271343 |tip It starts the quest.
   accept The Offering Stone##95884
-step
-  note {fp}Zarise
-  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
   note Deliver Apothecary Renferrel's findings to Apothecary Lydon in the town of Tarren Mill in the Hillsbrad Foothills.
   talk Apothecary Lydon##2216
@@ -43,11 +43,11 @@ step
   talk Apothecary Lydon##2216
   accept Elixir of Suffering##496 |goto Hillsbrad Foothills 61.44,19.06
 step
-  talk Krusk##2229
-  accept The Rescue##498 |goto Hillsbrad Foothills 63.24,20.66
-step
   click WANTED##1763
   accept WANTED: Syndicate Personnel##549 |goto Hillsbrad Foothills 62.63,20.75
+step
+  talk Krusk##2229
+  accept The Rescue##498 |goto Hillsbrad Foothills 63.24,20.66
 step
   only Rogue completed(2479)
   talk Serge Hinott##2391
@@ -88,10 +88,6 @@ step
   talk Apothecary Lydon##2216
   accept Return to Thunder Bluff##1067 |goto Hillsbrad Foothills 61.44,19.06
 step
-  only level>=21
-  talk Apothecary Lydon##2216
-  accept Elixir of Pain##501 |goto Hillsbrad Foothills 61.44,19.06
-step
   talk High Executor Darthalia##2215
   accept Battle of Hillsbrad##527 |goto Hillsbrad Foothills 62.33,20.45
 step
@@ -109,6 +105,10 @@ step
   kill Hillsbrad Farmhand##2360 |q 527/2 |goto Hillsbrad Foothills 33.83,40.09
   kill Farmer Ray##232 |q 527 |goto Hillsbrad Foothills 33.22,34.76
 step
+  only level>=24
+  talk Apothecary Lydon##2216
+  accept Elixir of Agony##509 |goto Hillsbrad Foothills 61.44,19.06
+step
   talk Apothecary Lydon##2216
   turnin Elixir of Suffering##496 |goto Hillsbrad Foothills 61.44,19.06
 step
@@ -116,8 +116,17 @@ step
   talk Apothecary Lydon##2216
   turnin Elixir of Pain##501 |goto Hillsbrad Foothills 61.44,19.06
 step
+  click Dangerous!##2008
+  accept Dangerous!##567 |goto Hillsbrad Foothills 62.56,19.66
+step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##527 |goto Hillsbrad Foothills 62.33,20.45
+step
+  talk High Executor Darthalia##2215
+  accept Battle of Hillsbrad##528 |goto Hillsbrad Foothills 62.33,20.45
+step
+  talk Deathguard Samsa##2418
+  accept Souvenirs of Death##546 |goto Hillsbrad Foothills 62.11,19.7
 step
   talk Apothecary Lydon##2216
   accept Elixir of Suffering##499 |goto Hillsbrad Foothills 61.44,19.06
@@ -125,12 +134,6 @@ step
   only completed(501)
   talk Apothecary Lydon##2216
   accept Elixir of Pain##502 |goto Hillsbrad Foothills 61.44,19.06
-step
-  talk High Executor Darthalia##2215
-  accept Battle of Hillsbrad##528 |goto Hillsbrad Foothills 62.33,20.45
-step
-  talk Deathguard Samsa##2418
-  accept Souvenirs of Death##546 |goto Hillsbrad Foothills 62.11,19.7
 step
   note Give Umpi the Elixir of Suffering.
   talk Umpi##2230
@@ -226,15 +229,8 @@ step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##532 |goto Hillsbrad Foothills 62.33,20.45
 step
-  only level>=24
-  talk Apothecary Lydon##2216
-  accept Elixir of Agony##509 |goto Hillsbrad Foothills 61.44,19.06
-step
   talk High Executor Darthalia##2215
   accept Battle of Hillsbrad##539 |goto Hillsbrad Foothills 62.33,20.45
-step
-  click Dangerous!##2008
-  accept Dangerous!##567 |goto Hillsbrad Foothills 62.56,19.66
 step
   note High Executor Darthalia of Tarren Mill is offering a bounty on Clerk Horrace Whitesteed, Citizen Wilkes, Miner Hackett and Farmer Kalaba.
   kill Citizen Wilkes##2449 |q 567/2 |goto Hillsbrad Foothills 32.62,39.79
@@ -254,15 +250,15 @@ step
   talk Apothecary Lydon##2216
   turnin Elixir of Agony##509 |goto Hillsbrad Foothills 61.44,19.06
 step
+  only completed(509) level>=24
+  talk Apothecary Lydon##2216
+  accept Elixir of Agony##513 |goto Hillsbrad Foothills 61.44,19.06
+step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##539 |goto Hillsbrad Foothills 62.33,20.45
 step
   talk High Executor Darthalia##2215
   turnin Dangerous!##567 |goto Hillsbrad Foothills 62.33,20.45
-step
-  only completed(509) level>=24
-  talk Apothecary Lydon##2216
-  accept Elixir of Agony##513 |goto Hillsbrad Foothills 61.44,19.06
 step
   only completed(515) level>=24
   talk Apothecary Lydon##2216
@@ -282,11 +278,16 @@ step
 step
   only completed(515) haveq(524)
   note Place the Tainted Keg on the rug for the captured farmers.
+  click Dusty Rug##1728
   turnin Elixir of Agony##524 |goto Hillsbrad Foothills 62.81,18.73
 step
   only Warlock completed(1476) not completed(1507) not haveq(1507)
   talk Carendin Halgar##5675
   turnin The Binding##1474 |goto Undercity 85.06,25.99 |tip {turninat}Undercity
+step
+  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
+  talk Aelthalyste##4606
+  accept Dark Sacrifice##5679 |goto Undercity 49.26,17.12
 step
   only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
   talk Aelthalyste##4606
@@ -306,6 +307,7 @@ step
   collect Note Scrap##271343 |q 95884 |goto Silverpine Forest 58.66,71.29 |tip {dropsfrom}Ravenclaw Guardian, Ravenclaw Drudger
 step
   only haveq(95884)
+  click Offering Stone##645153
   turnin The Offering Stone##95884 |goto Silverpine Forest 58.12,69.77 |tip {turninat}Silverpine Forest
 step
   only completed(95884)
@@ -317,6 +319,7 @@ step
   collect Tortured Soul##271350 |q 95883 |goto Silverpine Forest 58.66,71.29 |tip {dropsfrom}Ravenclaw Guardian, Ravenclaw Drudger
 step
   only haveq(95883)
+  click Offering Stone##645153
   turnin The Tortured Soul##95883 |goto Silverpine Forest 58.12,69.77 |tip {turninat}Silverpine Forest
 step
   only completed(95883) level>=23
@@ -328,6 +331,7 @@ step
   kill Tortured Soul##212753 |q 95885 |goto Silverpine Forest 58.19,69.83 |elite
 step
   only haveq(95885)
+  click Offering Stone##645153
   turnin The Offering of Blood##95885 |goto Silverpine Forest 58.12,69.77 |tip {turninat}Silverpine Forest
 step
   only Undead Paladin completed(95036) haveq(95140)

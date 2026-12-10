@@ -5,36 +5,36 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "23206638",
+	rev = "e928040b",
 }, [[
 step
   ding 31
+step
+  talk Deathguard Humbert##2419
+  accept Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
+step
+  talk Novice Thaivand##2429
+  accept Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
 step
   only Rogue completed(6681)
   talk Myrokos Silentform##13085
   accept Syndicate Sabotage##96779 |goto Alterac Mountains 84.93,80.38
 step
-  note {fp}Zarise
-  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
-step
   only completed(539)
   talk High Executor Darthalia##2215
   accept Battle of Hillsbrad##541 |goto Hillsbrad Foothills 62.33,20.45
 step
-  talk Deathguard Humbert##2419
-  accept Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
-step
   talk Tallow##2770
   accept The Hammer May Fall##676 |goto Hillsbrad Foothills 61.87,19.57
 step
-  talk Magus Wordeen Voidglare##2410
-  accept Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
-step
-  talk Novice Thaivand##2429
-  accept Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
+  note {fp}Zarise
+  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
   talk Keeper Bel'varil##2437
   accept Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
+step
+  talk Magus Wordeen Voidglare##2410
+  accept Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
 step
   talk Magus Wordeen Voidglare##2410
   accept Key to the City##93680 |goto Hillsbrad Foothills 61.6,20.85
@@ -68,35 +68,36 @@ step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##541 |goto Hillsbrad Foothills 62.33,20.45
 step
+  only completed(539)
+  talk High Executor Darthalia##2215
+  accept Battle of Hillsbrad##550 |goto Hillsbrad Foothills 62.33,20.45
+step
   talk Deathguard Humbert##2419
   turnin Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
 step
   talk Novice Thaivand##2429
   turnin Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
 step
-  talk Keeper Bel'varil##2437
-  turnin Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
-step
-  only completed(539)
-  talk High Executor Darthalia##2215
-  accept Battle of Hillsbrad##550 |goto Hillsbrad Foothills 62.33,20.45
-step
   talk Novice Thaivand##2429
   accept Helcular's Revenge##553 |goto Hillsbrad Foothills 63.88,19.66
 step
   talk Keeper Bel'varil##2437
-  accept Bracers of Binding##557 |goto Hillsbrad Foothills 61.5,20.93
+  turnin Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
 step
-  only completed(498)
-  talk Krusk##2229
-  accept Infiltration##533 |goto Hillsbrad Foothills 63.24,20.66
+  talk Keeper Bel'varil##2437
+  accept Bracers of Binding##557 |goto Hillsbrad Foothills 61.5,20.93
 step
   note Charge the Rod of Helcular with the powers of the Flame of Azel, Flame of Veraz and the Flame of Uzel.
   click Flame of Veraz##1769 |q 553/2 |goto Hillsbrad Foothills 44.05,26.55
   click Flame of Azel##1768 |q 553/1 |goto Hillsbrad Foothills 43.89,28.06
   click Flame of Uzel##1770 |q 553 |goto Alterac Mountains 37.55,66.24
 step
+  click Helcular's Grave##1767
   turnin Helcular's Revenge##553 |goto Hillsbrad Foothills 52.75,53.37
+step
+  only completed(498)
+  talk Krusk##2229
+  accept Infiltration##533 |goto Hillsbrad Foothills 63.24,20.66
 step
   only completed(549) level>=35
   click WANTED##1763
@@ -118,12 +119,12 @@ step
   talk Bath'rah the Windwatcher##6176
   accept Cyclonian##1712 |goto Alterac Mountains 80.5,66.92
 step
+  talk Henchman Valik##2333
+  accept Valik##535 |goto Alterac Mountains 57.17,69.51
+step
   only completed(498)
   note Retrieve information about Gol'dir's whereabouts for Krusk in Tarren Mill.
   collect Syndicate Missive##3601 |q 533 |goto Alterac Mountains 57.71,67.64 |tip {dropsfrom}Syndicate Footpad, Syndicate Thief
-step
-  talk Henchman Valik##2333
-  accept Valik##535 |goto Alterac Mountains 57.17,69.51
 step
   note Bring a mug of Southshore Stout to Valik in the Syndicate camp.
   collect Southshore Stout##3703 |q 535 |goto Alterac Mountains 59.3,69.76 |tip {dropsfrom}Drunken Footpad
@@ -163,6 +164,11 @@ step
   talk Myrokos Silentform##13085
   turnin What's the Big Idea?##96781 |goto Alterac Mountains 84.93,80.38 |tip {turninat}Alterac Mountains
 step
+  only completed(539)
+  note Take Darthalia's Sealed Commendation to Varimathras in the Undercity.
+  talk Varimathras##2425
+  turnin Battle of Hillsbrad##550 |goto Undercity 56.25,92.2 |tip {turninat}Undercity
+step
   only haveq(513)
   note Take the Mudsnout Composite to Master Apothecary Faranell in the Undercity.
   talk Master Apothecary Faranell##2055
@@ -173,17 +179,13 @@ step
   talk Parqual Fintallas##4488
   turnin Test of Lore##1159 |goto Undercity 57.8,65.42 |tip {turninat}Undercity
 step
-  only completed(539)
-  note Take Darthalia's Sealed Commendation to Varimathras in the Undercity.
-  talk Varimathras##2425
-  turnin Battle of Hillsbrad##550 |goto Undercity 56.25,92.2 |tip {turninat}Undercity
-step
   only level>=34
   talk Sharlindra##2227
   accept The Crown of Will##495 |goto Undercity 57.63,93.8
 step
   only Rogue completed(6681)
   note Steal a Syndicate uniform from Northfold Manor to infiltrate Stromgarde Keep.
+  click Syndicate Footlocker##656157
   turnin A Way In##96783 |goto Arathi Highlands 32.29,26.57 |tip {turninat}Arathi Highlands
 step
   note Kill 8 Boulderfist Ogres and 10 Boulderfist Enforcers, then find Drum Fel in the Hammerfall outpost in Arathi Highlands.

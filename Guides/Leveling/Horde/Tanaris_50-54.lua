@@ -5,13 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (50-54)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Un'Goro Crater (51-55)",
-	rev = "ce5b2db2",
+	rev = "b60984b5",
 }, [[
 step
   ding 49
 step
-  note {fp}Bulkrek Ragefist
-  goto Tanaris 51.6,25.44 |tip {vendor}
+  talk Tran'rek##7876
+  accept Super Sticky##4504 |goto Tanaris 51.57,26.76
 step
   talk Tran'rek##7876
   accept Thistleshrub Valley##3362 |goto Tanaris 51.57,26.76
@@ -32,6 +32,7 @@ step
 step
   only haveq(2966)
   note Bring the miniature platinum discs to the gates of Uldum in Tanaris and look for clues as to the connection between the two.
+  click Uldum Pedestal##142343
   turnin Seeing What Happens##2966 |goto Tanaris 37.63,81.4
 step
   only completed(2946,2966)
@@ -43,6 +44,7 @@ step
   talk Stone Watcher of Norgannon##7918 |q 2954 |goto Tanaris 37.6,81.4
 step
   only completed(2946,2966)
+  click Uldum Pedestal##142343
   turnin The Stone Watcher##2954 |goto Tanaris 37.63,81.4
 step
   only completed(2946,2966)
@@ -61,14 +63,14 @@ step
   talk Tran'rek##7876
   turnin Thistleshrub Valley##3362 |goto Tanaris 51.57,26.76
 step
+  note {fp}Bulkrek Ragefist
+  goto Tanaris 51.6,25.44 |tip {vendor}
+step
   note Show Tooga the way back to his wife, Torta.
   talk Torta##6015 |q 1560 |goto Tanaris 66.58,25.67
 step
   talk Torta##6015
   turnin Tooga's Quest##1560 |goto Tanaris 66.58,25.67
-step
-  talk Tran'rek##7876
-  accept Super Sticky##4504 |goto Tanaris 51.57,26.76
 step
   click Egg-O-Matic##142071
   accept The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97
@@ -135,6 +137,7 @@ step
 step
   collect Hippogryph Egg##8564 |q 2741 |goto Feralas 56.65,75.89
 step
+  click Egg-O-Matic##142071
   turnin The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97
 step
   only completed(3380,3445)

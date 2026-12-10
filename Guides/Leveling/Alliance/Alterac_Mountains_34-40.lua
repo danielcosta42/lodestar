@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Alterac Mountains (34-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (33-40)",
-	rev = "8384d63e",
+	rev = "e392a626",
 }, [[
 step
   ding 31
@@ -123,6 +123,7 @@ step
 step
   only Rogue completed(6681)
   note Steal a Syndicate uniform from Northfold Manor to infiltrate Stromgarde Keep.
+  click Syndicate Footlocker##656157
   turnin A Way In##96783 |goto Arathi Highlands 32.29,26.57 |tip {turninat}Arathi Highlands
 step
   only level>=40

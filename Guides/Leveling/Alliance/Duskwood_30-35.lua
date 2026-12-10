@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (30-35)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (29-32)",
-	rev = "07420247",
+	rev = "fb96d424",
 }, [[
 step
   ding 29
@@ -50,13 +50,14 @@ step
   talk Abercrombie##289
   accept Note to the Mayor##160 |goto Duskwood 28.11,31.46
 step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
-step
   only completed(133)
   note Bring Abercrombie's Letter to Ello Ebonlocke, Mayor of Darkshire.
   talk Lord Ello Ebonlocke##263
   turnin Note to the Mayor##160 |goto Duskwood 71.93,46.42
+step
+  only completed(97)
+  talk Commander Althea Ebonlocke##264
+  accept The Legend of Stalvan##98 |goto Duskwood 73.54,46.82
 step
   only haveq(96138)
   talk Sirra Von'Indi##268
@@ -66,21 +67,24 @@ step
   talk Commander Althea Ebonlocke##264
   accept The Night Watch##58 |goto Duskwood 73.54,46.82
 step
+  only completed(221)
+  talk Calor##663
+  accept Worgen in the Woods##222 |goto Duskwood 75.75,47.57
+step
   only completed(177)
   talk Viktori Prism'Antras##276
   accept Look To The Stars##181 |goto Duskwood 79.8,48.02
 step
-  only completed(133)
-  talk Lord Ello Ebonlocke##263
-  accept Translate Abercrombie's Note##251 |goto Duskwood 71.93,46.42
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   only completed(1243)
   talk Watcher Backus##840
   accept The Missing Diplomat##1244 |goto Duskwood 74.83,44.22
 step
-  only completed(221)
-  talk Calor##663
-  accept Worgen in the Woods##222 |goto Duskwood 75.75,47.57
+  only completed(133)
+  talk Lord Ello Ebonlocke##263
+  accept Translate Abercrombie's Note##251 |goto Duskwood 71.93,46.42
 step
   only completed(133)
   note Bring the Letter to Ello to Sirra Von'Indi.
@@ -131,18 +135,6 @@ step
   kill Nightbane Tainted One##920 |q 222/2 |goto Duskwood 63.14,80.34
   kill Nightbane Vile Fang##206 |q 222 |goto Duskwood 71.94,72.31
 step
-  only completed(57)
-  talk Commander Althea Ebonlocke##264
-  turnin The Night Watch##58 |goto Duskwood 73.54,46.82
-step
-  only completed(177)
-  talk Viktori Prism'Antras##276
-  turnin Look To The Stars##181 |goto Duskwood 79.8,48.02
-step
-  only completed(221)
-  talk Calor##663
-  turnin Worgen in the Woods##222 |goto Duskwood 75.75,47.57
-step
   only completed(133) haveq(253)
   talk Lord Ello Ebonlocke##263
   turnin Bride of the Embalmer##253 |goto Duskwood 71.93,46.42
@@ -154,6 +146,18 @@ step
   only completed(1243)
   talk Watcher Backus##840
   accept The Missing Diplomat##1245 |goto Duskwood 74.83,44.22
+step
+  only completed(57)
+  talk Commander Althea Ebonlocke##264
+  turnin The Night Watch##58 |goto Duskwood 73.54,46.82
+step
+  only completed(177)
+  talk Viktori Prism'Antras##276
+  turnin Look To The Stars##181 |goto Duskwood 79.8,48.02
+step
+  only completed(221)
+  talk Calor##663
+  turnin Worgen in the Woods##222 |goto Duskwood 75.75,47.57
 step
   only completed(221)
   talk Calor##663
@@ -187,10 +191,6 @@ step
   note Speak with Sirra Von'Indi in Darkshire.
   talk Sirra Von'Indi##268
   turnin The Weathered Grave##225 |goto Duskwood 72.62,47.62
-step
-  only completed(97)
-  talk Commander Althea Ebonlocke##264
-  accept The Legend of Stalvan##98 |goto Duskwood 73.54,46.82
 step
   talk Sirra Von'Indi##268
   accept Morgan Ladimore##227 |goto Duskwood 72.62,47.62
@@ -235,6 +235,7 @@ step
 step
   only haveq(231)
   note Take Sarah Ladimore's ring to Morgan Ladimore's grave.
+  click A Weathered Grave##61
   turnin A Daughter's Love##231 |goto Duskwood 17.73,29.08
 step
   note Zardeth the Black Claw wants you to bring him a Tear of Tilloa from Darkshire and a Musquash Root from the Wetlands.

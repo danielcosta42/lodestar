@@ -30,6 +30,11 @@ See [docs/forever.md](docs/forever.md) for the measurements and what is still op
 - **Gear** for your spec: pick it (or let Lodestar read it from your talents), tune the stat weights or paste a Pawn
   string, and see for every slot what you wear and the best upgrade within reach — dungeons for your level, rewards of
   the quests on your route and your bags — with where it comes from and how much it gains.
+- **Professions**: a leveling route for each of the 12 professions from your skill to 300 — the gathering zone with
+  the most nodes that still give skill and a loop through it, the beasts to skin, the fishing zone where nothing gets
+  away, the cheapest recipe per point with its materials (vendor, auction house or your own gathering), every
+  training (the Artisan trainers, the Expert books and the Artisan quests) and the professions that level well
+  together. "Do the route" opens it as a guide tab.
 - **Collections**: mounts and pets from the game's own journals, with where each comes from, a source filter,
   "missing only" and Guide me.
 - **Legacy**: Forever's Legacy challenges, your account points, each group's progress, your highest character of each
@@ -164,6 +169,11 @@ what it always was: a file you hand over on purpose.
   **[pfQuest](https://github.com/shagu/pfQuest)** database by Shagu (MIT); `tools/gen_dungeons.py`,
   `tools/gen_rares.py` and `tools/gen_questlevels.py` regenerate `DungeonData.lua`, `RareData.lua` and
   `QuestLevels.lua`.
+- Profession routes (`ProfData.lua`, `tools/gen_profs.py`): gathering node skills and fishing pools from pfQuest;
+  who teaches each recipe and at what skill, how far each trainer goes, which beasts can be skinned and which vendors
+  have limited stock from the open **[cmangos classic-db](https://github.com/cmangos/classic-db)** (GPL-2.0, the
+  classic 1.12 world database; `tools/cmangos.py` reads its dump); recipes, colors and reagents from the game
+  client's own tables (SkillLineAbility, SpellReagents, SpellEffect).
 - The Secrets data (`tools/data/collect/`, regenerated into `CollectData.lua` by `tools/gen_collect.py`) are facts
   gathered from public guides, cited per entry; book item and quest IDs and some points come from the MIT-licensed
   [RXPGuides_LibraryBooks](https://github.com/heyitsmk/RXPGuides_LibraryBooks) and

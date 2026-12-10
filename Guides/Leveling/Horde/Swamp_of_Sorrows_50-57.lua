@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (50-57)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tirisfal Glades (53-60)",
-	rev = "b27982ea",
+	rev = "af2f83b2",
 }, [[
 step
   ding 49
@@ -153,6 +153,7 @@ step
   accept Heroes of Old##2701 |goto Swamp of Sorrows 33.49,65.99
 step
   note Open the chest and claim your reward.
+  click Spectral Lockbox##141980
   turnin Heroes of Old##2701 |goto Swamp of Sorrows 33.26,66.22
 step
   talk Fallen Hero of the Horde##7572

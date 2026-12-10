@@ -5,29 +5,37 @@ ns:RegisterGuide("Leveling/Alliance/Arathi Highlands (31-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (33-40)",
-	rev = "8c73b0ce",
+	rev = "805ab7ae",
 }, [[
 step
   ding 30
+step
+  collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
+  accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
+step
+  only level>=30
+  talk Apprentice Kryten##2788
+  accept Worth Its Weight in Gold##691 |goto Arathi Highlands 46.2,47.75
+step
+  only level>=36
+  talk Captain Nials##2700
+  accept The Riverglades Report##95315 |goto Arathi Highlands 45.83,47.56
+step
+  only level>=30
+  talk Captain Nials##2700
+  accept Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
+step
+  note {fp}Cedrik Prose
+  goto Arathi Highlands 45.73,46.1 |tip {vendor}
 step
   only level>=30
   talk Archmage Malin##2708
   accept Malin's Request##690 |goto Stormwind City 50.5,87.47
 step
-  collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
-  accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
-step
-  note {fp}Cedrik Prose
-  goto Arathi Highlands 45.73,46.1 |tip {vendor}
-step
   only haveq(690)
   note Find Skuerto at Refuge Pointe in the Arathi Highlands.
   talk Skuerto##2789
   turnin Malin's Request##690 |goto Arathi Highlands 46.65,47.01
-step
-  only level>=30
-  talk Captain Nials##2700
-  accept Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
 step
   only haveq(681)
   note Kill 10 Syndicate Highwaymen and 6 Syndicate Mercenaries.
@@ -38,15 +46,19 @@ step
   talk Captain Nials##2700
   turnin Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
 step
-  only level>=30
-  talk Apprentice Kryten##2788
-  accept Worth Its Weight in Gold##691 |goto Arathi Highlands 46.2,47.75
+  only completed(681) level>=37
+  talk Captain Nials##2700
+  accept Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
 step
   only haveq(691)
   note Find 10 Witherbark Tusks, 4 Witherbark Medicine Pouches and a Shadow Hunter Knife for Apprentice Kryten at Refuge Pointe.
   collect 10 Witherbark Tusk##4503 |q 691/1 |goto Arathi Highlands 35.1,46.16 |tip {dropsfrom}Witherbark Troll, Witherbark Shadowcaster, Witherbark Axe Thrower
   collect 4 Witherbark Medicine Pouch##4522 |q 691/2 |goto Arathi Highlands 69.34,68.69 |tip {dropsfrom}Witherbark Witch Doctor
   collect Shadow Hunter Knife##5040 |q 691 |goto Arathi Highlands 67.53,80.51 |tip {dropsfrom}Witherbark Shadow Hunter
+step
+  only completed(659) level>=30
+  talk Quae##2712
+  accept Hints of a New Plague?##658 |goto Arathi Highlands 60.18,53.85
 step
   only Rogue completed(96783)
   click Syndicate Footlocker##656157
@@ -55,10 +67,6 @@ step
   only haveq(691)
   talk Apprentice Kryten##2788
   turnin Worth Its Weight in Gold##691 |goto Arathi Highlands 46.2,47.75
-step
-  only completed(659) level>=30
-  talk Quae##2712
-  accept Hints of a New Plague?##658 |goto Arathi Highlands 60.18,53.85
 step
   only completed(659) haveq(658)
   note Find the Forsaken Courier and bring back her Sealed Folder to Quae near the Go'Shek Farm.
@@ -102,15 +110,16 @@ step
   collect 12 Mote of Myzrael##4435 |q 642 |goto Arathi Highlands 78.55,37.77 |tip {dropsfrom}Drywhisker Kobold, Drywhisker Surveyor, Drywhisker Digger
 step
   only haveq(642)
+  click Iridescent Shards##2701
   turnin The Princess Trapped##642 |goto Arathi Highlands 84.31,30.95
 step
   only completed(642)
   click Iridescent Shards##2701
   accept Stones of Binding##651 |goto Arathi Highlands 84.31,30.95
 step
-  only completed(681) level>=37
-  talk Captain Nials##2700
-  accept Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
+  only completed(691)
+  talk Skuerto##2789
+  accept Wand over Fist##693 |goto Arathi Highlands 46.65,47.01
 step
   only Rogue completed(96783)
   note While disguised as a member of the Syndicate, find someone inside Stromgarde Keep who knows about the secret deal.
@@ -154,6 +163,10 @@ step
   note Break up the secret deal, and take the object being traded to the Syndicate. Then, return to Myrokos Silentform at Ravenholdt Manor.
   collect Intercepted Shipment##275882 |q 96786 |goto Arathi Highlands 15.52,42.88 |tip {dropsfrom}Secret Shipment
 step
+  only haveq(682)
+  talk Captain Nials##2700
+  turnin Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
+step
   only haveq(651)
   note Gather the Burning Key, the Cresting Key and the Thundering Key from the Stone of West Binding, the Stone of East Binding and the Stone of Outer Binding.
   collect Thundering Key##4485 |q 651/3 |goto Arathi Highlands 52.04,50.73 |tip {dropsfrom}Stone of Outer Binding
@@ -161,19 +174,8 @@ step
   collect Burning Key##4483 |q 651 |goto Arathi Highlands 25.46,30.11 |tip {dropsfrom}Stone of West Binding
 step
   only haveq(651)
+  click Stone of Inner Binding##2702
   turnin Stones of Binding##651 |goto Arathi Highlands 36.23,57.38
-step
-  only haveq(682)
-  talk Captain Nials##2700
-  turnin Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
-step
-  only level>=39
-  click Wanted Board##2713
-  accept WANTED: Marez Cowl##684 |goto Arathi Highlands 46.04,47.76
-step
-  only completed(691)
-  talk Skuerto##2789
-  accept Wand over Fist##693 |goto Arathi Highlands 46.65,47.01
 step
   only haveq(693)
   note Find Trelane's Wand of Invocation and return it to Skuerto at Refuge Pointe.
@@ -188,13 +190,17 @@ step
   accept Trelane's Defenses##694 |goto Arathi Highlands 46.65,47.01
 step
   only level>=39
-  talk Groundskeeper Lomar##219
-  accept Ground to Keep##92867 |goto Arathi Highlands 27,57.2
+  click Wanted Board##2713
+  accept WANTED: Marez Cowl##684 |goto Arathi Highlands 46.04,47.76
 step
   only haveq(684)
   note Bring Marez's head to Captain Nials at Refuge Pointe.
   kill Marez Cowl##2783 |q 684 |goto Arathi Highlands 29.47,64.14 |elite
   collect Marez's Head##4515 |q 684 |goto Arathi Highlands 29.47,64.14
+step
+  only level>=39
+  talk Groundskeeper Lomar##219
+  accept Ground to Keep##92867 |goto Arathi Highlands 27,57.2
 step
   only haveq(694)
   note Find an Azure Agate and bring it to Apprentice Kryten at Refuge Pointe.
@@ -332,10 +338,6 @@ step
   talk Skuerto##2789
   turnin Attack on the Tower##696 |goto Arathi Highlands 46.65,47.01
 step
-  only level>=36
-  talk Captain Nials##2700
-  accept The Riverglades Report##95315 |goto Arathi Highlands 45.83,47.56
-step
   only completed(696)
   talk Skuerto##2789
   accept Malin's Request##697 |goto Arathi Highlands 46.65,47.01
@@ -350,6 +352,7 @@ step
   collect Rod of Order##4469 |q 652 |goto Arathi Highlands 63.9,30
 step
   only haveq(652)
+  click Keystone##2688
   turnin Breaking the Keystone##652 |goto Arathi Highlands 36.08,58.09
 step
   only completed(652)

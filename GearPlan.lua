@@ -295,10 +295,11 @@ local pendingLoad, cache = {}, nil
 local function routeQuestIDs()
 	local ids = {}
 	local g, cur = ns.currentGuide, ns.char.currentStep
-	-- na aba da rota do diário (#144), a rota é o guia de antes, do passo em que ficou
-	if g and ns.LogRoute and g.key == ns.LogRoute.KEY then
+	-- na aba da rota do diário (#144) ou de profissão (#149), a rota é o guia de antes, do passo em que ficou
+	local n0 = 0
+	while g and n0 < 10 and ((ns.LogRoute and g.key == ns.LogRoute.KEY) or (ns.Profs and ns.Profs.IsRoute(g.key))) do
 		local prev = g.meta and g.meta.next
-		g, cur = prev and ns.guides[prev], prev and ns.char.steps[prev] or 1
+		g, cur, n0 = prev and ns.guides[prev], prev and ns.char.steps[prev] or 1, n0 + 1
 	end
 	if not g then return ids end
 	local steps, n = ns.ensureParsed(g), 0

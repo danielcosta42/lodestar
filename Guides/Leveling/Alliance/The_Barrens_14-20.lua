@@ -5,22 +5,19 @@ ns:RegisterGuide("Leveling/Alliance/The Barrens (14-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "bbc356bf",
+	rev = "1d7568a2",
 }, [[
 step
   ding 13
 step
-  note {fp}Bragok
-  goto The Barrens 63.08,37.16 |tip {vendor}
-step
   talk Gazlowe##3391
   accept Southsea Freebooters##887 |goto The Barrens 62.68,36.23
 step
-  talk Sputtervalve##3442
-  accept Samophlange##894 |goto The Barrens 62.98,37.22
-step
   talk Wrenix the Wretched##7161
   accept Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
+  note {fp}Bragok
+  goto The Barrens 63.08,37.16 |tip {vendor}
 step
   note Kill 12 Southsea Brigands and 6 Southsea Cannoneers for Gazlowe in Ratchet.
   kill Southsea Brigand##3381 |q 887/1 |goto The Barrens 63.67,46.13
@@ -29,17 +26,20 @@ step
   note Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet.
   collect 5 Handful of Complicated Parts##277331 |q 97253 |goto The Barrens 62.28,46.21 |tip {dropsfrom}Pile of Complicated Parts
 step
+  click WANTED##3972
+  accept WANTED: Baron Longshore##895 |goto The Barrens 62.59,37.47
+step
   talk Gazlowe##3391
   turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
-step
-  talk Wrenix the Wretched##7161
-  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
 step
   talk Gazlowe##3391
   accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
 step
-  click WANTED##3972
-  accept WANTED: Baron Longshore##895 |goto The Barrens 62.59,37.47
+  talk Wrenix the Wretched##7161
+  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
+  talk Wharfmaster Dizzywig##3453
+  accept Miner's Fortune##896 |goto The Barrens 63.35,38.45
 step
   note Bring Gazlowe's Ledger to Wharfmaster Dizzywig.
   talk Wharfmaster Dizzywig##3453
@@ -47,6 +47,9 @@ step
 step
   talk Wharfmaster Dizzywig##3453
   accept The Missing Shipment##892 |goto The Barrens 63.35,38.45
+step
+  talk Sputtervalve##3442
+  accept Samophlange##894 |goto The Barrens 62.98,37.22
 step
   note Return Gazlowe's Ledger to Gazlowe in Ratchet.
   talk Gazlowe##3391
@@ -62,22 +65,20 @@ step
   note Bring the head of Baron Longshore to Gazlowe in Ratchet.
   collect Baron Longshore's Head##5084 |q 895 |goto The Barrens 63.3,49 |tip {dropsfrom}Baron Longshore
 step
+  talk Mebok Mizzyrix##3446
+  accept Raptor Horns##865 |goto The Barrens 62.37,37.62
+step
   talk Gazlowe##3391
   turnin Stolen Booty##888 |goto The Barrens 62.68,36.23
 step
   talk Gazlowe##3391
   turnin WANTED: Baron Longshore##895 |goto The Barrens 62.68,36.23
 step
-  talk Mebok Mizzyrix##3446
-  accept Raptor Horns##865 |goto The Barrens 62.37,37.62
-step
-  talk Wharfmaster Dizzywig##3453
-  accept Miner's Fortune##896 |goto The Barrens 63.35,38.45
-step
   note Gather 5 Intact Raptor Horns from Sunscale Scytheclaws, and bring them to Mebok Mizzyrix in Ratchet.
   collect 5 Intact Raptor Horn##5055 |q 865 |goto The Barrens 52.58,45.99 |tip {dropsfrom}Sunscale Scytheclaw, Ishamuhale, Takk the Leaper
 step
   note Access the control console at the Venture Company research site.
+  click Control Console##4141
   turnin Samophlange##894 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -89,6 +90,9 @@ step
   note Get the Ignition Key and bring it to Wizzlecrank.
   collect Ignition Key##5050 |q 858 |goto The Barrens 56.27,8.58 |tip {dropsfrom}Supervisor Lugwizzle
 step
+  talk Wizzlecrank's Shredder##3439
+  turnin Ignition##858 |goto The Barrens 56.52,7.45
+step
   note Retrieve the Cats Eye Emerald from one of the Venture Co. Overseers or Enforcers for Wharfmaster Dizzywig at Ratchet.
   collect Cats Eye Emerald##5097 |q 896 |goto The Barrens 60.81,3.79 |tip {dropsfrom}Venture Co. Enforcer, Venture Co. Overseer, Boss Copperplug
 step
@@ -97,9 +101,7 @@ step
   click Regulator Valve##61935 |q 900/3 |goto The Barrens 52.3,11.42
   click Main Control Valve##4072 |q 900 |goto The Barrens 52.33,11.56
 step
-  talk Wizzlecrank's Shredder##3439
-  turnin Ignition##858 |goto The Barrens 56.52,7.45
-step
+  click Control Console##4141
   turnin Samophlange##900 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -108,6 +110,7 @@ step
   note Get the Console Key from Tinkerer Sniggles to use on the control console.
   collect Console Key##5089 |q 901 |goto The Barrens 52.84,10.39 |tip {dropsfrom}Tinkerer Sniggles
 step
+  click Control Console##4141
   turnin Samophlange##901 |goto The Barrens 52.4,11.65
 step
   click Control Console##4141
@@ -122,6 +125,10 @@ step
   talk Sputtervalve##3442
   turnin The Escape##863 |goto The Barrens 62.98,37.22
 step
+  only level>=15
+  talk Mebok Mizzyrix##3446
+  accept Deepmoss Spider Eggs##1069 |goto The Barrens 62.37,37.62
+step
   talk Mebok Mizzyrix##3446
   turnin Raptor Horns##865 |goto The Barrens 62.37,37.62
 step
@@ -131,10 +138,6 @@ step
   note Return the Samophlange to Sputtervalve in Ratchet.
   talk Sputtervalve##3442
   turnin Samophlange##902 |goto The Barrens 62.98,37.22
-step
-  only level>=15
-  talk Mebok Mizzyrix##3446
-  accept Deepmoss Spider Eggs##1069 |goto The Barrens 62.37,37.62
 step
   only level>=20
   click WANTED##3972

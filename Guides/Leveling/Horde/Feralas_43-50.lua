@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Feralas (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (43-47)",
-	rev = "84b1f2b6",
+	rev = "3e8f5f9d",
 }, [[
 step
   ding 41
@@ -13,21 +13,28 @@ step
   talk Belgrom Rockmaul##4485
   accept A Threat in Feralas##2981 |goto Orgrimmar 75.23,34.24
 step
+  talk Krueg Skullsplitter##4544
+  accept A New Cloak's Sheen##2973 |goto Feralas 75.94,42.74
+step
+  talk Hadoken Swiftstrider##7875
+  accept War on the Woodpaw##2862 |goto Feralas 74.91,42.46
+step
   note {fp}Shyn
   goto Feralas 75.45,44.36 |tip {vendor}
+step
+  talk Orwin Gizzmick##8021
+  accept Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
+step
+  only level>=45
+  talk Talo Thornhoof##7776
+  accept Vengeance on the Northspring##3063 |goto Feralas 76.18,43.83
 step
   note Belgrom Rockmaul wants you to speak with Rok Orhan in Camp Mojache.
   talk Rok Orhan##7777
   turnin A Threat in Feralas##2981 |goto Feralas 75.8,43.58
 step
-  talk Hadoken Swiftstrider##7875
-  accept War on the Woodpaw##2862 |goto Feralas 74.91,42.46
-step
   talk Rok Orhan##7777
   accept The Ogres of Feralas##2975 |goto Feralas 75.8,43.58
-step
-  talk Orwin Gizzmick##8021
-  accept Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
 step
   only level>=43
   talk Blaise Montgomery##11752
@@ -48,12 +55,6 @@ step
   talk Blaise Montgomery##11752
   turnin Lost for Words##92878 |goto Feralas 74.91,44.02
 step
-  talk Krueg Skullsplitter##4544
-  accept A New Cloak's Sheen##2973 |goto Feralas 75.94,42.74
-step
-  talk Witch Doctor Uzer'i##8115
-  accept A Strange Request##3121 |goto Feralas 74.42,43.36
-step
   talk Hadoken Swiftstrider##7875
   accept Alpha Strike##2863 |goto Feralas 74.91,42.46
 step
@@ -66,7 +67,11 @@ step
   talk Hadoken Swiftstrider##7875
   accept Woodpaw Investigation##2902 |goto Feralas 74.91,42.46
 step
+  talk Jangdor Swiftstrider##7854
+  accept The Mark of Quality##2822 |goto Feralas 74.43,42.91
+step
   note Find the gnoll battle plans somewhere in the gnoll camps to the south of Camp Mojache.
+  click Woodpaw Battle Map##142195
   turnin Woodpaw Investigation##2902 |goto Feralas 71.63,55.92
 step
   click Woodpaw Battle Map##142195
@@ -90,8 +95,17 @@ step
   talk Hadoken Swiftstrider##7875
   turnin The Battle Plans##2903 |goto Feralas 74.91,42.46
 step
+  talk Hadoken Swiftstrider##7875
+  accept Stinglasher##7731 |goto Feralas 74.91,42.46
+step
+  talk Hadoken Swiftstrider##7875
+  accept Zukk'ash Infestation##7730 |goto Feralas 74.91,42.46
+step
   talk Krueg Skullsplitter##4544
   turnin A New Cloak's Sheen##2973 |goto Feralas 75.94,42.74
+step
+  talk Krueg Skullsplitter##4544
+  accept A Grim Discovery##2974 |goto Feralas 75.94,42.74
 step
   talk Rok Orhan##7777
   turnin The Ogres of Feralas##2975 |goto Feralas 75.8,43.58
@@ -100,26 +114,14 @@ step
   talk Rok Orhan##7777
   turnin The Gordunni Scroll##2978 |goto Feralas 75.8,43.58
 step
-  talk Orwin Gizzmick##8021
-  turnin Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
-step
   talk Rok Orhan##7777
   accept The Ogres of Feralas##2980 |goto Feralas 75.8,43.58
-step
-  talk Krueg Skullsplitter##4544
-  accept A Grim Discovery##2974 |goto Feralas 75.94,42.74
-step
-  talk Hadoken Swiftstrider##7875
-  accept Zukk'ash Infestation##7730 |goto Feralas 74.91,42.46
-step
-  talk Jangdor Swiftstrider##7854
-  accept The Mark of Quality##2822 |goto Feralas 74.43,42.91
 step
   talk Rok Orhan##7777
   accept Dark Ceremony##2979 |goto Feralas 75.8,43.58
 step
-  talk Hadoken Swiftstrider##7875
-  accept Stinglasher##7731 |goto Feralas 74.91,42.46
+  talk Orwin Gizzmick##8021
+  turnin Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
 step
   note Bring 20 Grimtotem Horns to Krueg Skullsplitter in Camp Mojache.
   collect 20 Grimtotem Horn##9460 |q 2974 |goto Feralas 67.22,46.37 |tip {dropsfrom}Grimtotem Raider, Grimtotem Naturalist, Grimtotem Shaman
@@ -156,8 +158,14 @@ step
   talk Krueg Skullsplitter##4544
   turnin A Grim Discovery##2974 |goto Feralas 75.94,42.74
 step
+  talk Krueg Skullsplitter##4544
+  accept A Grim Discovery##2976 |goto Feralas 75.94,42.74
+step
   talk Rok Orhan##7777
   turnin Dark Ceremony##2979 |goto Feralas 75.8,43.58
+step
+  talk Rok Orhan##7777
+  accept The Gordunni Orb##3002 |goto Feralas 75.8,43.58
 step
   talk Rok Orhan##7777
   turnin The Ogres of Feralas##2980 |goto Feralas 75.8,43.58
@@ -167,12 +175,6 @@ step
 step
   talk Hadoken Swiftstrider##7875
   turnin Stinglasher##7731 |goto Feralas 74.91,42.46
-step
-  talk Krueg Skullsplitter##4544
-  accept A Grim Discovery##2976 |goto Feralas 75.94,42.74
-step
-  talk Rok Orhan##7777
-  accept The Gordunni Orb##3002 |goto Feralas 75.8,43.58
 step
   talk Hadoken Swiftstrider##7875
   accept Zukk'ash Report##7732 |goto Feralas 74.91,42.46
@@ -214,10 +216,6 @@ step
   talk Talo Thornhoof##7776
   accept Dark Heart##3062 |goto Feralas 76.18,43.83
 step
-  only level>=45
-  talk Talo Thornhoof##7776
-  accept Vengeance on the Northspring##3063 |goto Feralas 76.18,43.83
-step
   only haveq(3062)
   note Talo Thornhoof in Camp Mojache wants Edana Hatetalon's Dark Heart.
   kill Edana Hatetalon##8075 |q 3062 |goto Feralas 40.55,8.6 |elite
@@ -230,6 +228,13 @@ step
   kill Northspring Slayer##5364 |q 3063/3 |goto Feralas 38.86,14.63
   kill Northspring Roguefeather##5363 |q 3063 |goto Feralas 41.55,14.39
 step
+  talk Witch Doctor Uzer'i##8115
+  accept A Strange Request##3121 |goto Feralas 74.42,43.36
+step
+  only level>=46
+  talk Witch Doctor Uzer'i##8115
+  accept The Sunken Temple##3380 |goto Feralas 74.42,43.36
+step
   only haveq(3062)
   talk Talo Thornhoof##7776
   turnin Dark Heart##3062 |goto Feralas 76.18,43.83
@@ -238,13 +243,13 @@ step
   talk Talo Thornhoof##7776
   turnin Vengeance on the Northspring##3063 |goto Feralas 76.18,43.83
 step
-  only level>=46
-  talk Witch Doctor Uzer'i##8115
-  accept The Sunken Temple##3380 |goto Feralas 74.42,43.36
-step
   only level>=47
   talk Talo Thornhoof##7776
   accept The Strength of Corruption##4120 |goto Feralas 76.18,43.83
+step
+  note Bring the Gordunni Orb to Uthel'nay in the Darkbriar Lodge in Orgrimmar.
+  talk Uthel'nay##7311
+  turnin The Gordunni Orb##3002 |goto Orgrimmar 39.16,86.27 |tip {turninat}Orgrimmar
 step
   note Take the Shrunken Head to Neeru Fireblade in Orgrimmar.
   talk Neeru Fireblade##3216
@@ -260,10 +265,6 @@ step
   note Bring the Crate of Grimtotem Horns to Belgrom Rockmaul in Orgrimmar.
   talk Belgrom Rockmaul##4485
   turnin A Grim Discovery##2976 |goto Orgrimmar 75.23,34.24 |tip {turninat}Orgrimmar
-step
-  note Bring the Gordunni Orb to Uthel'nay in the Darkbriar Lodge in Orgrimmar.
-  talk Uthel'nay##7311
-  turnin The Gordunni Orb##3002 |goto Orgrimmar 39.16,86.27 |tip {turninat}Orgrimmar
 step
   only completed(2440) level>=45
   talk Sage Truthseeker##3978

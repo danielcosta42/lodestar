@@ -4,10 +4,13 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Silithus (55-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "0ea2b500",
+	rev = "800a9638",
 }, [[
 step
   ding 54
+step
+  note {fp}Runk Windtamer
+  goto Silithus 48.68,36.67 |tip {vendor}
 step
   only level>=54
   talk Cenarion Emissary Blackhoof##15188
@@ -32,8 +35,9 @@ step
   kill Tortured Sentinel##12179 |q 1125/2 |goto Silithus 63.59,52.79
   kill Tortured Druid##12178 |q 1125 |goto Silithus 62.65,52.84
 step
-  note {fp}Runk Windtamer
-  goto Silithus 48.68,36.67 |tip {vendor}
+  only level>=54
+  talk Geologist Larksbane##15183
+  accept The Twilight Mystery##8284 |goto Silithus 49.67,37.46
 step
   only haveq(8276)
   note Talk to Windcaller Proudhorn at Cenarion Hold in Silithus.
@@ -41,12 +45,12 @@ step
   turnin Taking Back Silithus##8276 |goto Silithus 51.15,38.29
 step
   only level>=54
-  talk Beetix Ficklespragg##15189
-  accept Deadly Desert Venom##8277 |goto Silithus 51.61,38.63
-step
-  only level>=54
   talk Windcaller Proudhorn##15191
   accept Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
+step
+  only level>=54
+  talk Beetix Ficklespragg##15189
+  accept Deadly Desert Venom##8277 |goto Silithus 51.61,38.63
 step
   only haveq(8277)
   note Beetix Ficklespragg at Cenarion Hold in Silithus wants you to gather 8 Stonelash Scorpid Stingers and 8 Sand Skitterer Fangs. Return to her when you have completed the task.
@@ -61,13 +65,13 @@ step
   talk Beetix Ficklespragg##15189
   turnin Deadly Desert Venom##8277 |goto Silithus 51.61,38.63
 step
-  only haveq(8280)
-  talk Windcaller Proudhorn##15191
-  turnin Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
-step
   only completed(8277) level>=54
   talk Beetix Ficklespragg##15189
   accept Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
+step
+  only haveq(8280)
+  talk Windcaller Proudhorn##15191
+  turnin Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
 step
   only completed(8280) level>=54
   talk Windcaller Proudhorn##15191
@@ -87,17 +91,13 @@ step
   talk Beetix Ficklespragg##15189
   turnin Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
 step
-  only haveq(8281)
-  talk Windcaller Proudhorn##15191
-  turnin Stepping Up Security##8281 |goto Silithus 51.15,38.29
-step
   only completed(8278) level>=54
   talk Noggle Ficklespragg##15190
   accept Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
 step
-  only level>=54
-  talk Geologist Larksbane##15183
-  accept The Twilight Mystery##8284 |goto Silithus 49.67,37.46
+  only haveq(8281)
+  talk Windcaller Proudhorn##15191
+  turnin Stepping Up Security##8281 |goto Silithus 51.15,38.29
 step
   only completed(1124) haveq(1125)
   talk Layo Starstrike##13220
@@ -119,6 +119,14 @@ step
   talk Noggle Ficklespragg##15190
   turnin Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
 step
+  only level>=59
+  click Wanted Poster: Deathclasp##180448
+  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
+step
+  only level>=58
+  talk Commander Mar'alith##15181
+  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
+step
   only completed(1124) haveq(1126)
   talk Layo Starstrike##13220
   turnin Hive in the Tower##1126 |goto Silithus 81.87,18.93
@@ -135,10 +143,6 @@ step
   talk Geologist Larksbane##15183
   turnin The Twilight Mystery##8284 |goto Silithus 49.67,37.46
 step
-  only level>=59
-  click Wanted Poster: Deathclasp##180448
-  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
-step
   only completed(8284)
   talk Geologist Larksbane##15183
   accept The Deserter##8285 |goto Silithus 49.67,37.46
@@ -153,16 +157,20 @@ step
   talk Hermit Ortell##15194
   turnin The Deserter##8285 |goto Silithus 67.19,69.76
 step
+  only completed(8285)
+  talk Hermit Ortell##15194
+  accept The Twilight Lexicon##8279 |goto Silithus 67.19,69.76
+step
   only haveq(8283)
   talk Vish Kozus##15182
   turnin Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 50.75,33.65
 step
+  talk Scout Bloodfist##17081
+  accept Report to General Kirika##9416 |goto Silithus 48.95,36.69
+step
   only level>=57
   talk Bor Wildmane##15306
   accept Secret Communication##8318 |goto Silithus 48.57,37.78
-step
-  talk Scout Bloodfist##17081
-  accept Report to General Kirika##9416 |goto Silithus 48.95,36.69
 step
   only haveq(8318)
   note Bring 10 Encrypted Twilight Texts to Bor Wildmane in Cenarion Hold.
@@ -171,10 +179,6 @@ step
   only haveq(8318)
   talk Bor Wildmane##15306
   turnin Secret Communication##8318 |goto Silithus 48.57,37.78
-step
-  only completed(8285)
-  talk Hermit Ortell##15194
-  accept The Twilight Lexicon##8279 |goto Silithus 67.19,69.76
 step
   note Speak with General Kirika at the Horde encampment near Hive'Regal.
   talk General Kirika##17079
@@ -198,10 +202,6 @@ step
   collect Twilight Lexicon - Chapter 3##20396 |q 8279/3 |goto Silithus 40.86,42.22 |tip {dropsfrom}Twilight Keeper Havunth
   collect Twilight Lexicon - Chapter 1##20394 |q 8279/1 |goto Silithus 26.35,36.62 |tip {dropsfrom}Twilight Keeper Mayna
   collect Twilight Lexicon - Chapter 2##20395 |q 8279 |goto Silithus 16.09,86.37 |tip {dropsfrom}Twilight Keeper Exeter
-step
-  only level>=58
-  talk Commander Mar'alith##15181
-  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
 step
   only haveq(8279)
   talk Hermit Ortell##15194
@@ -242,13 +242,13 @@ step
   talk Commander Mar'alith##15181
   accept Into The Maw of Madness##8306 |goto Silithus 49.2,34.18
 step
-  only completed(8304) level>=58
-  talk Rutgar Glyphshaper##15170
-  accept Glyph Chasing##8309 |goto Silithus 41.28,88.45
-step
   only completed(8304) level>=60
   talk Frankal Stonebridge##15171
   accept Breaking the Code##8310 |goto Silithus 40.81,88.86
+step
+  only completed(8304) level>=58
+  talk Rutgar Glyphshaper##15170
+  accept Glyph Chasing##8309 |goto Silithus 41.28,88.45
 step
   only haveq(8323)
   talk Hermit Ortell##15194

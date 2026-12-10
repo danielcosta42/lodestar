@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (43-48)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Feralas (43-50)",
-	rev = "7d7970ed",
+	rev = "925baebc",
 }, [[
 step
   ding 41
@@ -17,6 +17,21 @@ step
   talk Yeh'kinya##8579
   accept Screecher Spirits##3520 |goto Tanaris 66.99,22.36
 step
+  click Wanted Poster##142122
+  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
+step
+  click Wanted Poster##142122
+  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
+step
+  talk Haughty Modiste##15165
+  accept Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
+step
+  talk Security Chief Bilgewhizzle##7882
+  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
+step
+  talk Stoley##7881
+  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
+step
   only completed(95296)
   note Deliver Friz's Secret Stash to Tazzik in Steamwheedle Port.
   talk Tazzik##260857
@@ -26,8 +41,12 @@ step
   talk Tazzik##260857
   accept Coming to Collect##95312 |goto Tanaris 67.35,23.98
 step
-  note {fp}Bulkrek Ragefist
-  goto Tanaris 51.6,25.44 |tip {vendor}
+  only level>=44
+  talk Andi Lynn##11758
+  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
+step
+  talk Spigot Operator Luglunket##7408
+  accept Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
 step
   only completed(95296)
   note Speak with Fizbuz Mithril in Gadgetzan.
@@ -45,28 +64,16 @@ step
   talk Chief Engineer Bilgewhizzle##7407
   accept Wastewander Justice##1690 |goto Tanaris 52.46,28.51
 step
-  talk Spigot Operator Luglunket##7408
-  accept Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
-step
   only not completed(97536) not haveq(97536)
   talk Quinn##11756
   accept Gritty Business##97534 |goto Tanaris 51.12,27.88
 step
+  note {fp}Bulkrek Ragefist
+  goto Tanaris 51.6,25.44 |tip {vendor}
+step
   note Take down 10 Wastewander Bandits and Thieves east of Gadgetzan, then report back to Chief Engineer Bilgewhizzle.
   kill Wastewander Bandit##5618 |q 1690/1 |goto Tanaris 63.79,29.78
   kill Wastewander Thief##5616 |q 1690 |goto Tanaris 63.56,31.07
-step
-  talk Stoley##7881
-  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
-step
-  click Wanted Poster##142122
-  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
-step
-  talk Haughty Modiste##15165
-  accept Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
-step
-  talk Security Chief Bilgewhizzle##7882
-  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
 step
   only completed(95296)
   note Confront Tazzik in Steamwheedle Port in Tanaris.
@@ -86,15 +93,15 @@ step
   talk Chief Engineer Bilgewhizzle##7407
   turnin Wastewander Justice##1690 |goto Tanaris 52.46,28.51
 step
+  talk Chief Engineer Bilgewhizzle##7407
+  accept More Wastewander Justice##1691 |goto Tanaris 52.46,28.51
+step
   talk Spigot Operator Luglunket##7408
   turnin Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
 step
   only not completed(97536) not haveq(97536)
   talk Quinn##11756
   turnin Gritty Business##97534 |goto Tanaris 51.12,27.88
-step
-  talk Chief Engineer Bilgewhizzle##7407
-  accept More Wastewander Justice##1691 |goto Tanaris 52.46,28.51
 step
   only completed(243)
   talk Chief Engineer Bilgewhizzle##7407
@@ -113,8 +120,9 @@ step
   talk Senior Surveyor Fizzledowser##7724
   turnin Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
 step
-  click Wanted Poster##142122
-  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
+  only level>=44
+  talk Marin Noggenfogger##7564
+  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
 step
   note Bring Stoley's Shipment to Stoley in Steamwheedle Port.
   collect Stoley's Shipment##9244 |q 2873 |goto Tanaris 72.17,46.76 |tip {dropsfrom}Stolen Cargo
@@ -233,14 +241,6 @@ step
   talk Senior Surveyor Fizzledowser##7724
   accept Rise of the Silithid##32 |goto Tanaris 50.21,27.48
 step
-  only level>=44
-  talk Marin Noggenfogger##7564
-  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
-step
-  only level>=44
-  talk Andi Lynn##11758
-  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
-step
   only haveq(5863)
   note Andi Lynn in Gadgetzan wants you to destroy the Dunemaul Compound by killing 10 Dunemaul Brutes, 10 Dunemaul Enforcers, and Gor'marok the Ravager.
   kill Dunemaul Brute##5474 |q 5863/1 |goto Tanaris 40.65,54.35
@@ -258,13 +258,13 @@ step
   talk Marin Noggenfogger##7564
   turnin The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
 step
-  only haveq(5863)
-  talk Andi Lynn##11758
-  turnin The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
-step
   only completed(2605) level>=44
   talk Marin Noggenfogger##7564
   accept In Good Taste##2606 |goto Tanaris 51.81,28.66
+step
+  only haveq(5863)
+  talk Andi Lynn##11758
+  turnin The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
 step
   only haveq(2606)
   note Marin Noggenfogger wants you to speak with Sprinkle in Gadgetzan.

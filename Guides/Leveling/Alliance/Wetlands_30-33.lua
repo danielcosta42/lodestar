@@ -5,10 +5,16 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "36106cd0",
+	rev = "53f8796a",
 }, [[
 step
   ding 28
+step
+  click Dragonmaw Armaments##672330
+  accept Forced Disarmament##98293 |goto Wetlands 58.86,45.15
+step
+  click Tattered Spellbook##671518
+  accept Old Habits##98223 |goto Wetlands 53.51,54.59
 step
   only completed(299) level>=31
   talk Prospector Whelgar##1077
@@ -31,9 +37,6 @@ step
   talk Rethiel the Greenwarden##1244
   accept Carnage##98283 |goto Wetlands 56.37,40.4
 step
-  click Dragonmaw Armaments##672330
-  accept Forced Disarmament##98293 |goto Wetlands 58.86,45.15
-step
   only completed(275) haveq(98283)
   note Bring Carnage's Head to Rethiel the Greenwarden in The Green Belt.
   collect Malignant Rotclaw Flesh##280331 |q 98283/1 |goto Wetlands 61.7,40.56 |tip {dropsfrom}Maddened Rotclaw
@@ -53,22 +56,9 @@ step
   note Collect 30 Dragonmaw Armaments in Dragonmaw Retreat, then bring them to Captain Stoutfist in Menethil Keep.
   collect 30 Dragonmaw Armaments##280369 |q 98293 |goto Wetlands 70.17,47.99
 step
-  click Tattered Spellbook##671518
-  accept Old Habits##98223 |goto Wetlands 53.51,54.59
-step
   only completed(98245) completed(98246) haveq(98291)
   talk Howin Kindfeather##270637
   turnin Death to the Dragonmaw##98291 |goto Wetlands 49.36,42.13
-step
-  only level>=30
-  talk Motley Garmason##1074
-  accept The Dark Iron War##303 |goto Wetlands 49.67,18.23
-step
-  talk Rhag Garmason##1075
-  accept The Thandol Span##631 |goto Wetlands 49.9,18.24
-step
-  talk Ashlan Stonesmirk##1073
-  accept Bring Back a Bang##88756 |goto Wetlands 50.05,18.17
 step
   talk Captive Fire Elemental##271481
   accept Spark of Freedom##87491 |goto Wetlands 45.67,16.68
@@ -77,7 +67,15 @@ step
   talk Roggo Harlbarrow##1072
   turnin Spark of Freedom##87491 |goto Wetlands 49.85,18.09
 step
+  talk Rhag Garmason##1075
+  accept The Thandol Span##631 |goto Wetlands 49.9,18.24
+step
+  only level>=30
+  talk Motley Garmason##1074
+  accept The Dark Iron War##303 |goto Wetlands 49.67,18.23
+step
   note Rhag Garmason wants you to locate Ol' Rustlocke.
+  click Ebenezer Rustlocke's Corpse##2652
   turnin The Thandol Span##631 |goto Wetlands 51.28,7.95
 step
   click Ebenezer Rustlocke's Corpse##2652
@@ -87,6 +85,19 @@ step
   note Motley Garmason at Dun Modr wants you to kill 10 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.
   kill Dark Iron Saboteur##1052 |q 303/3 |goto Wetlands 48.1,18.09 |elite
   kill Dark Iron Tunneler##1053 |q 303/2 |goto Wetlands 47.11,17.92 |elite
+step
+  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
+  talk Rhag Garmason##1075
+  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
+step
+  talk Rhag Garmason##1075
+  accept The Thandol Span##633 |goto Wetlands 49.9,18.24
+step
+  talk Ashlan Stonesmirk##1073
+  accept Bring Back a Bang##88756 |goto Wetlands 50.05,18.17
+step
+  only haveq(303)
+  note Motley Garmason at Dun Modr wants you to kill 10 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.
   kill Dark Iron Dwarf##1051 |q 303/1 |goto Wetlands 59.93,23.02 |elite
   kill Dark Iron Demolitionist##1054 |q 303 |goto Wetlands 60.1,24.36 |elite
 step
@@ -96,6 +107,10 @@ step
   only completed(299) completed(98216) level>=32
   talk Prospector Whelgar##1077
   accept Gleaning Our Future##98310 |goto Wetlands 38.81,52.39
+step
+  only completed(289)
+  talk First Mate Fitzsimmons##1239
+  accept Lifting the Curse##290 |goto Wetlands 10.9,59.64
 step
   note {fp}Shellei Brondir
   goto Wetlands 9.49,59.69 |tip {vendor}
@@ -107,22 +122,19 @@ step
   talk Captain Stoutfist##2104
   turnin Forced Disarmament##98293 |goto Wetlands 9.86,57.49
 step
-  only completed(289)
-  talk First Mate Fitzsimmons##1239
-  accept Lifting the Curse##290 |goto Wetlands 10.9,59.64
-step
-  talk Harlo Barnaby##2097
-  accept Fall of Dun Modr##472 |goto Wetlands 10.85,55.9
-step
   only completed(464) completed(98221)
   talk Captain Stoutfist##2104
   accept Nek'rosh's Gambit##465 |goto Wetlands 9.86,57.49
+step
+  talk Harlo Barnaby##2097
+  accept Fall of Dun Modr##472 |goto Wetlands 10.85,55.9
 step
   only completed(289)
   note Get the Intrepid Strongbox Key from Captain Halyndor.
   collect Intrepid Strongbox Key##2629 |q 290 |goto Wetlands 15.45,23.61 |tip {dropsfrom}Captain Halyndor
 step
   only completed(289)
+  click Intrepid's Locked Strongbox##112948
   turnin Lifting the Curse##290 |goto Wetlands 14.38,24.04
 step
   only completed(289)
@@ -137,15 +149,8 @@ step
   talk Longbraid the Grim##1071
   turnin Fall of Dun Modr##472 |goto Wetlands 49.8,18.26
 step
-  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
-  talk Rhag Garmason##1075
-  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
-step
   talk Ashlan Stonesmirk##1073
   turnin Bring Back a Bang##88756 |goto Wetlands 50.05,18.17
-step
-  talk Rhag Garmason##1075
-  accept The Thandol Span##633 |goto Wetlands 49.9,18.24
 step
   talk Comar Villard##5683
   accept Hearts of the Lost##87318 |goto Wetlands 49.93,12.55
@@ -185,6 +190,7 @@ step
 step
   only completed(464) completed(98221)
   note Destroy the Dragonmaw catapults.
+  click Dragonmaw Catapult##1609
   turnin Nek'rosh's Gambit##465 |goto Wetlands 47.46,47.01
 step
   only completed(464) completed(98221) level>=32
@@ -209,13 +215,13 @@ step
   talk Glorin Steelbrow##1217
   turnin The Eye of Paleth##292 |goto Wetlands 10.58,60.59
 step
-  only completed(464) completed(98221) haveq(474)
-  talk Captain Stoutfist##2104
-  turnin Defeat Nek'rosh##474 |goto Wetlands 9.86,57.49
-step
   only completed(289)
   talk Glorin Steelbrow##1217
   accept Cleansing the Eye##293 |goto Wetlands 10.58,60.59
+step
+  only completed(464) completed(98221) haveq(474)
+  talk Captain Stoutfist##2104
+  turnin Defeat Nek'rosh##474 |goto Wetlands 9.86,57.49
 step
   only completed(98245) completed(98246) completed(98291) level>=34
   talk Howin Kindfeather##270637

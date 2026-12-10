@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (13-26)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (12-18)",
-	rev = "be44788e",
+	rev = "e4108867",
 }, [[
 step
   ding 12
+step
+  talk Beldin Steelgrill##1376
+  accept A Visitor to Dun Morogh##96408 |goto Dun Morogh 50.44,49.09
 step
   only Warrior not completed(1639) not completed(1683) not haveq(1639) not haveq(1683)
   talk Muren Stormpike##6114
@@ -21,6 +24,14 @@ step
   only Human Paladin completed(1643) haveq(1644)
   note Bring 10 Linen Cloth to Stephanie Turner in Stormwind.
   collect 10 Linen Cloth##2589 |q 1644 |goto Stormwind City 63.84,72.21 |tip {dropsfrom}humanoids
+step
+  only Rogue level>=16
+  talk Hogral Bakkan##1234
+  accept To Hulfdan!##2299 |goto Dun Morogh 47.56,52.61
+step
+  only not Dwarf not NightElf not Skyborne Mage level>=15
+  talk Magis Sparkmantle##1228
+  accept Report to Jennea##1919 |goto Dun Morogh 47.5,52.08
 step
   only Dwarf Paladin completed(1647) level>=12
   talk John Turner##6175
@@ -42,13 +53,6 @@ step
   only haveq(314)
   talk Rudra Amberstill##1265
   turnin Protecting the Herd##314 |goto Dun Morogh 63.08,49.85
-step
-  talk Beldin Steelgrill##1376
-  accept A Visitor to Dun Morogh##96408 |goto Dun Morogh 50.44,49.09
-step
-  only not Dwarf not NightElf not Skyborne Mage level>=15
-  talk Magis Sparkmantle##1228
-  accept Report to Jennea##1919 |goto Dun Morogh 47.5,52.08
 step
   only Warrior not completed(1639) not completed(1683) not haveq(1639) not haveq(1683)
   note Bring Vejrek's Head to Muren Stormpike in Ironforge.
@@ -84,10 +88,6 @@ step
   note Deliver the Dark Iron Map to Earthseer Farsen in Dun Morogh.
   talk Earthseer Farsen##264936
   turnin Underground Map##96391 |goto Dun Morogh 64.87,58.47
-step
-  only Rogue level>=16
-  talk Hogral Bakkan##1234
-  accept To Hulfdan!##2299 |goto Dun Morogh 47.56,52.61
 step
   only Shaman level>=20
   talk Ingrid Dunwald##258113

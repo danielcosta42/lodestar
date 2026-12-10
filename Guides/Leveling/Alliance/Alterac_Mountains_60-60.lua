@@ -4,17 +4,17 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Alterac Mountains (60-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "eab5865d",
+	rev = "1d582680",
 }, [[
 step
   ding 57
 step
+  talk Highlord Bolvar Fordragon##1748
+  accept The First and the Last##6182 |goto Stormwind City 80.21,38.35
+step
   only Rogue
   talk Osborne the Night Man##918
   accept A Simple Request##8233 |goto Stormwind City 77.43,65.31
-step
-  talk Highlord Bolvar Fordragon##1748
-  accept The First and the Last##6182 |goto Stormwind City 80.21,38.35
 step
   talk Melnan Darkstone##14842
   accept The Darkmoon Faire##7905 |goto Ironforge 29.65,75.25
@@ -41,9 +41,6 @@ step
   talk Fahrad##6707
   turnin Junkboxes Needed##98529 |goto Alterac Mountains 84.45,80.32
 step
-  talk Orphan Matron Aria##34365
-  accept The Orphan##96797 |goto Alterac Mountains 21.62,73.18
-step
   talk Archmage Celindra##252085
   accept Unstable Magic##96603 |goto Alterac Mountains 14.15,60.05
 step
@@ -52,6 +49,9 @@ step
 step
   talk Archmage Celindra##252085
   turnin Unstable Magic##96603 |goto Alterac Mountains 14.15,60.05
+step
+  talk Orphan Matron Aria##34365
+  accept The Orphan##96797 |goto Alterac Mountains 21.62,73.18
 step
   note Travel to Nethergarde Keep in the Blasted Lands and locate Sergeant Danneth.
   talk Lieutenant Connar##266524

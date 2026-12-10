@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Riverglades (38-44)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (43-50)",
-	rev = "0dbc9752",
+	rev = "2201fd1d",
 }, [[
 step
   ding 37
+step
+  talk Friz Frazzlespark##255897
+  accept Frazzlespark's Crate##95059 |goto Riverglades 77.1,52.9
 step
   only haveq(93443)
   note Deliver the Lost Shipping Crate to Friz Frazzlespark at Powderfuse Port in the Riverglades.
@@ -20,8 +23,8 @@ step
   talk Wharfmaster Whizzbuzz##259961
   turnin Twice Misplaced Trust##97332 |goto Riverglades 79.45,52.71
 step
-  talk Friz Frazzlespark##255897
-  accept Frazzlespark's Crate##95059 |goto Riverglades 77.1,52.9
+  talk Fimbo Greasemitz##259962
+  accept A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
 step
   talk Picked Carcass##263316
   accept A Feast for Buzzards##95983 |goto Riverglades 61.64,58.82
@@ -73,14 +76,14 @@ step
   talk Hurley##258963
   turnin If a Tree Falls, and No One Hears...##94857 |goto Riverglades 41.41,64.46
 step
+  talk Hurley##258963
+  accept Helping Hands##94861 |goto Riverglades 41.41,64.46
+step
   talk Halligan Turner##256438
   accept Unsavory Plant Food##94842 |goto Riverglades 41.18,62.92
 step
   talk Halligan Turner##256438
   accept Stolen Saws##94931 |goto Riverglades 41.18,62.92
-step
-  talk Hurley##258963
-  accept Helping Hands##94861 |goto Riverglades 41.41,64.46
 step
   note Go with Hurley to save Curly.
   talk Halligan Turner##256438
@@ -118,6 +121,9 @@ step
   talk Fuzzle##259158
   turnin Biting the Hand##94961 |goto Riverglades 47.31,51.41
 step
+  talk Fuzzle##259158
+  accept Biting the Hand##94963 |goto Riverglades 47.31,51.41
+step
   note Absorb 25 samples into the Crystal Catalyst from Twilight's Hammer cultists and Twilight Ritual Circles in the cave underneath Sunnyglade for Apprentice Claire.
   talk Apprentice Claire##256831
   turnin Abominable Magics##95642 |goto Riverglades 47.7,47.3
@@ -125,8 +131,9 @@ step
   talk Apprentice Claire##256831
   turnin Indiscriminate Purge##95643 |goto Riverglades 47.7,47.3
 step
-  talk Fuzzle##259158
-  accept Biting the Hand##94963 |goto Riverglades 47.31,51.41
+  only level>=41
+  talk Apprentice Claire##256831
+  accept Cut Off the Heads##95562 |goto Riverglades 47.7,47.3
 step
   talk Farmer Elbrim##258697
   accept What We Lost##94829 |goto Riverglades 52.79,42.35
@@ -160,12 +167,25 @@ step
   talk Friz Frazzlespark##255897
   turnin A Few Furs for Friz##94928 |goto Riverglades 77.1,52.9
 step
-  talk Fimbo Greasemitz##259962
-  accept A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
-step
   note Gather 12 Murloc Eyes and 6 pieces of Sand Crawler Meat for Fimbo Greasemitz.
   collect Saltwater Murloc Eye##268344 |q 95121/1 |goto Riverglades 73.76,69.78 |tip {dropsfrom}Murloc Oracle, Murloc Tideskimmer, Murloc Warrior
   collect Sand Crawler Meat##268345 |q 95121 |goto Riverglades 70.57,71.82 |tip {dropsfrom}Sand Crawler, Shore Crawler
+step
+  talk Ember Bladewhisper##260080
+  accept Stuff 'Em and Stick 'Em##95156 |goto Riverglades 66.15,79.62
+step
+  talk Ashe Amberhall##257591
+  accept Scraps of Knowledge##94879 |goto Riverglades 66.75,81.1
+step
+  talk Ashe Amberhall##257591
+  accept Curious Trinkets##94881 |goto Riverglades 66.75,81.1
+step
+  talk Demar Brant##257558
+  accept Saving Sunnyglade##94877 |goto Riverglades 66.67,81.01
+step
+  only completed(96081)
+  talk Brother Lowley##263613
+  accept Doctor's Orderly##96082 |goto Riverglades 65.55,78.97
 step
   only haveq(94885)
   talk Demar Brant##257558
@@ -188,27 +208,11 @@ step
   talk Demar Brant##257558
   accept My Kingdom for a Horse##94613 |goto Riverglades 66.67,81.01
 step
-  talk Ashe Amberhall##257591
-  accept Curious Trinkets##94881 |goto Riverglades 66.75,81.1
-step
-  talk Ember Bladewhisper##260080
-  accept Stuff 'Em and Stick 'Em##95156 |goto Riverglades 66.15,79.62
-step
   talk Cassandra Wheeler##259863
   accept Love Thy Neighbor##95330 |goto Riverglades 64.63,82.89
 step
   talk Bertrand Ironbrow##260070
   accept Foreman's Plight##95943 |goto Riverglades 63.39,80.64
-step
-  talk Demar Brant##257558
-  accept Saving Sunnyglade##94877 |goto Riverglades 66.67,81.01
-step
-  talk Ashe Amberhall##257591
-  accept Scraps of Knowledge##94879 |goto Riverglades 66.75,81.1
-step
-  only completed(96081)
-  talk Brother Lowley##263613
-  accept Doctor's Orderly##96082 |goto Riverglades 65.55,78.97
 step
   only completed(96081)
   note Bandage up 3 Wounded Soldiers for Brother Lowley.
@@ -260,10 +264,6 @@ step
   note Locate the Foreman's Crate and return it to Bertrand Ironbrow in Farholde Keep.
   collect Foreman's Crate##271620 |q 95943 |goto Riverglades 51.14,57.2
 step
-  only level>=41
-  talk Apprentice Claire##256831
-  accept Cut Off the Heads##95562 |goto Riverglades 47.7,47.3
-step
   note Defeat 8 Twilight Raiders, 8 Twilight Shadowmancers, and 8 Twilight Neophytes within Sunnyglade for Demar Brant.
   kill Twilight Neophyte##256798 |q 94877/3 |goto Riverglades 47.83,47.48
   kill Twilight Shadowmancer##254560 |q 94877/2 |goto Riverglades 46.75,47.66
@@ -278,12 +278,13 @@ step
   note <Fuzzle snarls.>
   goto Riverglades 41.62,47.73 |tip Help Fuzzle escape Sunnyglade.
 step
+  click Fuzzle's Treasure##625582
+  turnin Biting the Hand##94963 |goto Riverglades 41.59,47.73
+step
   only haveq(95562)
   note Kill Chogg'Zac in the caves beneath Sunnyglade and retrieve their heads for Apprentice Claire.
   kill Chogg'Zac##256899 |q 95562 |goto Riverglades 44.85,51.2 |elite
   collect Chogg's Head##265750 |q 95562 |goto Riverglades 44.85,51.2
-step
-  turnin Biting the Hand##94963 |goto Riverglades 41.59,47.73
 step
   only haveq(95562)
   talk Apprentice Claire##256831
@@ -402,8 +403,21 @@ step
   talk Sister Rowland##262031
   turnin In Memoriam##95615 |goto Riverglades 61.82,83.08
 step
+  talk Bertrand Ironbrow##260070
+  turnin Foreman's Plight##95943 |goto Riverglades 63.39,80.64
+step
+  talk Bertrand Ironbrow##260070
+  accept High Stakes##96009 |goto Riverglades 63.39,80.64
+step
+  only level>=42
+  click Wanted##707245
+  accept WANTED: Blademaster Kaijo##95912 |goto Riverglades 65.92,81.08
+step
   talk Demar Brant##257558
   turnin Saving Sunnyglade##94877 |goto Riverglades 66.67,81.01
+step
+  talk Demar Brant##257558
+  accept Out in the Field##95329 |goto Riverglades 66.67,81.01
 step
   talk Ashe Amberhall##257591
   turnin Scraps of Knowledge##94879 |goto Riverglades 66.75,81.1
@@ -416,6 +430,12 @@ step
   talk Ashe Amberhall##257591
   turnin An Unsettling Discovery##94884 |goto Riverglades 66.75,81.1
 step
+  talk Ashe Amberhall##257591
+  accept A Small Favor##94907 |goto Riverglades 66.75,81.1
+step
+  talk Demar Brant##257558
+  accept The Western Front##94886 |goto Riverglades 66.67,81.01
+step
   note Deliver the report to Demar Brant in Farholde Keep.
   talk Demar Brant##257558
   turnin The Rog'mar Situation##95066 |goto Riverglades 66.67,81.01
@@ -423,25 +443,12 @@ step
   talk Ember Bladewhisper##260080
   turnin Stuff 'Em and Stick 'Em##95156 |goto Riverglades 66.15,79.62
 step
-  talk Bertrand Ironbrow##260070
-  turnin Foreman's Plight##95943 |goto Riverglades 63.39,80.64
-step
-  talk Demar Brant##257558
-  accept Out in the Field##95329 |goto Riverglades 66.67,81.01
-step
-  talk Tessa Dawnbright##263089
-  accept Apple of My Eye##95561 |goto Riverglades 63.84,82.22
-step
-  talk Bertrand Ironbrow##260070
-  accept High Stakes##96009 |goto Riverglades 63.39,80.64
-step
-  only level>=42
-  click Wanted##707245
-  accept WANTED: Blademaster Kaijo##95912 |goto Riverglades 65.92,81.08
-step
   only level>=42
   click WANTED!##645166
   accept WANTED: Ghostmaw##95991 |goto Riverglades 65.61,80.79
+step
+  talk Tessa Dawnbright##263089
+  accept Apple of My Eye##95561 |goto Riverglades 63.84,82.22
 step
   note Collect 6 Fresh Apples for Tessa Dawnbright in Farholde Keep.
   collect 6 Fresh Apple##271431 |q 95561 |goto Riverglades 61.39,82.82
@@ -473,17 +480,17 @@ step
   note Collect 10 Wood Bundles from Turner's Logging Camp for Bertrand Ironbrow in Farholde Keep.
   collect 10 Wood Bundle##271877 |q 96009 |goto Riverglades 38.73,62.49 |tip {dropsfrom}Bundle of Wood
 step
-  talk Gelinda Coppergleam##262399
-  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
-step
-  talk Gelinda Coppergleam##262399
-  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
-step
   only not completed(94532) not haveq(94532)
   note Kill 8 Redridge Mystics, 8 Redridge Trappers, and 6 Redridge Brutes for Cedric Dalton at Southern Watch.
   kill Redridge Trapper##255772 |q 94678/2 |goto Riverglades 29.17,65.93
   kill Redridge Brute##255769 |q 94678/3 |goto Riverglades 29.37,65.55
   kill Redridge Mystic##255770 |q 94678 |goto Riverglades 29.37,64.79
+step
+  talk Gelinda Coppergleam##262399
+  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
+step
+  talk Gelinda Coppergleam##262399
+  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
 step
   note Kill 8 Cinderscale Whelps and 4 Cinderscale Warriors for Gelinda Coppergleam.
   kill Cinderscale Whelp##262473 |q 95792/1 |goto Riverglades 30,73.04
@@ -512,11 +519,18 @@ step
   talk Halligan Turner##256438
   turnin Stolen Saws##94931 |goto Riverglades 41.18,62.92
 step
+  talk Eleanor Holmsby##259050
+  accept Eyes for the Watchman##94999 |goto Riverglades 43.43,82.42
+step
   talk Robbie Holmsby##259049
   accept Hats Off##94923 |goto Riverglades 43.33,82.68
 step
-  talk Eleanor Holmsby##259050
-  accept Eyes for the Watchman##94999 |goto Riverglades 43.43,82.42
+  note Deliver Bolain's message to Captain Dalton at Southern Watch.
+  talk Cedric Dalton##259353
+  turnin The Lost Scout##95147 |goto Riverglades 39.57,74.67
+step
+  talk Cedric Dalton##259353
+  accept Southern Watch Gnoll Report##95148 |goto Riverglades 39.57,74.67
 step
   only not completed(94532) not haveq(94532)
   talk Cedric Dalton##259353
@@ -529,13 +543,6 @@ step
   note Deliver Eleanor's care package to Watcher Fredericks at Southern Watch.
   talk Watcher Fredericks##259051
   turnin Eyes for the Watchman##94999 |goto Riverglades 36.38,75.75
-step
-  note Deliver Bolain's message to Captain Dalton at Southern Watch.
-  talk Cedric Dalton##259353
-  turnin The Lost Scout##95147 |goto Riverglades 39.57,74.67
-step
-  talk Cedric Dalton##259353
-  accept Southern Watch Gnoll Report##95148 |goto Riverglades 39.57,74.67
 step
   note Find Robbie's Hat somewhere along the river near the murlocs.
   collect Robbie's Hat##266884 |q 94923 |goto Riverglades 49.28,78.65 |tip {dropsfrom}Hollow Clam Shell
@@ -554,31 +561,14 @@ step
   talk Tessa Dawnbright##263089
   turnin Fit for a Princess##95913 |goto Riverglades 63.84,82.22
 step
-  talk Bertrand Ironbrow##260070
-  turnin High Stakes##96009 |goto Riverglades 63.39,80.64
-step
   talk Tessa Dawnbright##263089
   accept Stepped Out##95961 |goto Riverglades 63.84,82.22
 step
+  talk Bertrand Ironbrow##260070
+  turnin High Stakes##96009 |goto Riverglades 63.39,80.64
+step
   click Painted Hide##629761
   accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
-step
-  talk Fimbo Greasemitz##259962
-  turnin A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
-step
-  note Find someone at Powderfuse Port who can identify the monster from the painted hide.
-  talk Argo Brinewhistle##260231
-  turnin Terrors From the Deep##95260 |goto Riverglades 79.95,52.49
-step
-  note Find Gray Dawnbright in Powderfuse Port.
-  talk Gray Dawnbright##263120
-  turnin Stepped Out##95961 |goto Riverglades 78.85,54.23
-step
-  talk Innkeeper Zizplink##255894
-  accept Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Saltwater Savages##95118 |goto Riverglades 79.45,52.71
 step
   only level>=42
   click WANTED!##628948
@@ -587,20 +577,37 @@ step
   click WANTED!##628948
   accept WANTED: Trapclaw##95254 |goto Riverglades 78.49,53.94
 step
+  talk Fimbo Greasemitz##259962
+  turnin A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
+step
+  note Find someone at Powderfuse Port who can identify the monster from the painted hide.
+  talk Argo Brinewhistle##260231
+  turnin Terrors From the Deep##95260 |goto Riverglades 79.95,52.49
+step
   talk Argo Brinewhistle##260231
   accept It Takes Guts##95261 |goto Riverglades 79.95,52.49
 step
   talk Wharfmaster Whizzbuzz##259961
   accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
 step
-  talk Friz Frazzlespark##255897
-  accept Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
+  talk Wharfmaster Whizzbuzz##259961
+  accept Saltwater Savages##95118 |goto Riverglades 79.45,52.71
+step
+  note Find Gray Dawnbright in Powderfuse Port.
+  talk Gray Dawnbright##263120
+  turnin Stepped Out##95961 |goto Riverglades 78.85,54.23
 step
   note Bring Trapclaw's Pincer to Fimbo Greasemitz.
   collect Trapclaw's Pincer##268586 |q 95254 |goto Riverglades 84.38,51.2 |tip {dropsfrom}Trapclaw
 step
   talk Fimbo Greasemitz##259962
   turnin WANTED: Trapclaw##95254 |goto Riverglades 79.02,54.2
+step
+  talk Innkeeper Zizplink##255894
+  accept Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
+step
+  talk Friz Frazzlespark##255897
+  accept Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
 step
   talk Sleebo Fizzlespout##263367
   turnin Gaseous Gold##96063 |goto Riverglades 68.15,48.57
@@ -652,6 +659,25 @@ step
   talk Gritta Chumwater##260487
   buy Fresh Chum##271657 |q 95988 |goto Riverglades 78.4,54.98
 step
+  talk Innkeeper Zizplink##255894
+  turnin Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
+step
+  talk Innkeeper Zizplink##255894
+  accept Drink Up!##95957 |goto Riverglades 78.77,53.98
+step
+  note Deliver Zizplink's Frothing Mug to Gray Dawnbright in Powderfuse Port.
+  talk Gray Dawnbright##263120
+  turnin Drink Up!##95957 |goto Riverglades 78.85,54.23
+step
+  talk Gray Dawnbright##263120
+  accept Her World##95975 |goto Riverglades 78.85,54.23
+step
+  talk Argo Brinewhistle##260231
+  turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
+step
+  talk Argo Brinewhistle##260231
+  accept The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
+step
   note Kill 10 Eastsea Buccaneers and 10 Eastsea Musketeers along the Eastwind Shore, north of Powderfuse Port.
   kill Eastsea Musketeer##257910 |q 95119/2 |goto Riverglades 86.34,36.95
   kill Eastsea Buccaneer##257901 |q 95119 |goto Riverglades 86.17,36.85
@@ -662,20 +688,8 @@ step
   talk Wharfmaster Whizzbuzz##259961
   turnin Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
 step
-  talk Argo Brinewhistle##260231
-  turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
-step
   talk Friz Frazzlespark##255897
   turnin Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
-step
-  talk Innkeeper Zizplink##255894
-  turnin Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
-step
-  talk Innkeeper Zizplink##255894
-  accept Drink Up!##95957 |goto Riverglades 78.77,53.98
-step
-  talk Argo Brinewhistle##260231
-  accept The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
 step
   talk Friz Frazzlespark##255897
   accept Smuggler's Special##95293 |goto Riverglades 77.1,52.9
@@ -685,13 +699,6 @@ step
 step
   talk Wharfmaster Whizzbuzz##259961
   accept A Blast Ye Scurvy Dogs!##95123 |goto Riverglades 79.45,52.71
-step
-  note Deliver Zizplink's Frothing Mug to Gray Dawnbright in Powderfuse Port.
-  talk Gray Dawnbright##263120
-  turnin Drink Up!##95957 |goto Riverglades 78.85,54.23
-step
-  talk Gray Dawnbright##263120
-  accept Her World##95975 |goto Riverglades 78.85,54.23
 step
   note Deliver The Friz Special to Captain Bentcoin in Eastwind Shore.
   talk Captain Bentcoin##260390
@@ -713,15 +720,18 @@ step
   talk Wharfmaster Whizzbuzz##259961
   turnin A Blast Ye Scurvy Dogs!##95123 |goto Riverglades 79.45,52.71
 step
+  talk Wharfmaster Whizzbuzz##259961
+  accept See Ya, Scallywags!##95165 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
+  accept Admiral Lamora##95124 |goto Riverglades 79.45,52.71
+step
   note Return to Friz Frazzlespark in Powderfuse Port.
   talk Friz Frazzlespark##255897
   turnin Smuggler's Bargain##95294 |goto Riverglades 77.1,52.9
 step
   talk Friz Frazzlespark##255897
   accept I Know a Guy##95295 |goto Riverglades 77.1,52.9
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept See Ya, Scallywags!##95165 |goto Riverglades 79.45,52.71
 step
   note Kill 8 Murloc Oracles and 8 Murloc Warriors along the Eastwind Shore.
   kill Murloc Warrior##256801 |q 95118/1 |goto Riverglades 73.91,68.93
@@ -738,12 +748,6 @@ step
   only haveq(95912)
   talk Ember Bladewhisper##260080
   turnin WANTED: Blademaster Kaijo##95912 |goto Riverglades 66.15,79.62
-step
-  talk Demar Brant##257558
-  accept The Western Front##94886 |goto Riverglades 66.67,81.01
-step
-  talk Ashe Amberhall##257591
-  accept A Small Favor##94907 |goto Riverglades 66.75,81.1
 step
   only completed(96081)
   talk Sister Rowland##262031
@@ -765,9 +769,6 @@ step
 step
   talk Argo Brinewhistle##260231
   turnin The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Admiral Lamora##95124 |goto Riverglades 79.45,52.71
 step
   note Slay Admiral Lamora, locate his stash of loot, and return it to Wharfmaster Whizzbuzz.
   kill Admiral Lamora##257861 |q 95124 |goto Riverglades 90.6,30.32
@@ -904,6 +905,7 @@ step
   accept We've Been Robbed!##95325 |goto Stranglethorn Vale 27.37,74.08
 step
   note Find the Venture Co. Ledger in the Venture Co. Camp near Lake Nezferiti in Stranglethorn.
+  click Venture Co. Ledger##630887
   turnin We've Been Robbed!##95325 |goto Stranglethorn Vale 42.77,18.54 |tip {turninat}Stranglethorn Vale
 step
   click Venture Co. Ledger##630887

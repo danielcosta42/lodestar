@@ -5,28 +5,25 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (33-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dustwallow Marsh (35-38)",
-	rev = "a34ae5c3",
+	rev = "10bf22df",
 }, [[
 step
   ding 31
 step
-  note {fp}Darla Harris
-  goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
-step
   talk Magistrate Henry Maleb##2276
   accept Syndicate Assassins##505 |goto Hillsbrad Foothills 48.14,59.11
-step
-  talk Phin Odelic##2711
-  accept Hints of a New Plague?##659 |goto Hillsbrad Foothills 50.35,59.05
 step
   talk Emissary Jacques##247264
   accept An Alarming Request##92432 |goto Hillsbrad Foothills 48.33,60.03
 step
-  talk Barkeep Kelly##2366
-  accept Talk of the Town##98463 |goto Hillsbrad Foothills 51.57,58.57
+  talk Marshal Redpath##2263
+  accept Crushridge Bounty##500 |goto Hillsbrad Foothills 49.47,58.73
 step
   talk Darren Malvew##2382
   accept Costly Menace##564 |goto Hillsbrad Foothills 52.42,55.96
+step
+  note {fp}Darla Harris
+  goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
 step
   note Darren Malvew of Southshore wants you to kill 8 Mountain Lions and 10 Hulking Mountain Lions.
   kill Mountain Lion##2406 |q 564/1 |goto Hillsbrad Foothills 38.8,24.62
@@ -34,9 +31,6 @@ step
 step
   talk Darren Malvew##2382
   turnin Costly Menace##564 |goto Hillsbrad Foothills 52.42,55.96
-step
-  talk Marshal Redpath##2263
-  accept Crushridge Bounty##500 |goto Hillsbrad Foothills 49.47,58.73
 step
   kill Shadowy Assassin##2434 |goto Hillsbrad Foothills 50.06,57.91 |tip Loot the quest item here — it starts the quest.
   accept Assassin's Contract##522 |goto Hillsbrad Foothills 50.06,57.91
@@ -66,6 +60,12 @@ step
 step
   talk Marshal Redpath##2263
   turnin Crushridge Bounty##500 |goto Hillsbrad Foothills 49.47,58.73
+step
+  talk Phin Odelic##2711
+  accept Hints of a New Plague?##659 |goto Hillsbrad Foothills 50.35,59.05
+step
+  talk Barkeep Kelly##2366
+  accept Talk of the Town##98463 |goto Hillsbrad Foothills 51.57,58.57
 step
   only level>=40
   talk Marshal Redpath##2263

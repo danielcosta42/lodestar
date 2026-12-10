@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (42-45)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dustwallow Marsh (42-53)",
-	rev = "47d617a6",
+	rev = "6f93a798",
 }, [[
 step
   ding 36
@@ -123,9 +123,6 @@ step
   talk Magister Kirandis##254656
   turnin Meeting the Magister##93394 |goto Shen'dralas 47.37,76.46 |tip {turninat}Shen'dralas
 step
-  talk Historian Biraxas##255486
-  accept A Heart of Crystal##99257 |goto Shen'dralas 46,78.22
-step
   talk Vindael##254717
   accept Phantasmal Problems##93450 |goto Shen'dralas 42,79.02
 step
@@ -134,6 +131,9 @@ step
 step
   talk Vindael##254717
   turnin Phantasmal Problems##93450 |goto Shen'dralas 42,79.02 |tip {turninat}Shen'dralas
+step
+  talk Historian Biraxas##255486
+  accept A Heart of Crystal##99257 |goto Shen'dralas 46,78.22
 step
   talk Mithera##254578
   accept Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02

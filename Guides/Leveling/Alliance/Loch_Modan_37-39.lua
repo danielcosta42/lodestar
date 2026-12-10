@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (37-39)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (35-42)",
-	rev = "1726f092",
+	rev = "f648d294",
 }, [[
 step
   ding 31
@@ -17,19 +17,19 @@ step
   talk Norric Lochthane##258043
   accept Call of Water##94495 |goto Loch Modan 41.77,19.05
 step
-  note Speak with Prospector Ironband at Ironband's Excavation Site in Loch Modan.
-  talk Prospector Ironband##1344
-  turnin Ironband Wants You!##707 |goto Loch Modan 65.93,65.62
-step
-  talk Prospector Ironband##1344
-  accept Find Agmond##738 |goto Loch Modan 65.93,65.62
-step
   note {fp}Thorgrum Borrelson
   goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   only level>=36
   talk Ghak Healtouch##1470
   accept Badlands Reagent Run##2500 |goto Loch Modan 37.07,49.38
+step
+  note Speak with Prospector Ironband at Ironband's Excavation Site in Loch Modan.
+  talk Prospector Ironband##1344
+  turnin Ironband Wants You!##707 |goto Loch Modan 65.93,65.62
+step
+  talk Prospector Ironband##1344
+  accept Find Agmond##738 |goto Loch Modan 65.93,65.62
 step
   only Shaman completed(94494)
   note Find Hervdana Saegrund in the Wetlands.
@@ -112,6 +112,7 @@ step
   collect Corrupt Manifestation's Bracers##7812 |q 94502 |goto Silverpine Forest 38.78,44.26 |tip {dropsfrom}Corrupt Minor Manifestation of Water
 step
   only Shaman completed(94494)
+  click Forgotten Shrine##619896
   turnin Call of Water##94502 |goto Westfall 45.59,59.91 |tip {turninat}Westfall
 step
   only Dwarf Shaman completed(94494)

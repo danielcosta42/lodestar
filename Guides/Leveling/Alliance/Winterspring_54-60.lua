@@ -5,14 +5,20 @@ ns:RegisterGuide("Leveling/Alliance/Winterspring (54-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Silithus (57-60)",
-	rev = "4c2ae920",
+	rev = "8b2db0e3",
 }, [[
 step
   ding 53
 step
-  only completed(3908)
-  talk Donova Snowden##9298
-  accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
+  talk Umi Rumplesnicker##10305
+  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
+step
+  only level>=55
+  talk Evie Whirlbrew##11188
+  accept Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
+step
+  talk Meggi Peppinrocker##11754
+  accept Trouble in Winterspring!##6603 |goto Winterspring 60.66,38.17
 step
   note {fp}Maethrya
   goto Winterspring 62.33,36.61 |tip {vendor}
@@ -29,12 +35,6 @@ step
   talk Felnok Steelspring##10468
   turnin Chillwind Horns##4809 |goto Winterspring 61.63,38.61
 step
-  talk Umi Rumplesnicker##10305
-  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
-step
-  talk Meggi Peppinrocker##11754
-  accept Trouble in Winterspring!##6603 |goto Winterspring 60.66,38.17
-step
   only level>=53
   talk Wynd Nightchaser##11079
   accept The Ruins of Kel'Theril##5244 |goto Winterspring 51.97,30.39
@@ -46,6 +46,10 @@ step
 step
   note Collect 10 Thick Yeti Furs for Umi Rumplesnicker in Everlook.
   collect 10 Thick Yeti Fur##12366 |q 3783 |goto Winterspring 43.59,38.51 |tip {dropsfrom}Rogue Ice Thistle, Ice Thistle Yeti
+step
+  only completed(3908)
+  talk Donova Snowden##9298
+  accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
 step
   note Find Donova Snowden near the hot springs in Winterspring.
   talk Donova Snowden##9298
@@ -61,14 +65,23 @@ step
   note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Totemic##7441 |q 5082/3 |goto Winterspring 39.75,42.66
   kill Winterfall Pathfinder##7442 |q 5082/1 |goto Winterspring 34.72,36.96
-  kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
 step
   talk Umi Rumplesnicker##10305
   turnin Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
 step
-  only completed(92008) level>=54
-  talk Nami##228216
-  accept Crate Expectations##92009 |goto Winterspring 61.33,36.92
+  talk Umi Rumplesnicker##10305
+  accept Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
+step
+  only level>=53
+  talk Harlo Wigglesworth##11755
+  accept Enraged Wildkin##6604 |goto Winterspring 61.12,38.43
+step
+  only completed(93197) level>=56
+  talk Innkeeper Vizzie##11118
+  accept Unfrozen Deliveries##93406 |goto Winterspring 61.36,38.83
+step
+  note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
+  kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
 step
   only hasitem(12771)
   use Empty Firewater Flask##12771 |tip It starts the quest.
@@ -110,8 +123,14 @@ step
   talk Wynd Nightchaser##11079
   accept The Crystal of Zin-Malor##5253 |goto Winterspring 51.97,30.39
 step
-  talk Umi Rumplesnicker##10305
-  accept Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
+  only haveq(6604)
+  note Speak with Jaron Stoneshaper at Starfall Village.
+  talk Jaron Stoneshaper##10301
+  turnin Enraged Wildkin##6604 |goto Winterspring 52.14,30.43
+step
+  only level>=53
+  talk Jaron Stoneshaper##10301
+  accept Enraged Wildkin##4861 |goto Winterspring 52.14,30.43
 step
   note Collect 2 Pristine Yeti Horns for Umi Rumplesnicker in Everlook.
   collect 2 Pristine Yeti Horn##12367 |q 977 |goto Winterspring 70.01,41.24 |tip {dropsfrom}Ice Thistle Matriarch, Ice Thistle Patriarch
@@ -128,21 +147,9 @@ step
   talk Umi Rumplesnicker##10305
   turnin Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
 step
-  only level>=53
-  talk Harlo Wigglesworth##11755
-  accept Enraged Wildkin##6604 |goto Winterspring 61.12,38.43
-step
-  only haveq(6604)
-  note Speak with Jaron Stoneshaper at Starfall Village.
-  talk Jaron Stoneshaper##10301
-  turnin Enraged Wildkin##6604 |goto Winterspring 52.14,30.43
-step
-  only level>=53
-  talk Jaron Stoneshaper##10301
-  accept Enraged Wildkin##4861 |goto Winterspring 52.14,30.43
-step
   only haveq(4861)
   note Locate Jaron Stoneshaper's wrecked camp and supplies in southern Winterspring.
+  click Damaged Crate##175587
   turnin Enraged Wildkin##4861 |goto Winterspring 58.99,59.79
 step
   only completed(4861) level>=53
@@ -151,6 +158,7 @@ step
 step
   only haveq(4863)
   note Find Jaron Stoneshaper's wrecked wagon.
+  click Jaron's Wagon##175586
   turnin Enraged Wildkin##4863 |goto Winterspring 61.44,60.68
 step
   only completed(4863) level>=53
@@ -177,13 +185,13 @@ step
   talk Salfa##11556
   turnin Winterfall Activity##8464 |goto Winterspring 27.73,34.5
 step
-  only completed(93197) level>=56
-  talk Innkeeper Vizzie##11118
-  accept Unfrozen Deliveries##93406 |goto Winterspring 61.36,38.83
-step
   only completed(93197) haveq(93406)
   note Find 4 pieces of Missing Mail in the hills north of Everlook and bring it back to Innkeeper Vizzie.
   collect 4 Missing Mail##258323 |q 93406 |goto Winterspring 43.59,38.51 |tip {dropsfrom}Rogue Ice Thistle, Ice Thistle Yeti, Ice Thistle Matriarch
+step
+  only level>=55
+  talk Harlo Wigglesworth##11755
+  accept A Little Luck##6606 |goto Winterspring 61.12,38.43
 step
   only completed(93197) haveq(93406)
   talk Innkeeper Vizzie##11118
@@ -192,14 +200,6 @@ step
   only completed(93197) completed(93406) level>=56
   talk Innkeeper Vizzie##11118
   accept Top of the Post##93269 |goto Winterspring 61.36,38.83
-step
-  only level>=55
-  talk Harlo Wigglesworth##11755
-  accept A Little Luck##6606 |goto Winterspring 61.12,38.43
-step
-  only level>=55
-  talk Evie Whirlbrew##11188
-  accept Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
 step
   only level>=60
   talk Umaron Stragarelm##11757
@@ -213,6 +213,10 @@ step
   only level>=55
   talk Witch Doctor Mau'ari##10307
   accept Luck Be With You##969 |goto Winterspring 61.92,38.3
+step
+  only completed(92008) level>=54
+  talk Nami##228216
+  accept Crate Expectations##92009 |goto Winterspring 61.33,36.92
 step
   only haveq(92859)
   note Bring 5 Winterspring Chimaera Fur and 5 Winterspring Owl Feathers to Evie Whirlbrew.
@@ -232,6 +236,10 @@ step
   talk Witch Doctor Mau'ari##10307
   turnin Luck Be With You##969 |goto Winterspring 61.92,38.3
 step
+  only completed(969) level>=55
+  talk Witch Doctor Mau'ari##10307
+  accept Cache of Mau'ari##975 |goto Winterspring 61.92,38.3
+step
   only haveq(92859)
   talk Evie Whirlbrew##11188
   turnin Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
@@ -239,10 +247,6 @@ step
   only haveq(97490)
   talk Umaron Stragarelm##11757
   turnin Halt the Hail##97490 |goto Winterspring 61.86,38.23
-step
-  only completed(969) level>=55
-  talk Witch Doctor Mau'ari##10307
-  accept Cache of Mau'ari##975 |goto Winterspring 61.92,38.3
 step
   only completed(92859) level>=55
   talk Evie Whirlbrew##11188
@@ -290,6 +294,7 @@ step
 step
   only haveq(5084)
   note Search the Deadwood furbolg camp in northern Felwood for a clue.
+  click Deadwood Cauldron##176091
   turnin Falling to Corruption##5084 |goto Felwood 60.2,5.84 |tip {turninat}Felwood
 step
   only completed(5084)
@@ -375,6 +380,7 @@ step
 step
   only completed(3908)
   note Resurrect, then look for the gravestone that Gaeriyan told you to find.
+  click A Conspicuous Gravestone##148504
   turnin A Grave Situation##3913 |goto Tanaris 53.81,29.06 |tip {turninat}Tanaris
 step
   only completed(3908)

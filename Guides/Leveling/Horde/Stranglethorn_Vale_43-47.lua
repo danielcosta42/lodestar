@@ -5,28 +5,24 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-47)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "2e7b2358",
+	rev = "0cbec9c3",
 }, [[
 step
   ding 41
 step
-  note {fp}Thysta
-  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
+  talk Nimboya##2497
+  accept Grim Message##2932 |goto Stranglethorn Vale 32.16,27.72
 step
   only completed(596) completed(629)
   talk Kin'weelay##2519
   accept Split Bone Necklace##598 |goto Stranglethorn Vale 32.27,27.71
 step
-  talk Nimboya##2497
-  accept Grim Message##2932 |goto Stranglethorn Vale 32.16,27.72
-step
-  only completed(571)
-  talk Far Seer Mok'thardin##2465
-  accept Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
-step
   only completed(569) level>=44
   talk Commander Aggro'gosh##2464
   accept The Offense of Grom'gol##97386 |goto Stranglethorn Vale 32.17,28.9
+step
+  note {fp}Thysta
+  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
 step
   only completed(596) completed(629)
   note Bring 25 Split Bone Necklaces to Kin'weelay at the Grom'gol Base camp.
@@ -43,6 +39,10 @@ step
   talk Hemet Nesingwary##715
   accept Raptor Mastery##197 |goto Stranglethorn Vale 35.66,10.81
 step
+  only completed(584)
+  click Bubbling Cauldron##2076
+  accept Speaking with Gan'zulah##586 |goto Stranglethorn Vale 32.22,27.6
+step
   only completed(596) completed(629)
   talk Kin'weelay##2519
   turnin Split Bone Necklace##598 |goto Stranglethorn Vale 32.27,27.71
@@ -50,6 +50,10 @@ step
   only completed(569) haveq(97386)
   talk Commander Aggro'gosh##2464
   turnin The Offense of Grom'gol##97386 |goto Stranglethorn Vale 32.17,28.9
+step
+  only completed(571)
+  talk Far Seer Mok'thardin##2465
+  accept Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
 step
   only completed(196) haveq(197)
   note Hemet Nesingwary wants you to kill Tethis, an elusive, dangerous raptor in Stranglethorn.
@@ -59,10 +63,6 @@ step
   only completed(571)
   note Far Seer Mok'thardin of Grom'gol needs Holy Spring Water. He also wants you to kill 10 Naga Explorers.
   kill Naga Explorer##1907 |q 573 |goto Stranglethorn Vale 26.2,62.42
-step
-  only completed(189)
-  talk Kebok##737
-  accept Skullsplitter Tusks##209 |goto Stranglethorn Vale 27,77.13
 step
   only completed(597)
   talk Dizzy One-Eye##2493
@@ -75,15 +75,19 @@ step
   talk Privateer Bloads##2494
   accept Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
 step
-  only completed(607)
-  talk "Sea Wolf" MacKinley##2501
-  accept Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
+  only completed(189)
+  talk Kebok##737
+  accept Skullsplitter Tusks##209 |goto Stranglethorn Vale 27,77.13
 step
   talk Crank Fizzlebub##2498
   accept Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
 step
   talk Fin Fizracket##2486
   accept Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
+step
+  only completed(607)
+  talk "Sea Wolf" MacKinley##2501
+  accept Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
 step
   only completed(599)
   note Fleet Master Seahorn in Booty Bay wants you to kill 10 Bloodsail Swashbucklers and bring back the Bloodsail Charts and the Bloodsail Orders.
@@ -116,6 +120,30 @@ step
   note Bring 10 Bundles of Akiris Reed to Privateer Bloads in Booty Bay.
   collect 10 Akiris Reed##4029 |q 617 |goto Stranglethorn Vale 26.2,62.42 |tip {dropsfrom}Naga Explorer
 step
+  talk Privateer Bloads##2494
+  turnin Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
+step
+  talk Crank Fizzlebub##2498
+  turnin Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
+step
+  only completed(607)
+  talk "Sea Wolf" MacKinley##2501
+  turnin Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
+step
+  only completed(607) level>=44
+  talk "Sea Wolf" MacKinley##2501
+  accept Cracking Maury's Foot##613 |goto Stranglethorn Vale 27.78,77.07
+step
+  talk Fin Fizracket##2486
+  turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
+step
+  only not completed(614) not haveq(614) level>=47
+  talk Captain Hecklebury Smotts##2500
+  accept The Captain's Chest##8551 |goto Stranglethorn Vale 26.69,73.61
+step
+  talk Whiskey Slim##2491
+  accept Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
+step
   collect Cortello's Riddle##2554 |goto Stranglethorn Vale 29.19,88.6 |tip Loot the quest item here — it starts the quest.
   accept Cortello's Riddle##624 |goto Stranglethorn Vale 29.19,88.6
 step
@@ -125,9 +153,6 @@ step
   kill Fleet Master Firallon##2546 |q 608/3 |goto Stranglethorn Vale 30.58,90.63
   kill Captain Stillwater##2550 |q 608 |goto Stranglethorn Vale 32.87,88.2
 step
-  talk Fin Fizracket##2486
-  turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
-step
   only completed(597)
   talk Dizzy One-Eye##2493
   turnin Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
@@ -135,24 +160,6 @@ step
   only completed(599)
   talk Fleet Master Seahorn##2487
   turnin The Bloodsail Buccaneers##608 |goto Stranglethorn Vale 27.17,77.01
-step
-  only completed(607)
-  talk "Sea Wolf" MacKinley##2501
-  turnin Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
-step
-  talk Privateer Bloads##2494
-  turnin Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
-step
-  talk Crank Fizzlebub##2498
-  turnin Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
-step
-  only completed(607) level>=44
-  talk "Sea Wolf" MacKinley##2501
-  accept Cracking Maury's Foot##613 |goto Stranglethorn Vale 27.78,77.07
-step
-  only not completed(614) not haveq(614) level>=47
-  talk Captain Hecklebury Smotts##2500
-  accept The Captain's Chest##8551 |goto Stranglethorn Vale 26.69,73.61
 step
   only level>=45
   collect Half-Buried Bottle##2560 |goto Stranglethorn Vale 36.56,77.09 |tip Loot the quest item here — it starts the quest.
@@ -163,17 +170,13 @@ step
   talk Princess Poobah##2634
   turnin Message in a Bottle##594 |goto Stranglethorn Vale 38.53,80.58
 step
-  only completed(189)
-  note Acquire 18 Skullsplitter Tusks and return them to Kebok.
-  collect 18 Skullsplitter Tusk##1524 |q 209 |goto Stranglethorn Vale 45.92,38 |tip {dropsfrom}Skullsplitter Warrior, Skullsplitter Hunter, Skullsplitter Witch Doctor
-step
   only completed(571)
   talk Far Seer Mok'thardin##2465
   turnin Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
 step
-  only completed(584)
-  click Bubbling Cauldron##2076
-  accept Speaking with Gan'zulah##586 |goto Stranglethorn Vale 32.22,27.6
+  only completed(189)
+  note Acquire 18 Skullsplitter Tusks and return them to Kebok.
+  collect 18 Skullsplitter Tusk##1524 |q 209 |goto Stranglethorn Vale 45.92,38 |tip {dropsfrom}Skullsplitter Warrior, Skullsplitter Hunter, Skullsplitter Witch Doctor
 step
   only completed(584)
   note Kill 8 Skullsplitter Hunters, 6 Skullsplitter Headhunters, and 4 Skullsplitter Berserkers.
@@ -193,6 +196,7 @@ step
   accept Big Game Hunter##208 |goto Stranglethorn Vale 35.66,10.81
 step
   only completed(584)
+  click Bubbling Cauldron##2076
   turnin Speaking with Gan'zulah##586 |goto Stranglethorn Vale 32.22,27.6
 step
   only completed(584) completed(585)
@@ -267,9 +271,6 @@ step
   talk Nimboya##2497
   turnin Saving Yenniku##592 |goto Stranglethorn Vale 32.16,27.72
 step
-  talk Whiskey Slim##2491
-  accept Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
-step
   only level>=50
   kill Mok'rash##1493 |goto Stranglethorn Vale 23.25,72.1 |elite |tip Loot the quest item here — it starts the quest.
   accept The Monogrammed Sash##8552 |goto Stranglethorn Vale 23.25,72.1
@@ -320,6 +321,7 @@ step
   turnin Report to Helgrum##1420 |goto Swamp of Sorrows 47.74,55.2 |tip {turninat}Swamp of Sorrows
 step
   note Solve the riddle!
+  click A Soggy Scroll##2553
   turnin Cortello's Riddle##624 |goto Swamp of Sorrows 22.87,48.19 |tip {turninat}Swamp of Sorrows
 step
   click A Soggy Scroll##2553
@@ -362,6 +364,7 @@ step
   turnin Errand for Apothecary Zinge##238 |goto Undercity 50.14,67.97 |tip {turninat}Undercity
 step
   note Solve the riddle!
+  click Musty Scroll##2555
   turnin Cortello's Riddle##625 |goto Dustwallow Marsh 31.11,66.14 |tip {turninat}Dustwallow Marsh
 step
   click Musty Scroll##2555

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stonetalon Mountains (21-27)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Ashenvale (21-30)",
-	rev = "d3015f59",
+	rev = "b447c75a",
 }, [[
 step
   ding 20
@@ -13,15 +13,15 @@ step
   talk Kaela Shadowspear##4080
   accept On Guard in Stonetalon##1085 |goto Stonetalon Mountains 59.9,66.85
 step
-  talk Ziz Fizziks##4201
-  accept Super Reaper 6000##1093 |goto Stonetalon Mountains 58.99,62.6
-step
   note Speak to Gaxim.
   talk Gaxim Rustfizzle##4077
   turnin On Guard in Stonetalon##1085 |goto Stonetalon Mountains 59.52,67.15
 step
   talk Gaxim Rustfizzle##4077
   accept A Gnome's Respite##1071 |goto Stonetalon Mountains 59.52,67.15
+step
+  talk Ziz Fizziks##4201
+  accept Super Reaper 6000##1093 |goto Stonetalon Mountains 58.99,62.6
 step
   talk Piznik##4276
   accept Gerenzo's Orders##1090 |goto Stonetalon Mountains 71.87,60
@@ -45,18 +45,18 @@ step
   talk Gaxim Rustfizzle##4077
   turnin A Gnome's Respite##1071 |goto Stonetalon Mountains 59.52,67.15
 step
+  talk Gaxim Rustfizzle##4077
+  accept An Old Colleague##1072 |goto Stonetalon Mountains 59.52,67.15
+step
+  talk Gaxim Rustfizzle##4077
+  accept A Scroll from Mauren##1075 |goto Stonetalon Mountains 59.52,67.15
+step
   note Deliver the Unidentified Ore to Ziz Fizziks in the Stonetalon Mountains.
   talk Ziz Fizziks##4201
   turnin Gerenzo's Orders##1092 |goto Stonetalon Mountains 58.99,62.6
 step
   talk Ziz Fizziks##4201
   turnin Super Reaper 6000##1093 |goto Stonetalon Mountains 58.99,62.6
-step
-  talk Gaxim Rustfizzle##4077
-  accept An Old Colleague##1072 |goto Stonetalon Mountains 59.52,67.15
-step
-  talk Gaxim Rustfizzle##4077
-  accept A Scroll from Mauren##1075 |goto Stonetalon Mountains 59.52,67.15
 step
   talk Ziz Fizziks##4201
   accept Further Instructions##1094 |goto Stonetalon Mountains 58.99,62.6
@@ -68,6 +68,9 @@ step
   only haveq(86574)
   note Collect 6 Stonetalon Supplies from Pridewing Wyverns and deliver them to Innkeeper Faralia.
   collect 6 Stonetalon Supply Bundle##277917 |q 86574 |goto Stonetalon Mountains 63.51,59.21 |tip {dropsfrom}Young Pridewing, Pridewing Wyvern, Pridewing Skyhunter
+step
+  talk Keeper Albagorm##3994
+  accept Reclaiming the Charred Vale##1057 |goto Stonetalon Mountains 37.1,8.1
 step
   note {fp}Teloren
   goto Stonetalon Mountains 36.44,7.18 |tip {vendor}
@@ -87,9 +90,6 @@ step
   only completed(1091)
   talk Kaela Shadowspear##4080
   turnin Enraged Spirits##1083 |goto Stonetalon Mountains 59.9,66.85
-step
-  talk Keeper Albagorm##3994
-  accept Reclaiming the Charred Vale##1057 |goto Stonetalon Mountains 37.1,8.1
 step
   note Keeper Albagorm on Stonetalon Peak wants you to slay 7 Bloodfury Harpies, 7 Bloodfury Ambushers, 7 Bloodfury Slayers and 7 Bloodfury Roguefeathers.
   kill Bloodfury Harpy##4022 |q 1057/1 |goto Stonetalon Mountains 32.57,60.66

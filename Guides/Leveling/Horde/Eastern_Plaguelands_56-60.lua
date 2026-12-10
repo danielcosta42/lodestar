@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Eastern Plaguelands (56-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Winterspring (54-60)",
-	rev = "0431d048",
+	rev = "332d307d",
 }, [[
 step
   ding 55
@@ -27,6 +27,9 @@ step
 step
   talk Pamela Redpath##10926
   accept Uncle Carlin##5241 |goto Eastern Plaguelands 31.15,77.98
+step
+  talk Nathanos Blightcaller##11878
+  accept The Ranger Lord's Behest##6133 |goto Eastern Plaguelands 22.23,63.51
 step
   note Speak with Nathanos Blightcaller in the Eastern Plaguelands. He is said to have taken up residence at the Marris Stead.
   talk Nathanos Blightcaller##11878
@@ -56,6 +59,9 @@ step
   only completed(5542) completed(5543) completed(5544)
   talk Tirion Fordring##1855
   accept Of Forgotten Memories##5781 |goto Eastern Plaguelands 5.16,35.57
+step
+  click Torn Scroll##177667
+  accept Hameya's Plea##6024 |goto Eastern Plaguelands 22.9,72.96
 step
   only completed(5542) completed(5543) completed(5544)
   note Travel to the Undercroft - at the southernmost section of the Eastern Plaguelands - and recover Taelan's Hammer. Return to Tirion Fordring upon completion of your objective.
@@ -88,6 +94,13 @@ step
   note {fp}Georgia
   goto Eastern Plaguelands 70.53,47.55 |tip {vendor}
 step
+  only level>=55
+  talk Emmisary Gormok##17072
+  accept Bolstering Our Defenses##9665 |goto Eastern Plaguelands 70.37,47.94
+step
+  talk Caretaker Alen##11038
+  accept Zaeldarr the Outcast##6021 |goto Eastern Plaguelands 69.93,53.72
+step
   note Find Carlin Redpath.
   talk Carlin Redpath##11063
   turnin Uncle Carlin##5241 |goto Eastern Plaguelands 71.7,50.04
@@ -99,8 +112,13 @@ step
   talk Duke Nicholas Zverenhoff##11039
   accept Argent Dawn Commission##5503 |goto Eastern Plaguelands 71.63,50.09
 step
-  talk Caretaker Alen##11038
-  accept Zaeldarr the Outcast##6021 |goto Eastern Plaguelands 69.93,53.72
+  only level>=55
+  talk Huntsman Leopold##16132
+  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
+step
+  only level>=55
+  talk Rohan the Assassin##16131
+  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
 step
   only completed(6026)
   talk Smokey LaRue##11033
@@ -161,22 +179,6 @@ step
   talk Leonid Barthalomew the Revered##11036
   accept Betina Bigglezink##5531 |goto Eastern Plaguelands 71.89,48.29
 step
-  only level>=55
-  talk Huntsman Leopold##16132
-  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
-step
-  only level>=55
-  talk Rohan the Assassin##16131
-  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
-step
-  only level>=55
-  talk Korfax, Champion of the Light##16112
-  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
-step
-  only level>=55
-  talk Emmisary Gormok##17072
-  accept Bolstering Our Defenses##9665 |goto Eastern Plaguelands 70.37,47.94
-step
   only haveq(9665)
   note Capture Crown Guard Tower, Eastwall Tower, Northpass Tower and Plaguewood Tower in the Eastern Plaguelands, then return to Emmisary Gormok at Light's Hope Chapel.
   goto Eastern Plaguelands 59.04,39.41 |q 9665/2
@@ -210,12 +212,6 @@ step
   talk Tirion Fordring##1855
   accept Find Myranda##5861 |goto Eastern Plaguelands 5.16,35.57
 step
-  talk Nathanos Blightcaller##11878
-  accept The Ranger Lord's Behest##6133 |goto Eastern Plaguelands 22.23,63.51
-step
-  click Torn Scroll##177667
-  accept Hameya's Plea##6024 |goto Eastern Plaguelands 22.9,72.96
-step
   only haveq(9124)
   talk Huntsman Leopold##16132
   turnin Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
@@ -223,6 +219,10 @@ step
   only haveq(9126)
   talk Rohan the Assassin##16131
   turnin Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
+  only level>=55
+  talk Korfax, Champion of the Light##16112
+  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
 step
   note Kill Infiltrator Hameya. Use his key on the Mound of Dirt behind the Undercroft.
   collect Hameya's Key##15767 |q 6024 |goto Eastern Plaguelands 61.96,11.11 |tip {dropsfrom}Infiltrator Hameya
@@ -262,6 +262,7 @@ step
   talk Nathanos Blightcaller##11878
   accept The Call to Command##6144 |goto Eastern Plaguelands 22.23,63.51
 step
+  click Mound of Dirt##177675
   turnin Hameya's Plea##6024 |goto Eastern Plaguelands 23.58,73.79
 step
   only completed(5464) haveq(5465)
@@ -437,6 +438,7 @@ step
   accept Hidden Treasures##5942 |goto Eastern Plaguelands 31.15,77.98
 step
   note Bring Joseph's Key to Joseph's Chest.
+  click Joseph's Chest##177544
   turnin Hidden Treasures##5942 |goto Eastern Plaguelands 30.92,77.78
 step
   note {travel}Winterspring

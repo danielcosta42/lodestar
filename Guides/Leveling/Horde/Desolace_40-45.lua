@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Desolace (40-45)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (43-48)",
-	rev = "7fb71096",
+	rev = "8567df64",
 }, [[
 step
   ding 36
+step
+  click Shen'dralar Pylon##577959
+  accept Strange Pylons##92914 |goto Shen'dralas 43.71,34.42
 step
   only completed(1262)
   talk Zor Lonetree##4047
@@ -145,9 +148,6 @@ step
   talk Mordent Evenshade##253471
   turnin Tattered Journal##93644 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
 step
-  click Shen'dralar Pylon##577959
-  accept Strange Pylons##92914 |goto Shen'dralas 43.71,34.42
-step
   only completed(93066)
   talk Hagiak##253851
   accept Long-Term Solutions##93072 |goto Shen'dralas 59.27,53.93
@@ -270,9 +270,6 @@ step
   talk Magister Kirandis##254656
   turnin Meeting the Magister##93394 |goto Shen'dralas 47.37,76.46 |tip {turninat}Shen'dralas
 step
-  talk Historian Biraxas##255486
-  accept A Heart of Crystal##99257 |goto Shen'dralas 46,78.22
-step
   talk Vindael##254717
   accept Phantasmal Problems##93450 |goto Shen'dralas 42,79.02
 step
@@ -281,6 +278,9 @@ step
 step
   talk Vindael##254717
   turnin Phantasmal Problems##93450 |goto Shen'dralas 42,79.02 |tip {turninat}Shen'dralas
+step
+  talk Historian Biraxas##255486
+  accept A Heart of Crystal##99257 |goto Shen'dralas 46,78.22
 step
   talk Mithera##254578
   accept Forlorn Gardens##93341 |goto Shen'dralas 53.32,76.02
