@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Blasted Lands (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Burning Steppes (52-54)",
-	rev = "8844fa9d",
+	rev = "2a5be90e",
 }, [[
 step
   ding 48
@@ -67,10 +67,6 @@ step
   accept Deflective Surface##87295 |goto Blasted Lands 63.51,17.01
 step
   only level>=50
-  talk Enohar Thunderbrew##9540
-  accept Ragnar Thunderbrew##4128 |goto Blasted Lands 63.63,20.63
-step
-  only level>=50
   talk Ambassador Ardalan##7826
   accept Petty Squabbles##2783 |goto Blasted Lands 67.57,19.29
 step
@@ -79,6 +75,10 @@ step
 step
   note Bring 10 Redstone Basilisk Scales to Bernie Heisten.
   collect 10 Redstone Basilisk Scale##280181 |q 87295 |goto Blasted Lands 60.94,27.83 |tip {dropsfrom}Redstone Basilisk, Redstone Crystalhide
+step
+  only level>=50
+  talk Enohar Thunderbrew##9540
+  accept Ragnar Thunderbrew##4128 |goto Blasted Lands 63.63,20.63
 step
   talk Bernie Heisten##3546
   turnin Deflective Surface##87295 |goto Blasted Lands 63.51,17.01

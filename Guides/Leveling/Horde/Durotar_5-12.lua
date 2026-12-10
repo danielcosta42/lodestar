@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Durotar (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "33e3c78f",
+	rev = "4d92b738",
 }, [[
 step
   only level>=1
@@ -89,10 +89,6 @@ step
   talk Gornek##3143
   accept Tainted Parchment##3090 |goto Durotar 42.06,68.33
 step
-  only completed(788)
-  talk Galgar##9796
-  accept Galgar's Cactus Apple Surprise##4402 |goto Durotar 42.73,67.23
-step
   only Troll Warlock completed(788)
   talk Gornek##3143
   accept Tainted Tablet##98575 |goto Durotar 42.06,68.33
@@ -100,14 +96,6 @@ step
   only Orc Mage completed(788)
   talk Gornek##3143
   accept Glyphic Parchment##98576 |goto Durotar 42.06,68.33
-step
-  only not Warlock
-  talk Zureetha Fargaze##3145
-  accept Vile Familiars##792 |goto Durotar 42.85,69.15
-step
-  only Warlock not completed(1470) not haveq(1470)
-  talk Ruzan##5765
-  accept Vile Familiars##1485 |goto Durotar 42.59,69
 step
   only Orc Warrior haveq(2383)
   note Read the Simple Parchment and speak to Frang in the Valley of Trials.
@@ -174,6 +162,14 @@ step
   talk Mai'ah##5884
   turnin Glyphic Parchment##98576 |goto Durotar 42.51,69.04
 step
+  only not Warlock
+  talk Zureetha Fargaze##3145
+  accept Vile Familiars##792 |goto Durotar 42.85,69.15
+step
+  only completed(788)
+  talk Galgar##9796
+  accept Galgar's Cactus Apple Surprise##4402 |goto Durotar 42.73,67.23
+step
   only haveq(789)
   note Get 10 Scorpid Worker Tails for Gornek in the Den.
   collect 10 Scorpid Worker Tail##4862 |q 789 |goto Durotar 41.37,63.37 |tip {dropsfrom}Scorpid Worker, Sarkoth
@@ -186,15 +182,12 @@ step
   talk Gornek##3143
   turnin Sting of the Scorpid##789 |goto Durotar 42.06,68.33
 step
-  talk Foreman Thazz'ril##11378
-  accept Lazy Peons##5441 |goto Durotar 44.63,68.65
-step
   only haveq(4402)
   talk Galgar##9796
   turnin Galgar's Cactus Apple Surprise##4402 |goto Durotar 42.73,67.23
 step
-  talk Hana'zua##3287
-  accept Sarkoth##790 |goto Durotar 40.6,62.58
+  talk Foreman Thazz'ril##11378
+  accept Lazy Peons##5441 |goto Durotar 44.63,68.65
 step
   note Use the Foreman's Blackjack on Lazy Peons when they're sleeping. Wake up 5 peons, then return the Foreman's Blackjack to Foreman Thazz'ril in the Valley of Trials.
   use Lazy Peon##10556 |q 5441 |goto Durotar 45.65,65.7 |tip {useit}
@@ -204,6 +197,13 @@ step
 step
   talk Foreman Thazz'ril##11378
   accept Thazz'ril's Pick##6394 |goto Durotar 44.63,68.65
+step
+  only Warlock not completed(1470) not haveq(1470)
+  talk Ruzan##5765
+  accept Vile Familiars##1485 |goto Durotar 42.59,69
+step
+  talk Hana'zua##3287
+  accept Sarkoth##790 |goto Durotar 40.6,62.58
 step
   note Kill Sarkoth and bring his claw back to Hana'zua.
   collect Sarkoth's Mangled Claw##4905 |q 790 |goto Durotar 40.5,66.83 |tip {dropsfrom}Sarkoth
@@ -270,6 +270,9 @@ step
   talk Zureetha Fargaze##3145
   turnin Burning Blade Medallion##794 |goto Durotar 42.85,69.15
 step
+  talk Zureetha Fargaze##3145
+  accept Report to Sen'jin Village##805 |goto Durotar 42.85,69.15
+step
   only Shaman not completed(1519) not completed(92466) not haveq(1519) not haveq(92466)
   talk Canaga Earthcaller##5887
   turnin Call of Earth##1516 |goto Durotar 42.4,69.17
@@ -277,9 +280,6 @@ step
   only Shaman not completed(1520) not completed(92467) not completed(94374) not haveq(1520) not haveq(92467) not haveq(94374)
   talk Canaga Earthcaller##5887
   accept Call of Earth##1517 |goto Durotar 42.4,69.17
-step
-  talk Zureetha Fargaze##3145
-  accept Report to Sen'jin Village##805 |goto Durotar 42.85,69.15
 step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96638) not completed(96656) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96638) not haveq(96656) not haveq(96659)
   click Lost Journal##654925
@@ -293,6 +293,9 @@ step
   only Shaman not completed(1518) not completed(92468) not completed(94375) not haveq(1518) not haveq(92468) not haveq(94375)
   talk Minor Manifestation of Earth##5891
   accept Call of Earth##1521 |goto Durotar 44.03,76.2
+step
+  talk Master Gadrin##3188
+  accept Report to Orgnil##823 |goto Durotar 55.95,74.72
 step
   note Speak with Master Gadrin in Sen'jin Village.
   talk Master Gadrin##3188
@@ -323,20 +326,11 @@ step
   talk Tai'jin##3706
   turnin In Favor of Spirituality##5649 |goto Durotar 54.26,42.93
 step
-  talk Turroc##266940
-  accept For Honor##96822 |goto Durotar 53.95,42.59
-step
   talk Gar'Thok##3139
   turnin Legging It##96821 |goto Durotar 51.95,43.5
 step
   talk Gar'Thok##3139
   accept Vanquish the Betrayers##784 |goto Durotar 51.95,43.5
-step
-  talk Furl Scornbrow##3147
-  accept Carry Your Weight##791 |goto Durotar 49.88,40.39
-step
-  talk Cook Torka##3191
-  accept This Fruit Could Bite Back##96825 |goto Durotar 51.11,42.45
 step
   only not completed(95998) not completed(96101) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96101) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   note Sit near Brakk's Basic Campfire and wait until you receive the Boosted Rest buff.
@@ -353,6 +347,9 @@ step
   talk Cook Torka##3191
   accept Break a Few Eggs##815 |goto Durotar 51.11,42.45
 step
+  talk Cook Torka##3191
+  accept This Fruit Could Bite Back##96825 |goto Durotar 51.11,42.45
+step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96658) not haveq(96661)
   note Speak with Cook Torka in Razor Hill to learn to become a cook.
   talk Cook Torka##3191 |q 96655 |goto Durotar 51.11,42.45
@@ -360,6 +357,9 @@ step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96658) not haveq(96661)
   talk Cook Torka##3191
   turnin Camping 101: Cooking##96655 |goto Durotar 51.11,42.45
+step
+  talk Turroc##266940
+  accept For Honor##96822 |goto Durotar 53.95,42.59
 step
   collect Benedict's Chest##3239 |goto Durotar 59.26,57.65 |tip Loot the quest item here — it starts the quest.
   accept The Admiral's Orders##830 |goto Durotar 59.26,57.65
@@ -377,18 +377,21 @@ step
   talk Gar'Thok##3139
   turnin Vanquish the Betrayers##784 |goto Durotar 51.95,43.5
 step
+  talk Gar'Thok##3139
+  accept From The Wreckage....##825 |goto Durotar 51.95,43.5
+step
   note Take Admiral Proudmoore's Orders to Gar'Thok in Razor Hill.
   talk Gar'Thok##3139
   turnin The Admiral's Orders##830 |goto Durotar 51.95,43.5
 step
-  talk Turroc##266940
-  turnin For Honor##96822 |goto Durotar 53.95,42.59
-step
   talk Gar'Thok##3139
   accept The Admiral's Orders##831 |goto Durotar 51.95,43.5
 step
-  talk Gar'Thok##3139
-  accept From The Wreckage....##825 |goto Durotar 51.95,43.5
+  talk Turroc##266940
+  turnin For Honor##96822 |goto Durotar 53.95,42.59
+step
+  talk Furl Scornbrow##3147
+  accept Carry Your Weight##791 |goto Durotar 49.88,40.39
 step
   only level>=8
   kill Ukorsbane##266851 |goto Durotar 51.51,56.42 |elite |tip Loot the quest item here — it starts the quest.
@@ -414,11 +417,14 @@ step
   note Help Pal'juh escape Kolkar Crag and bring news of your success to Master Vornal in Sen'jin Village.
   goto Durotar 51.41,79.29 |tip Escort Pal'juh out of Kolkar Crag.
 step
-  talk Lar Prowltusk##3140
-  accept Thwarting Kolkar Aggression##786 |goto Durotar 54.44,74.35
-step
   talk Xar'Ti##7953
   accept Bloodtalon Matriarch##97223 |goto Durotar 55.28,75.49
+step
+  talk Master Gadrin##3188
+  accept Minshina's Skull##808 |goto Durotar 55.95,74.72
+step
+  talk Master Vornal##3304
+  accept Forgotten Loa Idols##97225 |goto Durotar 55.94,74.39
 step
   talk Master Vornal##3304
   turnin Lost in the Shadows##99123 |goto Durotar 55.94,74.39
@@ -426,24 +432,18 @@ step
   talk Master Vornal##3304
   accept A Solvent Spirit##818 |goto Durotar 55.94,74.39
 step
-  talk Master Gadrin##3188
-  accept Report to Orgnil##823 |goto Durotar 55.95,74.72
-step
-  talk Vel'rin Fang##3194
-  accept Practical Prey##817 |goto Durotar 55.96,73.93
-step
   note Bring 4 Intact Makrura Eyes and 8 vials of Crawler Mucus to Master Vornal in Sen'jin Village.
   collect 4 Intact Makrura Eye##4887 |q 818/1 |goto Durotar 61.06,72.51 |tip {dropsfrom}Makrura Clacker, Makrura Shellhide, Makrura Elder
   collect Crawler Mucus##4888 |q 818 |goto Durotar 62.67,58.23 |tip {dropsfrom}Pygmy Surf Crawler, Surf Crawler, Encrusted Surf Crawler
 step
+  talk Vel'rin Fang##3194
+  accept Practical Prey##817 |goto Durotar 55.96,73.93
+step
   talk Master Vornal##3304
   turnin A Solvent Spirit##818 |goto Durotar 55.94,74.39
 step
-  talk Master Gadrin##3188
-  accept Minshina's Skull##808 |goto Durotar 55.95,74.72
-step
-  talk Master Vornal##3304
-  accept Forgotten Loa Idols##97225 |goto Durotar 55.94,74.39
+  talk Lar Prowltusk##3140
+  accept Thwarting Kolkar Aggression##786 |goto Durotar 54.44,74.35
 step
   note Lar Prowltusk outside of Sen'jin Village wants you to destroy the 3 sets of Attack Plans held within Kolkar Crag.
   click Attack Plan: Sen'jin Village##3190 |q 786/2 |goto Durotar 47.66,77.34
@@ -494,6 +494,9 @@ step
   turnin Zalazane##826 |goto Durotar 55.95,74.72
 step
   talk Gar'Thok##3139
+  accept Encroachment##837 |goto Durotar 51.95,43.5
+step
+  talk Gar'Thok##3139
   turnin From The Wreckage....##825 |goto Durotar 51.95,43.5
 step
   talk Furl Scornbrow##3147
@@ -512,9 +515,6 @@ step
 step
   talk Cook Torka##3191
   turnin This Fruit Could Bite Back##96825 |goto Durotar 51.11,42.45
-step
-  talk Gar'Thok##3139
-  accept Encroachment##837 |goto Durotar 51.95,43.5
 step
   talk Orgnil Soulscar##3142
   accept A Missing Hand##99048 |goto Durotar 52.24,43.15
@@ -554,6 +554,18 @@ step
   talk Orgnil Soulscar##3142
   accept Threat from Below##99051 |goto Durotar 52.24,43.15
 step
+  only Warlock
+  talk Ophek##3294
+  accept Gan'rul's Summons##1506 |goto Durotar 54.37,41.29
+step
+  only Shaman not completed(1522) not completed(1523) not completed(2984) not haveq(1522) not haveq(1523) not haveq(2984)
+  talk Swart##3173
+  accept Call of Fire##2983 |goto Durotar 54.42,42.59
+step
+  only Troll Priest not completed(5652) not completed(5655) not completed(5656) not completed(5657) not haveq(5652) not haveq(5655) not haveq(5656) not haveq(5657)
+  talk Tai'jin##3706
+  accept Hex of Weakness##5654 |goto Durotar 54.26,42.93
+step
   note Collect 9 Naga Spinefins.
   collect 9 Naga Spinefin##286008 |q 99051 |goto Durotar 58.75,25.89 |tip {dropsfrom}Spitelash Scout, Spitelash Attendant
 step
@@ -572,12 +584,6 @@ step
   only completed(97281)
   talk Rezlak##3293
   accept Stormy Potential##97282 |goto Durotar 46.37,22.94
-step
-  talk Rhinag##3190
-  accept Need for a Cure##812 |goto Durotar 41.54,18.6
-step
-  talk Misha Tor'kren##3193
-  accept Lost But Not Forgotten##816 |goto Durotar 43.1,30.24
 step
   only haveq(97282)
   note Bring 5 Charged Thunder Lizard Organs to Rezlak near Drygulch Ravine.
@@ -603,21 +609,12 @@ step
   talk Rezlak##3293
   turnin Securing the Lines##835 |goto Durotar 46.37,22.94
 step
+  talk Misha Tor'kren##3193
+  accept Lost But Not Forgotten##816 |goto Durotar 43.1,30.24
+step
   only level>=12
   kill Halikor##266852 |goto Durotar 40.68,30.13 |elite |tip Loot the quest item here — it starts the quest.
   accept Halikor's Hoof##96877 |goto Durotar 40.68,30.13
-step
-  only Troll Priest not completed(5652) not completed(5655) not completed(5656) not completed(5657) not haveq(5652) not haveq(5655) not haveq(5656) not haveq(5657)
-  talk Tai'jin##3706
-  accept Hex of Weakness##5654 |goto Durotar 54.26,42.93
-step
-  only Shaman not completed(1522) not completed(1523) not completed(2984) not haveq(1522) not haveq(1523) not haveq(2984)
-  talk Swart##3173
-  accept Call of Fire##2983 |goto Durotar 54.42,42.59
-step
-  only Warlock
-  talk Ophek##3294
-  accept Gan'rul's Summons##1506 |goto Durotar 54.37,41.29
 step
   talk Orgnil Soulscar##3142
   turnin Threat from Below##99051 |goto Durotar 52.24,43.15
@@ -739,14 +736,17 @@ step
   talk Thotar##3171
   accept Training the Beast##6081 |goto Durotar 51.85,43.49
 step
+  talk Rhinag##3190
+  accept Need for a Cure##812 |goto Durotar 41.54,18.6
+step
   only Mage not completed(1882) not haveq(1882)
   talk Uthel'nay##7311
   accept Speak with Un'thuwa##1883 |goto Orgrimmar 39.16,86.27
 step
-  only not Tauren not Skyborne Hunter not Undead
-  note Speak with Ormak Grimshot in Orgrimmar.
-  talk Ormak Grimshot##3352
-  turnin Training the Beast##6081 |goto Orgrimmar 66.05,18.53 |tip {turninat}Orgrimmar
+  only Troll Priest not completed(5652) not completed(5655) not completed(5656) not completed(5657) not haveq(5652) not haveq(5655) not haveq(5656) not haveq(5657)
+  note Speak to Ur'kyo in Orgrimmar.
+  talk Ur'kyo##6018
+  turnin Hex of Weakness##5654 |goto Orgrimmar 35.59,87.82 |tip {turninat}Orgrimmar
 step
   note Take this eye to Neeru Fireblade.
   talk Neeru Fireblade##3216
@@ -782,17 +782,17 @@ step
   talk Innkeeper Gryshka##6929
   accept Heeding the Call##5927 |goto Orgrimmar 54.1,68.41
 step
-  only Troll Priest not completed(5652) not completed(5655) not completed(5656) not completed(5657) not haveq(5652) not haveq(5655) not haveq(5656) not haveq(5657)
-  note Speak to Ur'kyo in Orgrimmar.
-  talk Ur'kyo##6018
-  turnin Hex of Weakness##5654 |goto Orgrimmar 35.59,87.82 |tip {turninat}Orgrimmar
-step
-  talk Thrall##4949
-  accept Hidden Enemies##5726 |goto Orgrimmar 31.73,37.82
+  only not Tauren not Skyborne Hunter not Undead
+  note Speak with Ormak Grimshot in Orgrimmar.
+  talk Ormak Grimshot##3352
+  turnin Training the Beast##6081 |goto Orgrimmar 66.05,18.53 |tip {turninat}Orgrimmar
 step
   note Deliver Admiral Proudmoore's Orders to Nazgrel in Thrall's chamber in Orgrimmar.
   talk Nazgrel##3230
   turnin The Admiral's Orders##831 |goto Orgrimmar 32.3,35.75 |tip {turninat}Orgrimmar
+step
+  talk Thrall##4949
+  accept Hidden Enemies##5726 |goto Orgrimmar 31.73,37.82
 step
   talk Rhinag##3190
   turnin Need for a Cure##812 |goto Durotar 41.54,18.6

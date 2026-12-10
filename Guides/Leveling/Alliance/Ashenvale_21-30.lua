@@ -5,25 +5,22 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "f6971f7f",
+	rev = "c6bdbcfa",
 }, [[
 step
   ding 20
 step
-  note {fp}Daelyshia
-  goto Ashenvale 34.41,47.99 |tip {vendor}
-step
   talk Shindrell Swiftfire##3845
   accept The Zoram Strand##1008 |goto Ashenvale 34.67,48.84
 step
-  talk Raene Wolfrunner##3691
-  accept Raene's Cleansing##991 |goto Ashenvale 36.62,49.58
+  note {fp}Daelyshia
+  goto Ashenvale 34.41,47.99 |tip {vendor}
 step
   talk Faldreas Goeth'Shael##3996
   accept Journey to Stonetalon Peak##1056 |goto Ashenvale 35.77,49.1
 step
-  talk Sentinel Thenysil##4079
-  accept On Guard in Stonetalon##1070 |goto Ashenvale 34.89,49.79
+  talk Raene Wolfrunner##3691
+  accept Raene's Cleansing##991 |goto Ashenvale 36.62,49.58
 step
   only level>=20
   talk Orendil Broadleaf##3847
@@ -43,11 +40,11 @@ step
   note Find the Glowing Gem and return to Raene Wolfrunner in Astranaar with Teronis' Journal.
   collect Glowing Gem##5463 |q 1023 |goto Ashenvale 19.3,43.14 |tip {dropsfrom}Saltspittle Puddlejumper, Saltspittle Warrior, Saltspittle Muckdweller
 step
-  talk Talen##3846
-  accept The Ancient Statuette##1007 |goto Ashenvale 14.79,31.29
-step
   note Bring 20 Wrathtail Heads to Shindrell Swiftfire in Astranaar.
   collect 20 Wrathtail Head##5490 |q 1008 |goto Ashenvale 10.48,29.74 |tip {dropsfrom}Wrathtail Razortail, Wrathtail Wave Rider, Wrathtail Sea Witch
+step
+  talk Talen##3846
+  accept The Ancient Statuette##1007 |goto Ashenvale 14.79,31.29
 step
   only completed(967)
   note Collect a Glowing Soul Gem and return it to Delgren the Purifier at Maestra's Post.
@@ -108,6 +105,9 @@ step
   kill Foulweald Warrior##3743 |q 1025 |goto Ashenvale 54.12,62.98
 step
   talk Raene Wolfrunner##3691
+  accept Culling the Threat##1054 |goto Ashenvale 36.62,49.58
+step
+  talk Raene Wolfrunner##3691
   turnin An Aggressive Defense##1025 |goto Ashenvale 36.62,49.58
 step
   only haveq(1033)
@@ -118,8 +118,8 @@ step
   talk Pelturas Whitemoon##3894
   accept The Ruins of Stardust##1034 |goto Ashenvale 37.37,51.79
 step
-  talk Raene Wolfrunner##3691
-  accept Culling the Threat##1054 |goto Ashenvale 36.62,49.58
+  talk Sentinel Thenysil##4079
+  accept On Guard in Stonetalon##1070 |goto Ashenvale 34.89,49.79
 step
   only completed(967)
   talk Delgren the Purifier##3663

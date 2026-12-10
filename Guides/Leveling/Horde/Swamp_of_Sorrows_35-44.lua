@@ -5,8 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (37-42)",
-	rev = "16c668da",
+	rev = "b022eeed",
 }, [[
+step
+  ding 31
 step
   talk Helgrum the Swift##1442
   accept Neeka Bloodscar##1418 |goto Swamp of Sorrows 47.74,55.2
@@ -14,8 +16,6 @@ step
   only level>=38
   talk Fel'zerul##1443
   accept Pool of Tears##1424 |goto Swamp of Sorrows 47.93,54.78
-step
-  ding 31
 step
   note {fp}Breyk
   goto Swamp of Sorrows 46.07,54.83 |tip {vendor}
@@ -34,23 +34,23 @@ step
   note Find the missing courier, and ensure Dar's shipment is delivered to the Harborage.
   collect Courier's Shipment##260452 |q 93663 |goto Swamp of Sorrows 44.7,57.21
 step
-  talk Karana##254775
-  accept Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
-step
   talk Magtoor##1776
   turnin Lost in Transit##93663 |goto Swamp of Sorrows 25.98,31.4
 step
   talk Magtoor##1776
   accept Draenethyst Crystals##1389 |goto Swamp of Sorrows 25.98,31.4
 step
+  talk Karana##254775
+  accept Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
+step
   note Slay 10 Lost Ones in the Fallow Sanctuary.
   get Blood of My Blood |q 93429
 step
-  talk Pelluk##254770
-  accept Taking the Bait Back##93430 |goto Swamp of Sorrows 26.51,30.35
-step
   talk Karana##254775
   turnin Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
+step
+  talk Pelluk##254770
+  accept Taking the Bait Back##93430 |goto Swamp of Sorrows 26.51,30.35
 step
   note Bring 6 Draenethyst crystals to Magtoor at The Harborage in the Swamp of Sorrows.
   collect 6 Draenethyst Crystal##6071 |q 1389 |goto Swamp of Sorrows 62.08,22.45 |tip {dropsfrom}Draenethyst Crystals

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Riverglades (39-43)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (40-45)",
-	rev = "1fac9809",
+	rev = "9b71038f",
 }, [[
 step
   ding 38
@@ -19,6 +19,9 @@ step
   talk Friz Frazzlespark##255897
   accept Frazzlespark's Crate##95062 |goto Riverglades 77.1,52.9
 step
+  talk Wharfmaster Whizzbuzz##259961
+  accept Saltwater Savages##95118 |goto Riverglades 79.45,52.71
+step
   only haveq(97332)
   note Deliver the Twice Reordered Package to Wharfmaster Whizzbuzz at Powderfuse Port in the Riverglades.
   talk Wharfmaster Whizzbuzz##259961
@@ -27,14 +30,11 @@ step
   talk Fimbo Greasemitz##259962
   accept A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
 step
-  click Painted Hide##629761
-  accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
+  note Gather 8 Marsh Gas Vials for Sleebo Fizzlespout.
+  collect 8 Marsh Gas Vial##272004 |q 96063 |goto Riverglades 62.34,59.01 |tip {dropsfrom}Marsh Gas Vent
 step
   talk Picked Carcass##263316
   accept A Feast for Buzzards##96103 |goto Riverglades 61.64,58.82
-step
-  note Gather 8 Marsh Gas Vials for Sleebo Fizzlespout.
-  collect 8 Marsh Gas Vial##272004 |q 96063 |goto Riverglades 62.34,59.01 |tip {dropsfrom}Marsh Gas Vent
 step
   talk Sleebo Fizzlespout##263367
   turnin Gaseous Gold##96063 |goto Riverglades 68.15,48.57
@@ -141,6 +141,9 @@ step
   talk Kreza Darkthorn##256657
   turnin Borrowed Blades##93788 |goto Riverglades 59.92,45.97
 step
+  talk Kreza Darkthorn##256657
+  accept The Goblin Trader##93976 |goto Riverglades 59.92,45.97
+step
   talk Tan'jani##263190
   turnin Stick 'Em##95955 |goto Riverglades 58.13,45.32
 step
@@ -149,9 +152,6 @@ step
 step
   talk Neza Bloodsnout##258031
   turnin Feathers for Fletching##96107 |goto Riverglades 60.46,47.86
-step
-  talk Kreza Darkthorn##256657
-  accept The Goblin Trader##93976 |goto Riverglades 59.92,45.97
 step
   talk Krom'rosh##256418
   accept A Gift From Our Enemies##94480 |goto Riverglades 59.39,45.63
@@ -233,13 +233,13 @@ step
   talk Neza Bloodsnout##258031
   turnin A Hunter's Quiver##96109 |goto Riverglades 60.46,47.86
 step
-  only not completed(94679) not haveq(94679) level>=40
-  talk Neza Bloodsnout##258031
-  accept Snargl's Snout##94533 |goto Riverglades 60.46,47.86
-step
   only not completed(94678) not haveq(94678)
   talk Neza Bloodsnout##258031
   accept Gnoll Infestation##94532 |goto Riverglades 60.46,47.86
+step
+  only not completed(94679) not haveq(94679) level>=40
+  talk Neza Bloodsnout##258031
+  accept Snargl's Snout##94533 |goto Riverglades 60.46,47.86
 step
   talk Kreza Darkthorn##256657
   accept Bristle Hills Bandits##94535 |goto Riverglades 59.92,45.97
@@ -339,6 +339,9 @@ step
   collect Saltwater Murloc Eye##268344 |q 95121/1 |goto Riverglades 73.76,69.78 |tip {dropsfrom}Murloc Oracle, Murloc Tideskimmer, Murloc Warrior
   collect Sand Crawler Meat##268345 |q 95121 |goto Riverglades 70.57,71.82 |tip {dropsfrom}Sand Crawler, Shore Crawler
 step
+  click Painted Hide##629761
+  accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
+step
   note Deliver the blade to Kreza Darkthorn's acquaintance at the docks east of Rog'mar.
   talk Friz Frazzlespark##255897
   turnin The Goblin Trader##93976 |goto Riverglades 77.1,52.9
@@ -346,22 +349,19 @@ step
   talk Friz Frazzlespark##255897
   accept Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
 step
+  click WANTED!##628948
+  accept WANTED: Trapclaw##95254 |goto Riverglades 78.49,53.94
+step
   talk Fimbo Greasemitz##259962
   turnin A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
-step
-  note Find someone at Powderfuse Port who can identify the monster from the painted hide.
-  talk Argo Brinewhistle##260231
-  turnin Terrors From the Deep##95260 |goto Riverglades 79.95,52.49
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Saltwater Savages##95118 |goto Riverglades 79.45,52.71
 step
   only level>=42
   click WANTED!##628948
   accept WANTED: Old Rot-Chum##95120 |goto Riverglades 78.49,53.94
 step
-  click WANTED!##628948
-  accept WANTED: Trapclaw##95254 |goto Riverglades 78.49,53.94
+  note Find someone at Powderfuse Port who can identify the monster from the painted hide.
+  talk Argo Brinewhistle##260231
+  turnin Terrors From the Deep##95260 |goto Riverglades 79.95,52.49
 step
   talk Argo Brinewhistle##260231
   accept It Takes Guts##95261 |goto Riverglades 79.95,52.49
@@ -448,6 +448,9 @@ step
   collect Scoutmaster's Eye##268581 |q 95882 |goto Riverglades 75.51,34.37
 step
   talk Wharfmaster Whizzbuzz##259961
+  accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
   turnin Saltwater Savages##95118 |goto Riverglades 79.45,52.71
 step
   only haveq(95120)
@@ -456,9 +459,6 @@ step
 step
   talk Argo Brinewhistle##260231
   turnin The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
 step
   note Kill 10 Eastsea Buccaneers and 10 Eastsea Musketeers along the Eastwind Shore, north of Powderfuse Port.
   kill Eastsea Musketeer##257910 |q 95119/2 |goto Riverglades 86.34,36.95

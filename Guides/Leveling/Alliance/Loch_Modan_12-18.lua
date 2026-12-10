@@ -5,8 +5,10 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "ba571b9b",
+	rev = "58080e90",
 }, [[
+step
+  ding 11
 step
   talk Vidra Hearthstove##1963
   accept Thelsamar Blood Sausages##418 |goto Loch Modan 34.83,49.28
@@ -14,8 +16,6 @@ step
   only not Human not NightElf not Skyborne
   talk Brock Stoneseeker##1681
   accept Honor Students##6387 |goto Loch Modan 37.02,47.81
-step
-  ding 11
 step
   note {fp}Thorgrum Borrelson
   goto Loch Modan 33.94,50.95 |tip {vendor}
@@ -182,6 +182,28 @@ step
   talk Mountaineer Stormpike##1343
   turnin Filthy Paws##307 |goto Loch Modan 24.76,18.4
 step
+  only level>=16
+  talk Chief Engineer Hinderweir VII##1093
+  accept A Dark Threat Looms##250 |goto Loch Modan 46.05,13.61
+step
+  only haveq(250)
+  note Investigate the area near the eastern ramp of the Dam and bring Chief Engineer Hinderweir a clue that might reveal what the Dark Iron Dwarves are up to.
+  click Suspicious Barrel##257
+  turnin A Dark Threat Looms##250 |goto Loch Modan 56.05,13.24
+step
+  only completed(250) level>=16
+  click Suspicious Barrel##257
+  accept A Dark Threat Looms##199 |goto Loch Modan 56.05,13.24
+step
+  only haveq(199)
+  note Return to Chief Engineer Hinderweir and show him the clue that you discovered.
+  talk Chief Engineer Hinderweir VII##1093
+  turnin A Dark Threat Looms##199 |goto Loch Modan 46.05,13.61
+step
+  only completed(199) level>=16
+  talk Chief Engineer Hinderweir VII##1093
+  accept A Dark Threat Looms##161 |goto Loch Modan 46.05,13.61
+step
   talk Marek Ironheart##1154
   turnin Crocolisk Hunting##385 |goto Loch Modan 81.76,61.66
 step
@@ -221,11 +243,11 @@ step
   talk Captain Rugelfuss##1092
   turnin Banner of the Fallen##86585 |goto Loch Modan 23.23,73.68
 step
-  collect Excavation Tools##665282 |goto Loch Modan 70.65,64.94 |tip Loot the quest item here — it starts the quest.
-  accept Excavation Tools##86613 |goto Loch Modan 70.65,64.94
-step
   note Bring Magmar Fellhew 8 Carved Stone Idols.
   collect 8 Carved Stone Idol##2636 |q 297 |goto Loch Modan 70.03,62.68 |tip {dropsfrom}Stonesplinter Geomancer, Stonesplinter Digger, Berserk Trogg
+step
+  collect Excavation Tools##665282 |goto Loch Modan 70.65,64.94 |tip Loot the quest item here — it starts the quest.
+  accept Excavation Tools##86613 |goto Loch Modan 70.65,64.94
 step
   note Return 6 Excavation Tools to Magmar Fellhew.
   collect 6 Excavation Tools##278398 |q 86613 |goto Loch Modan 70.65,64.94
@@ -245,35 +267,13 @@ step
   click Discarded Fishing Toolbox##665289
   accept Silver of the Waves##86614 |goto Loch Modan 45.68,43.29
 step
-  only haveq(255)
-  talk Magistrate Bluntnose##1139
-  turnin Mercenaries##255 |goto Loch Modan 34.6,44.47
-step
-  only level>=16
-  talk Chief Engineer Hinderweir VII##1093
-  accept A Dark Threat Looms##250 |goto Loch Modan 46.05,13.61
-step
-  only haveq(250)
-  note Investigate the area near the eastern ramp of the Dam and bring Chief Engineer Hinderweir a clue that might reveal what the Dark Iron Dwarves are up to.
-  click Suspicious Barrel##257
-  turnin A Dark Threat Looms##250 |goto Loch Modan 56.05,13.24
-step
-  only completed(250) level>=16
-  click Suspicious Barrel##257
-  accept A Dark Threat Looms##199 |goto Loch Modan 56.05,13.24
-step
-  only haveq(199)
-  note Return to Chief Engineer Hinderweir and show him the clue that you discovered.
-  talk Chief Engineer Hinderweir VII##1093
-  turnin A Dark Threat Looms##199 |goto Loch Modan 46.05,13.61
-step
-  only completed(199) level>=16
-  talk Chief Engineer Hinderweir VII##1093
-  accept A Dark Threat Looms##161 |goto Loch Modan 46.05,13.61
-step
   note Return the Monogrammed Silver Hair clip to its owner.
   talk Khara Deepwater##1684
   turnin Silver of the Waves##86614 |goto Loch Modan 40.28,39.28
+step
+  only haveq(255)
+  talk Magistrate Bluntnose##1139
+  turnin Mercenaries##255 |goto Loch Modan 34.6,44.47
 step
   only level>=22
   click WANTED##256
@@ -389,15 +389,15 @@ step
   talk Gryth Thurden##1573
   accept Return to Brock##6392 |goto Ironforge 55.5,47.74
 step
-  talk Gnoarn##6569
-  accept Find Bingles##2039 |goto Ironforge 69.18,50.55
-step
   note Take Ironband's Progress Report to Prospector Stormpike.
   talk Prospector Stormpike##1356
   turnin Report to Ironforge##301 |goto Ironforge 74.64,11.74 |tip {turninat}Ironforge
 step
   talk Prospector Stormpike##1356
   accept Powder to Ironband##302 |goto Ironforge 74.64,11.74
+step
+  talk Gnoarn##6569
+  accept Find Bingles##2039 |goto Ironforge 69.18,50.55
 step
   note Speak with Jern Hornhelm in Thelsamar.
   talk Jern Hornhelm##1105

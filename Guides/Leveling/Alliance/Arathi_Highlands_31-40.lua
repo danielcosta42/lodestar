@@ -5,8 +5,10 @@ ns:RegisterGuide("Leveling/Alliance/Arathi Highlands (31-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (33-40)",
-	rev = "e343c879",
+	rev = "805ab7ae",
 }, [[
+step
+  ding 30
 step
   collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
   accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
@@ -22,8 +24,6 @@ step
   only level>=30
   talk Captain Nials##2700
   accept Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
-step
-  ding 30
 step
   note {fp}Cedrik Prose
   goto Arathi Highlands 45.73,46.1 |tip {vendor}
@@ -163,6 +163,10 @@ step
   note Break up the secret deal, and take the object being traded to the Syndicate. Then, return to Myrokos Silentform at Ravenholdt Manor.
   collect Intercepted Shipment##275882 |q 96786 |goto Arathi Highlands 15.52,42.88 |tip {dropsfrom}Secret Shipment
 step
+  only haveq(682)
+  talk Captain Nials##2700
+  turnin Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
+step
   only haveq(651)
   note Gather the Burning Key, the Cresting Key and the Thundering Key from the Stone of West Binding, the Stone of East Binding and the Stone of Outer Binding.
   collect Thundering Key##4485 |q 651/3 |goto Arathi Highlands 52.04,50.73 |tip {dropsfrom}Stone of Outer Binding
@@ -172,14 +176,6 @@ step
   only haveq(651)
   click Stone of Inner Binding##2702
   turnin Stones of Binding##651 |goto Arathi Highlands 36.23,57.38
-step
-  only haveq(682)
-  talk Captain Nials##2700
-  turnin Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
-step
-  only level>=39
-  click Wanted Board##2713
-  accept WANTED: Marez Cowl##684 |goto Arathi Highlands 46.04,47.76
 step
   only haveq(693)
   note Find Trelane's Wand of Invocation and return it to Skuerto at Refuge Pointe.
@@ -194,13 +190,17 @@ step
   accept Trelane's Defenses##694 |goto Arathi Highlands 46.65,47.01
 step
   only level>=39
-  talk Groundskeeper Lomar##219
-  accept Ground to Keep##92867 |goto Arathi Highlands 27,57.2
+  click Wanted Board##2713
+  accept WANTED: Marez Cowl##684 |goto Arathi Highlands 46.04,47.76
 step
   only haveq(684)
   note Bring Marez's head to Captain Nials at Refuge Pointe.
   kill Marez Cowl##2783 |q 684 |goto Arathi Highlands 29.47,64.14 |elite
   collect Marez's Head##4515 |q 684 |goto Arathi Highlands 29.47,64.14
+step
+  only level>=39
+  talk Groundskeeper Lomar##219
+  accept Ground to Keep##92867 |goto Arathi Highlands 27,57.2
 step
   only haveq(694)
   note Find an Azure Agate and bring it to Apprentice Kryten at Refuge Pointe.

@@ -5,22 +5,18 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (22-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (30-35)",
-	rev = "db683af9",
+	rev = "03a97155",
 }, [[
+step
+  ding 21
 step
   talk Theocritus##313
   accept A Watchful Eye##94 |goto Elwynn Forest 65.22,69.71
-step
-  ding 21
 step
   only haveq(69)
   note Go to The Lion's Pride Inn to see if anyone there has heard of the name Stalvan.
   talk Innkeeper Farley##295
   turnin The Legend of Stalvan##69 |goto Elwynn Forest 43.77,65.8
-step
-  only completed(118)
-  talk Smith Argus##514
-  accept Return to Verner##119 |goto Elwynn Forest 41.71,65.54
 step
   only completed(69) level>=22
   talk Innkeeper Farley##295
@@ -29,6 +25,10 @@ step
   only completed(69) haveq(70)
   note Retrieve Stalvan's Undelivered Letter from the chest and deliver it to the Canal District in Stormwind.
   collect An Undelivered Letter##910 |q 70 |goto Elwynn Forest 44.3,65.82 |tip {dropsfrom}Storage Chest
+step
+  only completed(118)
+  talk Smith Argus##514
+  accept Return to Verner##119 |goto Elwynn Forest 41.71,65.54
 step
   only completed(118)
   note Return to Verner Osgood in Redridge. Give him the Crate of Horseshoes.

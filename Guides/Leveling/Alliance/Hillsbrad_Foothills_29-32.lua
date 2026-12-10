@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (29-32)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (30-33)",
-	rev = "c051fb91",
+	rev = "dca4d551",
 }, [[
 step
   ding 28
@@ -39,11 +39,11 @@ step
   talk Lieutenant Farren Orinelle##2228
   turnin The Shamed Lieutenant##98219 |goto Hillsbrad Foothills 51.46,58.39
 step
-  talk Brewmeister Bilger##2705
-  accept Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
-step
   talk Lieutenant Farren Orinelle##2228
   accept Down the Coast##536 |goto Hillsbrad Foothills 51.46,58.39
+step
+  talk Brewmeister Bilger##2705
+  accept Brewer's Trade##98071 |goto Hillsbrad Foothills 52.13,58.74
 step
   note Kill 10 Torn Fin Tidehunters and 10 Torn Fin Oracles for Lieutenant Farren Orinelle in Southshore.
   kill Torn Fin Oracle##2376 |q 536/2 |goto Hillsbrad Foothills 43.95,68.65
@@ -62,6 +62,9 @@ step
   talk Chef Jessen##2430
   accept Soothing Turtle Bisque##555 |goto Hillsbrad Foothills 51.89,58.68
 step
+  talk Lieutenant Farren Orinelle##2228
+  accept Farren's Proof##559 |goto Hillsbrad Foothills 51.46,58.39
+step
   only not completed(7321) not haveq(7321) haveq(555)
   note Bring 10 pieces of Turtle Meat and some Soothing Spices to Chef Jessen in Southshore.
   talk Micha Yance##2381
@@ -71,9 +74,6 @@ step
   only not completed(7321) not haveq(7321) haveq(555)
   talk Chef Jessen##2430
   turnin Soothing Turtle Bisque##555 |goto Hillsbrad Foothills 51.89,58.68
-step
-  talk Lieutenant Farren Orinelle##2228
-  accept Farren's Proof##559 |goto Hillsbrad Foothills 51.46,58.39
 step
   note Collect 10 Murloc Heads from the murlocs on the Western Strand for Lieutenant Farren Orinelle in Southshore.
   collect 10 Murloc Head##3716 |q 559 |goto Hillsbrad Foothills 25.32,72.79 |tip {dropsfrom}Torn Fin Muckdweller, Torn Fin Coastrunner, Torn Fin Oracle

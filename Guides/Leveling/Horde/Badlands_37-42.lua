@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Badlands (37-42)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Riverglades (39-43)",
-	rev = "a98ccda5",
+	rev = "15b6539e",
 }, [[
 step
   ding 36
@@ -90,15 +90,12 @@ step
   talk Rigglefuzz##2817
   turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
 step
-  only haveq(2258)
-  note Bring 5 Buzzard Gizzards, 10 Crag Coyote Fangs, and 5 Rock Elemental Shards to Jarkal Mossmeld in Kargath, Badlands.
-  collect 5 Rock Elemental Shard##7848 |q 2258 |goto Badlands 40.51,78.29 |tip {dropsfrom}Rock Elemental, Lesser Rock Elemental, Ambassador Infernus
-step
   talk Theldurin the Lost##2785
   accept Solution to Doom##709 |goto Badlands 51.22,76.78
 step
-  talk Lotwil Veriatus##2921
-  accept Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
+  only haveq(2258)
+  note Bring 5 Buzzard Gizzards, 10 Crag Coyote Fangs, and 5 Rock Elemental Shards to Jarkal Mossmeld in Kargath, Badlands.
+  collect 5 Rock Elemental Shard##7848 |q 2258 |goto Badlands 40.51,78.29 |tip {dropsfrom}Rock Elemental, Lesser Rock Elemental, Ambassador Infernus
 step
   only haveq(2258)
   talk Jarkal Mossmeld##6868
@@ -144,6 +141,9 @@ step
   only completed(687)
   talk Theldurin the Lost##2785
   turnin The Lost Fragments##692 |goto Badlands 51.22,76.78
+step
+  talk Lotwil Veriatus##2921
+  accept Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
 step
   talk Neeka Bloodscar##5394
   turnin Coyote Thieves##1419 |goto Badlands 6.49,47.2

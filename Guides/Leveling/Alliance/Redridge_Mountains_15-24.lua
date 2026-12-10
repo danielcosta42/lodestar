@@ -5,26 +5,25 @@ ns:RegisterGuide("Leveling/Alliance/Redridge Mountains (15-24)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "ca02bfcd",
+	rev = "a1ca223f",
 }, [[
 step
   ding 14
+step
+  talk Barkeep Daniels##346
+  accept Dry Times##116 |goto Redridge Mountains 21.39,43.96
 step
   only haveq(65)
   note Gryan Stoutmantle wants you to talk to Wiley in Lakeshire.
   talk Wiley the Black##266
   turnin The Defias Brotherhood##65 |goto Redridge Mountains 21.39,45.35
 step
-  talk Barkeep Daniels##346
-  accept Dry Times##116 |goto Redridge Mountains 21.39,43.96
+  only completed(65) level>=14
+  talk Wiley the Black##266
+  accept The Defias Brotherhood##132 |goto Redridge Mountains 21.39,45.35
 step
-  only level>=14
-  talk Magistrate Solomon##344
-  accept Messenger to Stormwind##120 |goto Redridge Mountains 24.9,44.45
-step
-  only level>=15
-  talk Foreman Oslow##341
-  accept The Lost Tools##125 |goto Redridge Mountains 27.05,48.64
+  click Wanted: Lieutenant Fangore##47
+  accept WANTED: Lieutenant Fangore##180 |goto Redridge Mountains 21.66,46.44
 step
   note {fp}Ariena Stormfeather
   goto Redridge Mountains 25.5,59.41 |tip {vendor}
@@ -34,45 +33,20 @@ step
   collect Keg of Thunderbrew##1262 |q 116/1 |goto Westfall 44.62,80.25
   talk Roberto Pupellyverbos##277
   buy Cask of Merlot##1941 |q 116/2 |goto Stormwind City 60.03,76.86
-step
-  only haveq(120)
-  note Magistrate Solomon has given you a report which must be delivered to General Marcus Jonathan in Stormwind. The judge wants you to return to him as soon as the delivery has been made.
-  talk General Marcus Jonathan##466
-  turnin Messenger to Stormwind##120 |goto Stormwind City 69.17,82.72 |tip {turninat}Stormwind City
-step
-  only completed(120)
-  talk General Marcus Jonathan##466
-  accept Messenger to Stormwind##121 |goto Stormwind City 69.17,82.72
-step
-  note Barkeep Daniels of Lakeshire needs a keg of Thunderbrew Lager, a cask of Merlot, a bottle of Moonshine and a skin of Sweet Rum.
   talk Barkeep Hann##274
   buy Bottle of Moonshine##1942 |q 116/3 |goto Duskwood 73.66,44.05
   talk Barkeep Dobbins##465
   buy Skin of Sweet Rum##1939 |q 116 |goto Elwynn Forest 44,65.69
 step
-  only haveq(121) not Rogue
-  note Take General Marcus Jonathan's letter of response to Magistrate Solomon in Lakeshire.
-  talk Magistrate Solomon##344
-  turnin Messenger to Stormwind##121 |goto Redridge Mountains 24.9,44.45
-step
-  only completed(121) not Rogue
-  talk Magistrate Solomon##344
-  accept Messenger to Westfall##143 |goto Redridge Mountains 24.9,44.45
-step
-  talk Darcy##379
-  accept A Free Lunch##129 |goto Redridge Mountains 21.53,44.3
+  only level>=15
+  talk Chef Breanna##343
+  accept Redridge Goulash##92 |goto Redridge Mountains 17.59,43.84
 step
   talk Barkeep Daniels##346
   turnin Dry Times##116 |goto Redridge Mountains 21.39,43.96
 step
-  only haveq(121)
-  note Take General Marcus Jonathan's letter of response to Magistrate Solomon in Lakeshire.
-  talk Magistrate Solomon##344
-  turnin Messenger to Stormwind##121 |goto Redridge Mountains 24.9,44.45
-step
-  only completed(121)
-  talk Magistrate Solomon##344
-  accept Messenger to Westfall##143 |goto Redridge Mountains 24.9,44.45
+  talk Darcy##379
+  accept A Free Lunch##129 |goto Redridge Mountains 21.53,44.3
 step
   talk Shawn##8965
   accept Hilary's Necklace##3741 |goto Redridge Mountains 24.23,53.64
@@ -82,6 +56,10 @@ step
 step
   talk Hilary##8962
   turnin Hilary's Necklace##3741 |goto Redridge Mountains 24.15,53.63
+step
+  only level>=15
+  talk Foreman Oslow##341
+  accept The Lost Tools##125 |goto Redridge Mountains 27.05,48.64
 step
   only haveq(125)
   note Foreman Oslow of Lakeshire wants you to retrieve his toolbox from the bottom of Lake Everstill.
@@ -94,18 +72,6 @@ step
   only completed(125) level>=15
   talk Foreman Oslow##341
   accept The Everstill Bridge##89 |goto Redridge Mountains 27.05,48.64
-step
-  only level>=14
-  talk Verner Osgood##415
-  accept The Price of Shoes##118 |goto Redridge Mountains 25.88,47.27
-step
-  only completed(65) level>=14
-  talk Wiley the Black##266
-  accept The Defias Brotherhood##132 |goto Redridge Mountains 21.39,45.35
-step
-  only level>=15
-  talk Chef Breanna##343
-  accept Redridge Goulash##92 |goto Redridge Mountains 17.59,43.84
 step
   note Bring Parker's lunch to Guard Parker. He patrols the road leading to Darkshire.
   talk Guard Parker##464
@@ -150,9 +116,6 @@ step
   talk Dockmaster Baren##381
   accept Selling Fish##127 |goto Redridge Mountains 22.63,47.38
 step
-  click Wanted: Lieutenant Fangore##47
-  accept WANTED: Lieutenant Fangore##180 |goto Redridge Mountains 21.66,46.44
-step
   only haveq(92)
   talk Chef Breanna##343
   turnin Redridge Goulash##92 |goto Redridge Mountains 17.59,43.84
@@ -176,14 +139,6 @@ step
   talk Bailiff Conacher##900
   accept Solomon's Law##91 |goto Redridge Mountains 24.63,44.26
 step
-  only level>=18
-  talk Marshal Marris##382
-  accept Blackrock Blockade##98387 |goto Redridge Mountains 28.41,48.97
-step
-  only level>=18
-  talk Marshal Marris##382
-  accept Blackrock Menace##20 |goto Redridge Mountains 28.41,48.97
-step
   only haveq(89)
   talk Foreman Oslow##341
   turnin The Everstill Bridge##89 |goto Redridge Mountains 27.05,48.64
@@ -191,6 +146,14 @@ step
   only completed(89) level>=15
   talk Foreman Oslow##341
   accept Alther's Mill##98386 |goto Redridge Mountains 27.05,48.64
+step
+  only level>=18
+  talk Marshal Marris##382
+  accept Blackrock Menace##20 |goto Redridge Mountains 28.41,48.97
+step
+  only level>=18
+  talk Marshal Marris##382
+  accept Blackrock Blockade##98387 |goto Redridge Mountains 28.41,48.97
 step
   only haveq(98386)
   note Slay 12 Greater Tarantulas and destroy 6 Tarantula Eggs in Alther's Mill for Foreman Oslow in Redridge.
@@ -252,6 +215,10 @@ step
   only haveq(150)
   talk Dockmaster Baren##381
   turnin Murloc Poachers##150 |goto Redridge Mountains 22.63,47.38
+step
+  only level>=14
+  talk Verner Osgood##415
+  accept The Price of Shoes##118 |goto Redridge Mountains 25.88,47.27
 step
   only completed(20) completed(98387) level>=23
   talk Marshal Marris##382
@@ -344,6 +311,10 @@ step
   note Kill Lieutenant Fangore and return to Magistrate Solomon in Lakeshire with his paw.
   collect Fangore's Paw##3632 |q 180 |goto Redridge Mountains 75.09,37.06 |tip {dropsfrom}Lieutenant Fangore
 step
+  only level>=14
+  talk Magistrate Solomon##344
+  accept Messenger to Stormwind##120 |goto Redridge Mountains 24.9,44.45
+step
   only hasitem(1962)
   use Glowing Shadowhide Pendant##1962 |tip It starts the quest.
   accept Theocritus' Retrieval##178
@@ -358,6 +329,15 @@ step
   only Rogue
   talk Renzik "The Shiv"##6946
   accept Redridge Rendezvous##2281 |goto Stormwind City 78.29,71.14
+step
+  only haveq(120)
+  note Magistrate Solomon has given you a report which must be delivered to General Marcus Jonathan in Stormwind. The judge wants you to return to him as soon as the delivery has been made.
+  talk General Marcus Jonathan##466
+  turnin Messenger to Stormwind##120 |goto Stormwind City 69.17,82.72 |tip {turninat}Stormwind City
+step
+  only completed(120)
+  talk General Marcus Jonathan##466
+  accept Messenger to Stormwind##121 |goto Stormwind City 69.17,82.72
 step
   only Rogue completed(2359) level>=20
   talk Master Mathias Shaw##332
@@ -453,6 +433,15 @@ step
   only Rogue
   talk Lucius##6966
   accept Alther's Mill##2282 |goto Redridge Mountains 22.97,52.04
+step
+  only haveq(121)
+  note Take General Marcus Jonathan's letter of response to Magistrate Solomon in Lakeshire.
+  talk Magistrate Solomon##344
+  turnin Messenger to Stormwind##121 |goto Redridge Mountains 24.9,44.45
+step
+  only completed(121)
+  talk Magistrate Solomon##344
+  accept Messenger to Westfall##143 |goto Redridge Mountains 24.9,44.45
 step
   only Rogue
   note Open Lucius's Lockbox, recover the Token of Thievery and return it to Lucius in Lakeshire.

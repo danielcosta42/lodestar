@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Thousand Needles (30-41)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Alterac Mountains (34-40)",
-	rev = "cc310d8d",
+	rev = "e7409f86",
 }, [[
 step
   ding 29
@@ -17,15 +17,15 @@ step
   talk Fizzle Brassbolts##4454
   accept Salt Flat Venom##1104 |goto Thousand Needles 78.06,77.13
 step
-  talk Wizzle Brassbolts##4453
-  accept Hardened Shells##1105 |goto Thousand Needles 78.14,77.12
-step
   only level>=30
   talk Kravel Koalbeard##4452
   accept Wharfmaster Dizzywig##1111 |goto Thousand Needles 77.79,77.27
 step
   talk Kravel Koalbeard##4452
   accept Rocket Car Parts##1110 |goto Thousand Needles 77.79,77.27
+step
+  talk Wizzle Brassbolts##4453
+  accept Hardened Shells##1105 |goto Thousand Needles 78.14,77.12
 step
   only level>=29
   talk Pozzik##4630

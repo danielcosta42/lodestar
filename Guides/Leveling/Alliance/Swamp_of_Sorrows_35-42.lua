@@ -5,12 +5,8 @@ ns:RegisterGuide("Leveling/Alliance/Swamp of Sorrows (35-42)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Arathi Highlands (31-40)",
-	rev = "547ab857",
+	rev = "cc2ac4fe",
 }, [[
-step
-  only level>=38
-  talk Brohann Caskbelly##5384
-  accept In Search of The Temple##1448 |goto Stormwind City 69.45,40.4
 step
   ding 31
 step
@@ -19,6 +15,10 @@ step
 step
   talk Pelluk##254770
   accept Taking the Bait Back##93430 |goto Swamp of Sorrows 26.51,30.35
+step
+  only level>=38
+  talk Brohann Caskbelly##5384
+  accept In Search of The Temple##1448 |goto Stormwind City 69.45,40.4
 step
   talk Karana##254775
   accept Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64

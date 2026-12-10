@@ -5,8 +5,10 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (28-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (32-40)",
-	rev = "8b497dc7",
+	rev = "d32a4888",
 }, [[
+step
+  ding 27
 step
   talk Mazu'kon##264074
   accept Talkin' bout Toxins, Mon##96241 |goto Mulgore 32.5,20.66
@@ -17,16 +19,14 @@ step
   talk Muln Earthfury##259118
   accept Defending the Dead##96259 |goto Mulgore 33.41,22.59
 step
-  ding 27
-step
-  only completed(1195)
-  talk Zangen Stonehoof##4721
-  accept The Sacred Flame##1196 |goto Thunder Bluff 54.97,51.41
-step
   only haveq(1067)
   note Bring Lydon's Toxin to Apothecary Zamah in Thunder Bluff.
   talk Apothecary Zamah##3419
   turnin Return to Thunder Bluff##1067 |goto Thunder Bluff 22.81,20.89 |tip {turninat}Thunder Bluff
+step
+  only completed(1195)
+  talk Zangen Stonehoof##4721
+  accept The Sacred Flame##1196 |goto Thunder Bluff 54.97,51.41
 step
   only haveq(1130)
   note Speak with Melor Stonehoof in Thunder Bluff.
@@ -93,18 +93,15 @@ step
   talk Rau Cliffrunner##4722
   accept The Sacred Flame##1197 |goto Thousand Needles 46.14,51.71
 step
+  talk Cliffwatcher Longhorn##10537
+  accept Pacify the Centaur##4841 |goto Thousand Needles 45.67,50.74
+step
   note Bring the Urgent Message to Cliffwatcher Longhorn at Freewind Post.
   talk Cliffwatcher Longhorn##10537
   turnin Message to Freewind Post##4542 |goto Thousand Needles 45.67,50.74
 step
   talk Thalia Amberhide##10645
   turnin Free at Last##4904 |goto Thousand Needles 45.97,51.61
-step
-  talk Cliffwatcher Longhorn##10537
-  accept Pacify the Centaur##4841 |goto Thousand Needles 45.67,50.74
-step
-  click Wanted Poster - Arnak Grimtotem##176115
-  accept WANTED: Arnak Grimtotem##5147 |goto Thousand Needles 46,50.86
 step
   talk Jandia##4877
   accept Stolen Freewind Supplies##98069 |goto Thousand Needles 46.21,51.51
@@ -114,6 +111,9 @@ step
 step
   note Return the Alien Egg to Hagar Lightninghoof in Freewind Post.
   collect Alien Egg##12467 |q 4821 |goto Thousand Needles 52.34,55.25
+step
+  click Wanted Poster - Arnak Grimtotem##176115
+  accept WANTED: Arnak Grimtotem##5147 |goto Thousand Needles 46,50.86
 step
   talk Hagar Lightninghoof##10539
   turnin Alien Egg##4821 |goto Thousand Needles 44.64,50.29
@@ -186,14 +186,14 @@ step
   talk Cliffwatcher Longhorn##10537
   turnin Pacify the Centaur##4841 |goto Thousand Needles 45.67,50.74
 step
+  talk Cliffwatcher Longhorn##10537
+  accept Grimtotem Spying##5064 |goto Thousand Needles 45.67,50.74
+step
   talk Jandia##4877
   turnin Stolen Freewind Supplies##98069 |goto Thousand Needles 46.21,51.51
 step
   talk Jandia##4877
   turnin Stop the Screeching##98070 |goto Thousand Needles 46.21,51.51
-step
-  talk Cliffwatcher Longhorn##10537
-  accept Grimtotem Spying##5064 |goto Thousand Needles 45.67,50.74
 step
   talk Dorn Plainstalker##2986
   turnin Test of Endurance##1150 |goto Thousand Needles 53.95,41.49
@@ -347,21 +347,21 @@ step
   talk Muln Earthfury##259118
   turnin The Broodmother##96261 |goto Mulgore 33.41,22.59 |tip {turninat}Mulgore
 step
-  only level>=30
-  talk Regthar Deathgate##3389
-  accept The Kolkar of Desolace##1362 |goto The Barrens 45.34,28.41
-step
   only haveq(1148)
   talk Korran##3428
   turnin Parts of the Swarm##1148 |goto The Barrens 51.07,29.63 |tip {turninat}The Barrens
 step
-  only level>=29
-  talk Korran##3428
-  accept The Swarm Grows##1145 |goto The Barrens 51.07,29.63
-step
   only completed(1148)
   talk Korran##3428
   accept Parts of the Swarm##1184 |goto The Barrens 51.07,29.63
+step
+  only level>=30
+  talk Regthar Deathgate##3389
+  accept The Kolkar of Desolace##1362 |goto The Barrens 45.34,28.41
+step
+  only level>=29
+  talk Korran##3428
+  accept The Swarm Grows##1145 |goto The Barrens 51.07,29.63
 step
   only Warlock completed(4782) level>=31
   talk Menara Voidrender##6266

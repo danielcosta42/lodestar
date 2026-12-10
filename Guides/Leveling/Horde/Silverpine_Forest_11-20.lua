@@ -5,13 +5,16 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "817ff545",
+	rev = "127ea4da",
 }, [[
 step
   ding 10
 step
   talk Dalar Dawnweaver##1938
   accept Prove Your Worth##421 |goto Silverpine Forest 44.2,39.81
+step
+  talk High Executor Hadrec##1952
+  accept The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
 step
   only level>=10
   talk High Executor Hadrec##1952
@@ -23,6 +26,9 @@ step
   only Undead level>=10
   talk Deathguard Podrig##6389
   accept Supplying the Sepulcher##6321 |goto Silverpine Forest 43.42,41.68
+step
+  note {fp}Karos Razok
+  goto Silverpine Forest 45.62,42.6 |tip {vendor}
 step
   only Undead haveq(6321)
   note Bring Podrig's Order to Karos Razok.
@@ -133,12 +139,6 @@ step
   talk Apothecary Renferrel##1937
   accept Return to Quinn (Again)##91921 |goto Silverpine Forest 42.8,40.86
 step
-  talk High Executor Hadrec##1952
-  accept The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
-step
-  talk Shadow Priest Allister##2121
-  accept Border Crossings##477 |goto Silverpine Forest 43.98,40.93
-step
   note Bring 6 Glutton Shackles and 3 Darksoul Shackles to Dalar Dawnweaver at the Sepulcher.
   collect 3 Darksoul Shackle##3157 |q 423/2 |goto Silverpine Forest 43.53,32.14 |tip {dropsfrom}Moonrage Darksoul
   collect 6 Glutton Shackle##3156 |q 423 |goto Silverpine Forest 46.63,28.36 |tip {dropsfrom}Moonrage Glutton
@@ -172,8 +172,18 @@ step
   talk High Executor Hadrec##1952
   turnin The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
 step
-  note {fp}Karos Razok
-  goto Silverpine Forest 45.62,42.6 |tip {vendor}
+  talk High Executor Hadrec##1952
+  accept The Decrepit Ferry##438 |goto Silverpine Forest 43.42,40.86
+step
+  talk Shadow Priest Allister##2121
+  accept Border Crossings##477 |goto Silverpine Forest 43.98,40.93
+step
+  note Go to the Decrepit Ferry.
+  click Corpse Laden Boat##1593
+  turnin The Decrepit Ferry##438 |goto Silverpine Forest 58.44,34.9
+step
+  click Corpse Laden Boat##1593
+  accept Rot Hide Clues##439 |goto Silverpine Forest 58.44,34.9
 step
   note Kill Grimson the Pale and bring his head to Dalar Dawnweaver at the Sepulcher.
   collect Head of Grimson##3634 |q 424 |goto Silverpine Forest 58.58,44.86 |tip {dropsfrom}Grimson the Pale
@@ -192,14 +202,14 @@ step
   click Dalaran Crate##1627
   accept Maps and Runes##478 |goto Silverpine Forest 49.89,60.33
 step
-  only level>=12
-  talk Deathstalker Faerleia##2058
-  accept Pyrewood Ambush##452 |goto Silverpine Forest 46.5,74.39
-step
   only haveq(99)
   note Bring 6 Pyrewood Shackles to Dalar Dawnweaver at the Sepulcher.
   kill Pyrewood Watcher##1891 |q 99 |goto Silverpine Forest 45.35,72.52 |elite
   collect 6 Pyrewood Shackle##3218 |q 99 |goto Silverpine Forest 45.35,72.52
+step
+  only level>=12
+  talk Deathstalker Faerleia##2058
+  accept Pyrewood Ambush##452 |goto Silverpine Forest 46.5,74.39
 step
   only haveq(452)
   note Help Deathstalker Faerleia kill the Pyrewood Council.
@@ -216,9 +226,6 @@ step
 step
   talk Shadow Priest Allister##2121
   accept Dalar's Analysis##481 |goto Silverpine Forest 43.98,40.93
-step
-  talk High Executor Hadrec##1952
-  accept The Decrepit Ferry##438 |goto Silverpine Forest 43.42,40.86
 step
   only completed(99)
   talk Dalar Dawnweaver##1938
@@ -240,13 +247,6 @@ step
 step
   talk Shadow Priest Allister##2121
   accept Ambermill Investigations##479 |goto Silverpine Forest 43.98,40.93
-step
-  note Go to the Decrepit Ferry.
-  click Corpse Laden Boat##1593
-  turnin The Decrepit Ferry##438 |goto Silverpine Forest 58.44,34.9
-step
-  click Corpse Laden Boat##1593
-  accept Rot Hide Clues##439 |goto Silverpine Forest 58.44,34.9
 step
   note Obtain 8 Dalaran Pendants for Shadow Priest Allister at the Sepulcher.
   collect 8 Dalaran Pendant##3354 |q 479 |goto Silverpine Forest 58.65,63.2 |tip {dropsfrom}Dalaran Protector, Dalaran Mage, Dalaran Conjuror

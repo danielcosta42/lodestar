@@ -5,21 +5,23 @@ ns:RegisterGuide("Leveling/Alliance/Winterspring (54-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Silithus (57-60)",
-	rev = "1a903c4e",
+	rev = "4a72bfdc",
 }, [[
-step
-  only completed(92008) level>=54
-  talk Nami##228216
-  accept Crate Expectations##92009 |goto Winterspring 61.33,36.92
 step
   ding 53
 step
+  talk Umi Rumplesnicker##10305
+  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
+step
+  only level>=55
+  talk Evie Whirlbrew##11188
+  accept Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
+step
+  talk Meggi Peppinrocker##11754
+  accept Trouble in Winterspring!##6603 |goto Winterspring 60.66,38.17
+step
   note {fp}Maethrya
   goto Winterspring 62.33,36.61 |tip {vendor}
-step
-  only completed(3908)
-  talk Donova Snowden##9298
-  accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
 step
   only completed(4808)
   talk Felnok Steelspring##10468
@@ -33,16 +35,6 @@ step
   talk Felnok Steelspring##10468
   turnin Chillwind Horns##4809 |goto Winterspring 61.63,38.61
 step
-  talk Umi Rumplesnicker##10305
-  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
-step
-  only level>=55
-  talk Evie Whirlbrew##11188
-  accept Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
-step
-  talk Meggi Peppinrocker##11754
-  accept Trouble in Winterspring!##6603 |goto Winterspring 60.66,38.17
-step
   only level>=53
   talk Wynd Nightchaser##11079
   accept The Ruins of Kel'Theril##5244 |goto Winterspring 51.97,30.39
@@ -54,6 +46,10 @@ step
 step
   note Collect 10 Thick Yeti Furs for Umi Rumplesnicker in Everlook.
   collect 10 Thick Yeti Fur##12366 |q 3783 |goto Winterspring 43.59,38.51 |tip {dropsfrom}Rogue Ice Thistle, Ice Thistle Yeti
+step
+  only completed(3908)
+  talk Donova Snowden##9298
+  accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
 step
   note Find Donova Snowden near the hot springs in Winterspring.
   talk Donova Snowden##9298
@@ -73,6 +69,9 @@ step
   talk Umi Rumplesnicker##10305
   turnin Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
 step
+  talk Umi Rumplesnicker##10305
+  accept Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
+step
   only level>=55
   talk Harlo Wigglesworth##11755
   accept A Little Luck##6606 |goto Winterspring 61.12,38.43
@@ -85,8 +84,9 @@ step
   talk Innkeeper Vizzie##11118
   accept Unfrozen Deliveries##93406 |goto Winterspring 61.36,38.83
 step
-  talk Umi Rumplesnicker##10305
-  accept Are We There, Yeti?##977 |goto Winterspring 60.88,37.62
+  only level>=55
+  talk Witch Doctor Mau'ari##10307
+  accept Luck Be With You##969 |goto Winterspring 61.92,38.3
 step
   only haveq(6606)
   note Speak with Witch Doctor Mau'ari in Everlook.
@@ -214,9 +214,9 @@ step
   talk Umaron Stragarelm##11757
   accept Halt the Hail##97490 |goto Winterspring 61.86,38.23
 step
-  only level>=55
-  talk Witch Doctor Mau'ari##10307
-  accept Luck Be With You##969 |goto Winterspring 61.92,38.3
+  only completed(92008) level>=54
+  talk Nami##228216
+  accept Crate Expectations##92009 |goto Winterspring 61.33,36.92
 step
   only haveq(92859)
   note Bring 5 Winterspring Chimaera Fur and 5 Winterspring Owl Feathers to Evie Whirlbrew.

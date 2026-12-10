@@ -5,13 +5,16 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "1bcf2733",
+	rev = "a362f150",
 }, [[
+step
+  ding 28
 step
   click Dragonmaw Armaments##672330
   accept Forced Disarmament##98293 |goto Wetlands 58.86,45.15
 step
-  ding 28
+  click Tattered Spellbook##671518
+  accept Old Habits##98223 |goto Wetlands 53.51,54.59
 step
   only completed(299) level>=31
   talk Prospector Whelgar##1077
@@ -53,22 +56,16 @@ step
   note Collect 30 Dragonmaw Armaments in Dragonmaw Retreat, then bring them to Captain Stoutfist in Menethil Keep.
   collect 30 Dragonmaw Armaments##280369 |q 98293 |goto Wetlands 70.17,47.99
 step
-  click Tattered Spellbook##671518
-  accept Old Habits##98223 |goto Wetlands 53.51,54.59
-step
   only completed(98245) completed(98246) haveq(98291)
   talk Howin Kindfeather##270637
   turnin Death to the Dragonmaw##98291 |goto Wetlands 49.36,42.13
 step
-  only level>=30
-  talk Motley Garmason##1074
-  accept The Dark Iron War##303 |goto Wetlands 49.67,18.23
-step
   talk Rhag Garmason##1075
   accept The Thandol Span##631 |goto Wetlands 49.9,18.24
 step
-  talk Ashlan Stonesmirk##1073
-  accept Bring Back a Bang##88756 |goto Wetlands 50.05,18.17
+  only level>=30
+  talk Motley Garmason##1074
+  accept The Dark Iron War##303 |goto Wetlands 49.67,18.23
 step
   talk Captive Fire Elemental##271481
   accept Spark of Freedom##87491 |goto Wetlands 45.67,16.68
@@ -96,6 +93,9 @@ step
   talk Rhag Garmason##1075
   accept The Thandol Span##633 |goto Wetlands 49.9,18.24
 step
+  talk Ashlan Stonesmirk##1073
+  accept Bring Back a Bang##88756 |goto Wetlands 50.05,18.17
+step
   only haveq(303)
   note Motley Garmason at Dun Modr wants you to kill 10 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.
   kill Dark Iron Dwarf##1051 |q 303/1 |goto Wetlands 59.93,23.02 |elite
@@ -107,9 +107,6 @@ step
   only completed(299) completed(98216) level>=32
   talk Prospector Whelgar##1077
   accept Gleaning Our Future##98310 |goto Wetlands 38.81,52.39
-step
-  talk Harlo Barnaby##2097
-  accept Fall of Dun Modr##472 |goto Wetlands 10.85,55.9
 step
   only completed(289)
   talk First Mate Fitzsimmons##1239
@@ -128,6 +125,9 @@ step
   only completed(464) completed(98221)
   talk Captain Stoutfist##2104
   accept Nek'rosh's Gambit##465 |goto Wetlands 9.86,57.49
+step
+  talk Harlo Barnaby##2097
+  accept Fall of Dun Modr##472 |goto Wetlands 10.85,55.9
 step
   only completed(289)
   note Get the Intrepid Strongbox Key from Captain Halyndor.

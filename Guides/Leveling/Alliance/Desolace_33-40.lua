@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Badlands (37-43)",
-	rev = "b325dc28",
+	rev = "4b38192e",
 }, [[
 step
   ding 32
@@ -217,16 +217,16 @@ step
   turnin Gizelton Caravan##5943 |goto Desolace 60.86,61.86
 step
   only level>=34
-  talk Hornizz Brimbuzzle##6019
-  accept Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
-step
-  only level>=34
   talk Melizza Brimbuzzle##12277
   accept Get Me Out of Here!##6132 |goto Desolace 33.95,53.5
 step
   only haveq(6132)
   note Escort Melizza Brimbuzzle, then speak with Hornizz Brimbuzzle at the Kodo Graveyard in Desolace.
   goto Desolace 40.15,61.58 |tip Melizza Brimbuzzle escorted to safety
+step
+  only level>=34
+  talk Hornizz Brimbuzzle##6019
+  accept Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
 step
   only haveq(6132)
   talk Hornizz Brimbuzzle##6019

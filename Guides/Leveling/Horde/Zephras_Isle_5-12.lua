@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Zephras Isle (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "8ad86ac3",
+	rev = "f2176220",
 }, [[
 step
   only level>=1
@@ -80,17 +80,6 @@ step
   talk Blademaster Ren##251964
   turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
 step
-  only completed(92461)
-  talk Dalia the Collector##251363
-  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
-step
-  only Skyborne
-  talk Myriaal Mistwake##263113
-  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
-step
-  talk Halaan Hawk-Eye##257554
-  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
-step
   only haveq(92462)
   note Slay 8 Pesky Cirrusflies in Thendal Grove.
   kill Pesky Cirrusfly##251169 |q 92462 |goto Zephras Isle 45.65,27
@@ -102,6 +91,17 @@ step
   only completed(92462)
   talk Elatrell Featherlight##251368
   accept The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
+step
+  only completed(92461)
+  talk Dalia the Collector##251363
+  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
+step
+  only Skyborne
+  talk Myriaal Mistwake##263113
+  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
+step
+  talk Halaan Hawk-Eye##257554
+  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
 step
   only haveq(93552)
   note Collect 15 Windstone Clusters from Raw Windstones in Thendal Grove.
@@ -244,9 +244,6 @@ step
   talk Constable Aonda##251523
   turnin The Next Step##92472 |goto Zephras Isle 45.67,45.5
 step
-  talk Illaya Amberwind##251902
-  accept The Windshapers##92595 |goto Zephras Isle 43.51,44.77
-step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96652) not completed(96656) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96652) not haveq(96656) not haveq(96659)
   note Speak to Raan Wildwind near Shen'dar Village.
   talk Raan Wildwind##263664
@@ -255,6 +252,9 @@ step
   only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   talk Raan Wildwind##263664
   accept The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
+step
+  talk Illaya Amberwind##251902
+  accept The Windshapers##92595 |goto Zephras Isle 43.51,44.77
 step
   note Speak with Illaya Amberwind and Coriella Calmbreeze in Shen'dar Village.
   talk Illaya Amberwind##251902 |q 92514/1 |goto Zephras Isle 43.51,44.77
@@ -266,6 +266,12 @@ step
   only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   note Sit near Raan's Basic Campfire and wait until you receive the Boosted Rest buff.
   click Basic Campfire##460003 |q 96101 |goto Zephras Isle 41.73,44.78
+step
+  talk Illaya Amberwind##251902
+  turnin The Windshapers##92595 |goto Zephras Isle 43.51,44.77
+step
+  talk Illaya Amberwind##251902
+  accept Meddlesome Mages##94411 |goto Zephras Isle 43.51,44.77
 step
   only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   talk Raan Wildwind##263664
@@ -281,20 +287,8 @@ step
   talk Constable Aonda##251523
   accept The Criminal Element##92517 |goto Zephras Isle 45.67,45.5
 step
-  talk Taleen Shimmerthread##251991
-  accept A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
-step
   talk Indari Sunseam##251993
   accept The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
-step
-  talk Zerril Softbreeze##251905
-  accept Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
-step
-  talk Illaya Amberwind##251902
-  turnin The Windshapers##92595 |goto Zephras Isle 43.51,44.77
-step
-  talk Illaya Amberwind##251902
-  accept Meddlesome Mages##94411 |goto Zephras Isle 43.51,44.77
 step
   talk Teeri Wellwind##251906
   accept Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
@@ -308,8 +302,14 @@ step
   talk Indari Sunseam##251993
   turnin The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
 step
+  talk Taleen Shimmerthread##251991
+  accept A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
+step
   note Slay 6 High Order Apprentices in Shen'dar Highlands.
   kill High Order Apprentice##257521 |q 94411 |goto Zephras Isle 46.1,39.39
+step
+  talk Zerril Softbreeze##251905
+  accept Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96655) not haveq(96658) not haveq(96661)
   note Speak with Zerril Softbreeze in Shen'dar Village to learn to become a cook.
@@ -556,9 +556,9 @@ step
   talk Nyalah Brightfire##257006
   turnin Crab Season##93317 |goto Zephras Isle 60.64,72.66
 step
-  only Skyborne Warrior
-  talk Seena Skybreaker##252377
-  accept The Skybreaker Bulwark##94003 |goto Zephras Isle 59.89,72.87
+  only Skyborne Druid
+  talk Lotheluum Starbreeze##252359
+  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
 step
   only not Orc not Skyborne not Troll not Undead
   talk Ayessa Dawnsinger##251968
@@ -596,10 +596,6 @@ step
   only Shaman not Orc not Tauren not Troll not Undead not completed(1524) not haveq(1524)
   talk Olariaan Swiftburn##268592
   accept Call of Fire##97244 |goto Zephras Isle 51.24,86.19
-step
-  only Skyborne Druid
-  talk Lotheluum Starbreeze##252359
-  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
 step
   only not Orc not Skyborne not Troll not Undead
   note Report to Valennia Stormfist and let her know that the Windshapers are with them in their fight against the Al'Aketh.
@@ -782,6 +778,10 @@ step
   only not Orc not Skyborne not Troll not Undead
   talk Dead Cultist##253372
   accept Unfortunate News##92644 |goto Zephras Isle 56.29,59.2
+step
+  only Skyborne Warrior
+  talk Seena Skybreaker##252377
+  accept The Skybreaker Bulwark##94003 |goto Zephras Isle 59.89,72.87
 step
   note Speak with Alvarion Windfield in Valanaar.
   talk Alvarion Windfield##252448

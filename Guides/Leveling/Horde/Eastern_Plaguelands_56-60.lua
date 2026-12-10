@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Eastern Plaguelands (56-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Winterspring (54-60)",
-	rev = "e4108e21",
+	rev = "b0c8f63d",
 }, [[
 step
   ding 55
@@ -159,10 +159,6 @@ step
   talk Caretaker Alen##11038
   accept The Restless Souls##5281 |goto Eastern Plaguelands 69.93,53.72
 step
-  only level>=55
-  talk Rohan the Assassin##16131
-  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
-step
   only completed(5464) level>=57
   talk Leonid Barthalomew the Revered##11036
   accept Soulbound Keepsake##5465 |goto Eastern Plaguelands 71.89,48.29
@@ -176,8 +172,8 @@ step
   accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
 step
   only level>=55
-  talk Korfax, Champion of the Light##16112
-  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
+  talk Rohan the Assassin##16131
+  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
 step
   only level>=55
   talk Emmisary Gormok##17072
@@ -223,6 +219,10 @@ step
   only haveq(9126)
   talk Rohan the Assassin##16131
   turnin Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
+  only level>=55
+  talk Korfax, Champion of the Light##16112
+  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
 step
   note Kill Infiltrator Hameya. Use his key on the Mound of Dirt behind the Undercroft.
   collect Hameya's Key##15767 |q 6024 |goto Eastern Plaguelands 61.96,11.11 |tip {dropsfrom}Infiltrator Hameya

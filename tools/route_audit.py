@@ -59,6 +59,7 @@ PERTO = 60        # o NPC do passo nasce a até isto do `|goto`
 IDA = 1500        # ida e volta só para um ponto (voo, viagem)
 GANHO = 50        # e o quanto antecipar a entrega tem de encurtar a rota de alguém (fora do NPC)
 TOLERA = 30       # o quanto ela pode alongar a de outro (o arredondamento das contas)
+VOLTAS = 4        # as voltas de aceites e entregas na passada final
 HUB = 150         # a mesma visita: os passos seguidos a até isto do NPC de entrega (o vilarejo)
 
 CLASSES = ("WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID")
@@ -80,6 +81,11 @@ POR_RACA = {
 INICIO = {"HUMAN": "Elwynn Forest", "DWARF": "Dun Morogh", "GNOME": "Dun Morogh", "NIGHTELF": "Teldrassil",
           "ORC": "Durotar", "TROLL": "Durotar", "TAUREN": "Mulgore", "SCOURGE": "Tirisfal Glades",
           "SKYBORNE": "Zephras Isle"}
+# quem dá a primeira quest de cada raça, ao lado de onde ela nasce: a chegada do guia inicial (sem ela, ir ao
+# primeiro passo não custava nada, e a passada punha qualquer aceite no começo: Dun Morogh começava em Talin
+# Keeneye, 358 jd a oeste de Sten Stoutarm, e voltava a ele)
+NASCE = {"HUMAN": 823, "DWARF": 658, "GNOME": 658, "NIGHTELF": 2079, "ORC": 10176, "TROLL": 10176,
+         "TAUREN": 2981, "SCOURGE": 1568, "SKYBORNE": 251362}
 
 # o voo que cada raça conhece ao nascer: o da capital (a Skyborne, nenhum)
 VOO_INICIAL = {"ORC": "Orgrimmar", "TROLL": "Orgrimmar", "TAUREN": "Thunder Bluff", "SCOURGE": "Undercity",
@@ -216,6 +222,14 @@ def inicio(raca, faccao):
             if melhor is None or lo < melhor[0]:
                 melhor = (lo, k)
     return melhor and melhor[1]
+
+
+def nasce(raca):
+    """(ponto de mundo, zona) onde a raça nasce: o NPC de NASCE na zona de INICIO; None sem spawn lá."""
+    zona = INICIO[raca]
+    sp = ((N.get(str(NASCE.get(raca))) or {}).get("spawns") or {}).get(str(AREA.get(zona))) or []
+    pt = next((mundo(zona, s[0], s[1]) for s in sp if s and s[0] >= 0), None)
+    return (pt, zona) if pt else None
 
 
 @functools.lru_cache(maxsize=None)
@@ -486,7 +500,7 @@ def rota(feitos, fac, voos0, chegada=None):
 
 class Perfil:
     """Um raça × classe na entrada de um guia: o estado dele ali (`foto`), de onde chega (`chegada`, o último ponto
-    do guia de antes na cadeia) e o que fez no guia (`feitos`)."""
+    do guia de antes na cadeia, ou onde a raça nasce) e o que fez no guia (`feitos`)."""
     __slots__ = ("nome", "fac", "raca", "classe", "foto", "feitos", "chegada")
 
     def __init__(s, nome, fac, raca, classe, foto, feitos, chegada=None):
@@ -586,9 +600,9 @@ def _combinacoes():
 
 
 def _perfis(so_fac=None):
-    """{guia: [Perfil]}: cada raça × classe (`_combinacoes`) pela cadeia `next` desde o guia inicial dela; o guia
-    que nenhuma cadeia alcança, por todo raça × classe da facção, do `ding` da entrada dele (ou do começo da
-    faixa)."""
+    """{guia: [Perfil]}: cada raça × classe (`_combinacoes`) pela cadeia `next` desde o guia inicial dela, que ela
+    começa de onde nasce (`nasce`); o guia que nenhuma cadeia alcança, por todo raça × classe da facção, do `ding`
+    da entrada dele (ou do começo da faixa)."""
     por_guia, vistos, combinacoes = defaultdict(list), set(), _combinacoes()
     for fac, racas in combinacoes.items():
         if so_fac and fac != so_fac:
@@ -596,7 +610,7 @@ def _perfis(so_fac=None):
         for raca, classes in racas.items():
             for classe in classes:
                 j = Jogador(fac, raca, classe)
-                k, cadeia, ult = inicio(raca, fac), set(), None
+                k, cadeia, ult = inicio(raca, fac), set(), nasce(raca)
                 while k and k in GUIAS and k not in cadeia:
                     cadeia.add(k)
                     foto = j.foto()
@@ -752,6 +766,12 @@ def _visita(passos, i, E):
     return list(range(a, b + 1))
 
 
+def _na_hora(q):
+    """A quest `q` é de escolta ou com tempo (a que o banco não tem, não)."""
+    qq = Q.get(str(q))
+    return bool(qq) and na_hora(qq)
+
+
 def _janelas(passos):
     """[(a, u, quest, com tempo?)]: do aceite (passo `a`) da quest com tempo ou de escolta ao passo `u` que a entrega
     (ou, da escolta, que a faz). Ali não entra nada: ela falha se o jogador demora ou sai."""
@@ -794,7 +814,7 @@ def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False):
         dela, o passo `u` de só entregar (Guile of the Raptor, de Gor'mul a Tor'gan); None se fica."""
         out, ali = [], passos[k].pts[-1][0] if passos[k].pts else E
         for a, _, _ in passos[k].accepts:
-            if na_hora(Q.get(str(a)) or {}):     # o aceite de quest com tempo ou escolta fica onde está
+            if _na_hora(a):     # o aceite de quest com tempo ou escolta fica onde está
                 return None
             u = next((u for u in range(k + 1, len(passos)) if any(t[0] == a for t in passos[u].turnins)), None)
             if u is None or not passos[u].pts or not _perto(passos[u].pts[-1][0], ali, VOLTA) or \
@@ -839,7 +859,7 @@ def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False):
                                                                          for pt in pu.pts)):
                     continue
                 if not pede(pu) & {t[0] for t in pk.turnins} or \
-                        any(na_hora(Q.get(str(a)) or {}) for a, _, _ in pu.accepts):
+                        any(_na_hora(a) for a, _, _ in pu.accepts):
                     continue                      # (a escolta e a com tempo se aceitam por último, de propósito)
                 if fora or not vai(u):
                     return None, "o passo %d, a seguinte dela no mesmo lugar, fica e leva a rota lá de qualquer jeito" \
@@ -1098,8 +1118,8 @@ def plano(perfis, passos, i, q, onde, m, junto=False, base=None, pre=None):
 def voo_no_lugar(perfis, passos):
     """O passo `{fp}` sem `only` vai, entre o lugar dele, o começo do guia e os de antes de um passo cujo caminho passa
     a até DESVIO do mestre, ao primeiro onde cada perfil do guia anda até VOO_FOLGA acima do lugar de menor rota
-    somada, cada um desde a chegada (aprender o voo cedo vale; a conta não sabe): o lugar dele, se cabe nisso e vem
-    antes; senão, o primeiro que cabe e em que a soma cai GANHO. Nenhum perfil anda
+    somada, cada um desde a chegada, encurte ou não (aprender o voo cedo vale; a conta não sabe: em Duskwood o
+    jogador falava com Madame Eva, a 50 jd de Felicia Maline, 80 passos antes do voo). Nenhum perfil anda
     mais de TOLERA nem perde nada do que o `plano` prova, e o caminho que a simulação não cobre não alonga
     (`outro_estado`). Não entra entre o aceite e a entrega de quest com tempo nem no caminho da escolta. O roteador
     não sabe quem anda cada passo nem de onde o jogador chega: em Teldrassil 48-55 punha o voo depois de Daryn, entre
@@ -1137,12 +1157,21 @@ def voo_no_lugar(perfis, passos):
         lugares.append((k, novo, c))
     lugares.sort(key=lambda x: x[0])
     melhor = min(lugares, key=lambda x: sum(y[0] for y in x[2]))[2]
-    s0 = sum(x[0] for x in agora)
-    k, novo, _ = next((x for x in lugares if (x[0] == f or s0 - sum(y[0] for y in x[2]) >= GANHO) and
-                       all(y[0] <= m[0] + VOO_FOLGA for y, m in zip(x[2], melhor))), (f, passos, agora))
+    k, novo, _ = next((x for x in lugares if all(y[0] <= m[0] + VOO_FOLGA for y, m in zip(x[2], melhor))),
+                      (f, passos, agora))
     if k == f:
         return passos, False
     return le_corpo(_corpo(novo)), True
+
+
+def _usa(p, q):
+    """O passo usa a quest: cita (`_cita`) ou é o de explorar que a nota dela faz (`POR_NOTA`)."""
+    return _cita(p, q) or any(q in POR_NOTA.get(n, ()) for n in p.notas if not (p.faz or p.accepts or p.turnins))
+
+
+def _entrada(passos):
+    """1 se o guia abre no `ding` da entrada (o nível de quem o guia supõe): nada vai para antes dele; senão 0."""
+    return int(bool(passos) and bool(passos[0].ding) and not passos[0].pts)
 
 
 def _so_pegar(p):
@@ -1153,27 +1182,50 @@ def _so_pegar(p):
         all("|q " not in ln for ln in p.linhas)
 
 
+def _tirar(andou, S, E):
+    """O quanto tirar o passo `S` (em `E`) poupa, somado, a quem o anda: o desvio entre os passos com ponto que cada
+    um anda antes e depois dele (Barbecued Buzzard Wings, em Badlands, ficava ao lado de Martek, que só quem fez a
+    1106 anda; a ida de Lotwil a Rigglefuzz era dela). None se a algum falta o vizinho."""
+    tot = 0.0
+    for fs, _ in andou.values():
+        n = next((n for n, (p, _, _, _) in enumerate(fs) if p is S), None)
+        if n is None:
+            continue
+        a = next((p.pts[-1][:2] for p, _, _, _ in reversed(fs[:n]) if p.pts), None)
+        b = next((p.pts[0][:2] for p, _, _, _ in fs[n + 1:] if p.pts), None)
+        d = _desvio(a, E, b, None, set()) if a and b else None
+        if d is None:
+            return None
+        tot += d
+    return tot
+
+
 def aceite_no_caminho(perfis, passos, base, pre):
-    """O passo de só pegar quest (`_so_pegar`, num lugar só) vai para antes, ao lugar de menor rota somada dos perfis
-    entre os de antes dele por onde o caminho passa a até DESVIO de quem a dá (o jogador passa por Kirge, em Camp
-    Taurajo, ao chegar de Mulgore; a Barrens mandava o tauren lá depois, do norte, só para pegar Journey to the
-    Crossroads). Vale se a soma cai GANHO e, como no `plano`, nenhum perfil anda mais de TOLERA (somadas as mudanças,
-    contra `base`), perde uma entrega ou um aceite, pega a quest antes do nível (o do jogo ou mais de LV_ACIMA acima
-    dele: a regra do roteador) ou do pré-requisito, entrega antes do objetivo, para numa entrega sem a quest ou passa
-    de DIARIO quests, e o caminho que a simulação não cobre não alonga (`outro_estado`). Não passa da entrega de um
-    pré-requisito (`preSingle`/`preGroup`, o `completed()` do `only`), do aceite de uma quest que exclui a dela
-    (`exclusiveTo`) nem de um passo que a cita (o `haveq` dela, que o jogo pularia). A quest com tempo ou de
-    escolta fica, e nada entra no caminho de uma. Uma de cada vez, em duas voltas pelo guia. (os passos, quantos
-    moveu)."""
+    """O passo de só pegar quest (`_so_pegar`, num lugar só) vai ao lugar de menor rota somada dos perfis entre os
+    por onde o caminho passa a até DESVIO de quem a dá, antes dele ou depois, até o primeiro passo que usa a quest
+    (`_usa`): Avenge My Village, na Barrens, era uma ida de Walton a Makaba e de lá a Regthar, e o jogador fala com
+    Seereth, a 11 jd de Makaba, antes de ir aos Grimtotem. Vale se a soma cai GANHO e, como no `plano`, nenhum perfil
+    anda mais de TOLERA acima da rota de antes da passada (`base`: a passada pode desfazer o que um aceite levado
+    antes deu a um perfil, se dá mais aos outros — Centaur Bracers, levada ao começo, ficou longe das braçadeiras
+    depois de mudarem a ida à capital), perde uma entrega ou um aceite, pega a quest antes do nível (o do jogo ou
+    mais de LV_ACIMA acima dele: a regra do roteador) ou do pré-requisito, entrega antes do objetivo, para numa
+    entrega sem a quest ou passa de DIARIO quests, e o caminho que a simulação não cobre não alonga
+    (`outro_estado`).
+    Para antes, não passa da entrega de um pré-requisito (`preSingle`/`preGroup`, o `completed()` do `only`) nem de
+    um passo que a cita (o `haveq` dela, que o jogo pularia); para nenhum lado, do aceite de uma quest que exclui a
+    dela ou que ela exclui (`exclusiveTo`, que no banco nem sempre vem dos dois lados), do `ding` da entrada (quem
+    chega abaixo dele não pega a quest de `only level>=`: Tanaris punha cinco antes do `ding 40`) nem do último
+    ponto do guia (de onde o próximo começa). A quest com tempo ou de escolta fica, e nada entra no caminho de uma.
+    Uma de cada vez, em até três voltas pelo guia. (os passos, quantos moveu)."""
     movidos = 0
-    for _ in range(2):                            # a segunda volta: o que uma mudança abriu
+    for _ in range(3):                            # as outras voltas: o que uma mudança abriu
         mudou, i, tentados = False, 0, set()
         andou = {(pf.fac, pf.nome): pf.anda(passos) for pf in perfis}
         agora = [andou[pf.fac, pf.nome][1] for pf in perfis]
         s0 = sum(c[0] for c in agora)
         while i < len(passos):
             S, i = passos[i], i + 1
-            if not _so_pegar(S) or not S.pts or any(na_hora(Q.get(str(a)) or {}) for a, _, _ in S.accepts):
+            if not _so_pegar(S) or not S.pts or any(_na_hora(a) for a, _, _ in S.accepts):
                 continue
             E = S.pts[-1][:2]
             chave = "\n".join(S.texto)
@@ -1181,11 +1233,12 @@ def aceite_no_caminho(perfis, passos, base, pre):
                 continue
             tentados.add(chave)
             resto = passos[:i - 1] + passos[i:]
-            a0 = next((p.pts[-1][:2] for p in reversed(resto[:i - 1]) if p.pts), None)
-            b0 = next((p.pts[0][:2] for p in resto[i - 1:] if p.pts), None)
-            d0 = _desvio(a0, E, b0, None, set()) if a0 and b0 else None
-            if not S.cond and d0 is not None and d0 < GANHO:
-                continue                          # no caminho de todos: tirar dali não poupa
+            ult = max((k for k, p in enumerate(resto) if p.pts), default=-1)
+            if ult < i - 1:
+                continue                          # o último ponto do guia: o próximo começa dele
+            d0 = _tirar(andou, S, E)
+            if d0 is not None and d0 < GANHO:
+                continue                          # tirar dali não poupa a soma GANHO
             qs = [a for a, _, _ in S.accepts]
             precisa = _ids(S.cond or "")          # o pré-requisito (ou o `completed()` do `only`) entregue antes
             exclui = set()                        # e a quest que exclui a dela (`exclusiveTo`), aceita antes
@@ -1193,10 +1246,14 @@ def aceite_no_caminho(perfis, passos, base, pre):
                 qa = Q.get(str(a)) or {}
                 precisa |= set(qa.get("preSingle") or ()) | set(qa.get("preGroup") or ())
                 exclui |= set(qa.get("exclusiveTo") or ())
+            fim = next((k for k in range(i - 1, len(resto)) if any(_usa(resto[k], q) for q in qs)), len(resto))
             janelas, melhor, ant = _janelas(resto), None, None
             pub = [t for t in _tokens(S.cond) if t.split()[-1] in PUBLICO]   # quem não é da classe/raça não muda
             anda_ = [all(Jogador(pf.fac, pf.raca, pf.classe).token(t) for t in pub) for pf in perfis]
-            for k in range(i - 1):
+            for k in range(_entrada(resto), min(fim, ult) + 1):
+                if k == i - 1:
+                    ant = None                    # o lugar dele: o par de vizinhos de depois é outro
+                    continue
                 a = next((p.pts[-1][:2] for p in reversed(resto[:k]) if p.pts), None)
                 b = next((p.pts[0][:2] for p in resto[k:] if p.pts), None)
                 if (a, b) == ant or b is None or any(ja < k <= u for ja, u, _, _ in janelas):
@@ -1205,10 +1262,12 @@ def aceite_no_caminho(perfis, passos, base, pre):
                 dv = 0 if a is None else _desvio(a, E, b, None, set())
                 if dv is None or dv > DESVIO:
                     continue
-                entre = resto[k:i - 1]            # os passos que passam a vir depois do aceite
-                if any(t[0] in precisa for p in entre for t in p.turnins) or \
-                        any(x[0] in exclui for p in entre for x in p.accepts) or \
-                        any(_cita(p, q) for p in entre for q in qs):
+                entre = resto[k:i - 1] if k < i - 1 else resto[i - 1:k]   # os que trocam de lado com o aceite
+                if any(x[0] in exclui or set(qs) & set((Q.get(str(x[0])) or {}).get("exclusiveTo") or ())
+                       for p in entre for x in p.accepts):
+                    continue
+                if k < i - 1 and (any(t[0] in precisa for p in entre for t in p.turnins) or
+                                  any(_cita(p, q) for p in entre for q in qs)):
                     continue                      # e não muda nada que dependa dela: o jogo não a daria ali
                 novo = resto[:k] + [S] + resto[k:]
                 anda1 = [pf.anda(novo) if ok else andou[pf.fac, pf.nome] for pf, ok in zip(perfis, anda_)]
@@ -1217,17 +1276,19 @@ def aceite_no_caminho(perfis, passos, base, pre):
                 if s0 - soma < GANHO or melhor and soma >= melhor[0]:
                     continue
                 if any(c1[1:3] != c0[1:3] or c1[3] > c0[3] or c1[4] > c0[4] or c1[5] > c0[5] or
-                       c1[6] > max(c0[6], DIARIO) or c1[0] > min(c0[0], base.get((pf.fac, pf.nome), c0[0])) + TOLERA
+                       c1[6] > max(c0[6], DIARIO) or c1[0] > base.get((pf.fac, pf.nome), c0[0]) + TOLERA
                        for pf, c0, c1 in zip(perfis, agora, c)):
                     continue
                 if outro_estado(perfis, passos, novo, andou, [fs for fs, _ in anda1], pre):
                     continue
-                melhor = (soma, novo)
-            if melhor:                            # o passo seguinte segue no índice i
+                melhor = (soma, novo, k)
+            if melhor:
                 passos, mudou, movidos = le_corpo(_corpo(melhor[1])), True, movidos + 1
                 andou = {(pf.fac, pf.nome): pf.anda(passos) for pf in perfis}
                 agora = [andou[pf.fac, pf.nome][1] for pf in perfis]
                 s0 = sum(c[0] for c in agora)
+                if melhor[2] > i - 1:
+                    i -= 1                        # foi para depois: o passo seguinte está agora no índice i - 1
         if not mudou:
             break
     return passos, movidos
@@ -1237,7 +1298,8 @@ def polir(limite=400):
     """A passada final do gerador (#151): guia a guia, a entrega que a auditoria acha pronta no caminho (PASSA) vai
     para antes do ponto onde a rota passa, se o `plano` serve a todo perfil do guia — uma de cada vez, auditando de
     novo depois de cada uma. Depois, com a mesma prova, a que custa lá um desvio médio (até IDA) e poupa mais do que
-    isso onde está. Antes, o voo (`voo_no_lugar`) e os aceites (`aceite_no_caminho`). Devolve quantas entregas moveu
+    isso onde está. Antes, o voo (`voo_no_lugar`) e os aceites (`aceite_no_caminho`); os aceites e as entregas
+    voltam, até VOLTAS vezes, enquanto as entregas mudam (um abre o outro). Devolve quantas entregas moveu
     (ou copiou); para sem escrever nada (`_mesma_cadeia`) se mudou como alguém chega a um guia."""
     carrega_guias()
     movidas, aceites, todos, novos = 0, 0, _perfis(), {}
@@ -1247,27 +1309,31 @@ def polir(limite=400):
         base = {n: r[0] for n, (_, r) in andou0.items()}    # a rota de cada um antes da passada
         pre = _antes(passos, andou0)
         passos, _ = voo_no_lugar(perfis, passos)
-        passos, n = aceite_no_caminho(perfis, passos, base, pre)
-        aceites += n
-        for desvio in (DESVIO, IDA):
-            for _ in range(limite):
-                achou = {}                        # (onde, ponto, passo da entrega, quest) -> o menor desvio
-                for pf in perfis:
-                    for p, q, onde, m, dv, _, _ in passa(pf.anda(passos)[0], pf.fac, pf.foto[4], desvio, pf.foto[0]):
-                        achou[(onde.i, m, p.i, q)] = min(dv, achou.get((onde.i, m, p.i, q), dv))
-                novo = None
-                for onde, m, i, q in sorted(achou):
-                    chave = (q, "\n".join(passos[i].texto), "\n".join(passos[onde].texto), m)
-                    if chave in tentadas:
-                        continue
-                    tentadas.add(chave)
-                    novo, _ = plano(perfis, passos, i, q, onde, m, achou[(onde, m, i, q)] <= PERTO, base, pre)
-                    if novo:
+        for _ in range(VOLTAS):                   # aceites e entregas, até as entregas pararem: um abre o outro
+            passos, n = aceite_no_caminho(perfis, passos, base, pre)   # (Luck Be With You, em Winterspring, depois
+            aceites, m0, tentadas = aceites + n, movidas, set()        # da entrega de A Little Luck levada antes;
+            for desvio in (DESVIO, IDA):                               # The Bloodsail Buccaneers, em Stranglethorn,
+                for _ in range(limite):
+                    achou = {}                    # (onde, ponto, passo da entrega, quest) -> o menor desvio
+                    for pf in perfis:
+                        for p, q, onde, m, dv, _, _ in passa(pf.anda(passos)[0], pf.fac, pf.foto[4], desvio,
+                                                             pf.foto[0]):
+                            achou[(onde.i, m, p.i, q)] = min(dv, achou.get((onde.i, m, p.i, q), dv))
+                    novo = None
+                    for onde, m, i, q in sorted(achou):
+                        chave = (q, "\n".join(passos[i].texto), "\n".join(passos[onde].texto), m)
+                        if chave in tentadas:
+                            continue
+                        tentadas.add(chave)
+                        novo, _ = plano(perfis, passos, i, q, onde, m, achou[(onde, m, i, q)] <= PERTO, base, pre)
+                        if novo:
+                            break
+                    if not novo:
                         break
-                if not novo:
-                    break
-                passos, tentadas = novo, set()    # o guia mudou: o que não dava antes pode dar agora
-                movidas += 1
+                    passos, tentadas = novo, set()   # o guia mudou: o que não dava antes pode dar agora
+                    movidas += 1
+            if movidas == m0:                     # pronta no caminho depois de um aceite levado antes)
+                break
         if passos is not GUIAS[k][2]:
             novos[k] = passos
     for k, passos in novos.items():               # a cadeia, antes de escrever: o guia que ela não prova fica

@@ -5,8 +5,10 @@ ns:RegisterGuide("Leveling/Alliance/Westfall (10-16)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dun Morogh (13-26)",
-	rev = "c471e081",
+	rev = "fcad8e4b",
 }, [[
+step
+  ding 9
 step
   only Human
   talk Quartermaster Lewis##491
@@ -15,8 +17,6 @@ step
   only level>=9
   talk Farmer Furlbrow##237
   accept The Forgotten Heirloom##64 |goto Westfall 59.95,19.36
-step
-  ding 9
 step
   only level>=9
   talk Verna Furlbrow##238
@@ -230,6 +230,9 @@ step
   talk Captain Grayson##392
   turnin Keeper of the Flame##103 |goto Westfall 30.01,86.02
 step
+  talk Captain Grayson##392
+  accept The Coast Isn't Clear##152 |goto Westfall 30.01,86.02
+step
   only haveq(139)
   note Search the empty jug next to the windmill for the next clue.
   click Old Jug##34
@@ -262,9 +265,6 @@ step
   talk Gryan Stoutmantle##234
   accept The Defias Brotherhood##65 |goto Westfall 56.33,47.52
 step
-  talk Captain Grayson##392
-  accept The Coast Isn't Clear##152 |goto Westfall 30.01,86.02
-step
   only level>=15
   talk Captain Grayson##392
   accept The Coastal Menace##104 |goto Westfall 30.01,86.02
@@ -286,9 +286,6 @@ step
   talk Captain Grayson##392
   turnin The Coast Isn't Clear##152 |goto Westfall 30.01,86.02
 step
-  talk Baros Alexston##1646
-  accept Humble Beginnings##399 |goto Stormwind City 57.74,47.86
-step
   only Skyborne haveq(93963)
   talk Highlord Bolvar Fordragon##1748
   turnin Exploring the Alliance##93963 |goto Stormwind City 80.21,38.35 |tip {turninat}Stormwind City
@@ -304,6 +301,9 @@ step
 step
   talk Manifest Clerk Philmor##268511
   accept Philmor's Favor##97220 |goto Stormwind City 30.49,28.75
+step
+  talk Baros Alexston##1646
+  accept Humble Beginnings##399 |goto Stormwind City 57.74,47.86
 step
   only Human Paladin completed(1642)
   note Search the Trade District of Stormwind for Stephanie Turner.

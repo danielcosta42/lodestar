@@ -5,14 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (22-29)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Elwynn Forest (22-28)",
-	rev = "782250ad",
+	rev = "7867bde8",
 }, [[
+step
+  ding 21
 step
   talk Karl Boran##1242
   accept Claws from the Deep##279 |goto Wetlands 8.32,58.57
-step
-  talk James Halloran##2094
-  accept Young Crocolisk Skins##484 |goto Wetlands 8.55,55.74
 step
   only completed(455) level>=23
   talk Valstag Ironjaw##2086
@@ -20,19 +19,6 @@ step
 step
   talk Valstag Ironjaw##2086
   accept Spoils of War##98197 |goto Wetlands 10.1,56.9
-step
-  only completed(455) haveq(473)
-  note Speak with Captain Stoutfist.
-  talk Captain Stoutfist##2104
-  turnin Report to Captain Stoutfist##473 |goto Wetlands 9.86,57.49
-step
-  talk Sida##2111
-  accept Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
-step
-  talk Caitlin Grassman##1480
-  accept Alchemical Hazards##98282 |goto Wetlands 11.88,58.82
-step
-  ding 21
 step
   only completed(161)
   talk Ashlan Stonesmirk##1073
@@ -49,14 +35,31 @@ step
   collect 30 Khaz Modan Iron##279822 |q 98197/2 |goto Wetlands 11.34,52.99
   collect 6 Khaz Modan Timber##279821 |q 98197 |goto Wetlands 5.9,52.93
 step
+  talk James Halloran##2094
+  accept Young Crocolisk Skins##484 |goto Wetlands 8.55,55.74
+step
   talk Karl Boran##1242
   turnin Claws from the Deep##279 |goto Wetlands 8.32,58.57
 step
   talk Karl Boran##1242
   accept Reclaiming Goods##281 |goto Wetlands 8.32,58.57
 step
+  note {fp}Shellei Brondir
+  goto Wetlands 9.49,59.69 |tip {vendor}
+step
+  only completed(455) haveq(473)
+  note Speak with Captain Stoutfist.
+  talk Captain Stoutfist##2104
+  turnin Report to Captain Stoutfist##473 |goto Wetlands 9.86,57.49
+step
   talk Valstag Ironjaw##2086
   turnin Spoils of War##98197 |goto Wetlands 10.1,56.9
+step
+  talk Sida##2111
+  accept Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
+step
+  talk Caitlin Grassman##1480
+  accept Alchemical Hazards##98282 |goto Wetlands 11.88,58.82
 step
   only completed(942)
   talk Archaeologist Flagongut##2911
@@ -82,11 +85,11 @@ step
   note Collect an Unruptured Stalker Gland from Thelgen Rock for Caitlin Grassman in Menethil Harbor.
   collect Unruptured Stalker Gland##280319 |q 98282 |goto Wetlands 52.66,63.02 |tip {dropsfrom}Leech Stalker, Cave Stalker
 step
-  talk Rethiel the Greenwarden##1244
-  accept Tramping Paws##276 |goto Wetlands 56.37,40.4
-step
   note Obtain 4 Young Crocolisk Skins for James Halloran in Menethil Harbor.
   collect 4 Young Crocolisk Skin##3397 |q 484 |goto Wetlands 55.11,45.65 |tip {dropsfrom}Young Wetlands Crocolisk
+step
+  talk Rethiel the Greenwarden##1244
+  accept Tramping Paws##276 |goto Wetlands 56.37,40.4
 step
   note Kill 15 Mosshide Gnolls and 10 Mosshide Mongrels, then return to Rethiel the Greenwarden in the Wetlands.
   kill Mosshide Mongrel##1008 |q 276/2 |goto Wetlands 60.74,64.31
@@ -118,10 +121,6 @@ step
   talk Caitlin Grassman##1480
   turnin Alchemical Hazards##98282 |goto Wetlands 11.88,58.82
 step
-  only level>=22
-  talk First Mate Fitzsimmons##1239
-  accept The Third Fleet##288 |goto Wetlands 10.9,59.64
-step
   talk Sida##2111
   turnin Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
 step
@@ -130,9 +129,6 @@ step
 step
   talk James Halloran##2094
   accept Apprentice's Duties##471 |goto Wetlands 8.55,55.74
-step
-  note {fp}Shellei Brondir
-  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   only haveq(294)
   note Ormer Ironbraid at the Whelgar Excavation Site wants you to kill 10 Mottled Screechers and 10 Mottled Raptors.
@@ -183,6 +179,10 @@ step
   talk Captain Stoutfist##2104
   accept A Friend of the Family##98190 |goto Wetlands 9.86,57.49
 step
+  only level>=22
+  talk First Mate Fitzsimmons##1239
+  accept The Third Fleet##288 |goto Wetlands 10.9,59.64
+step
   only haveq(288)
   note Buy First Mate Fitzsimmons a Flagon of Mead.
   talk Innkeeper Helbrek##1464
@@ -227,6 +227,9 @@ step
   note Collect 6 Giant Crocolisk Skins and bring them to James Halloran in Menethil Harbor.
   collect 6 Giant Crocolisk Skin##3348 |q 471 |goto Wetlands 18.37,27.04 |tip {dropsfrom}Giant Wetlands Crocolisk
 step
+  talk Sylessa Duskwhisper##270844
+  accept Bloom of the Heavens##98208 |goto Wetlands 7.92,55.8
+step
   talk James Halloran##2094
   turnin Apprentice's Duties##471 |goto Wetlands 8.55,55.74
 step
@@ -240,10 +243,6 @@ step
   only level>=23
   talk Captain Stoutfist##2104
   accept War Banners##464 |goto Wetlands 9.86,57.49
-step
-  only completed(288)
-  talk First Mate Fitzsimmons##1239
-  accept The Cursed Crew##289 |goto Wetlands 10.9,59.64
 step
   only haveq(98221)
   note Captain Stoutfist in Menethil Keep wants you to destroy the 4 sets of Attack Plans in the Angerfang Encampment.
@@ -266,15 +265,16 @@ step
   talk James Halloran##2094
   turnin Crocs of the Sky##98072 |goto Wetlands 8.55,55.74
 step
+  talk James Halloran##2094
+  accept Crimson Crate Delivery##98240 |goto Wetlands 8.55,55.74
+step
   only haveq(98221)
   talk Captain Stoutfist##2104
   turnin From the Ashes##98221 |goto Wetlands 9.86,57.49
 step
-  talk Sylessa Duskwhisper##270844
-  accept Bloom of the Heavens##98208 |goto Wetlands 7.92,55.8
-step
-  talk James Halloran##2094
-  accept Crimson Crate Delivery##98240 |goto Wetlands 8.55,55.74
+  only completed(288)
+  talk First Mate Fitzsimmons##1239
+  accept The Cursed Crew##289 |goto Wetlands 10.9,59.64
 step
   note Recover Nord'el for Sylessa Duskwhisper in Menethil Harbor.
   collect Nord'el##279915 |q 98208 |goto Wetlands 12.17,63.76

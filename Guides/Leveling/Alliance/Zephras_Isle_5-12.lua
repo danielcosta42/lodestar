@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Zephras Isle (5-12)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "1470af43",
+	rev = "30edc957",
 }, [[
 step
   only level>=1
@@ -76,16 +76,9 @@ step
   talk Blademaster Ren##251964
   turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
 step
-  only completed(92461)
-  talk Dalia the Collector##251363
-  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
-step
-  only Skyborne
-  talk Myriaal Mistwake##263113
-  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
-step
-  talk Halaan Hawk-Eye##257554
-  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
+  only Skyborne completed(92461)
+  talk Falorne Fallwind##251371
+  accept Reading the Leylines##92597 |goto Zephras Isle 43.33,24.92
 step
   only haveq(92462)
   note Slay 8 Pesky Cirrusflies in Thendal Grove.
@@ -99,9 +92,16 @@ step
   talk Elatrell Featherlight##251368
   accept The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
 step
-  only Skyborne completed(92461)
-  talk Falorne Fallwind##251371
-  accept Reading the Leylines##92597 |goto Zephras Isle 43.33,24.92
+  only completed(92461)
+  talk Dalia the Collector##251363
+  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
+step
+  only Skyborne
+  talk Myriaal Mistwake##263113
+  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
+step
+  talk Halaan Hawk-Eye##257554
+  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
 step
   only haveq(93552)
   note Collect 15 Windstone Clusters from Raw Windstones in Thendal Grove.
@@ -214,14 +214,14 @@ step
   talk Constable Aonda##251523
   turnin The Next Step##92472 |goto Zephras Isle 45.67,45.5
 step
-  only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
-  talk Raan Wildwind##263664
-  accept The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
-step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96652) not completed(96656) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96652) not haveq(96656) not haveq(96659)
   note Speak to Raan Wildwind near Shen'dar Village.
   talk Raan Wildwind##263664
   turnin The Adventurer##96638 |goto Zephras Isle 41.66,44.8
+step
+  only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
+  talk Raan Wildwind##263664
+  accept The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
 step
   talk Rathiril Sunlance##251903
   accept The High Order##92596 |goto Zephras Isle 44.98,46.36
@@ -257,14 +257,8 @@ step
   talk Constable Aonda##251523
   accept The Criminal Element##92517 |goto Zephras Isle 45.67,45.5
 step
-  talk Taleen Shimmerthread##251991
-  accept A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
-step
   talk Indari Sunseam##251993
   accept The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
-step
-  talk Zerril Softbreeze##251905
-  accept Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
 step
   talk Teeri Wellwind##251906
   accept Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
@@ -274,6 +268,9 @@ step
 step
   note Collect 10 Prideclaw Pelts from the Prideclaws in Shen'dar Highlands.
   collect 10 Prideclaw Pelt##252670 |q 92515 |goto Zephras Isle 42.8,47.26 |tip {dropsfrom}Prideclaw
+step
+  talk Zerril Softbreeze##251905
+  accept Restocking the Larders##92553 |goto Zephras Isle 43.85,43.84
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96655) not haveq(96658) not haveq(96661)
   note Speak with Zerril Softbreeze in Shen'dar Village to learn to become a cook.
@@ -291,6 +288,9 @@ step
 step
   talk Rathiril Sunlance##251903
   turnin A Magical Affront##94413 |goto Zephras Isle 44.98,46.36
+step
+  talk Taleen Shimmerthread##251991
+  accept A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
 step
   note Kill 10 Highlands Bandits and their leader, "Badwind" Bennic in the Shen'dar Highlands.
   kill Highlands Bandit##251918 |q 92517/1 |goto Zephras Isle 48.82,37.33
@@ -410,17 +410,6 @@ step
   talk Fendaal Windstone##273017
   accept Al'Aketh Assassins##98512 |goto Zephras Isle 56.81,61.11
 step
-  talk Nyalah Brightfire##257006
-  accept Crab Season##93317 |goto Zephras Isle 60.64,72.66
-step
-  talk Alvarion Windfield##252448
-  accept Blood Tithe##92679 |goto Zephras Isle 62.1,73.34
-  talk Alvarion Windfield##252448 |tip Talk again after accepting: it is part of the quest.
-step
-  only not completed(94493) not haveq(94493)
-  talk Lotheluum Starbreeze##252359
-  accept Unnerving Silence##94484 |goto Zephras Isle 63.99,75.08
-step
   note Deliver Aonda's Written Report to Valennia Stormfist in Valanaar.
   talk Valennia Stormfist##252383
   turnin To Valanaar##92701 |goto Zephras Isle 66.14,76.67
@@ -441,6 +430,10 @@ step
   talk Ealaane Nimbuswalker##259012
   accept The Fate of a Loved One##94897 |goto Zephras Isle 65.96,74.31
 step
+  only not completed(94493) not haveq(94493)
+  talk Lotheluum Starbreeze##252359
+  accept Unnerving Silence##94484 |goto Zephras Isle 63.99,75.08
+step
   note Kill Skyhoppers in Valanaar until you've eliminated 8 Enchanted Skyhoppers.
   kill Skyhopper##251727 |q 93949 |goto Zephras Isle 61.99,75.85
 step
@@ -453,6 +446,10 @@ step
 step
   talk Valennia Stormfist##252383
   turnin Bugged##93949 |goto Zephras Isle 66.14,76.67
+step
+  talk Alvarion Windfield##252448
+  accept Blood Tithe##92679 |goto Zephras Isle 62.1,73.34
+  talk Alvarion Windfield##252448 |tip Talk again after accepting: it is part of the quest.
 step
   note Discover what became of Fillion Flamebreeze.
   click Bloodstained Satchel##581822
@@ -493,14 +490,14 @@ step
   talk Aamelia Windfield##252800
   accept Ornery Ornery Galestriders##92684 |goto Zephras Isle 46.7,81.95
 step
-  talk Malfunctioning Cyclone Construct##250929
-  accept What Is My Purpose?##92698 |goto Zephras Isle 48.87,78.25
-step
   note Gather 10 Ripe Stormapples and slay 5 Hungry Bandits at the Windfield Orchard.
   kill Hungry Bandit##252802 |q 92682 |goto Zephras Isle 47.68,80.96
 step
   note Gather 5 Flutterfly Dust from the Flutterflies around the Gustberry Lowlands.
   collect 5 Flutterfly Dust##253595 |q 92683 |goto Zephras Isle 50.5,79.6
+step
+  talk Malfunctioning Cyclone Construct##250929
+  accept What Is My Purpose?##92698 |goto Zephras Isle 48.87,78.25
 step
   talk Aamelia Windfield##252800
   turnin Make Yourself Useful##92682 |goto Zephras Isle 46.7,81.95
@@ -540,14 +537,6 @@ step
   talk Aamelia Windfield##252800
   accept Deliver the News##92703 |goto Zephras Isle 46.7,81.95
 step
-  only Skyborne Druid
-  talk Lotheluum Starbreeze##252359
-  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
-step
-  only Mage
-  talk Anathamaas Aetherwind##252373
-  accept Speak with Belann##93791 |goto Zephras Isle 65.91,80.57
-step
   only Skyborne
   talk Fillion Flamebreeze##253285
   turnin The Missing Scholar##92850 |goto Zephras Isle 66.22,79.93
@@ -555,6 +544,15 @@ step
   only not Dwarf not Gnome not Human not NightElf
   talk Fillion Flamebreeze##253285
   accept Fillion's Mission##99260 |goto Zephras Isle 66.22,79.93
+step
+  only not Dwarf not Gnome not Human not NightElf not Mage
+  note Speak with Elaadrin Evengale in Valanaar.
+  talk Elaadrin Evengale##252475
+  turnin Fillion's Mission##99260 |goto Zephras Isle 66.63,79.94
+step
+  only Mage
+  talk Anathamaas Aetherwind##252373
+  accept Speak with Belann##93791 |goto Zephras Isle 65.91,80.57
 step
   only not Dwarf not Gnome not Human not NightElf
   note Speak with Elaadrin Evengale in Valanaar.
@@ -611,9 +609,16 @@ step
   talk Valennia Stormfist##252383
   accept Tower Defense##93320 |goto Zephras Isle 66.14,76.67
 step
+  only Skyborne Druid
+  talk Lotheluum Starbreeze##252359
+  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
+step
   note Speak with Alvarion Windfield in Valanaar.
   talk Alvarion Windfield##252448
   turnin Deliver the News##92703 |goto Zephras Isle 62.1,73.34
+step
+  talk Nyalah Brightfire##257006
+  accept Crab Season##93317 |goto Zephras Isle 60.64,72.66
 step
   only Skyborne Warrior
   talk Seena Skybreaker##252377
@@ -786,15 +791,15 @@ step
   talk Elegael Thornpaw##257944
   accept Tears of the Lady##94485 |goto Zephras Isle 61.76,39.13
 step
-  talk Vayn Moongaze##254151
-  accept Mercy Falls on Deaf Ears##93165 |goto Zephras Isle 63.81,36.01
-step
   note Travel to Shadowgale Forest and collect 8 Shriekling Talons for Iaadaria Bitterwind in Valanaar.
   collect 8 Shriekling Talons##254378 |q 92741 |goto Zephras Isle 57.98,39.13 |tip {dropsfrom}Shadowgale Shriekling
 step
   only not Dwarf not Gnome not Human not NightElf
   note Collect 10 Al'Aketh Windstone Charms from Al'Aketh cultists found north of Valanaar at the Gustberry Fields or Shrine of Akir.
   collect 10 Al'Aketh Windstone Charm##255658 |q 92834 |goto Zephras Isle 63.53,37.6 |tip {dropsfrom}Al'Aketh Stormchaser, Al'Aketh Footsoldier, Al'Aketh Guardian
+step
+  talk Vayn Moongaze##254151
+  accept Mercy Falls on Deaf Ears##93165 |goto Zephras Isle 63.81,36.01
 step
   note Gather 8 Shadowgale Acorns in Shadowgale Forest.
   collect 8 Zephyrseed##257128 |q 93160 |goto Zephras Isle 59.31,38.39 |tip {dropsfrom}Zephyrseed Cone

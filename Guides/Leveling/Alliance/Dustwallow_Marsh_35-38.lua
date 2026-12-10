@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (35-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Thousand Needles (30-41)",
-	rev = "d4fc842d",
+	rev = "19cbd950",
 }, [[
 step
   ding 34
@@ -42,14 +42,14 @@ step
   talk Helenia Olden##4897
   buy 3 Soothing Spices##3713 |q 1218 |goto Dustwallow Marsh 66.44,51.46
 step
-  click Loose Dirt##20985
-  accept The Orc Report##1219 |goto Dustwallow Marsh 55.44,25.92
-step
   talk "Swamp Eye" Jarl##4792
   turnin Soothing Spices##1218 |goto Dustwallow Marsh 55.44,26.27
 step
   talk "Swamp Eye" Jarl##4792
   accept Jarl Needs Eyes##1206 |goto Dustwallow Marsh 55.44,26.27
+step
+  click Loose Dirt##20985
+  accept The Orc Report##1219 |goto Dustwallow Marsh 55.44,25.92
 step
   note Bring 40 Unpopped Darkmist Eyes to "Swamp Eye" Jarl at the Swamplight Manor.
   collect 40 Unpopped Darkmist Eye##5884 |q 1206 |goto Dustwallow Marsh 32.32,22.29 |tip {dropsfrom}Darkmist Spider, Darkmist Lurker, Darkmist Recluse
@@ -57,14 +57,14 @@ step
   talk Mudcrush Durtfeet##4503
   accept Hungry!##1177 |goto Dustwallow Marsh 35.15,38.26
 step
+  click Hoofprints##21015
+  accept Suspicious Hoofprints##1284 |goto Dustwallow Marsh 29.7,47.64
+step
   click Theramore Guard Badge##21042
   accept Lieutenant Paval Reethe##1252 |goto Dustwallow Marsh 29.83,48.24
 step
   click Black Shield##20992
   accept The Black Shield##1253 |goto Dustwallow Marsh 29.63,48.62
-step
-  click Hoofprints##21015
-  accept Suspicious Hoofprints##1284 |goto Dustwallow Marsh 29.7,47.64
 step
   note Bring Reethe's Badge to Captain Garran Vimes in Theramore.
   talk Captain Garran Vimes##4944
@@ -91,6 +91,9 @@ step
   talk Theramore Lieutenant##4947
   turnin The Orc Report##1219 |goto Dustwallow Marsh 68,48
 step
+  talk Theramore Lieutenant##4947
+  accept Captain Vimes##1220 |goto Dustwallow Marsh 68,48
+step
   note Bring the Blackened Iron Shield to Captain Garran Vimes in Theramore.
   talk Captain Garran Vimes##4944
   turnin The Black Shield##1253 |goto Dustwallow Marsh 68.21,48.62
@@ -102,9 +105,6 @@ step
   note Report about the suspicious prints at the Shady Rest Inn to Captain Garran Vimes in Theramore.
   talk Captain Garran Vimes##4944
   turnin Suspicious Hoofprints##1284 |goto Dustwallow Marsh 68.21,48.62
-step
-  talk Theramore Lieutenant##4947
-  accept Captain Vimes##1220 |goto Dustwallow Marsh 68,48
 step
   talk Captain Garran Vimes##4944
   accept The Black Shield##1319 |goto Dustwallow Marsh 68.21,48.62

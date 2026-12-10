@@ -5,43 +5,40 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "5c789822",
+	rev = "044af6df",
 }, [[
+step
+  ding 53
 step
   only level>=55
   talk Harlo Wigglesworth##11755
   accept A Little Luck##6606 |goto Winterspring 61.12,38.43
 step
-  talk Salfa##11556
-  accept Winterfall Activity##8464 |goto Winterspring 27.73,34.5
+  talk Harlo Wigglesworth##11755
+  accept A Strange One##6605 |goto Winterspring 61.12,38.43
 step
-  ding 53
+  only level>=56
+  talk Storm Shadowhoof##10303
+  accept Ursius of the Shardtooth##5054 |goto Winterspring 61.93,38.38
 step
-  only completed(3908)
-  talk Donova Snowden##9298
-  accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
-step
-  note {fp}Yugrek
-  goto Winterspring 60.47,36.3 |tip {vendor}
-step
-  talk Umi Rumplesnicker##10305
-  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
+  only level>=55
+  talk Witch Doctor Mau'ari##10307
+  accept Luck Be With You##969 |goto Winterspring 61.92,38.3
 step
   only haveq(6606)
   note Speak with Witch Doctor Mau'ari in Everlook.
   talk Witch Doctor Mau'ari##10307
   turnin A Little Luck##6606 |goto Winterspring 61.92,38.3
 step
-  only level>=56
-  talk Storm Shadowhoof##10303
-  accept Ursius of the Shardtooth##5054 |goto Winterspring 61.93,38.38
+  talk Umi Rumplesnicker##10305
+  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
+step
+  note {fp}Yugrek
+  goto Winterspring 60.47,36.3 |tip {vendor}
 step
   only completed(4808)
   talk Felnok Steelspring##10468
   accept Chillwind Horns##4809 |goto Winterspring 61.63,38.61
-step
-  talk Harlo Wigglesworth##11755
-  accept A Strange One##6605 |goto Winterspring 61.12,38.43
 step
   only completed(4808)
   note Bring 8 Uncracked Chillwind Horns to Felnok Steelspring.
@@ -50,9 +47,6 @@ step
   only completed(4808)
   talk Felnok Steelspring##10468
   turnin Chillwind Horns##4809 |goto Winterspring 61.63,38.61
-step
-  talk Meggi Peppinrocker##11754
-  accept Trouble in Winterspring!##6603 |goto Winterspring 60.66,38.17
 step
   only hasitem(12771)
   use Empty Firewater Flask##12771 |tip It starts the quest.
@@ -66,8 +60,15 @@ step
   talk Storm Shadowhoof##10303
   turnin Ursius of the Shardtooth##5054 |goto Winterspring 61.93,38.38
 step
+  talk Meggi Peppinrocker##11754
+  accept Trouble in Winterspring!##6603 |goto Winterspring 60.66,38.17
+step
   note Collect 10 Thick Yeti Furs for Umi Rumplesnicker in Everlook.
   collect 10 Thick Yeti Fur##12366 |q 3783 |goto Winterspring 43.59,38.51 |tip {dropsfrom}Rogue Ice Thistle, Ice Thistle Yeti
+step
+  only completed(3908)
+  talk Donova Snowden##9298
+  accept The Videre Elixir##3909 |goto Winterspring 31.27,45.16
 step
   only haveq(5083)
   note Bring the Empty Firewater Flask to Donova Snowden in Winterspring.
@@ -116,6 +117,9 @@ step
   only completed(980)
   talk Donova Snowden##9298
   turnin Strange Sources##4842 |goto Winterspring 31.27,45.16
+step
+  talk Salfa##11556
+  accept Winterfall Activity##8464 |goto Winterspring 27.73,34.5
 step
   only completed(5054) level>=58
   talk Storm Shadowhoof##10303
@@ -191,10 +195,6 @@ step
   only completed(5055) level>=60
   talk Storm Shadowhoof##10303
   accept Shy-Rotam##5056 |goto Winterspring 61.93,38.38
-step
-  only level>=55
-  talk Witch Doctor Mau'ari##10307
-  accept Luck Be With You##969 |goto Winterspring 61.92,38.3
 step
   only level>=60
   talk Umaron Stragarelm##11757

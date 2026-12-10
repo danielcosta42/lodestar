@@ -5,14 +5,14 @@ ns:RegisterGuide("Leveling/Horde/Desolace (33-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Dustwallow Marsh (35-44)",
-	rev = "99c1412a",
+	rev = "b9ca05da",
 }, [[
+step
+  ding 32
 step
   only not completed(93224) not haveq(93224)
   talk Gurda Wildmane##5412
   accept Carved Centaur Totems##93225 |goto Desolace 56.29,59.68
-step
-  ding 32
 step
   only haveq(1362)
   note Speak with Felgur Twocuts at Ghost Walker Post in Desolace.
@@ -82,8 +82,8 @@ step
   note Escort the Gizelton Caravan past the Kolkar Centaur village. Talk with Smeed at Scrabblescrew's Camp for your reward.
   goto Desolace 67.17,56.62 |tip Escort Gizelton Caravan past Kolkar Centaur Village
 step
-  talk Nataka Longhorn##11259
-  accept Catch of the Day##5386 |goto Desolace 55.41,55.81
+  talk Smeed Scrabblescrew##11596
+  turnin Bodyguard for Hire##5821 |goto Desolace 60.86,61.86
 step
   talk Felgur Twocuts##5395
   turnin Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
@@ -91,8 +91,8 @@ step
   talk Felgur Twocuts##5395
   accept Centaur Bounty##1366 |goto Desolace 56.19,59.57
 step
-  talk Smeed Scrabblescrew##11596
-  turnin Bodyguard for Hire##5821 |goto Desolace 60.86,61.86
+  talk Nataka Longhorn##11259
+  accept Catch of the Day##5386 |goto Desolace 55.41,55.81
 step
   only completed(1431)
   note Return the Burning Gem and 15 Infused Burning Gems to Maurin Bonesplitter in Desolace.
@@ -137,18 +137,18 @@ step
   note Maintain your reputation with the Magram, and bring 3 Broken Tears to Warug in the Magram Village.
   collect 3 Broken Tears##6083 |q 1369 |goto Desolace 39.65,93.3 |tip {dropsfrom}Tear of Theradras
 step
-  talk Aka'rai##268705
-  accept Hate the Hatefury##97265 |goto Desolace 25.32,67.05
+  note {fp}Thalon
+  goto Desolace 21.6,74.13 |tip {vendor}
 step
   talk Mai'Lahii##12031
   accept Clam Bait##6142 |goto Desolace 22.64,71.97
 step
-  note {fp}Thalon
-  goto Desolace 21.6,74.13 |tip {vendor}
-step
   only level>=32
   talk Drulzegar Skraghook##12340
   accept Other Fish to Fry##6143 |goto Desolace 23.32,72.87
+step
+  talk Aka'rai##268705
+  accept Hate the Hatefury##97265 |goto Desolace 25.32,67.05
 step
   click Rackmore's Log##177787
   accept Claim Rackmore's Treasure!##6161 |goto Desolace 36.07,30.41
@@ -215,11 +215,11 @@ step
   talk Uthek the Wise##5397
   turnin Stealing Supplies##1370 |goto Desolace 36.22,79.25
 step
-  talk Aka'rai##268705
-  turnin Hate the Hatefury##97265 |goto Desolace 25.32,67.05
-step
   talk Taiga Wisemane##11624
   accept Hand of Iruxos##5381 |goto Desolace 25.82,68.21
+step
+  talk Aka'rai##268705
+  turnin Hate the Hatefury##97265 |goto Desolace 25.32,67.05
 step
   talk Mai'Lahii##12031
   turnin Clam Bait##6142 |goto Desolace 22.64,71.97
@@ -234,6 +234,10 @@ step
   note Find Rackmore's Silver Key. Find Rackmore's Golden Key. Find and open Rackmore's Chest.
   collect Rackmore's Silver Key##15878 |q 6161/1 |goto Desolace 24.7,78.72 |tip {dropsfrom}Drysnap Crawler, Drysnap Pincer
   collect Rackmore's Golden Key##15881 |q 6161 |goto Desolace 36.25,23.14 |tip {dropsfrom}Slitherblade Naga, Slitherblade Sorceress, Slitherblade Warrior
+step
+  only level>=34
+  talk Hornizz Brimbuzzle##6019
+  accept Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
 step
   talk Rigger Gizelton##11626
   accept Gizelton Caravan##5943 |goto Desolace 45.4,75.29
@@ -284,10 +288,6 @@ step
   note Speak to Takata Steelblade in Desolace.
   talk Takata Steelblade##5641
   turnin The Corrupter##1484 |goto Desolace 52.57,54.39
-step
-  only level>=34
-  talk Hornizz Brimbuzzle##6019
-  accept Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
 step
   note Banish 6 Portals at Mannoroc Coven and return to Taiga Wisemane at Shadowprey Village.
   kill Demon Portal Guardian##11937 |q 5581 |goto Desolace 52.6,77.4

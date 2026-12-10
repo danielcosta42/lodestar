@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stonetalon Mountains (21-27)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Ashenvale (21-30)",
-	rev = "32ecc376",
+	rev = "2cc7d624",
 }, [[
 step
   ding 20
@@ -52,14 +52,14 @@ step
   talk Ziz Fizziks##4201
   turnin Super Reaper 6000##1093 |goto Stonetalon Mountains 58.99,62.6
 step
+  talk Ziz Fizziks##4201
+  accept Further Instructions##1094 |goto Stonetalon Mountains 58.99,62.6
+step
   talk Gaxim Rustfizzle##4077
   accept An Old Colleague##1072 |goto Stonetalon Mountains 59.52,67.15
 step
   talk Gaxim Rustfizzle##4077
   accept A Scroll from Mauren##1075 |goto Stonetalon Mountains 59.52,67.15
-step
-  talk Ziz Fizziks##4201
-  accept Further Instructions##1094 |goto Stonetalon Mountains 58.99,62.6
 step
   only level>=20
   talk Night Elf Courier##268925

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Arathi Highlands (34-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (35-41)",
-	rev = "9e0b6e5e",
+	rev = "f840b1a2",
 }, [[
 step
   ding 31
@@ -13,14 +13,14 @@ step
   talk Drum Fel##2771
   accept Call to Arms##677 |goto Arathi Highlands 74.24,33.92
 step
-  talk Tor'gan##2706
-  accept Foul Magics##671 |goto Arathi Highlands 74.72,36.29
-step
   note {fp}Urda
   goto Arathi Highlands 73.02,32.7 |tip {vendor}
 step
   talk Gor'mul##2792
   accept Hammerfall##655 |goto Arathi Highlands 72.64,33.93
+step
+  talk Tor'gan##2706
+  accept Foul Magics##671 |goto Arathi Highlands 74.72,36.29
 step
   note Speak with Tor'gan in Hammerfall.
   talk Tor'gan##2706
@@ -49,14 +49,14 @@ step
   talk Tor'gan##2706
   turnin Raising Spirits##672 |goto Arathi Highlands 74.72,36.29
 step
-  talk Drum Fel##2771
-  turnin Call to Arms##677 |goto Arathi Highlands 74.24,33.92
-step
   talk Tor'gan##2706
   accept Raising Spirits##674 |goto Arathi Highlands 74.72,36.29
 step
-  talk Doctor Gregory Victor##12920
-  accept Silky Sutures##97539 |goto Arathi Highlands 73.41,36.89
+  talk Drum Fel##2771
+  turnin Call to Arms##677 |goto Arathi Highlands 74.24,33.92
+step
+  talk Drum Fel##2771
+  accept Call to Arms##678 |goto Arathi Highlands 74.24,33.92
 step
   note Give the Raptor Talon Amulet to Gor'mul.
   talk Gor'mul##2792
@@ -71,6 +71,9 @@ step
 step
   talk Tor'gan##2706
   accept Guile of the Raptor##701 |goto Arathi Highlands 74.72,36.29
+step
+  talk Doctor Gregory Victor##12920
+  accept Silky Sutures##97539 |goto Arathi Highlands 73.41,36.89
 step
   note Return 12 Surgical Spidersilk to Doctor Gregory Victor in Hammerfall, Arathi Highlands.
   collect 12 Surgical Spidersilk##278225 |q 97539 |goto Arathi Highlands 48.69,50.83 |tip {dropsfrom}Plains Creeper, Giant Plains Creeper
@@ -141,9 +144,6 @@ step
   only haveq(92707)
   talk Drum Fel##2771
   turnin The Giant in the Den##92707 |goto Arathi Highlands 74.24,33.92
-step
-  talk Drum Fel##2771
-  accept Call to Arms##678 |goto Arathi Highlands 74.24,33.92
 step
   only level>=36
   talk Tor'gan##2706

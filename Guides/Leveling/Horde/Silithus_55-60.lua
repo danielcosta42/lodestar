@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Horde/Silithus (55-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
-	rev = "bb8db4c1",
+	rev = "800a9638",
 }, [[
 step
   ding 54
@@ -39,14 +39,14 @@ step
   talk Geologist Larksbane##15183
   accept The Twilight Mystery##8284 |goto Silithus 49.67,37.46
 step
-  only level>=54
-  talk Windcaller Proudhorn##15191
-  accept Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
-step
   only haveq(8276)
   note Talk to Windcaller Proudhorn at Cenarion Hold in Silithus.
   talk Windcaller Proudhorn##15191
   turnin Taking Back Silithus##8276 |goto Silithus 51.15,38.29
+step
+  only level>=54
+  talk Windcaller Proudhorn##15191
+  accept Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
 step
   only level>=54
   talk Beetix Ficklespragg##15189
@@ -123,9 +123,9 @@ step
   click Wanted Poster: Deathclasp##180448
   accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
 step
-  only level>=57
-  talk Bor Wildmane##15306
-  accept Secret Communication##8318 |goto Silithus 48.57,37.78
+  only level>=58
+  talk Commander Mar'alith##15181
+  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
 step
   only completed(1124) haveq(1126)
   talk Layo Starstrike##13220
@@ -165,12 +165,12 @@ step
   talk Vish Kozus##15182
   turnin Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 50.75,33.65
 step
-  only level>=58
-  talk Commander Mar'alith##15181
-  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
-step
   talk Scout Bloodfist##17081
   accept Report to General Kirika##9416 |goto Silithus 48.95,36.69
+step
+  only level>=57
+  talk Bor Wildmane##15306
+  accept Secret Communication##8318 |goto Silithus 48.57,37.78
 step
   only haveq(8318)
   note Bring 10 Encrypted Twilight Texts to Bor Wildmane in Cenarion Hold.

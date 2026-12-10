@@ -5,42 +5,24 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (43-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (42-45)",
-	rev = "0c460e2e",
+	rev = "7b94a7e0",
 }, [[
+step
+  ding 41
 step
   talk Privateer Bloads##2494
   accept Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
-step
-  only completed(189)
-  talk Kebok##737
-  accept Skullsplitter Tusks##209 |goto Stranglethorn Vale 27,77.13
 step
   only completed(599)
   talk Fleet Master Seahorn##2487
   accept The Bloodsail Buccaneers##604 |goto Stranglethorn Vale 27.17,77.01
 step
-  ding 41
+  note {fp}Gyll
+  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
 step
   only completed(2204)
   talk Talvash del Kissel##6826
   accept Restoring the Necklace##2361 |goto Ironforge 36.38,3.61
-step
-  note {fp}Gyll
-  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
-step
-  only completed(607)
-  talk "Sea Wolf" MacKinley##2501
-  accept Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
-step
-  only completed(597)
-  talk Dizzy One-Eye##2493
-  accept Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
-step
-  talk Fin Fizracket##2486
-  accept Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
-step
-  talk Crank Fizzlebub##2498
-  accept Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
 step
   only completed(599)
   note Fleet Master Seahorn in Booty Bay wants you to kill 10 Bloodsail Swashbucklers and bring back the Bloodsail Charts and the Bloodsail Orders.
@@ -49,6 +31,9 @@ step
   talk Whiskey Slim##2491
   accept Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
 step
+  talk Crank Fizzlebub##2498
+  accept Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
+step
   only completed(599)
   talk Fleet Master Seahorn##2487
   turnin The Bloodsail Buccaneers##604 |goto Stranglethorn Vale 27.17,77.01
@@ -56,6 +41,14 @@ step
   only completed(599)
   talk Fleet Master Seahorn##2487
   accept The Bloodsail Buccaneers##608 |goto Stranglethorn Vale 27.17,77.01
+step
+  only completed(607)
+  talk "Sea Wolf" MacKinley##2501
+  accept Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
+step
+  only completed(597)
+  talk Dizzy One-Eye##2493
+  accept Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
 step
   only completed(597)
   note Dizzy One-Eye in Booty Bay wants you to retrieve his eye from the Bloodsail Buccaneers.
@@ -85,8 +78,15 @@ step
   talk "Sea Wolf" MacKinley##2501
   accept Cracking Maury's Foot##613 |goto Stranglethorn Vale 27.78,77.07
 step
+  talk Fin Fizracket##2486
+  accept Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
+step
   talk Privateer Bloads##2494
   turnin Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
+step
+  only completed(189)
+  talk Kebok##737
+  accept Skullsplitter Tusks##209 |goto Stranglethorn Vale 27,77.13
 step
   talk Crank Fizzlebub##2498
   turnin Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21

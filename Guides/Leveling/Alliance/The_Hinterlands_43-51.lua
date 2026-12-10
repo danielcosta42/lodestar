@@ -5,16 +5,16 @@ ns:RegisterGuide("Leveling/Alliance/The Hinterlands (43-51)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Searing Gorge (48-50)",
-	rev = "7fe1e425",
+	rev = "a67cc9de",
 }, [[
+step
+  ding 41
 step
   talk Fraggar Thundermantle##7884
   accept Skulk Rock Clean-up##2877 |goto The Hinterlands 14.83,44.57
 step
   talk Fraggar Thundermantle##7884
   accept Troll Necklace Bounty##2880 |goto The Hinterlands 14.83,44.57
-step
-  ding 41
 step
   note {fp}Guthrum Thunderfist
   goto The Hinterlands 11.07,46.15 |tip {vendor}
@@ -39,6 +39,9 @@ step
 step
   talk Tove Redstone##270054
   accept Treaty Obligations##86615 |goto The Hinterlands 11.84,46.7
+step
+  talk Gryphon Master Talonaxe##5636
+  accept Fledgling Rescue##86620 |goto The Hinterlands 9.75,44.47
 step
   talk Gryphon Master Talonaxe##5636
   accept Witherbark Cages##2988 |goto The Hinterlands 9.75,44.47
@@ -148,9 +151,6 @@ step
   only completed(2993)
   talk Gryphon Master Talonaxe##5636
   accept Saving Sharpbeak##2994 |goto The Hinterlands 9.75,44.47
-step
-  talk Gryphon Master Talonaxe##5636
-  accept Fledgling Rescue##86620 |goto The Hinterlands 9.75,44.47
 step
   note Find Ambassador Redstone's missing diplomatic satchel in Wildhammer Keep.
   collect Diplomatic Satchel##279171 |q 86615 |goto The Hinterlands 13.53,42.59

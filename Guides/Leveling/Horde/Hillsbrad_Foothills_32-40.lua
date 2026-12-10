@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "4a0206ec",
+	rev = "898b50b8",
 }, [[
 step
   ding 31
@@ -14,15 +14,15 @@ step
   talk Myrokos Silentform##13085
   accept Syndicate Sabotage##96779 |goto Alterac Mountains 84.93,80.38
 step
-  only completed(539)
-  talk High Executor Darthalia##2215
-  accept Battle of Hillsbrad##541 |goto Hillsbrad Foothills 62.33,20.45
-step
   talk Deathguard Humbert##2419
   accept Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
 step
   talk Novice Thaivand##2429
   accept Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
+step
+  only completed(539)
+  talk High Executor Darthalia##2215
+  accept Battle of Hillsbrad##541 |goto Hillsbrad Foothills 62.33,20.45
 step
   talk Tallow##2770
   accept The Hammer May Fall##676 |goto Hillsbrad Foothills 61.87,19.57
@@ -33,15 +33,15 @@ step
   talk Magus Wordeen Voidglare##2410
   accept Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
 step
-  talk Keeper Bel'varil##2437
-  accept Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
-step
   talk Magus Wordeen Voidglare##2410
   accept Key to the City##93680 |goto Hillsbrad Foothills 61.6,20.85
 step
   only completed(92458,96984)
   talk Magus Wordeen Voidglare##2410
   accept Shrewd Negotiations##97287 |goto Hillsbrad Foothills 61.6,20.85
+step
+  talk Keeper Bel'varil##2437
+  accept Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
 step
   only Rogue completed(6681)
   note Find Lord Tomas inside Durnholde Keep, in Hillsbrad Foothills, and kill him. Then, return to Myrokos Silentform.
@@ -87,10 +87,6 @@ step
   talk Keeper Bel'varil##2437
   accept Bracers of Binding##557 |goto Hillsbrad Foothills 61.5,20.93
 step
-  only completed(498)
-  talk Krusk##2229
-  accept Infiltration##533 |goto Hillsbrad Foothills 63.24,20.66
-step
   note Charge the Rod of Helcular with the powers of the Flame of Azel, Flame of Veraz and the Flame of Uzel.
   click Flame of Veraz##1769 |q 553/2 |goto Hillsbrad Foothills 44.05,26.55
   click Flame of Azel##1768 |q 553/1 |goto Hillsbrad Foothills 43.89,28.06
@@ -98,6 +94,10 @@ step
 step
   click Helcular's Grave##1767
   turnin Helcular's Revenge##553 |goto Hillsbrad Foothills 52.75,53.37
+step
+  only completed(498)
+  talk Krusk##2229
+  accept Infiltration##533 |goto Hillsbrad Foothills 63.24,20.66
 step
   only completed(549) level>=35
   click WANTED##1763
@@ -119,12 +119,12 @@ step
   talk Bath'rah the Windwatcher##6176
   accept Cyclonian##1712 |goto Alterac Mountains 80.5,66.92
 step
+  talk Henchman Valik##2333
+  accept Valik##535 |goto Alterac Mountains 57.17,69.51
+step
   only completed(498)
   note Retrieve information about Gol'dir's whereabouts for Krusk in Tarren Mill.
   collect Syndicate Missive##3601 |q 533 |goto Alterac Mountains 57.71,67.64 |tip {dropsfrom}Syndicate Footpad, Syndicate Thief
-step
-  talk Henchman Valik##2333
-  accept Valik##535 |goto Alterac Mountains 57.17,69.51
 step
   note Bring a mug of Southshore Stout to Valik in the Syndicate camp.
   collect Southshore Stout##3703 |q 535 |goto Alterac Mountains 59.3,69.76 |tip {dropsfrom}Drunken Footpad

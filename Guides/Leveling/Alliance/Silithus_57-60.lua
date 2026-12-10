@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "f46418d0",
+	rev = "bf0aa730",
 }, [[
 step
   ding 55
@@ -37,6 +37,10 @@ step
 step
   talk Beetix Ficklespragg##15189
   accept Deadly Desert Venom##8277 |goto Silithus 51.61,38.63
+step
+  only level>=59
+  click Wanted Poster: Deathclasp##180448
+  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
 step
   talk Windcaller Proudhorn##15191
   accept Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
@@ -72,24 +76,20 @@ step
   talk Beetix Ficklespragg##15189
   turnin Deadly Desert Venom##8277 |goto Silithus 51.61,38.63
 step
+  talk Beetix Ficklespragg##15189
+  accept Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
+step
   talk Windcaller Proudhorn##15191
   turnin Securing the Supply Lines##8280 |goto Silithus 51.15,38.29
+step
+  talk Windcaller Proudhorn##15191
+  accept Stepping Up Security##8281 |goto Silithus 51.15,38.29
 step
   talk Geologist Larksbane##15183
   turnin The Twilight Mystery##8284 |goto Silithus 49.67,37.46
 step
   talk Geologist Larksbane##15183
   accept The Deserter##8285 |goto Silithus 49.67,37.46
-step
-  only level>=59
-  click Wanted Poster: Deathclasp##180448
-  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
-step
-  talk Beetix Ficklespragg##15189
-  accept Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
-step
-  talk Windcaller Proudhorn##15191
-  accept Stepping Up Security##8281 |goto Silithus 51.15,38.29
 step
   note Take the restored tablet to Hermit Ortell in Silithus.
   talk Hermit Ortell##15194
@@ -111,10 +111,6 @@ step
   note Windcaller Proudhorn at Cenarion Hold in Silithus wants you to slay 20 Dredge Crushers.
   kill Dredge Crusher##11741 |q 8281 |goto Silithus 38.71,54.21
 step
-  only level>=57
-  talk Bor Wildmane##15306
-  accept Secret Communication##8318 |goto Silithus 48.57,37.78
-step
   talk Beetix Ficklespragg##15189
   turnin Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
 step
@@ -124,12 +120,16 @@ step
   talk Windcaller Proudhorn##15191
   turnin Stepping Up Security##8281 |goto Silithus 51.15,38.29
 step
+  talk Rifleman Torrig##17082
+  accept Report to Marshal Bluewall##9415 |goto Silithus 50.68,34.71
+step
   only haveq(8283)
   talk Vish Kozus##15182
   turnin Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 50.75,33.65
 step
-  talk Rifleman Torrig##17082
-  accept Report to Marshal Bluewall##9415 |goto Silithus 50.68,34.71
+  only level>=57
+  talk Bor Wildmane##15306
+  accept Secret Communication##8318 |goto Silithus 48.57,37.78
 step
   only haveq(8318)
   note Bring 10 Encrypted Twilight Texts to Bor Wildmane in Cenarion Hold.
@@ -180,14 +180,14 @@ step
   collect Twilight Lexicon - Chapter 1##20394 |q 8279/1 |goto Silithus 26.35,36.62 |tip {dropsfrom}Twilight Keeper Mayna
   collect Twilight Lexicon - Chapter 2##20395 |q 8279 |goto Silithus 16.09,86.37 |tip {dropsfrom}Twilight Keeper Exeter
 step
-  only completed(8304) level>=60
-  talk Frankal Stonebridge##15171
-  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
-step
   only haveq(8308)
   note Take Brann Bronzebeard's Letter to Bronzebeard's Encampment in southern Silithus.
   talk Rutgar Glyphshaper##15170
   turnin Brann Bronzebeard's Lost Letter##8308 |goto Silithus 41.28,88.45
+step
+  only completed(8304) level>=60
+  talk Frankal Stonebridge##15171
+  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
 step
   only completed(8304) level>=58
   talk Rutgar Glyphshaper##15170

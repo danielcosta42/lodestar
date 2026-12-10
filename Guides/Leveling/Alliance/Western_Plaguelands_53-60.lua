@@ -5,13 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "bff02ba8",
+	rev = "5bda91d4",
 }, [[
+step
+  ding 52
 step
   talk Janice Felstone##10778
   accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
-step
-  ding 52
 step
   note The ramblings of the ghostly woman indicated that she needed a package delivered. She claimed that it was where her horse was. As to where the horse is or where the package was to be delivered - the ghost remains incomprehensible.
   click Janice's Parcel##175894
@@ -30,6 +30,10 @@ step
   talk Royal Factor Bathrilor##10782
   accept Good Natured Emma##5048 |goto Stormwind City 57.17,48.07
 step
+  only not NightElf not Gnome not Skyborne Paladin
+  talk Lord Grayson Shadowbreaker##928
+  accept Chillwind Point##8415 |goto Stormwind City 48.43,50.22
+step
   note Find Ol' Emma in Stormwind and see if she is in fact Emma Felstone. If she is, then perhaps she'd like the package Janice Felstone made for her.
   talk Ol' Emma##3520
   turnin Good Natured Emma##5048 |goto Stormwind City 60.2,57.03 |tip {turninat}Stormwind City
@@ -40,10 +44,6 @@ step
   only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
   talk Crier Goodman##2198
   accept A Call to Arms: The Plaguelands!##5066 |goto Stormwind City 56.39,74.09
-step
-  only not NightElf not Gnome not Skyborne Paladin
-  talk Lord Grayson Shadowbreaker##928
-  accept Chillwind Point##8415 |goto Stormwind City 48.43,50.22
 step
   only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
   note Seek out Commander Ashlam Valorfist. His base camp is located at Chillwind Camp, north of the Alterac Mountains.
@@ -62,24 +62,8 @@ step
   talk Commander Ashlam Valorfist##10838
   accept Dispelling Evil##8414 |goto Western Plaguelands 42.7,84.03
 step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
-step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
-step
   talk Mulgris Deepriver##10739
   accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
-step
-  only level>=52
-  click Mrs. Dalson's Diary##175926
-  accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
-step
-  only haveq(5058)
-  click Mrs. Dalson's Diary##175926
-  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
   only level>=52
   click Locked Cabinet##175924
@@ -117,6 +101,9 @@ step
   talk Commander Ashlam Valorfist##10838
   turnin Clear the Way##5092 |goto Western Plaguelands 42.7,84.03
 step
+  talk Commander Ashlam Valorfist##10838
+  accept All Along the Watchtowers##5097 |goto Western Plaguelands 42.7,84.03
+step
   only not NightElf not Gnome not Skyborne Paladin
   note Bring the Inert Scourgestone to Commander Ashlan Valorfist in Chillwind Point.
   talk Commander Ashlam Valorfist##10838
@@ -132,8 +119,13 @@ step
   talk High Priestess MacDonnell##11053
   accept Target: Felstone Field##5216 |goto Western Plaguelands 42.97,84.5
 step
-  talk Nathaniel Dumah##11616
-  accept A Plague Upon Thee##5903 |goto Western Plaguelands 43.42,84.83
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
+step
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
 step
   note Go to Felstone Field in Western Plaguelands to locate and defeat the Cauldron Lord present there. It may have a key that will allow access to the cauldron. You must have the Empty Felstone Field Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Felstone Field Cauldron Key##13194 |q 5216 |goto Western Plaguelands 36.93,57.41 |tip {dropsfrom}Cauldron Lord Bilemaw
@@ -161,6 +153,14 @@ step
   note Go to Dalson's Tears in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Dalson's Tears Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Dalson's Tears Cauldron Key##13195 |q 5219 |goto Western Plaguelands 46.11,52.61 |tip {dropsfrom}Cauldron Lord Malvinious
 step
+  only level>=52
+  click Mrs. Dalson's Diary##175926
+  accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
+step
+  only haveq(5058)
+  click Mrs. Dalson's Diary##175926
+  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
+step
   only haveq(5060)
   click Locked Cabinet##175924
   turnin Locked Away##5060 |goto Western Plaguelands 47.35,49.63
@@ -177,10 +177,6 @@ step
 step
   talk High Priestess MacDonnell##11053
   accept Target: Writhing Haunt##5222 |goto Western Plaguelands 42.97,84.5
-step
-  only not completed(5601) not haveq(5601)
-  talk Marlene Redpath##10927
-  accept Little Pamela##5142 |goto Western Plaguelands 49.17,78.57
 step
   note Go to the Writhing Haunt in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Writhing Haunt Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Writhing Haunt Cauldron Key##13197 |q 5222 |goto Western Plaguelands 52.88,66.08 |tip {dropsfrom}Cauldron Lord Razarch
@@ -221,9 +217,6 @@ step
   note Bring the Filled Writhing Haunt Bottle to High Priestess MacDonnell at Chillwind Camp, Western Plaguelands.
   talk High Priestess MacDonnell##11053
   turnin Return to Chillwind Camp##5223 |goto Western Plaguelands 42.97,84.5
-step
-  talk Commander Ashlam Valorfist##10838
-  accept All Along the Watchtowers##5097 |goto Western Plaguelands 42.7,84.03
 step
   talk High Priestess MacDonnell##11053
   accept Target: Gahrron's Withering##5225 |goto Western Plaguelands 42.97,84.5
@@ -317,6 +310,13 @@ step
 step
   click Scourge Cauldron##176392
   accept Return to Chillwind Camp##5226 |goto Western Plaguelands 62.54,58.47
+step
+  only not completed(5601) not haveq(5601)
+  talk Marlene Redpath##10927
+  accept Little Pamela##5142 |goto Western Plaguelands 49.17,78.57
+step
+  talk Nathaniel Dumah##11616
+  accept A Plague Upon Thee##5903 |goto Western Plaguelands 43.42,84.83
 step
   note Bring the Filled Gahrron's Withering Bottle to High Priestess MacDonnell at Chillwind Camp, Western Plaguelands.
   talk High Priestess MacDonnell##11053

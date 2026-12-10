@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Un'Goro Crater (51-55)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Azshara (52-56)",
-	rev = "6e2c8e91",
+	rev = "b886a9fd",
 }, [[
 step
   ding 50
@@ -22,20 +22,20 @@ step
   note {fp}Gryfe
   goto Un'Goro Crater 45.23,5.83 |tip {vendor}
 step
-  talk Shizzle##9998
-  accept Shizzle's Flyer##4503 |goto Un'Goro Crater 44.23,11.59
-step
-  talk Spark Nilminer##9272
-  accept Roll the Bones##3882 |goto Un'Goro Crater 43.5,7.42
+  talk Williden Marshal##9270
+  accept Expedition Salvation##3881 |goto Un'Goro Crater 43.95,7.14
 step
   talk Hol'anyee Marshal##9271
   accept Alien Ecology##3883 |goto Un'Goro Crater 43.89,7.24
 step
-  talk Williden Marshal##9270
-  accept Expedition Salvation##3881 |goto Un'Goro Crater 43.95,7.14
+  talk Spark Nilminer##9272
+  accept Roll the Bones##3882 |goto Un'Goro Crater 43.5,7.42
 step
   talk Larion##9118
   accept Larion and Muigin##4145 |goto Un'Goro Crater 45.54,8.72
+step
+  talk Shizzle##9998
+  accept Shizzle's Flyer##4503 |goto Un'Goro Crater 44.23,11.59
 step
   talk Karna Remtravel##9618
   accept Chasing A-Me 01##4243 |goto Un'Goro Crater 46.38,13.44
@@ -109,6 +109,9 @@ step
   talk Linken##8737
   turnin It's a Secret to Everybody##3845 |goto Un'Goro Crater 44.66,8.1
 step
+  talk Linken##8737
+  accept It's a Secret to Everybody##3908 |goto Un'Goro Crater 44.66,8.1
+step
   talk Spark Nilminer##9272
   turnin Roll the Bones##3882 |goto Un'Goro Crater 43.5,7.42
 step
@@ -128,9 +131,6 @@ step
 step
   talk Shizzle##9998
   turnin Shizzle's Flyer##4503 |goto Un'Goro Crater 44.23,11.59
-step
-  talk Linken##8737
-  accept It's a Secret to Everybody##3908 |goto Un'Goro Crater 44.66,8.1
 step
   only completed(4146)
   talk Larion##9118

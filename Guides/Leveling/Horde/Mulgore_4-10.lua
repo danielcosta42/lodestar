@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "9bd65bbc",
+	rev = "ca739e04",
 }, [[
 step
   only level>=1
@@ -48,6 +48,9 @@ step
   only completed(747)
   talk Grull Hawkwind##2980
   accept The Hunt Continues##750 |goto Mulgore 44.47,77.5
+step
+  talk Brave Windfeather##3209
+  accept Break Sharptusk!##3376 |goto Mulgore 44.18,77.03
 step
   only haveq(753)
   talk Chief Hawkwind##2981
@@ -108,9 +111,6 @@ step
   only completed(750)
   talk Grull Hawkwind##2980
   accept The Battleboars##780 |goto Mulgore 44.47,77.5
-step
-  talk Brave Windfeather##3209
-  accept Break Sharptusk!##3376 |goto Mulgore 44.18,77.03
 step
   only completed(755)
   talk Seer Graytongue##2982
@@ -204,26 +204,12 @@ step
   talk Baine Bloodhoof##2993
   turnin Rites of the Earthmother##763 |goto Mulgore 46.67,63.38
 step
-  only Tauren
-  talk Mull Thunderhorn##2948
-  accept Poison Water##748 |goto Mulgore 47.52,63.58
-step
-  talk Krang Stonehoof##3063
-  accept Sparring Match##99108 |goto Mulgore 48.35,63.74
-step
-  talk Harken Windtotem##2947
-  accept Swoop Hunting##761 |goto Mulgore 47.67,62.68
-step
   note Speak with Zarlman Two-Moons in Bloodhoof Village.
   talk Zarlman Two-Moons##3054
   turnin Rite of Vision##767 |goto Mulgore 46.88,61.19
 step
   talk Zarlman Two-Moons##3054
   accept Rite of Vision##771 |goto Mulgore 46.88,61.19
-step
-  only completed(757)
-  talk Yaw Sharpmane##3065
-  accept Chakuyak##96130 |goto Mulgore 46.93,59.65
 step
   talk Ahab Wheathoof##277182
   accept Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
@@ -246,17 +232,31 @@ step
   talk Kaga Wildhoof##265810
   accept Camping 101: Cooking##96661 |goto Mulgore 46.13,67.4
 step
+  talk Krang Stonehoof##3063
+  accept Sparring Match##99108 |goto Mulgore 48.35,63.74
+step
   note Defeat 3 other players in duels or Novice Warriors for Tang Stonehoof.
   kill Novice Warrior##10721 |q 99108 |goto Mulgore 48.88,63.74
 step
+  talk Harken Windtotem##2947
+  accept Swoop Hunting##761 |goto Mulgore 47.67,62.68
+step
   note Ahab Wheathoof at Bloodhoof Village in Mulgore wants you to feed his prized puppy, Kyle the Frenzied.
   talk Kyle the Frenzied##277154 |q 99411 |goto Mulgore 46.28,62.34
+step
+  only Tauren
+  talk Mull Thunderhorn##2948
+  accept Poison Water##748 |goto Mulgore 47.52,63.58
 step
   talk Krang Stonehoof##3063
   turnin Sparring Match##99108 |goto Mulgore 48.35,63.74
 step
   talk Ahab Wheathoof##277182
   turnin Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
+step
+  only completed(757)
+  talk Yaw Sharpmane##3065
+  accept Chakuyak##96130 |goto Mulgore 46.93,59.65
 step
   talk Baine Bloodhoof##2993
   accept Sharing the Land##745 |goto Mulgore 46.67,63.38
@@ -311,15 +311,15 @@ step
   talk Yaw Sharpmane##3065
   turnin Chakuyak##96130 |goto Mulgore 46.93,59.65
 step
-  talk Morin Cloudstalker##2988
-  accept The Ravaged Caravan##749 |goto Mulgore 54.76,64.27
-step
   note Find Longwalker Malah Longwind east of Bloodhoof Village, near the edge of Mulgore.
   talk Malah Longwind##275789
   turnin Longwalker Malah##99079 |goto Mulgore 57.62,63.18
 step
   talk Malah Longwind##275789
   accept Grim Tidings##99081 |goto Mulgore 57.62,63.18
+step
+  talk Morin Cloudstalker##2988
+  accept The Ravaged Caravan##749 |goto Mulgore 54.76,64.27
 step
   only Tauren
   note Use the Winterhoof Cleansing Totem at the Winterhoof Water Well, then return to Mull Thunderhorn.
@@ -528,10 +528,6 @@ step
   talk Var'jun##11407
   accept Hex of Weakness##5655 |goto Mulgore 46.2,62.27
 step
-  only Tauren Druid not completed(5926) not completed(5927) not haveq(5926) not haveq(5927)
-  talk Gennia Runetotem##3064
-  accept Heeding the Call##5928 |goto Mulgore 47.48,62.95
-step
   only not completed(844) not haveq(844)
   note Bring 4 Flatland Prowler Claws to Melor Stonehoof in Thunder Bluff.
   collect 4 Flatland Prowler Claw##5203 |q 861 |goto Mulgore 48.56,28.22 |tip {dropsfrom}Flatland Prowler
@@ -544,6 +540,10 @@ step
   talk Muln Earthfury##259118
   accept Child of Nature##94911 |goto Mulgore 33.41,22.59
 step
+  only Tauren Druid not completed(5926) not completed(5927) not haveq(5926) not haveq(5927)
+  talk Gennia Runetotem##3064
+  accept Heeding the Call##5928 |goto Mulgore 47.48,62.95
+step
   only Tauren
   talk Mull Thunderhorn##2948
   turnin Wildmane Cleansing##760 |goto Mulgore 47.52,63.58
@@ -552,13 +552,13 @@ step
   talk Mull Thunderhorn##2948
   accept Thunderhorn's Report##98435 |goto Mulgore 47.52,63.58
 step
-  only not completed(844) not haveq(844)
-  talk Melor Stonehoof##3441
-  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
-step
   only Tauren Hunter not completed(6066) not completed(6067) not haveq(6066) not haveq(6067)
   talk Kary Thunderhorn##3038
   accept The Hunter's Path##6065 |goto Thunder Bluff 58.49,88.33
+step
+  only not completed(844) not haveq(844)
+  talk Melor Stonehoof##3441
+  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
 step
   talk Cairne Bloodhoof##3057
   turnin The Longwalkers##98430 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Azshara (48-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Un'Goro Crater (50-55)",
-	rev = "fec93e00",
+	rev = "f84be4aa",
 }, [[
 step
   ding 47
@@ -135,10 +135,6 @@ step
   talk Ekkal##235903
   accept Report to Rageroar##86752 |goto Azshara 42,38.88
 step
-  only level>=47
-  talk Furze##235909
-  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
-step
   talk Gatekeeper Rageroar##236573
   accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
 step
@@ -150,11 +146,6 @@ step
   only level>=47
   talk Gatekeeper Rageroar##236573
   accept Missing Blackmaw Scouts##86791 |goto Azshara 42.28,20.13
-step
-  only haveq(86799)
-  note Speak to Elder Bramblesnap about Furze's illness.
-  talk Elder Bramblesnap##235906
-  turnin Encroaching Corruption##86799 |goto Azshara 41.67,19.54
 step
   only level>=47
   talk Elder Bramblesnap##235906
@@ -168,9 +159,18 @@ step
   talk Elder Bramblesnap##235906
   accept Potential Panacea##86813 |goto Azshara 41.67,19.54
 step
+  only level>=47
+  talk Furze##235909
+  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
+step
   only haveq(86813)
   note Administer Bramblesnap's Panacea to Furze.
   goto Azshara 45.26,22.31 |tip Panacea administered
+step
+  only haveq(86799)
+  note Speak to Elder Bramblesnap about Furze's illness.
+  talk Elder Bramblesnap##235906
+  turnin Encroaching Corruption##86799 |goto Azshara 41.67,19.54
 step
   only haveq(86813)
   talk Elder Bramblesnap##235906

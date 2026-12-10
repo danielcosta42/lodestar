@@ -5,13 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (50-54)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Un'Goro Crater (51-55)",
-	rev = "655f76fc",
+	rev = "b60984b5",
 }, [[
+step
+  ding 49
 step
   talk Tran'rek##7876
   accept Super Sticky##4504 |goto Tanaris 51.57,26.76
-step
-  ding 49
 step
   talk Tran'rek##7876
   accept Thistleshrub Valley##3362 |goto Tanaris 51.57,26.76

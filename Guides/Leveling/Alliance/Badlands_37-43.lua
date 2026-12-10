@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Badlands (37-43)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Riverglades (38-44)",
-	rev = "e7b06746",
+	rev = "18de8519",
 }, [[
 step
   ding 36
+step
+  talk Rigglefuzz##2817
+  accept Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
 step
   only level>=36
   talk Rigglefuzz##2817
@@ -54,13 +57,6 @@ step
   talk Prospector Ryedol##2910
   accept A Dwarf and His Tools##719 |goto Badlands 53.42,43.39
 step
-  only level>=40
-  talk Sigrun Ironhew##2860
-  accept Fiery Blaze Enchantments##706 |goto Badlands 53.8,43.3
-step
-  talk Sigrun Ironhew##2860
-  accept Mirages##718 |goto Badlands 53.8,43.3
-step
   click Crumpled Map##2868
   accept A Sign of Hope##720 |goto Badlands 53.03,33.94
 step
@@ -94,12 +90,19 @@ step
   talk Lotwil Veriatus##2921
   turnin Study of the Elements: Rock##711 |goto Badlands 25.95,44.87
 step
+  talk Lotwil Veriatus##2921
+  accept Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
+step
   only completed(1106)
   talk Martek the Exiled##4618
   turnin Indurium##1108 |goto Badlands 42.22,52.69
 step
-  talk Rigglefuzz##2817
-  accept Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
+  only level>=40
+  talk Sigrun Ironhew##2860
+  accept Fiery Blaze Enchantments##706 |goto Badlands 53.8,43.3
+step
+  talk Sigrun Ironhew##2860
+  accept Mirages##718 |goto Badlands 53.8,43.3
 step
   note Bring 4 Buzzard Wings to Rigglefuzz.
   collect 4 Buzzard Wing##3404 |q 703 |goto Badlands 57.46,28.59 |tip {dropsfrom}Starving Buzzard, Buzzard, Giant Buzzard
@@ -146,6 +149,9 @@ step
   talk Sigrun Ironhew##2860
   turnin Mirages##718 |goto Badlands 53.8,43.3
 step
+  talk Sigrun Ironhew##2860
+  accept Scrounging##733 |goto Badlands 53.8,43.3
+step
   only haveq(723)
   note Take Hammertoe's Amulet to Prospector Ryedol in the Badlands.
   talk Prospector Ryedol##2910
@@ -154,9 +160,6 @@ step
   only completed(723)
   talk Prospector Ryedol##2910
   accept Prospect of Faith##724 |goto Badlands 53.42,43.39
-step
-  talk Sigrun Ironhew##2860
-  accept Scrounging##733 |goto Badlands 53.8,43.3
 step
   note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
   collect Pristine Mattock##278404 |q 97617 |goto Badlands 49.24,68.36
@@ -186,9 +189,6 @@ step
   only level>=37 hasitem(7666)
   use Shattered Necklace##7666 |tip It starts the quest.
   accept The Shattered Necklace##2198
-step
-  talk Lotwil Veriatus##2921
-  accept Study of the Elements: Rock##712 |goto Badlands 25.95,44.87
 step
   note Bring 5 Bracers of Rock Binding to Lotwil Veriatus in the Badlands.
   collect 5 Bracers of Rock Binding##4628 |q 712 |goto Badlands 5.48,82.27 |tip {dropsfrom}Greater Rock Elemental

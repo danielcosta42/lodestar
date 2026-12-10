@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (33-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dustwallow Marsh (35-38)",
-	rev = "0db39444",
+	rev = "10bf22df",
 }, [[
 step
   ding 31
@@ -18,12 +18,6 @@ step
 step
   talk Marshal Redpath##2263
   accept Crushridge Bounty##500 |goto Hillsbrad Foothills 49.47,58.73
-step
-  talk Phin Odelic##2711
-  accept Hints of a New Plague?##659 |goto Hillsbrad Foothills 50.35,59.05
-step
-  talk Barkeep Kelly##2366
-  accept Talk of the Town##98463 |goto Hillsbrad Foothills 51.57,58.57
 step
   talk Darren Malvew##2382
   accept Costly Menace##564 |goto Hillsbrad Foothills 52.42,55.96
@@ -66,6 +60,12 @@ step
 step
   talk Marshal Redpath##2263
   turnin Crushridge Bounty##500 |goto Hillsbrad Foothills 49.47,58.73
+step
+  talk Phin Odelic##2711
+  accept Hints of a New Plague?##659 |goto Hillsbrad Foothills 50.35,59.05
+step
+  talk Barkeep Kelly##2366
+  accept Talk of the Town##98463 |goto Hillsbrad Foothills 51.57,58.57
 step
   only level>=40
   talk Marshal Redpath##2263

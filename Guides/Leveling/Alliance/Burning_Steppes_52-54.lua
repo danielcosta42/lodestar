@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Burning Steppes (52-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Felwood (54-56)",
-	rev = "7d9cd4b7",
+	rev = "66d69300",
 }, [[
 step
   ding 51
@@ -41,14 +41,14 @@ step
   talk Oralius##9177
   accept Extinguish the Firegut##3823 |goto Burning Steppes 84.56,68.68
 step
-  only level>=52
-  talk Jalinda Sprig##9561
-  accept Overmaster Pyron##4262 |goto Burning Steppes 85.41,70.06
-step
   note Slay 15 Firegut Ogre-Mages, 7 Firegut Ogres, and 7 Firegut Ogre Brutes, and return to Oralius when you are finished.
   kill Firegut Ogre##7033 |q 3823/2 |goto Burning Steppes 77.38,47.17
   kill Firegut Ogre Mage##7034 |q 3823/1 |goto Burning Steppes 80.04,42.62
   kill Firegut Brute##7035 |q 3823 |goto Burning Steppes 80.56,42.82
+step
+  only level>=52
+  talk Jalinda Sprig##9561
+  accept Overmaster Pyron##4262 |goto Burning Steppes 85.41,70.06
 step
   talk Oralius##9177
   turnin Extinguish the Firegut##3823 |goto Burning Steppes 84.56,68.68

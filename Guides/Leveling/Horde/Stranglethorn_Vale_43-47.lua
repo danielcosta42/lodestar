@@ -5,25 +5,21 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-47)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "c5044128",
+	rev = "0cbec9c3",
 }, [[
 step
   ding 41
+step
+  talk Nimboya##2497
+  accept Grim Message##2932 |goto Stranglethorn Vale 32.16,27.72
 step
   only completed(596) completed(629)
   talk Kin'weelay##2519
   accept Split Bone Necklace##598 |goto Stranglethorn Vale 32.27,27.71
 step
-  talk Nimboya##2497
-  accept Grim Message##2932 |goto Stranglethorn Vale 32.16,27.72
-step
   only completed(569) level>=44
   talk Commander Aggro'gosh##2464
   accept The Offense of Grom'gol##97386 |goto Stranglethorn Vale 32.17,28.9
-step
-  only completed(571)
-  talk Far Seer Mok'thardin##2465
-  accept Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
 step
   note {fp}Thysta
   goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
@@ -55,6 +51,10 @@ step
   talk Commander Aggro'gosh##2464
   turnin The Offense of Grom'gol##97386 |goto Stranglethorn Vale 32.17,28.9
 step
+  only completed(571)
+  talk Far Seer Mok'thardin##2465
+  accept Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
+step
   only completed(196) haveq(197)
   note Hemet Nesingwary wants you to kill Tethis, an elusive, dangerous raptor in Stranglethorn.
   kill Tethis##730 |q 197 |goto Stranglethorn Vale 32.2,42.8 |elite
@@ -63,6 +63,14 @@ step
   only completed(571)
   note Far Seer Mok'thardin of Grom'gol needs Holy Spring Water. He also wants you to kill 10 Naga Explorers.
   kill Naga Explorer##1907 |q 573 |goto Stranglethorn Vale 26.2,62.42
+step
+  only completed(597)
+  talk Dizzy One-Eye##2493
+  accept Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
+step
+  only completed(599)
+  talk Fleet Master Seahorn##2487
+  accept The Bloodsail Buccaneers##604 |goto Stranglethorn Vale 27.17,77.01
 step
   talk Privateer Bloads##2494
   accept Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
@@ -74,20 +82,12 @@ step
   talk Crank Fizzlebub##2498
   accept Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
 step
-  only completed(597)
-  talk Dizzy One-Eye##2493
-  accept Keep An Eye Out##576 |goto Stranglethorn Vale 28.59,75.9
-step
-  only completed(599)
-  talk Fleet Master Seahorn##2487
-  accept The Bloodsail Buccaneers##604 |goto Stranglethorn Vale 27.17,77.01
+  talk Fin Fizracket##2486
+  accept Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
 step
   only completed(607)
   talk "Sea Wolf" MacKinley##2501
   accept Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
-step
-  talk Fin Fizracket##2486
-  accept Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
 step
   only completed(599)
   note Fleet Master Seahorn in Booty Bay wants you to kill 10 Bloodsail Swashbucklers and bring back the Bloodsail Charts and the Bloodsail Orders.
@@ -137,6 +137,10 @@ step
   talk Fin Fizracket##2486
   turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
 step
+  only not completed(614) not haveq(614) level>=47
+  talk Captain Hecklebury Smotts##2500
+  accept The Captain's Chest##8551 |goto Stranglethorn Vale 26.69,73.61
+step
   talk Whiskey Slim##2491
   accept Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
 step
@@ -156,10 +160,6 @@ step
   only completed(599)
   talk Fleet Master Seahorn##2487
   turnin The Bloodsail Buccaneers##608 |goto Stranglethorn Vale 27.17,77.01
-step
-  only not completed(614) not haveq(614) level>=47
-  talk Captain Hecklebury Smotts##2500
-  accept The Captain's Chest##8551 |goto Stranglethorn Vale 26.69,73.61
 step
   only level>=45
   collect Half-Buried Bottle##2560 |goto Stranglethorn Vale 36.56,77.09 |tip Loot the quest item here — it starts the quest.

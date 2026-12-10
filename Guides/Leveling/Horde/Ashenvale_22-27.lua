@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Ashenvale (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (22-27)",
-	rev = "ea746d47",
+	rev = "ac984d67",
 }, [[
 step
   ding 21
@@ -17,15 +17,11 @@ step
   talk Marukai##12719
   accept Naga at the Zoram Strand##6442 |goto Ashenvale 11.69,34.91
 step
-  note {fp}Andruk
-  goto Ashenvale 12.24,33.8 |tip {vendor}
-step
   talk Je'neu Sancrea##12736
   accept The Essence of Aku'Mai##6563 |goto Ashenvale 11.56,34.29
 step
-  only level>=21
-  talk Karang Amakkar##12757
-  accept Between a Rock and a Thistlefur##216 |goto Ashenvale 11.9,34.54
+  note {fp}Andruk
+  goto Ashenvale 12.24,33.8 |tip {vendor}
 step
   talk Muglash##12717
   accept Vorsha the Lasher##6641 |goto Ashenvale 12.06,34.63
@@ -42,14 +38,18 @@ step
   note Bring 20 Wrathtail Heads to Marukai along the Zoram Strand.
   collect 20 Wrathtail Head##5490 |q 6442 |goto Ashenvale 10.48,29.74 |tip {dropsfrom}Wrathtail Razortail, Wrathtail Wave Rider, Wrathtail Sea Witch
 step
+  talk Mitsuwa##12721
+  accept Troll Charm##6462 |goto Ashenvale 11.65,34.85
+step
   talk Marukai##12719
   turnin Naga at the Zoram Strand##6442 |goto Ashenvale 11.69,34.91
 step
   talk Je'neu Sancrea##12736
   turnin The Essence of Aku'Mai##6563 |goto Ashenvale 11.56,34.29
 step
-  talk Mitsuwa##12721
-  accept Troll Charm##6462 |goto Ashenvale 11.65,34.85
+  only level>=21
+  talk Karang Amakkar##12757
+  accept Between a Rock and a Thistlefur##216 |goto Ashenvale 11.9,34.54
 step
   only haveq(216)
   note Take down 8 Thistlefur Avengers and 8 Thistlefur Shaman; most are located east of Zoram Strand in Thistlefur Village. Once completed, return to Karang Amakkar at Zoram'gar Outpost, Ashenvale.

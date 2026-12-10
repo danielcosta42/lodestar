@@ -5,13 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Dustwallow Marsh (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (37-41)",
-	rev = "420da637",
+	rev = "6f6d0666",
 }, [[
+step
+  ding 34
 step
   talk Nazeer Bloodpike##4791
   accept Theramore Spies##1201 |goto Dustwallow Marsh 35.21,30.66
-step
-  ding 34
 step
   note {fp}Shardi
   goto Dustwallow Marsh 35.56,31.88 |tip {vendor}
@@ -35,14 +35,14 @@ step
   talk Naal Mistrunner##3027
   buy 3 Soothing Spices##3713 |q 1218 |goto Thunder Bluff 50.99,52.45
 step
-  click Loose Dirt##20985
-  accept The Lost Report##1238 |goto Dustwallow Marsh 55.44,25.92
-step
   talk "Swamp Eye" Jarl##4792
   turnin Soothing Spices##1218 |goto Dustwallow Marsh 55.44,26.27
 step
   talk "Swamp Eye" Jarl##4792
   accept Jarl Needs Eyes##1206 |goto Dustwallow Marsh 55.44,26.27
+step
+  click Loose Dirt##20985
+  accept The Lost Report##1238 |goto Dustwallow Marsh 55.44,25.92
 step
   note Mudcrush Durtfeet in northern Dustwallow wants 12 Mirefin Heads.
   collect 12 Mirefin Head##5847 |q 1177 |goto Dustwallow Marsh 57.52,15.68 |tip {dropsfrom}Mirefin Coastrunner, Mirefin Puddlejumper, Mirefin Muckdweller
@@ -56,11 +56,11 @@ step
   note Bring 40 Unpopped Darkmist Eyes to "Swamp Eye" Jarl at the Swamplight Manor.
   collect 40 Unpopped Darkmist Eye##5884 |q 1206 |goto Dustwallow Marsh 32.32,22.29 |tip {dropsfrom}Darkmist Spider, Darkmist Lurker, Darkmist Recluse
 step
-  click Black Shield##20992
-  accept The Black Shield##1251 |goto Dustwallow Marsh 29.63,48.62
-step
   click Hoofprints##21015
   accept Suspicious Hoofprints##1268 |goto Dustwallow Marsh 29.7,47.64
+step
+  click Black Shield##20992
+  accept The Black Shield##1251 |goto Dustwallow Marsh 29.63,48.62
 step
   click Theramore Guard Badge##21042
   accept Lieutenant Paval Reethe##1269 |goto Dustwallow Marsh 29.83,48.24
@@ -129,10 +129,6 @@ step
   collect Captain's Documents##5882 |q 1202 |goto Dustwallow Marsh 71.53,51.19 |tip {dropsfrom}Captain's Footlocker
 step
   only level>=38
-  talk Draz'Zilb##4501
-  accept Identifying the Brood##1169 |goto Dustwallow Marsh 37.15,33.09
-step
-  only level>=38
   talk Tharg##4502
   accept Army of the Black Dragon##1168 |goto Dustwallow Marsh 37.37,31.39
 step
@@ -170,6 +166,10 @@ step
 step
   talk Krog##4926
   accept The Black Shield##1276 |goto Dustwallow Marsh 36.42,31.88
+step
+  only level>=38
+  talk Draz'Zilb##4501
+  accept Identifying the Brood##1169 |goto Dustwallow Marsh 37.15,33.09
 step
   only haveq(1166)
   note Overlord Mok'Morokk in Brackenwall Village wants you to retrieve his grog, snuff and strongbox in Dustwallow Swamp.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (22-28)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (28-33)",
-	rev = "53eb96ea",
+	rev = "25bab2bf",
 }, [[
 step
   ding 21
@@ -21,21 +21,9 @@ step
   note Using the Pure Hearts, summon and subdue a succubus, then return the Pure Hearts to Carendin Halgar in the Magic Quarter of the Undercity.
   use Summoned Succubus##5677 |q 1474 |tip {useit}
 step
-  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
-  talk Aelthalyste##4606
-  accept Dark Sacrifice##5679 |goto Undercity 49.26,17.12
-step
   only Shaman completed(63)
   click Brazier of Everfount##113791
   accept Call of Water##100 |goto Silverpine Forest 38.26,44.56
-step
-  only hasitem(271343)
-  use Note Scrap##271343 |tip It starts the quest.
-  accept The Offering Stone##95884
-step
-  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
-  talk Aelthalyste##4606
-  turnin Dark Sacrifice##5679 |goto Undercity 49.26,17.12 |tip {turninat}Undercity
 step
   note {fp}Zarise
   goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
@@ -44,6 +32,10 @@ step
   talk Apothecary Lydon##2216
   accept Elixir of Pain##501 |goto Hillsbrad Foothills 61.44,19.06
 step
+  only hasitem(271343)
+  use Note Scrap##271343 |tip It starts the quest.
+  accept The Offering Stone##95884
+step
   note Deliver Apothecary Renferrel's findings to Apothecary Lydon in the town of Tarren Mill in the Hillsbrad Foothills.
   talk Apothecary Lydon##2216
   turnin Journey to Hillsbrad Foothills##493 |goto Hillsbrad Foothills 61.44,19.06
@@ -51,11 +43,11 @@ step
   talk Apothecary Lydon##2216
   accept Elixir of Suffering##496 |goto Hillsbrad Foothills 61.44,19.06
 step
-  talk Krusk##2229
-  accept The Rescue##498 |goto Hillsbrad Foothills 63.24,20.66
-step
   click WANTED##1763
   accept WANTED: Syndicate Personnel##549 |goto Hillsbrad Foothills 62.63,20.75
+step
+  talk Krusk##2229
+  accept The Rescue##498 |goto Hillsbrad Foothills 63.24,20.66
 step
   only Rogue completed(2479)
   talk Serge Hinott##2391
@@ -124,8 +116,17 @@ step
   talk Apothecary Lydon##2216
   turnin Elixir of Pain##501 |goto Hillsbrad Foothills 61.44,19.06
 step
+  click Dangerous!##2008
+  accept Dangerous!##567 |goto Hillsbrad Foothills 62.56,19.66
+step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##527 |goto Hillsbrad Foothills 62.33,20.45
+step
+  talk High Executor Darthalia##2215
+  accept Battle of Hillsbrad##528 |goto Hillsbrad Foothills 62.33,20.45
+step
+  talk Deathguard Samsa##2418
+  accept Souvenirs of Death##546 |goto Hillsbrad Foothills 62.11,19.7
 step
   talk Apothecary Lydon##2216
   accept Elixir of Suffering##499 |goto Hillsbrad Foothills 61.44,19.06
@@ -133,12 +134,6 @@ step
   only completed(501)
   talk Apothecary Lydon##2216
   accept Elixir of Pain##502 |goto Hillsbrad Foothills 61.44,19.06
-step
-  talk High Executor Darthalia##2215
-  accept Battle of Hillsbrad##528 |goto Hillsbrad Foothills 62.33,20.45
-step
-  talk Deathguard Samsa##2418
-  accept Souvenirs of Death##546 |goto Hillsbrad Foothills 62.11,19.7
 step
   note Give Umpi the Elixir of Suffering.
   talk Umpi##2230
@@ -237,9 +232,6 @@ step
   talk High Executor Darthalia##2215
   accept Battle of Hillsbrad##539 |goto Hillsbrad Foothills 62.33,20.45
 step
-  click Dangerous!##2008
-  accept Dangerous!##567 |goto Hillsbrad Foothills 62.56,19.66
-step
   note High Executor Darthalia of Tarren Mill is offering a bounty on Clerk Horrace Whitesteed, Citizen Wilkes, Miner Hackett and Farmer Kalaba.
   kill Citizen Wilkes##2449 |q 567/2 |goto Hillsbrad Foothills 32.62,39.79
   kill Clerk Horrace Whitesteed##2448 |q 567/1 |goto Hillsbrad Foothills 29.51,42.41
@@ -292,6 +284,14 @@ step
   only Warlock completed(1476) not completed(1507) not haveq(1507)
   talk Carendin Halgar##5675
   turnin The Binding##1474 |goto Undercity 85.06,25.99 |tip {turninat}Undercity
+step
+  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
+  talk Aelthalyste##4606
+  accept Dark Sacrifice##5679 |goto Undercity 49.26,17.12
+step
+  only Undead Priest not completed(5644) not completed(5646) not haveq(5644) not haveq(5646)
+  talk Aelthalyste##4606
+  turnin Dark Sacrifice##5679 |goto Undercity 49.26,17.12 |tip {turninat}Undercity
 step
   only Shaman completed(63)
   note Speak to the Minor Manifestation of Water in Silverpine Forest.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (3-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "ccc3c769",
+	rev = "96fa2c1d",
 }, [[
 step
   only level>=1
@@ -64,6 +64,10 @@ step
 step
   only completed(18)
   talk Deputy Willem##823
+  accept Bounty on Garrick Padfoot##6 |goto Elwynn Forest 48.17,42.94
+step
+  only completed(18)
+  talk Deputy Willem##823
   accept Milly Osworth##3903 |goto Elwynn Forest 48.17,42.94
 step
   only Warlock not completed(1599) not haveq(1599)
@@ -78,13 +82,6 @@ step
   only completed(18)
   talk Milly Osworth##9296
   accept Milly's Harvest##3904 |goto Elwynn Forest 50.69,39.35
-step
-  only completed(18)
-  talk Deputy Willem##823
-  accept Bounty on Garrick Padfoot##6 |goto Elwynn Forest 48.17,42.94
-step
-  talk Falkhaan Isenstrider##6774
-  accept Rest and Relaxation##2158 |goto Elwynn Forest 45.56,47.74
 step
   only haveq(3904)
   note Bring 8 crates of Milly's Harvest to Milly Osworth at Northshire Abbey.
@@ -283,6 +280,9 @@ step
   talk Deputy Willem##823
   turnin Bounty on Garrick Padfoot##6 |goto Elwynn Forest 48.17,42.94
 step
+  talk Falkhaan Isenstrider##6774
+  accept Rest and Relaxation##2158 |goto Elwynn Forest 45.56,47.74
+step
   only haveq(91772)
   note Follow the kobold tracks and report to Marshal Dughan in Goldshire with your findings and the Kobold Tracking Kit.
   click Kobold Tracks##563442 |q 91772 |goto Elwynn Forest 45.76,56.45
@@ -295,12 +295,13 @@ step
   talk Marshal Dughan##240
   turnin Report to Goldshire##54 |goto Elwynn Forest 42.11,65.93
 step
-  talk Remy "Two Times"##241
-  accept Gold Dust Exchange##47 |goto Elwynn Forest 42.14,67.26
-step
   note Speak with Innkeeper Farley at the Lion's Pride Inn.
   talk Innkeeper Farley##295
   turnin Rest and Relaxation##2158 |goto Elwynn Forest 43.77,65.8
+step
+  only Human Priest
+  talk Priestess Josetta##377
+  accept Garments of the Light##5624 |goto Elwynn Forest 43.28,65.72
 step
   only Human Priest
   note Speak to Priestess Josetta in Elwynn Forest.
@@ -323,13 +324,6 @@ step
   only not completed(96101) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(96101) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   talk Sam Sarsaparilla##263399
   accept The Great Outdoors##95998 |goto Elwynn Forest 44.9,63.36
-step
-  talk William Pestle##253
-  accept Kobold Candles##60 |goto Elwynn Forest 43.32,65.7
-step
-  only Human Priest
-  talk Priestess Josetta##377
-  accept Garments of the Light##5624 |goto Elwynn Forest 43.28,65.72
 step
   only not completed(96101) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(96101) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   note Sit near Sam's Basic Campfire and wait until you receive the Boosted Rest buff.
@@ -386,18 +380,21 @@ step
   talk "Auntie" Bernice Stonefield##246
   turnin Pie for Billy##86 |goto Elwynn Forest 34.49,84.25
 step
+  talk "Auntie" Bernice Stonefield##246
+  accept Back to Billy##84 |goto Elwynn Forest 34.49,84.25
+step
   note Speak with Gramma Stonefield.
   talk Gramma Stonefield##248
   turnin Speak with Gramma##111 |goto Elwynn Forest 34.94,83.86
-step
-  talk "Auntie" Bernice Stonefield##246
-  accept Back to Billy##84 |goto Elwynn Forest 34.49,84.25
 step
   talk Gramma Stonefield##248
   accept Note to William##107 |goto Elwynn Forest 34.94,83.86
 step
   talk Marshal Dughan##240
   turnin The Fargodeep Mine##62 |goto Elwynn Forest 42.11,65.93
+step
+  talk William Pestle##253
+  accept Kobold Candles##60 |goto Elwynn Forest 43.32,65.7
 step
   note Take Gramma Stonefield's Note to William Pestle.
   talk William Pestle##253
@@ -461,6 +458,9 @@ step
   only Human Priest
   talk Priestess Josetta##377
   turnin Garments of the Light##5624 |goto Elwynn Forest 43.28,65.72
+step
+  talk Remy "Two Times"##241
+  accept Gold Dust Exchange##47 |goto Elwynn Forest 42.14,67.26
 step
   note Speak with Remy "Two Times" about Jason's murloc problems.
   talk Remy "Two Times"##241
@@ -609,9 +609,6 @@ step
   talk Guard Thomas##261
   turnin Further Concerns##35 |goto Elwynn Forest 73.97,72.18
 step
-  talk Sara Timberlain##278
-  accept Red Linen Goods##83 |goto Elwynn Forest 79.46,68.79
-step
   talk Guard Thomas##261
   accept Find the Lost Guards##37 |goto Elwynn Forest 73.97,72.18
 step
@@ -620,6 +617,12 @@ step
 step
   talk Ormin Pelford##248265
   accept Downstream##91733 |goto Elwynn Forest 76.54,71.92
+step
+  talk Sara Timberlain##278
+  accept Red Linen Goods##83 |goto Elwynn Forest 79.46,68.79
+step
+  talk Supervisor Raelen##10616
+  accept A Bundle of Trouble##5545 |goto Elwynn Forest 81.38,66.11
 step
   note Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.
   kill Prowler##118 |q 52/1 |goto Elwynn Forest 83.83,71.99
@@ -652,12 +655,6 @@ step
   click A half-eaten body##55
   accept Discover Rolf's Fate##45 |goto Elwynn Forest 72.66,60.34
 step
-  talk Supervisor Raelen##10616
-  accept A Bundle of Trouble##5545 |goto Elwynn Forest 81.38,66.11
-step
-  talk Hagar Lowe##248266
-  accept Good Steel##91732 |goto Elwynn Forest 82.47,63.83
-step
   note Bring 8 Bundles of Wood to Raelen at the Eastvale Logging Camp.
   collect 8 Bundle of Wood##13872 |q 5545 |goto Elwynn Forest 80.24,61.47
 step
@@ -667,6 +664,9 @@ step
 step
   click Rolf's corpse##56
   accept Report to Thomas##71 |goto Elwynn Forest 79.8,55.5
+step
+  talk Hagar Lowe##248266
+  accept Good Steel##91732 |goto Elwynn Forest 82.47,63.83
 step
   talk Supervisor Raelen##10616
   turnin A Bundle of Trouble##5545 |goto Elwynn Forest 81.38,66.11
@@ -718,6 +718,9 @@ step
   only Warrior not completed(1639) not completed(1678) not completed(1683) not haveq(1639) not haveq(1678) not haveq(1683)
   talk Lyria Du Lac##913
   accept A Warrior's Training##1638 |goto Elwynn Forest 41.09,65.77
+step
+  talk Smith Argus##514
+  accept Elmore's Task##1097 |goto Elwynn Forest 41.71,65.54
 step
   note Report to Marshal Dughan in Goldshire.
   talk Marshal Dughan##240
@@ -825,9 +828,6 @@ step
   note Speak to Isaac Chan in Goldshire.
   talk Isaac Chan##258930
   turnin Training the Beast##94793 |goto Elwynn Forest 41.79,66.37
-step
-  talk Smith Argus##514
-  accept Elmore's Task##1097 |goto Elwynn Forest 41.71,65.54
 step
   only Warrior not completed(1639) not completed(1678) not completed(1683) not haveq(1639) not haveq(1678) not haveq(1683)
   note Speak with Harry Burlguard.

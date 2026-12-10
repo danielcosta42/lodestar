@@ -5,8 +5,10 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "cfc397ed",
+	rev = "62fe789b",
 }, [[
+step
+  ding 21
 step
   click WANTED##3972
   accept WANTED: Bruuz##92706 |goto The Barrens 62.59,37.47
@@ -15,17 +17,12 @@ step
   talk Islen Waterseer##5901
   accept Call of Water##1530 |goto The Barrens 65.83,43.78
 step
-  ding 21
-step
   note Bring Bruuz's Dorsal Fin to Gazlowe in Ratchet.
   kill Bruuz##209797 |q 92706 |goto The Barrens 65.32,39.24 |elite
   collect Bruuz's Dorsal Fin##253710 |q 92706 |goto The Barrens 65.32,39.24
 step
   talk Gazlowe##3391
   turnin WANTED: Bruuz##92706 |goto The Barrens 62.68,36.23
-step
-  talk Korran##3428
-  accept Egg Hunt##868 |goto The Barrens 51.07,29.63
 step
   only level>=21
   talk Gur'ak##267310
@@ -39,6 +36,9 @@ step
   only haveq(97003)
   talk Gur'ak##267310
   turnin Chol'aruk the Ravener##97003 |goto The Barrens 52.65,29.06
+step
+  talk Korran##3428
+  accept Egg Hunt##868 |goto The Barrens 51.07,29.63
 step
   kill Lakota'mani##3474 |goto The Barrens 47.41,51.29 |tip Loot the quest item here — it starts the quest.
   accept Lakota'mani##883 |goto The Barrens 47.41,51.29
@@ -64,6 +64,9 @@ step
   kill Owatanka##3473 |goto The Barrens 49.2,61.6 |tip Loot the quest item here — it starts the quest.
   accept Owatanka##884 |goto The Barrens 49.2,61.6
 step
+  talk Jorn Skyseer##3387
+  accept Melor Sends Word##1130 |goto The Barrens 44.86,59.14
+step
   note Bring Owatanka's Tailspike to Jorn at Camp Taurajo.
   talk Jorn Skyseer##3387
   turnin Owatanka##884 |goto The Barrens 44.86,59.14
@@ -76,12 +79,6 @@ step
   only Shaman
   talk Brine##5899
   accept Call of Water##1535 |goto The Barrens 43.42,77.41
-step
-  talk Gann Stonespire##3341
-  accept Gann's Reclamation##843 |goto The Barrens 45.89,77
-step
-  talk Sulhasa##14242
-  accept Field to Clear##98093 |goto The Barrens 47.93,77.62
 step
   note Bring 12 Silithid Eggs and the Digging Claw to Korran at the Crossroads.
   collect 12 Silithid Egg##5058 |q 868 |goto The Barrens 45.1,72.18 |tip {dropsfrom}Silithid Mound
@@ -98,6 +95,12 @@ step
   only Shaman
   talk Brine##5899
   turnin Call of Water##1535 |goto The Barrens 43.42,77.41
+step
+  talk Gann Stonespire##3341
+  accept Gann's Reclamation##843 |goto The Barrens 45.89,77
+step
+  talk Sulhasa##14242
+  accept Field to Clear##98093 |goto The Barrens 47.93,77.62
 step
   only haveq(97250)
   note Slay Alliance soldiers encroaching into the Barrens at the border to Dustwallow Marsh, then return to Grunt Logmar at Camp Taurajo.
@@ -170,6 +173,10 @@ step
   talk Jorn Skyseer##3387
   accept Mahren Skyseer##874 |goto The Barrens 44.86,59.14
 step
+  only level>=25
+  talk Tatternack Steelforge##3433
+  accept A New Ore Sample##1153 |goto The Barrens 45.1,57.68
+step
   only completed(5052)
   note Bring Lok's Skull to Thork at the Crossroads in the Barrens.
   talk Thork##3429
@@ -182,9 +189,9 @@ step
   talk Falla Sagewind##8418
   accept In Nightmares##3369 |goto The Barrens 48.18,32.78
 step
-  only completed(1062)
-  talk Seereth Stonebreak##4049
-  accept Shredding Machines##1068 |goto The Barrens 35.26,27.88
+  only completed(1094)
+  talk Sputtervalve##3442
+  accept Further Instructions##1095 |goto The Barrens 62.98,37.22
 step
   only completed(913)
   note Speak with Mahren Skyseer.
@@ -203,10 +210,6 @@ step
   talk Mahren Skyseer##3388
   turnin Isha Awak##873 |goto The Barrens 65.84,43.86
 step
-  only completed(1094)
-  talk Sputtervalve##3442
-  accept Further Instructions##1095 |goto The Barrens 62.98,37.22
-step
   only Rogue completed(2458) level>=24
   talk Taskmaster Fizzule##7233
   accept Mission: Possible But Not Probable##2478 |goto The Barrens 55.44,5.56
@@ -215,18 +218,15 @@ step
   note Steal Silixiz's Tower Key from Foreman Silixiz, then kill two Mutated Venture Co. Drones, two Venture Co. Patrollers, and two Venture Co. Lookouts.
   kill Mutated Venture Co. Drone##7310 |q 2478 |goto The Barrens 54.72,5.75
 step
-  only level>=25
-  talk Tatternack Steelforge##3433
-  accept A New Ore Sample##1153 |goto The Barrens 45.1,57.68
-step
-  talk Jorn Skyseer##3387
-  accept Melor Sends Word##1130 |goto The Barrens 44.86,59.14
-step
   note Feegly the Exiled wants you to retrieve for him the Tear of the Moons.
   collect Tear of the Moons##5038 |q 857 |goto The Barrens 49.13,84.25 |tip {dropsfrom}General Twinbraid's Strongbox
 step
   talk Feegly the Exiled##3421
   turnin The Tear of the Moons##857 |goto The Barrens 48.97,86.31
+step
+  only completed(1062)
+  talk Seereth Stonebreak##4049
+  accept Shredding Machines##1068 |goto The Barrens 35.26,27.88
 step
   only completed(1094)
   note Bring the new orders to Ziz Fizziks in the Stonetalon Mountains.

@@ -5,13 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "205013ee",
+	rev = "c454f510",
 }, [[
+step
+  ding 12
 step
   talk Wizbang Cranktoggle##3666
   accept Buzzbox 827##983 |goto Darkshore 36.97,44.13
-step
-  ding 12
 step
   only Warrior completed(1683,1678,1639)
   talk Elanaria##4088
@@ -37,9 +37,6 @@ step
 step
   talk Gwennyth Bly'Leggonde##10219
   accept Washed Ashore##3524 |goto Darkshore 36.62,45.59
-step
-  click WANTED: Murkdeep!##175320
-  accept WANTED: Jai'vhanel##98025 |goto Darkshore 37.22,44.22
 step
   talk Terenthis##3693
   accept How Big a Threat?##984 |goto Darkshore 39.37,43.48
@@ -119,6 +116,9 @@ step
   note Fill the Empty Water Tube at the Auberdine moonwell, and then investigate the red crystal along Darkshore's eastern mountain wall.
   collect Moonwell Water Tube##14339 |q 4812 |goto Darkshore 37.78,44.03 |tip {dropsfrom}Auberdine Moonwell
 step
+  click WANTED: Murkdeep!##175320
+  accept WANTED: Jai'vhanel##98025 |goto Darkshore 37.22,44.22
+step
   note Recover the Sea Turtle Remains from the Skeletal Sea Turtle in the waters west of Auberdine, and then speak with Gwennyth Bly'Leggonde back in Auberdine.
   collect Sea Turtle Remains##12289 |q 4681 |goto Darkshore 31.82,46.31 |tip {dropsfrom}Skeletal Sea Turtle
 step
@@ -161,6 +161,9 @@ step
   note Find a corrupt furbolg camp in Darkshore and return to Terenthis in Auberdine.
   goto Darkshore 39.95,78.41 |tip Find a corrupt furbolg camp
 step
+  click Beached Sea Turtle##176190
+  accept Beached Sea Turtle##4722 |goto Darkshore 37.09,62.18
+step
   talk Terenthis##3693
   turnin How Big a Threat?##984 |goto Darkshore 39.37,43.48
 step
@@ -197,9 +200,6 @@ step
   talk Sentinel Glynda Nal'Shea##2930
   turnin WANTED: Jai'vhanel##98025 |goto Darkshore 37.7,43.41
 step
-  talk Cerellean Whiteclaw##3644
-  accept For Love Eternal##963 |goto Darkshore 35.74,43.71
-step
   talk Tharnariun Treetender##3701
   accept Cleansing of the Infected##2138 |goto Darkshore 38.84,43.42
 step
@@ -207,12 +207,12 @@ step
   talk Alanndarian Nightsong##3702
   accept Gathering the Cure##6123 |goto Darkshore 37.69,40.66
 step
+  talk Cerellean Whiteclaw##3644
+  accept For Love Eternal##963 |goto Darkshore 35.74,43.71
+step
   note Kill 8 Blackwood Pathfinders and 5 Windtalkers and return to Terenthis in Auberdine.
   kill Blackwood Pathfinder##2167 |q 985/1 |goto Darkshore 39.84,53.94
   kill Blackwood Windtalker##2324 |q 985 |goto Darkshore 39.92,54.37
-step
-  click Beached Sea Turtle##176190
-  accept Beached Sea Turtle##4722 |goto Darkshore 37.09,62.18
 step
   note Free the spirit of Anaya Dawnrunner and bring her pendant back to Cerellean Whiteclaw in Auberdine.
   collect Anaya's Pendant##5382 |q 963 |goto Darkshore 41.81,60.73 |tip {dropsfrom}Anaya Dawnrunner
@@ -223,6 +223,9 @@ step
   talk Cerellean Whiteclaw##3644
   turnin For Love Eternal##963 |goto Darkshore 35.74,43.71
 step
+  talk Sentinel Elissa Starbreeze##3657
+  accept The Tower of Althalaxx##965 |goto Darkshore 39.05,43.55
+step
   talk Terenthis##3693
   turnin How Big a Threat?##985 |goto Darkshore 39.37,43.48
 step
@@ -231,6 +234,9 @@ step
 step
   talk Tharnariun Treetender##3701
   turnin Cleansing of the Infected##2138 |goto Darkshore 38.84,43.42
+step
+  talk Tharnariun Treetender##3701
+  accept Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
 step
   note Take the Sea Turtle Remains to Gwennyth Bly'Leggonde in Auberdine.
   talk Gwennyth Bly'Leggonde##10219
@@ -269,12 +275,12 @@ step
   note Collect 6 Fine Crab Chunks for Gubber Blump in Auberdine.
   collect 6 Fine Crab Chunks##12237 |q 1138 |goto Darkshore 46.52,21.04 |tip {dropsfrom}Reef Crawler, Encrusted Tide Crawler
 step
-  click Beached Sea Creature##175233
-  accept Beached Sea Creature##4723 |goto Darkshore 41.93,31.53
-step
   note Recover the Silver Dawning's Lockbox and the Mist Veil's Lockbox for Gorbold Steelhand in Auberdine. Both items should be found aboard the wreckage of the ships to the north of the village.
   collect Silver Dawning's Lockbox##12191 |q 982/1 |goto Darkshore 38.24,28.8
   collect Mist Veil's Lockbox##12192 |q 982 |goto Darkshore 39.63,27.46
+step
+  click Beached Sea Creature##175233
+  accept Beached Sea Creature##4723 |goto Darkshore 41.93,31.53
 step
   talk Barithras Moonshade##3583
   turnin Cave Mushrooms##947 |goto Darkshore 37.32,43.64
@@ -312,12 +318,6 @@ step
   click WANTED: Murkdeep!##175320
   accept WANTED: Murkdeep!##4740 |goto Darkshore 37.22,44.22
 step
-  talk Sentinel Elissa Starbreeze##3657
-  accept The Tower of Althalaxx##965 |goto Darkshore 39.05,43.55
-step
-  talk Tharnariun Treetender##3701
-  accept Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
-step
   note Find and kill the Den Mother.
   kill Den Mother##6788 |q 2139 |goto Darkshore 51.48,38.26
 step
@@ -353,15 +353,9 @@ step
   collect 5 Earthroot##2449 |q 6123/1 |goto Darkshore 42.59,71.93
   collect 12 Lunar Fungus##15851 |q 6123 |goto Darkshore 43.8,50.23 |tip {dropsfrom}Lunar Fungal Bloom
 step
-  click Beached Sea Creature##175226
-  accept Beached Sea Creature##4728 |goto Darkshore 36.01,70.88
-step
   only haveq(4740)
   note Find and slay the murloc known as Murkdeep. The creature is thought to be defending the murloc huts south of Auberdine along the water.
   kill Murkdeep##10323 |q 4740 |goto Darkshore 36.44,76.51
-step
-  click Beached Sea Creature##175227
-  accept Beached Sea Creature##4730 |goto Darkshore 32.69,80.79
 step
   note Gather information, then use the Phial of Scrying to create a Scrying Bowl. Use the bowl to speak with Onu.
   goto Darkshore 38.48,86.45 |tip Enter the Master's Glaive
@@ -411,14 +405,23 @@ step
   talk Onu##3616
   turnin Return to Onu##950 |goto Darkshore 43.55,76.29
 step
-  click Beached Sea Turtle##176198
-  accept Beached Sea Turtle##4731 |goto Darkshore 31.67,83.68
+  click Beached Sea Creature##175230
+  accept Beached Sea Creature##4733 |goto Darkshore 31.26,87.44
 step
   click Beached Sea Turtle##176191
   accept Beached Sea Turtle##4732 |goto Darkshore 31.23,85.6
 step
-  click Beached Sea Creature##175230
-  accept Beached Sea Creature##4733 |goto Darkshore 31.26,87.44
+  click Beached Sea Turtle##176198
+  accept Beached Sea Turtle##4731 |goto Darkshore 31.67,83.68
+step
+  click Beached Sea Creature##175227
+  accept Beached Sea Creature##4730 |goto Darkshore 32.69,80.79
+step
+  click Beached Sea Creature##175226
+  accept Beached Sea Creature##4728 |goto Darkshore 36.01,70.88
+step
+  talk Tharnariun Treetender##3701
+  turnin Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
 step
   note Take the Sea Creature Bones to Gwennyth Bly'Leggonde in Auberdine.
   talk Gwennyth Bly'Leggonde##10219
@@ -446,9 +449,6 @@ step
   only haveq(4740)
   talk Sentinel Glynda Nal'Shea##2930
   turnin WANTED: Murkdeep!##4740 |goto Darkshore 37.7,43.41
-step
-  talk Tharnariun Treetender##3701
-  turnin Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
 step
   only haveq(4763)
   talk Thundris Windweaver##3649

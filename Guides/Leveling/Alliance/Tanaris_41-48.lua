@@ -5,36 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (41-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Feralas (43-48)",
-	rev = "44d2ceed",
+	rev = "944351a9",
 }, [[
+step
+  ding 40
 step
   click Wanted Poster##142122
   accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
 step
   only level>=40
-  click Wanted Poster##142122
-  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
-step
-  only level>=40
   talk Haughty Modiste##15165
   accept Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
-step
-  only level>=40
-  talk Yeh'kinya##8579
-  accept Screecher Spirits##3520 |goto Tanaris 66.99,22.36
-step
-  talk Security Chief Bilgewhizzle##7882
-  accept Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
-step
-  only level>=40
-  talk Security Chief Bilgewhizzle##7882
-  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
-step
-  only level>=40
-  talk Stoley##7881
-  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
-step
-  ding 40
 step
   only completed(95296)
   talk Wharfmaster Steamfizzle##260405
@@ -122,6 +103,25 @@ step
   only level>=44
   talk Andi Lynn##11758
   accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
+step
+  only level>=40
+  click Wanted Poster##142122
+  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
+step
+  only level>=40
+  talk Yeh'kinya##8579
+  accept Screecher Spirits##3520 |goto Tanaris 66.99,22.36
+step
+  talk Security Chief Bilgewhizzle##7882
+  accept Dunemaul Dues##97530 |goto Tanaris 67.06,23.89
+step
+  only level>=40
+  talk Security Chief Bilgewhizzle##7882
+  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
+step
+  only level>=40
+  talk Stoley##7881
+  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
 step
   only completed(95296)
   note Confront Tazzik in Steamwheedle Port in Tanaris.

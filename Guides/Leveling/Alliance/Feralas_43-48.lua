@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-51)",
-	rev = "4c995b69",
+	rev = "e99fdc98",
 }, [[
 step
   ding 42
@@ -16,12 +16,12 @@ step
   talk Latronicus Moonspear##7877
   accept The Missing Courier##4124 |goto Feralas 30.38,46.17
 step
-  talk Pratt McGrubben##7852
-  accept The Mark of Quality##2821 |goto Feralas 30.63,42.71
+  note Speak with Ginro Hearthkindle in Feathermoon Stronghold.
+  talk Ginro Hearthkindle##7880
+  turnin The Missing Courier##4124 |goto Feralas 31.86,45.13
 step
-  only level>=43
-  click WANTED!##581918
-  accept WANTED: Ohk'zi##92858 |goto Feralas 31.09,43.83
+  talk Ginro Hearthkindle##7880
+  accept The Missing Courier##4125 |goto Feralas 31.86,45.13
 step
   only level>=46
   talk Angelas Moonbreeze##7900
@@ -29,13 +29,6 @@ step
 step
   talk Angelas Moonbreeze##7900
   accept The High Wilderness##2982 |goto Feralas 31.83,45.61
-step
-  note Speak with Ginro Hearthkindle in Feathermoon Stronghold.
-  talk Ginro Hearthkindle##7880
-  turnin The Missing Courier##4124 |goto Feralas 31.86,45.13
-step
-  talk Ginro Hearthkindle##7880
-  accept The Missing Courier##4125 |goto Feralas 31.86,45.13
 step
   note Locate the courier's boat somewhere along the coast of Feralas.
   click Wrecked Row Boat##164909
@@ -85,6 +78,13 @@ step
 step
   talk Ginro Hearthkindle##7880
   accept The Woodpaw Gnolls##4131 |goto Feralas 31.86,45.13
+step
+  only level>=43
+  click WANTED!##581918
+  accept WANTED: Ohk'zi##92858 |goto Feralas 31.09,43.83
+step
+  talk Pratt McGrubben##7852
+  accept The Mark of Quality##2821 |goto Feralas 30.63,42.71
 step
   note Bring 10 Hatecrest Naga Scales to Latronicus Moonspear in Feathermoon Stronghold.
   collect 10 Hatecrest Naga Scale##9247 |q 2869 |goto Feralas 29.57,53.56 |tip {dropsfrom}Hatecrest Warrior, Hatecrest Wave Rider, Hatecrest Myrmidon
@@ -185,18 +185,15 @@ step
   talk Ginro Hearthkindle##7880
   turnin Freed from the Hive##4265 |goto Feralas 31.86,45.13
 step
+  talk Ginro Hearthkindle##7880
+  accept A Hero's Welcome##4266 |goto Feralas 31.86,45.13
+step
   only haveq(92858)
   talk Latronicus Moonspear##7877
   turnin WANTED: Ohk'zi##92858 |goto Feralas 30.38,46.17
 step
   talk Latronicus Moonspear##7877
   accept Delivering the Relic##2871 |goto Feralas 30.38,46.17
-step
-  talk Ginro Hearthkindle##7880
-  accept A Hero's Welcome##4266 |goto Feralas 31.86,45.13
-step
-  talk Troyas Moonbreeze##7764
-  accept In Search of Knowledge##2939 |goto Feralas 31.78,45.5
 step
   note Deliver the Mysterious Relic to Vestia Moonspear in Feathermoon Stronghold.
   talk Vestia Moonspear##7878
@@ -208,6 +205,9 @@ step
 step
   talk Shandris Feathermoon##3936
   accept Rise of the Silithid##4267 |goto Feralas 30.28,46.17
+step
+  talk Troyas Moonbreeze##7764
+  accept In Search of Knowledge##2939 |goto Feralas 31.78,45.5
 step
   only level>=45
   talk Zorbin Fandazzle##14637

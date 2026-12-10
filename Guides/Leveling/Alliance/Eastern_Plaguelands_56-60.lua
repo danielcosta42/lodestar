@@ -5,14 +5,14 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "afe93aa1",
+	rev = "c4b29968",
 }, [[
+step
+  ding 55
 step
   only level>=55
   talk Caretaker Alen##11038
   accept The Restless Souls##5281 |goto Eastern Plaguelands 69.93,53.72
-step
-  ding 55
 step
   only not completed(5401) not completed(5405) not haveq(5401) not haveq(5405)
   talk Duke Nicholas Zverenhoff##11039
@@ -87,15 +87,15 @@ step
   note {fp}Khaelyn Steelwing
   goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
 step
+  talk Carlin Redpath##11063
+  accept Defenders of Darrowshire##5211 |goto Eastern Plaguelands 71.7,50.04
+step
   note Find Carlin Redpath.
   talk Carlin Redpath##11063
   turnin Uncle Carlin##5241 |goto Eastern Plaguelands 71.7,50.04
 step
   talk Caretaker Alen##11038
   turnin Zaeldarr the Outcast##6021 |goto Eastern Plaguelands 69.93,53.72
-step
-  talk Carlin Redpath##11063
-  accept Defenders of Darrowshire##5211 |goto Eastern Plaguelands 71.7,50.04
 step
   only completed(6026)
   talk Smokey LaRue##11033
@@ -120,17 +120,8 @@ step
   note Travel to Northdale, in the northeastern region of the Eastern Plaguelands, and recover the Symbol of Lost Honor. Return to Tirion Fordring upon completion of your objective.
   collect Symbol of Lost Honor##14625 |q 5845 |goto Eastern Plaguelands 62.53,26.81
 step
-  only level>=55
-  talk Korfax, Champion of the Light##16112
-  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
-step
-  only level>=55
-  talk Rohan the Assassin##16131
-  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
-step
-  only level>=55
-  talk Huntsman Leopold##16132
-  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
+  talk Emmisary Whitebeard##17069
+  accept Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
 step
   talk Carlin Redpath##11063
   turnin Defenders of Darrowshire##5211 |goto Eastern Plaguelands 71.7,50.04
@@ -159,10 +150,22 @@ step
   talk Leonid Barthalomew the Revered##11036
   accept Betina Bigglezink##5531 |goto Eastern Plaguelands 71.89,48.29
 step
+  only level>=55
+  talk Rohan the Assassin##16131
+  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
+  only level>=55
+  talk Huntsman Leopold##16132
+  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
+step
   only completed(5522) haveq(5531)
   note Bring the Frozen Eggs to Betina Bigglezink.
   talk Betina Bigglezink##11035
   turnin Betina Bigglezink##5531 |goto Eastern Plaguelands 71.66,49.94
+step
+  only level>=55
+  talk Korfax, Champion of the Light##16112
+  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
 step
   note Kill Infiltrator Hameya. Use his key on the Mound of Dirt behind the Undercroft.
   collect Hameya's Key##15767 |q 6024 |goto Eastern Plaguelands 61.96,11.11 |tip {dropsfrom}Infiltrator Hameya
@@ -185,9 +188,6 @@ step
   only haveq(9126)
   talk Rohan the Assassin##16131
   turnin Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
-step
-  talk Emmisary Whitebeard##17069
-  accept Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
 step
   note Capture Crown Guard Tower, Eastwall Tower, Northpass Tower and Plaguewood Tower in the Eastern Plaguelands, then return to Emmisary Whitebeard at Light's Hope Chapel.
   goto Eastern Plaguelands 59.04,39.41 |q 9664/2
