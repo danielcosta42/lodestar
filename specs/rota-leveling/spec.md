@@ -381,6 +381,14 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       vão e voltam; em Swamp of Sorrows, levar para depois os objetivos entre Tok'Kar e Katar poupa 1525 jd.
     - Aceite e entrega juntos para outra visita: Harlo, em Winterspring da Aliança, fica para a segunda visita a
       Everlook. Em Alterac 60-60, Mapping the Way Forward vem depois da ida a Un'Goro.
+    - A simulação estima o nível só pelo XP de quest, e o jogador real vem acima: 291 dos 756 passos de `level>=`
+      nenhum perfil anda, e o que fica no caminho deles a auditoria não vê. Threat from Below, do caçador em
+      Durotar 5-12, passa pronta por Orgnil, em Razor Hill, e é entregue 1107 jd depois; Keep An Eye Out, em
+      Stranglethorn 43-47, fica para depois dos navios.
+    - Deepmoss Spider Eggs, na Barrens 12-19, é uma ida a Ratchet só para Mebok Mizzyrix (5618 jd), e Stonetalon
+      19-26 passa ali logo depois: entregar no guia seguinte pede mudar a cadeia.
+    - A nota da entrega é o objetivo da quest: a de Return to the Crossroads. manda comprar o voo em Orgrimmar
+      também ao ladino, que entrega vindo de Seereth.
 
 ## Critérios de aceite
 
