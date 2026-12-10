@@ -335,22 +335,23 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
   - **Resultado** (90 guias de leveling, 31 perfis por facção mais os dos guias fora da cadeia; antes = aa53f9b, o
     commit anterior ao #151, e depois pela mesma auditoria final):
     - Antes: PASSA 177, SEMNPC 165, ATOA 1 e FICA 57. Depois: 0, 0, 0 e 51 FICA.
-    - 1022 mudanças de aceite (contando cada volta) e 197 entregas antecipadas; 7 com cópia `not <classe ou raça>`:
+    - 1029 mudanças de aceite (contando cada volta) e 196 entregas antecipadas; 7 com cópia `not <classe ou raça>`:
       Zalazane em Durotar (o caçador volta a Sen'jin pelo Hunter's Path), Elmore's Task em Elwynn (o sacerdote),
       The Ashenvale Hunt em Stonetalon (o bruxo), Messenger to Stormwind em Redridge (o ladino, que pega Redridge
       Rendezvous na mesma ida a Stormwind, entrega a Solomon depois de Lucius), Return to the Crossroads. na
       Barrens (o ladino), Bingles' Missing Supplies em Loch Modan (o xamã) e The Hunter's Way em Mulgore (o
       caçador). Speak with Shoni, em Dun Morogh, fica: a cópia `not Mage` alongaria o caminho do bruxo gnomo.
     - Rota somada dos 2445 pares guia × perfil da cadeia (sem os guias fora dela), desde a chegada (no guia
-      inicial, de onde a raça nasce): −7,26 milhões de jd (−6,29%). Nenhum par ficou mais longo; 2132 encurtaram
+      inicial, de onde a raça nasce): −7,26 milhões de jd (−6,30%). Nenhum par ficou mais longo; 2163 encurtaram
       mais de 100 jd.
     - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−16384 jd), Western Plaguelands da Aliança
-      (−15325), Redridge (−11823), Azshara da Horda (−10334) e Stonetalon (−10099).
+      (−15325), Redridge (−11823), Azshara da Horda (−10355) e Stonetalon (−10099).
     - As 51 FICA:
       - 31 em que um perfil andaria mais;
       - 6 em que um aceite que iria junto pede uma entrega que fica (Tears of the Lady e Feathers for Binding, em
         Zephras, com o aceite seguinte pedindo também a das heranças, que o jogador ainda junta; The Haunted
-        Mills, em Tirisfal, com Speak with Sevren pedindo também Deaths in the Family, entregue mais adiante);
+        Mills, em Tirisfal, com Speak with Sevren pedindo também Deaths in the Family, entregue mais adiante; Beached
+        Sea Turtle, em Darkshore, com Beached Sea Creature pedindo também Fruit of the Sea);
       - 5 em que a rota volta lá depois;
       - 4 em que um perfil pegaria quest antes do nível ou do pré-requisito (Plagued Lands em Darkshore, Report to
         Orgnil em Durotar, Rot Hide Clues em Silverpine, Raptor Thieves na Barrens);

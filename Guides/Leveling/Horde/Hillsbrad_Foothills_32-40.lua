@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "7cfad2c0",
+	rev = "e928040b",
 }, [[
 step
   ding 31
@@ -169,10 +169,6 @@ step
   talk Varimathras##2425
   turnin Battle of Hillsbrad##550 |goto Undercity 56.25,92.2 |tip {turninat}Undercity
 step
-  only level>=34
-  talk Sharlindra##2227
-  accept The Crown of Will##495 |goto Undercity 57.63,93.8
-step
   only haveq(513)
   note Take the Mudsnout Composite to Master Apothecary Faranell in the Undercity.
   talk Master Apothecary Faranell##2055
@@ -182,6 +178,10 @@ step
   note Find Parqual Fintallas in Undercity.
   talk Parqual Fintallas##4488
   turnin Test of Lore##1159 |goto Undercity 57.8,65.42 |tip {turninat}Undercity
+step
+  only level>=34
+  talk Sharlindra##2227
+  accept The Crown of Will##495 |goto Undercity 57.63,93.8
 step
   only Rogue completed(6681)
   note Steal a Syndicate uniform from Northfold Manor to infiltrate Stromgarde Keep.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "c39eb3f5",
+	rev = "501f3a37",
 }, [[
 step
   ding 51
@@ -391,19 +391,19 @@ step
   talk Jediga##8587
   turnin Sin'dorei Tome of Summoning##91538 |goto Azshara 22.56,51.42
 step
-  talk Izvi Gildfizz##247473
-  turnin Blue Gold##91569 |goto Azshara 22.46,51.89
-step
-  only level>=54
-  talk Izvi Gildfizz##247473
-  accept Ley of the Land##91685 |goto Azshara 22.46,51.89
-step
   talk Jediga##8587
   accept Sin'dorei Tome of Summoning##91547 |goto Azshara 22.56,51.42
 step
   only not completed(92345) not haveq(92345)
   talk Jediga##8587
   accept Beneath Nordrassil##92346 |goto Azshara 22.56,51.42
+step
+  talk Izvi Gildfizz##247473
+  turnin Blue Gold##91569 |goto Azshara 22.46,51.89
+step
+  only level>=54
+  talk Izvi Gildfizz##247473
+  accept Ley of the Land##91685 |goto Azshara 22.46,51.89
 step
   only Priest
   note Acquire an Ichor of Undeath for Ogtinc in Azshara. Ogtinc resides atop the cliffs northeast the Ruins of Eldarath.

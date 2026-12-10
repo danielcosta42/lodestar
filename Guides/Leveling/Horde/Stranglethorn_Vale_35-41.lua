@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "33af2923",
+	rev = "6b420fa1",
 }, [[
 step
   ding 34
@@ -445,6 +445,9 @@ step
   talk Far Seer Mok'thardin##2465
   accept Mok'thardin's Enchantment##571 |goto Stranglethorn Vale 32.12,29.24
 step
+  note Bring an Aged Gorilla Sinew to Far Seer Mok'thardin in Grom'gol.
+  collect Aged Gorilla Sinew##3862 |q 571 |goto Stranglethorn Vale 33.48,65.45 |tip {dropsfrom}Elder Mistvale Gorilla
+step
   talk Drizzlik##2495
   turnin Some Assembly Required##577 |goto Stranglethorn Vale 28.29,77.59
 step
@@ -464,27 +467,6 @@ step
   only completed(595) level>=37
   click Bloodsail Correspondence##2083
   accept The Bloodsail Buccaneers##597 |goto Stranglethorn Vale 27.28,69.52
-step
-  only haveq(597)
-  note Report your findings to First Mate Crazz in Booty Bay.
-  talk First Mate Crazz##2490
-  turnin The Bloodsail Buccaneers##597 |goto Stranglethorn Vale 28.1,76.22
-step
-  only completed(597) level>=37
-  talk Deeg##2488
-  accept Up to Snuff##587 |goto Stranglethorn Vale 26.92,77.35
-step
-  only completed(597) level>=37
-  talk First Mate Crazz##2490
-  accept The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 28.1,76.22
-step
-  only haveq(599)
-  note Report the planned Bloodsail attack to Fleet Master Seahorn.
-  talk Fleet Master Seahorn##2487
-  turnin The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 27.17,77.01
-step
-  note Bring an Aged Gorilla Sinew to Far Seer Mok'thardin in Grom'gol.
-  collect Aged Gorilla Sinew##3862 |q 571 |goto Stranglethorn Vale 33.48,65.45 |tip {dropsfrom}Elder Mistvale Gorilla
 step
   note Bring 5 Mistvale Giblets to "Shaky" Phillipe in Booty Bay.
   collect 5 Mistvale Giblets##3919 |q 606 |goto Stranglethorn Vale 33.48,65.45 |tip {dropsfrom}Elder Mistvale Gorilla
@@ -521,13 +503,31 @@ step
   talk Crank Fizzlebub##2498
   turnin Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
 step
+  note Bring Shaky's Payment to "Sea Wolf" MacKinley.
+  talk "Sea Wolf" MacKinley##2501
+  turnin Return to MacKinley##607 |goto Stranglethorn Vale 27.78,77.07
+step
+  only haveq(597)
+  note Report your findings to First Mate Crazz in Booty Bay.
+  talk First Mate Crazz##2490
+  turnin The Bloodsail Buccaneers##597 |goto Stranglethorn Vale 28.1,76.22
+step
   only haveq(628)
   talk Drizzlik##2495
   turnin Excelsior##628 |goto Stranglethorn Vale 28.29,77.59
 step
-  note Bring Shaky's Payment to "Sea Wolf" MacKinley.
-  talk "Sea Wolf" MacKinley##2501
-  turnin Return to MacKinley##607 |goto Stranglethorn Vale 27.78,77.07
+  only completed(597) level>=37
+  talk Deeg##2488
+  accept Up to Snuff##587 |goto Stranglethorn Vale 26.92,77.35
+step
+  only completed(597) level>=37
+  talk First Mate Crazz##2490
+  accept The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 28.1,76.22
+step
+  only haveq(599)
+  note Report the planned Bloodsail attack to Fleet Master Seahorn.
+  talk Fleet Master Seahorn##2487
+  turnin The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 27.17,77.01
 step
   only haveq(587)
   note Deeg in Booty Bay wants you to bring him 15 shares of Snuff.

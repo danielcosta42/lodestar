@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "e4fae728",
+	rev = "ab945775",
 }, [[
 step
   ding 12
@@ -405,6 +405,12 @@ step
   talk Onu##3616
   turnin Return to Onu##950 |goto Darkshore 43.55,76.29
 step
+  talk Onu##3616
+  accept Mathystra Relics##951 |goto Darkshore 43.55,76.29
+step
+  talk Arbal##270269
+  accept Swelling Forces##98013 |goto Darkshore 43.75,76.5
+step
   click Beached Sea Creature##175230
   accept Beached Sea Creature##4733 |goto Darkshore 31.26,87.44
 step
@@ -477,12 +483,6 @@ step
   only not Human not Dwarf not Gnome Druid completed(6122) haveq(6124)
   note Use the Curative Animal Salve on 10 Sickly Deer that are located throughout Darkshore; doing so should cure them. Sickly Deer have been reported starting south of the Cliffspring River to the north of Auberdine and extending all the way into southern Darkshore where the edge of Ashenvale begins.
   use Sickly Deer##12298 |q 6124 |goto Darkshore 43.81,48.22 |tip {useit}
-step
-  talk Onu##3616
-  accept Mathystra Relics##951 |goto Darkshore 43.55,76.29
-step
-  talk Arbal##270269
-  accept Swelling Forces##98013 |goto Darkshore 43.75,76.5
 step
   only level>=17
   talk Kerlonian Evershade##11218
