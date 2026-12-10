@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Western Plaguelands (53-60)",
-	rev = "ee61be4f",
+	rev = "c78a34bb",
 }, [[
 step
   ding 53
@@ -162,13 +162,13 @@ step
   talk Impsy##14470
   turnin The Wrong Stuff##8421 |goto Felwood 41.36,45.02
 step
+  note {fp}Mishellena
+  goto Felwood 62.49,24.24 |tip {vendor}
+step
   only not completed(86612) not haveq(86612)
   note Take the Stag Lord's Bauble to someone in Talonbranch Glade who may know about it.
   talk Golhine the Hooded##9465
   turnin Stag Lord's Bauble##86611 |goto Felwood 61.93,24.54
-step
-  note {fp}Mishellena
-  goto Felwood 62.49,24.24 |tip {vendor}
 step
   note Travel north along the main road in Felwood and speak with the furbolg named Nafien. He stands guard outside the entrance to Timbermaw Hold.
   talk Nafien##15395

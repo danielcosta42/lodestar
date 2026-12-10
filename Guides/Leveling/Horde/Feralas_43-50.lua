@@ -5,13 +5,16 @@ ns:RegisterGuide("Leveling/Horde/Feralas (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (43-47)",
-	rev = "a8d1464d",
+	rev = "664a87d8",
 }, [[
 step
   ding 41
 step
   talk Belgrom Rockmaul##4485
   accept A Threat in Feralas##2981 |goto Orgrimmar 75.23,34.24
+step
+  note {fp}Shyn
+  goto Feralas 75.45,44.36 |tip {vendor}
 step
   note Belgrom Rockmaul wants you to speak with Rok Orhan in Camp Mojache.
   talk Rok Orhan##7777
@@ -25,9 +28,6 @@ step
 step
   talk Orwin Gizzmick##8021
   accept Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
-step
-  note {fp}Shyn
-  goto Feralas 75.45,44.36 |tip {vendor}
 step
   only level>=43
   talk Blaise Montgomery##11752

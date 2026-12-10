@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (35-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Thousand Needles (30-41)",
-	rev = "c0516fa2",
+	rev = "54a5c970",
 }, [[
 step
   ding 34
@@ -34,6 +34,9 @@ step
 step
   talk "Swamp Eye" Jarl##4792
   accept Soothing Spices##1218 |goto Dustwallow Marsh 55.44,26.27
+step
+  note {fp}Baldruc
+  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
 step
   note Bring 3 Soothing Spices to "Swamp Eye" Jarl in Dustwallow Marsh.
   talk Helenia Olden##4897
@@ -200,9 +203,6 @@ step
   note Speak with Captain Garran Vimes in Theramore about Reethe.
   talk Captain Garran Vimes##4944
   turnin The Deserters##1287 |goto Dustwallow Marsh 68.21,48.62
-step
-  note {fp}Baldruc
-  goto Dustwallow Marsh 67.48,51.3 |tip {vendor}
 step
   note Bring 10 Highperch Venom Sacs to Fiora Longears in Theramore.
   collect 10 Highperch Venom Sac##5809 |q 1135 |goto Thousand Needles 11.8,37.8 |tip {dropsfrom}Highperch Wyvern, Highperch Consort, Highperch Patriarch

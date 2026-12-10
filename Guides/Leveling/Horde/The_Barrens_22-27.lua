@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "3a2db48b",
+	rev = "bf035feb",
 }, [[
 step
   ding 21
@@ -46,6 +46,9 @@ step
   note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
   talk Jorn Skyseer##3387
   turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
+step
+  note {fp}Omusa Thunderhorn
+  goto The Barrens 44.45,59.15 |tip {vendor}
 step
   only level>=23
   talk Grunt Logmar##5911
@@ -224,9 +227,6 @@ step
 step
   talk Feegly the Exiled##3421
   turnin The Tear of the Moons##857 |goto The Barrens 48.97,86.31
-step
-  note {fp}Omusa Thunderhorn
-  goto The Barrens 44.45,59.15 |tip {vendor}
 step
   only completed(1094)
   note Bring the new orders to Ziz Fizziks in the Stonetalon Mountains.

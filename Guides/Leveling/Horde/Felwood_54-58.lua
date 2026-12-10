@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "41cf31cd",
+	rev = "7e9e5d37",
 }, [[
 step
   ding 53
@@ -84,6 +84,9 @@ step
   talk Captured Arko'narin##11016
   turnin A Strange Red Key##5202 |goto Felwood 36.21,55.47
 step
+  note {fp}Brakkar
+  goto Felwood 34.44,53.96 |tip {vendor}
+step
   only not completed(86611) not haveq(86611)
   note Take the Stag Lord's Bauble to someone in Bloodvenom Post who may know about it.
   talk Winna Hazzard##9996
@@ -118,9 +121,6 @@ step
   only Warlock not completed(8419) not haveq(8419)
   note Bring a piece of felcloth to Impsy in Felwood.
   collect Felcloth##14256 |q 8420 |goto Felwood 37.34,66.67 |tip {dropsfrom}Jadefire Rogue, Jadefire Trickster, Jadefire Betrayer
-step
-  note {fp}Brakkar
-  goto Felwood 34.44,53.96 |tip {vendor}
 step
   talk Winna Hazzard##9996
   turnin Well of Corruption##4505 |goto Felwood 34.21,52.34

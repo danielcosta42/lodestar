@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (13-26)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (12-18)",
-	rev = "236af26a",
+	rev = "be44788e",
 }, [[
 step
   ding 12
@@ -197,11 +197,6 @@ step
   only Rogue level>=20
   talk Master Mathias Shaw##332
   accept Mathias and the Defias##2360 |goto Stormwind City 78.31,70.74
-step
-  only haveq(2041) not Mage
-  note Speak with Shoni the Shilent in Stormwind.
-  talk Shoni the Shilent##6579
-  turnin Speak with Shoni##2041 |goto Stormwind City 62.63,34.11 |tip {turninat}Stormwind City
 step
   only not Dwarf not NightElf not Skyborne Mage haveq(1919)
   note Speak with Jennea Cannon in Stormwind.

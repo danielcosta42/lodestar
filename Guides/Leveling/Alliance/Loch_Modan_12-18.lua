@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "b2fe4fea",
+	rev = "c992a0b9",
 }, [[
 step
   ding 11
+step
+  note {fp}Thorgrum Borrelson
+  goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   only haveq(414)
   note Take the Cask of Shimmer Stout to Mountaineer Kadrell.
@@ -203,9 +206,6 @@ step
 step
   talk Captain Rugelfuss##1092
   turnin Banner of the Fallen##86585 |goto Loch Modan 23.23,73.68
-step
-  note {fp}Thorgrum Borrelson
-  goto Loch Modan 33.94,50.95 |tip {vendor}
 step
   talk Jern Hornhelm##1105
   accept Ironband's Excavation##436 |goto Loch Modan 37.24,47.38

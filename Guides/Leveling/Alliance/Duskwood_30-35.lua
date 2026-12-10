@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (30-35)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (29-32)",
-	rev = "2e11c640",
+	rev = "4ff0f348",
 }, [[
 step
   ding 29
@@ -62,6 +62,9 @@ step
   only completed(57)
   talk Commander Althea Ebonlocke##264
   accept The Night Watch##58 |goto Duskwood 73.54,46.82
+step
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   only completed(177)
   talk Viktori Prism'Antras##276
@@ -212,9 +215,6 @@ step
   only completed(97)
   talk Madame Eva##265
   turnin The Legend of Stalvan##98 |goto Duskwood 75.79,45.32
-step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   only haveq(228)
   talk Commander Althea Ebonlocke##264

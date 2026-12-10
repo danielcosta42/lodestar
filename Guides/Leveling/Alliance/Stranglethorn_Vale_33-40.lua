@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "cfc5067d",
+	rev = "4c9b8b8a",
 }, [[
 step
   ding 32
@@ -172,11 +172,11 @@ step
   talk Caravaneer Ruzzgot##3945
   accept The Caravan Road##1041 |goto Stranglethorn Vale 27.37,74.08
 step
-  talk Drizzlik##2495
-  accept Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
-step
   note {fp}Gyll
   goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
+step
+  talk Drizzlik##2495
+  accept Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
 step
   talk Krazek##773
   accept Supplies to Private Thorsen##198 |goto Stranglethorn Vale 26.95,77.21

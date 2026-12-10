@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "9be39692",
+	rev = "7bced45b",
 }, [[
 step
   ding 31
@@ -23,6 +23,9 @@ step
 step
   talk Tallow##2770
   accept The Hammer May Fall##676 |goto Hillsbrad Foothills 61.87,19.57
+step
+  note {fp}Zarise
+  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
   talk Magus Wordeen Voidglare##2410
   accept Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
@@ -307,9 +310,6 @@ step
   only completed(498)
   talk Krusk##2229
   accept Lord Aliden Perenolde##507 |goto Hillsbrad Foothills 63.24,20.66
-step
-  note {fp}Zarise
-  goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
   note Find a way into Dalaran along the Lordamere Lake.
   talk Image of Archmage Modera##269127 |q 92434 |goto Silverpine Forest 68.62,45.13

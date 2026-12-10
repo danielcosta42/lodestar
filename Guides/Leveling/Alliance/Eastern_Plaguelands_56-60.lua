@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "771ee7ec",
+	rev = "25ea6908",
 }, [[
 step
   ding 55
@@ -72,6 +72,9 @@ step
   talk Pamela Redpath##10926
   accept Uncle Carlin##5241 |goto Eastern Plaguelands 31.15,77.98
 step
+  note {fp}Khaelyn Steelwing
+  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
+step
   note Find Carlin Redpath.
   talk Carlin Redpath##11063
   turnin Uncle Carlin##5241 |goto Eastern Plaguelands 71.7,50.04
@@ -104,9 +107,6 @@ step
   only completed(5542) completed(5543) completed(5544)
   note Travel to Northdale, in the northeastern region of the Eastern Plaguelands, and recover the Symbol of Lost Honor. Return to Tirion Fordring upon completion of your objective.
   collect Symbol of Lost Honor##14625 |q 5845 |goto Eastern Plaguelands 62.53,26.81
-step
-  note {fp}Khaelyn Steelwing
-  goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
 step
   talk Carlin Redpath##11063
   turnin Defenders of Darrowshire##5211 |goto Eastern Plaguelands 71.7,50.04

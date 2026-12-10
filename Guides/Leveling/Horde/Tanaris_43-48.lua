@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (43-48)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Feralas (43-50)",
-	rev = "c8ba3831",
+	rev = "5b9b9db8",
 }, [[
 step
   ding 41
@@ -48,6 +48,9 @@ step
   only not completed(97536) not haveq(97536)
   talk Quinn##11756
   accept Gritty Business##97534 |goto Tanaris 51.12,27.88
+step
+  note {fp}Bulkrek Ragefist
+  goto Tanaris 51.6,25.44 |tip {vendor}
 step
   note Take down 10 Wastewander Bandits and Thieves east of Gadgetzan, then report back to Chief Engineer Bilgewhizzle.
   kill Wastewander Bandit##5618 |q 1690/1 |goto Tanaris 63.79,29.78
@@ -109,9 +112,6 @@ step
 step
   talk Senior Surveyor Fizzledowser##7724
   turnin Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
-step
-  note {fp}Bulkrek Ragefist
-  goto Tanaris 51.6,25.44 |tip {vendor}
 step
   click Wanted Poster##142122
   accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (21-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (22-29)",
-	rev = "11e6c6c5",
+	rev = "c3d50fdf",
 }, [[
 step
   ding 20
@@ -123,6 +123,9 @@ step
   talk Sirra Von'Indi##268
   turnin Ira's Dagger##96137 |goto Duskwood 72.62,47.62
 step
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
+step
   talk Madame Eva##265
   accept The Totem of Infliction##101 |goto Duskwood 75.79,45.32
 step
@@ -131,9 +134,6 @@ step
 step
   talk Viktori Prism'Antras##276
   accept Look To The Stars##174 |goto Duskwood 79.8,48.02
-step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   note Check on the old man in the shack near Raven Hill cemetery.
   talk Abercrombie##289

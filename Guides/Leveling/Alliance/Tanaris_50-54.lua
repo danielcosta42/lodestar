@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (50-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Azshara (48-56)",
-	rev = "436bb591",
+	rev = "f65ef16b",
 }, [[
 step
   ding 49
@@ -44,6 +44,9 @@ step
 step
   talk Tran'rek##7876
   accept Thistleshrub Valley##3362 |goto Tanaris 51.57,26.76
+step
+  note {fp}Bera Stonehammer
+  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   only completed(3380,3445)
   talk Marvon Rivetseeker##7771
@@ -103,9 +106,6 @@ step
   accept Pawn Captures Queen##4507 |goto Tanaris 50.89,26.96
 step
   collect Hippogryph Egg##8564 |q 2741 |goto Feralas 56.65,75.89
-step
-  note {fp}Bera Stonehammer
-  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   click Egg-O-Matic##142071
   turnin The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97

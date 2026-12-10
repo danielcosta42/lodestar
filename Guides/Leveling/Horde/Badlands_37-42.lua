@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Badlands (37-42)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Riverglades (39-43)",
-	rev = "735abb40",
+	rev = "465053e8",
 }, [[
 step
   ding 36
@@ -60,12 +60,12 @@ step
   talk Lotwil Veriatus##2921
   turnin Study of the Elements: Rock##711 |goto Badlands 25.95,44.87
 step
+  note {fp}Gorrik
+  goto Badlands 3.99,44.78 |tip {vendor}
+step
   only level>=36
   talk Jarkal Mossmeld##6868
   accept Badlands Reagent Run##2258 |goto Badlands 2.42,46.06
-step
-  note {fp}Gorrik
-  goto Badlands 3.99,44.78 |tip {vendor}
 step
   only haveq(2418)
   note Bring 8 Dentrium Power Stones and 8 An'Alleum Power Stones to Rigglefuzz in the Badlands.

@@ -5,13 +5,16 @@ ns:RegisterGuide("Leveling/Alliance/Un'Goro Crater (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Blasted Lands (50-55)",
-	rev = "f00c8b94",
+	rev = "65dc4626",
 }, [[
 step
   ding 49
 step
   talk Arch Druid Fandral Staghelm##3516
   accept Un'Goro Soil##3764 |goto Darnassus 34.81,9.26
+step
+  note {fp}Gryfe
+  goto Un'Goro Crater 45.23,5.83 |tip {vendor}
 step
   only level>=49
   talk Spark Nilminer##9272
@@ -159,9 +162,6 @@ step
 step
   talk J.D. Collie##9117
   accept The Western Pylon##4288 |goto Un'Goro Crater 41.92,2.7
-step
-  note {fp}Gryfe
-  goto Un'Goro Crater 45.23,5.83 |tip {vendor}
 step
   note Discover the location of the Northern Crystal Pylon in Un'Goro Crater.
   click Northern Crystal Pylon##164955 |q 4285 |goto Un'Goro Crater 56.52,12.54

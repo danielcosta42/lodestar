@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Barrens (14-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "a3c730fc",
+	rev = "c139fa88",
 }, [[
 step
   ding 13
@@ -13,14 +13,14 @@ step
   talk Gazlowe##3391
   accept Southsea Freebooters##887 |goto The Barrens 62.68,36.23
 step
+  note {fp}Bragok
+  goto The Barrens 63.08,37.16 |tip {vendor}
+step
   talk Sputtervalve##3442
   accept Samophlange##894 |goto The Barrens 62.98,37.22
 step
   talk Wrenix the Wretched##7161
   accept Parts and Pieces##97253 |goto The Barrens 63.07,36.32
-step
-  note {fp}Bragok
-  goto The Barrens 63.08,37.16 |tip {vendor}
 step
   note Kill 12 Southsea Brigands and 6 Southsea Cannoneers for Gazlowe in Ratchet.
   kill Southsea Brigand##3381 |q 887/1 |goto The Barrens 63.67,46.13

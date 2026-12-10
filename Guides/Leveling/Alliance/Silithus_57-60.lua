@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "6a33cdee",
+	rev = "799e79ec",
 }, [[
 step
   ding 55
@@ -43,6 +43,9 @@ step
 step
   talk Geologist Larksbane##15183
   accept The Twilight Mystery##8284 |goto Silithus 49.67,37.46
+step
+  note {fp}Cloud Skydancer
+  goto Silithus 50.58,34.45 |tip {vendor}
 step
   only completed(1124)
   talk Layo Starstrike##13220
@@ -106,9 +109,6 @@ step
 step
   talk Windcaller Proudhorn##15191
   turnin Stepping Up Security##8281 |goto Silithus 51.15,38.29
-step
-  note {fp}Cloud Skydancer
-  goto Silithus 50.58,34.45 |tip {vendor}
 step
   only haveq(8283)
   talk Vish Kozus##15182

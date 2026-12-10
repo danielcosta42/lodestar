@@ -2499,7 +2499,7 @@ class Router:
 
             def de_alguns(k):                # o `only` de classe/raça: o de nível ou de quest é de quem segue o guia
                 return any(w in PUBLICOS for w in (steps[k][1] or "").split())
-            lugar, ant = [], None
+            lugares, ant = [], None
             for k in inicio:
                 pts = [w for w in (mundo(*p) for p in pontos[k]) if w]
                 if de_alguns(k) or not pts:
@@ -2510,11 +2510,11 @@ class Router:
                 db = dist_mundo(alvo, pts[0])
                 da, dab = (dist_mundo(ant, alvo), dist_mundo(ant, pts[0])) if ant else (db, 0)
                 if alvo and None not in (da, db, dab):
-                    lugar.append((da + db - dab, k))
+                    lugares.append((da + db - dab, k))
                 ant = pts[-1]
-            melhor = min((d for d, _ in lugar), default=None)
+            melhor = min((d for d, _ in lugares), default=None)
             if perto and melhor is not None and (melhor <= VOO_LONGE or not any(de_alguns(k) for k in perto)):
-                j = next(k for d, k in lugar if d <= melhor + VOO_FOLGA)
+                j = next(k for d, k in lugares if d <= melhor + VOO_FOLGA)
                 cond = None
             elif perto:
                 comuns = [k for k in perto if not de_alguns(k)]

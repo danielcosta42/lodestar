@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (41-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Feralas (43-48)",
-	rev = "19da5216",
+	rev = "e92f0944",
 }, [[
 step
   ding 40
@@ -161,6 +161,9 @@ step
   talk Chief Engineer Bilgewhizzle##7407
   turnin WANTED: Caliph Scorpidsting##2781 |goto Tanaris 52.46,28.51
 step
+  note {fp}Bera Stonehammer
+  goto Tanaris 51.01,29.34 |tip {vendor}
+step
   talk Senior Surveyor Fizzledowser##7724
   accept Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
 step
@@ -265,9 +268,6 @@ step
   only haveq(2605)
   note Collect a Laden Dew Gland and bring it to Marin Noggenfogger in Gadgetzan.
   collect Laden Dew Gland##8428 |q 2605 |goto Tanaris 29.36,66.28 |tip {dropsfrom}Thistleshrub Dew Collector
-step
-  note {fp}Bera Stonehammer
-  goto Tanaris 51.01,29.34 |tip {vendor}
 step
   only haveq(2605)
   talk Marin Noggenfogger##7564

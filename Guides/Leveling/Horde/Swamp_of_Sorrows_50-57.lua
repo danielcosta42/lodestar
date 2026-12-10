@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (50-57)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tirisfal Glades (53-60)",
-	rev = "4a0a512e",
+	rev = "af2f83b2",
 }, [[
 step
   ding 49
@@ -21,6 +21,9 @@ step
 step
   talk Fallen Hero of the Horde##7572
   accept The Disgraced One##2621 |goto Swamp of Sorrows 34.29,66.14
+step
+  note {fp}Breyk
+  goto Swamp of Sorrows 46.07,54.83 |tip {vendor}
 step
   note Speak to Dispatch Commander Ruag in Stonard.
   talk Dispatch Commander Ruag##7623
@@ -176,9 +179,6 @@ step
   note Return to the Fallen Hero of the Horde with your findings.
   talk Fallen Hero of the Horde##7572
   turnin The Cover of Darkness##2743 |goto Swamp of Sorrows 34.29,66.14
-step
-  note {fp}Breyk
-  goto Swamp of Sorrows 46.07,54.83 |tip {vendor}
 step
   note {travel}Tirisfal Glades
   goto Tirisfal Glades 83.13,68.94

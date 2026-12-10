@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "13594dce",
+	rev = "de5b54a4",
 }, [[
 step
   ding 11
@@ -451,6 +451,9 @@ step
   note Gather 5 Intact Raptor Horns from Sunscale Scytheclaws, and bring them to Mebok Mizzyrix in Ratchet.
   collect 5 Intact Raptor Horn##5055 |q 865 |goto The Barrens 52.58,45.99 |tip {dropsfrom}Sunscale Scytheclaw, Ishamuhale, Takk the Leaper
 step
+  note {fp}Omusa Thunderhorn
+  goto The Barrens 44.45,59.15 |tip {vendor}
+step
   note Speak with Jorn Skyseer at Camp Taurajo.
   talk Jorn Skyseer##3387
   turnin Jorn Skyseer##3261 |goto The Barrens 44.86,59.14
@@ -676,14 +679,11 @@ step
   note Bring a Blood Shard to Mangletooth in Camp Taurajo in the Barrens.
   collect Blood Shard##5075 |q 5052 |goto The Barrens 44.47,52.32 |tip {dropsfrom}Bristleback Hunter, Bristleback Water Seeker, Bristleback Thornweaver
 step
-  note Slay quilboars and collect 4 of Olgra's Adornments for Mankrik's memorial.
-  collect 4 Olgra's Adornments##277277 |q 95774 |goto The Barrens 48.52,52.14 |tip {dropsfrom}Razormane Raider
-step
   talk Mangletooth##3430
   turnin Blood Shards of Agamaggan##5052 |goto The Barrens 44.55,59.26
 step
-  note {fp}Omusa Thunderhorn
-  goto The Barrens 44.45,59.15 |tip {vendor}
+  note Slay quilboars and collect 4 of Olgra's Adornments for Mankrik's memorial.
+  collect 4 Olgra's Adornments##277277 |q 95774 |goto The Barrens 48.52,52.14 |tip {dropsfrom}Razormane Raider
 step
   note Slay Serena Bloodfeather and return her head to Darsok Swiftdagger at the Crossroads.
   collect Serena's Head##5067 |q 876 |goto The Barrens 39.16,12.17 |tip {dropsfrom}Serena Bloodfeather

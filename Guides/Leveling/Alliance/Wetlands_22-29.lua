@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (22-29)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Elwynn Forest (22-28)",
-	rev = "2a2c19e5",
+	rev = "09148ac4",
 }, [[
 step
   ding 21
@@ -13,6 +13,9 @@ step
   only completed(161)
   talk Ashlan Stonesmirk##1073
   accept A Dark Threat Looms##274 |goto Wetlands 50.05,18.17
+step
+  note {fp}Shellei Brondir
+  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   talk Karl Boran##1242
   accept Claws from the Deep##279 |goto Wetlands 8.32,58.57
@@ -316,9 +319,6 @@ step
 step
   talk Sylessa Duskwhisper##270844
   turnin Bloom of the Heavens##98208 |goto Wetlands 7.92,55.8
-step
-  note {fp}Shellei Brondir
-  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   only completed(161)
   note Ashlan Stonesmirk wants you to return to Chief Engineer Hinderweir and inform him of the new discovery.

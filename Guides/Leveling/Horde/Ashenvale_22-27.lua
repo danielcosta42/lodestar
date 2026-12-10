@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Ashenvale (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (22-27)",
-	rev = "83de74dd",
+	rev = "09ed4856",
 }, [[
 step
   ding 21
@@ -16,6 +16,9 @@ step
 step
   talk Marukai##12719
   accept Naga at the Zoram Strand##6442 |goto Ashenvale 11.69,34.91
+step
+  note {fp}Andruk
+  goto Ashenvale 12.24,33.8 |tip {vendor}
 step
   talk Je'neu Sancrea##12736
   accept The Essence of Aku'Mai##6563 |goto Ashenvale 11.56,34.29
@@ -28,9 +31,6 @@ step
 step
   talk Warsong Runner##12863
   turnin Vorsha the Lasher##6641 |goto Ashenvale 12.22,34.22
-step
-  note {fp}Andruk
-  goto Ashenvale 12.24,33.8 |tip {vendor}
 step
   note Bring 20 Sapphires of Aku'Mai to Je'neu Sancrea in Ashenvale.
   collect 20 Sapphire of Aku'Mai##16784 |q 6563 |goto Ashenvale 13.59,13.14

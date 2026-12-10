@@ -5,10 +5,13 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (37-42)",
-	rev = "3248f9da",
+	rev = "4291a72c",
 }, [[
 step
   ding 31
+step
+  note {fp}Breyk
+  goto Swamp of Sorrows 46.07,54.83 |tip {vendor}
 step
   talk Helgrum the Swift##1442
   accept Neeka Bloodscar##1418 |goto Swamp of Sorrows 47.74,55.2
@@ -68,9 +71,6 @@ step
   only level>=35
   talk Dar##5591
   accept Lack of Surplus##698 |goto Swamp of Sorrows 44.7,57.21
-step
-  note {fp}Breyk
-  goto Swamp of Sorrows 46.07,54.83 |tip {vendor}
 step
   only haveq(698)
   note Bring 8 Unprepared Sawtooth Flanks to Tok'Kar in Swamp of Sorrows.

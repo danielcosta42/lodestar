@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "0cb43c3c",
+	rev = "2b7561da",
 }, [[
 step
   ding 12
@@ -31,6 +31,9 @@ step
   only NightElf completed(6342)
   talk Laird##4200
   accept Return to Nessa##6343 |goto Darkshore 36.77,44.28
+step
+  note {fp}Caylais Moonfeather
+  goto Darkshore 36.34,45.58 |tip {vendor}
 step
   talk Gwennyth Bly'Leggonde##10219
   accept Washed Ashore##3524 |goto Darkshore 36.62,45.59
@@ -210,9 +213,6 @@ step
 step
   note Cleanse the forest of 20 Rabid Thistle Bears and return to Tharnariun Treetender in Darkshore.
   kill Rabid Thistle Bear##2164 |q 2138 |goto Darkshore 40.09,58.31
-step
-  note {fp}Caylais Moonfeather
-  goto Darkshore 36.34,45.58 |tip {vendor}
 step
   talk Cerellean Whiteclaw##3644
   turnin For Love Eternal##963 |goto Darkshore 35.74,43.71

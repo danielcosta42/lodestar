@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "c5f67cca",
+	rev = "ef379422",
 }, [[
 step
   ding 51
@@ -132,6 +132,9 @@ step
   only Mage
   talk Archmage Xylem##8379
   accept Magic Dust##8251 |goto Azshara 29.25,40.21
+step
+  note {fp}Kroum
+  goto Azshara 21.96,49.62 |tip {vendor}
 step
   talk Jediga##8587
   turnin Stealing Knowledge##3517 |goto Azshara 22.56,51.42
@@ -474,9 +477,6 @@ step
 step
   talk Ag'tor Bloodfist##8576
   accept Betrayed##3507 |goto Azshara 22.26,51.48
-step
-  note {fp}Kroum
-  goto Azshara 21.96,49.62 |tip {vendor}
 step
   only level>=56
   talk Kurll##3621

@@ -129,8 +129,9 @@ def _no(p, faccao, voos=None):
                 (voos is None or i in voos) and dist(p, pt) is not None), default=(None, None))
 
 
+@functools.lru_cache(maxsize=1 << 17)
 def _perto_de(p, faccao, voos):
-    """[(jardas, id)] dos VOO_PERTO mestres de voo da facção (entre `voos`) mais perto do ponto."""
+    """[(jardas, id)] dos VOO_PERTO mestres de voo da facção (entre `voos`, um frozenset) mais perto do ponto."""
     if not _NOS:
         _voos()
     return heapq.nsmallest(VOO_PERTO, ((d, i) for i, pt, f, _ in _NOS if (not faccao or faccao[0] in f) and
@@ -153,8 +154,9 @@ def trecho(a, za, b, zb, faccao=None, voos=None):
         return None
     if za != zb:
         d += FRONTEIRA + CIDADE * ((za in CIDADES) + (zb in CIDADES))
-    voo = min((da + db + _voo(na, nb) for da, na in _perto_de(a, faccao, voos)
-               for db, nb in _perto_de(b, faccao, voos) if na != nb), default=None)
+    vs = voos if voos is None or isinstance(voos, frozenset) else frozenset(voos)
+    voo = min((da + db + _voo(na, nb) for da, na in _perto_de(a, faccao, vs)
+               for db, nb in _perto_de(b, faccao, vs) if na != nb), default=None)
     return d if voo is None else min(d, voo)
 
 

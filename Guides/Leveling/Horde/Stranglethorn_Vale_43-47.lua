@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-47)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "aea8100d",
+	rev = "85c99259",
 }, [[
 step
   ding 41
@@ -16,6 +16,9 @@ step
 step
   talk Nimboya##2497
   accept Grim Message##2932 |goto Stranglethorn Vale 32.16,27.72
+step
+  note {fp}Thysta
+  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
 step
   only completed(571)
   talk Far Seer Mok'thardin##2465
@@ -239,9 +242,6 @@ step
   only completed(584) completed(585) completed(591)
   talk Kin'weelay##2519
   accept Saving Yenniku##592 |goto Stranglethorn Vale 32.27,27.71
-step
-  note {fp}Thysta
-  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
 step
   only completed(584) completed(585) haveq(592)
   note Bring the Filled Soul Gem to Nimboya.

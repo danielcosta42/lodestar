@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Searing Gorge (48-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (50-54)",
-	rev = "f7b19844",
+	rev = "9fda4b0b",
 }, [[
 step
   ding 46
@@ -40,6 +40,9 @@ step
 step
   talk Kalaran Windblade##8479
   accept Forging the Shaft##3443 |goto Searing Gorge 39.06,38.99
+step
+  note {fp}Grisha
+  goto Searing Gorge 34.84,30.87 |tip {vendor}
 step
   click Wanted/Missing/Lost & Found##179827
   accept STOLEN: Smithing Tuyere and Lookout's Spyglass##7728 |goto Searing Gorge 37.65,26.47
@@ -158,9 +161,6 @@ step
 step
   talk Taskmaster Scrange##14626
   turnin JOB OPPORTUNITY: Culling the Competition##7729 |goto Searing Gorge 38.97,27.51
-step
-  note {fp}Grisha
-  goto Searing Gorge 34.84,30.87 |tip {vendor}
 step
   only completed(3462)
   talk Squire Maltrake##8509

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Desolace (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Badlands (37-43)",
-	rev = "3acac817",
+	rev = "802dac01",
 }, [[
 step
   ding 32
@@ -44,6 +44,9 @@ step
 step
   talk Captain Pentigast##5396
   accept Brutal Politics##1385 |goto Desolace 66.66,10.93
+step
+  note {fp}Baritanas Skyriver
+  goto Desolace 64.66,10.54 |tip {vendor}
 step
   note Find and search Tyranis and Dalinda Malem's wagon in Desolace.
   click Malem Chest##50961
@@ -330,9 +333,6 @@ step
   only not completed(93225) not haveq(93225)
   talk Captain Pentigast##5396
   turnin Carved Centaur Totems##93224 |goto Desolace 66.66,10.93
-step
-  note {fp}Baritanas Skyriver
-  goto Desolace 64.66,10.54 |tip {vendor}
 step
   only completed(1453)
   talk Kreldig Ungor##5638

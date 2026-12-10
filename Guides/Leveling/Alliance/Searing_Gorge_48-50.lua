@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Searing Gorge (48-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Teldrassil (48-55)",
-	rev = "3d941898",
+	rev = "69286f39",
 }, [[
 step
   ding 46
@@ -51,6 +51,9 @@ step
   collect 4 Heart of Flame##10509 |q 3442/1 |goto Searing Gorge 57.56,46.7 |tip {dropsfrom}Blazing Elemental, Inferno Elemental, Magma Elemental
   collect Golem Oil##10511 |q 3442 |goto Searing Gorge 62.56,59.8 |tip {dropsfrom}Tempered War Golem, Heavy War Golem, Magma Elemental
 step
+  note {fp}Lanie Reed
+  goto Searing Gorge 37.94,30.86 |tip {vendor}
+step
   click Wanted/Missing/Lost & Found##179827
   accept STOLEN: Smithing Tuyere and Lookout's Spyglass##7728 |goto Searing Gorge 37.65,26.47
 step
@@ -71,9 +74,6 @@ step
 step
   talk Hansel Heavyhands##14627
   turnin Incendosaurs? Whateverosaur is More Like It##7727 |goto Searing Gorge 38.58,27.81
-step
-  note {fp}Lanie Reed
-  goto Searing Gorge 37.94,30.86 |tip {vendor}
 step
   talk Kalaran Windblade##8479
   turnin The Flawless Flame##3442 |goto Searing Gorge 39.06,38.99
