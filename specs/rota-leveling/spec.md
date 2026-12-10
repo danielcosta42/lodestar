@@ -257,8 +257,9 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
         de Lieutenant Paval Reethe, em Dustwallow, é pego em Shady Rest e entregue na ida a Theramore.
       - O passo de `level>=` que nenhum perfil anda não vai para antes: a simulação não prova o nível dele, e mais
         cedo o jogador chega mais baixo. Nem sozinho, nem num grupo (o grupo vai sem ele), nem com uma entrega (a
-        visita ou a cadeia que vai junto com ela): em Stranglethorn 35-41 da Horda, Excelsior e The Bloodsail
-        Buccaneers subiam com as entregas de Booty Bay; em Hillsbrad 32-40, The Crown of Will com a de Undercity.
+        visita que vai junto com ela; a seguinte da cadeia, se é um deles, segura a entrega): em Stranglethorn 35-41
+        da Horda, Excelsior e The Bloodsail Buccaneers subiam com as entregas de Booty Bay; em Hillsbrad 32-40, The
+        Crown of Will com a de Undercity.
       - Só se a soma cai 50 jd e nenhum perfil anda mais de 30 jd acima da rota de antes da passada, perde nada,
         pega a quest antes do nível ou do pré-requisito, entrega antes do objetivo, para numa entrega sem a quest
         ou passa de 18 no diário, e o caminho que a simulação não cobre não alonga. A conta é contra a rota de

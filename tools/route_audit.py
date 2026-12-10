@@ -860,13 +860,13 @@ def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False, fica=froz
                 continue
             for u in range(k + 1, len(passos)):
                 pu = passos[u]
-                if u in mover or "\n".join(pu.texto) in fica or \
+                if u in mover or \
                         not (_so_aceite(pu) and pu.pts and all(_perto(pt[0], pk.pts[-1][0], HUB) for pt in pu.pts)):
                     continue
                 if not pede(pu) & {t[0] for t in pk.turnins} or \
                         any(_na_hora(a) for a, _, _ in pu.accepts):
                     continue                      # (a escolta e a com tempo se aceitam por último, de propósito)
-                if fora or not vai(u):
+                if fora or "\n".join(pu.texto) in fica or not vai(u):
                     return None, "o passo %d, a seguinte dela no mesmo lugar, fica e leva a rota lá de qualquer jeito" \
                         % u, None
                 novos.add(u)
@@ -1217,11 +1217,12 @@ def _so_voo(p):
 
 def _nunca(passos, feitos):
     """Os passos (pelo texto) de `level>=` que nenhum perfil anda: a simulação não prova o nível deles, e mais cedo o
-    jogador chega mais baixo — a passada não os leva para antes, nem junto de outro passo."""
+    jogador chega mais baixo — a passada não os leva para antes, nem junto de outro passo (a seguinte da cadeia que
+    fica segura a entrega). O de texto igual ao de um passo que alguém anda não conta: o texto é a chave."""
     andados = {p.i for fs in feitos for p, _, _, _ in fs}
     anda = {"\n".join(p.texto) for p in passos if p.i in andados}
     return {"\n".join(p.texto) for p in passos
-            if p.i not in andados and any(t.startswith("level") for t in _tokens(p.cond))} - anda
+            if p.i not in andados and any(t.startswith("level>=") for t in _tokens(p.cond))} - anda
 
 
 def _grupos(passos, fora=frozenset()):
