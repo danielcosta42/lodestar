@@ -91,8 +91,8 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
 - **R9 A rota como o jogador a anda (#151).** O feedback veio da Barrens: o guia passava pela Crossroads com
   Harpy Lieutenants pronta e só mandava entregar na volta de Camp Taurajo, e havia passo de entrega sem NPC.
   - **Auditoria** (`tools/route_audit.py`).
-    - **Quem anda:** a cadeia `next` de cada raça × classe — as 28 combinações do jogo clássico, mais a Skyborne
-      com todas as classes da facção. O guia que nenhuma cadeia alcança (Alterac Mountains e Mulgore de nível 60)
+    - **Quem anda:** a cadeia `next` de cada raça × classe — por facção, as 20 combinações do jogo clássico e a
+      Skyborne com as 8 classes, 28 perfis. O guia que nenhuma cadeia alcança (Alterac Mountains e Mulgore de nível 60)
       é andado por todo perfil da facção, do `ding` da entrada, conhecendo todos os voos.
     - **Como anda:** avalia o `only` como o Guide.lua e pula o passo que o jogo pularia.
       - Conhece o voo da capital da raça (a Skyborne, nenhum) e aprende o do passo `{fp}`.
@@ -104,6 +104,9 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
         erro, não medida vazia.
       - O trecho conta a pé ou de voo, o que for mais rápido, entre os mestres que o perfil conhece. Só contam os
         mestres da rede ligada (5 nós ou mais) do TravelData.
+      - O voo é o do melhor par entre os 4 mestres mais perto de cada ponta. Só o mais perto ficava às vezes do
+        lado errado: de Ironforge a Northshire, o anão voava a Darkshire e andava 1962 jd, e parar no Marshal
+        Haggard, no caminho, saía mais barato que não parar (desvio negativo).
       - A pé, somam-se 200 jd por troca de zona e 200 por capital em que se entra ou de que se sai (portão,
         elevador).
       - Entre continentes, conta a ida ao cais do barco ou zepelim e a vinda do cais do outro lado; a viagem em
@@ -114,8 +117,15 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       - e entregar ali encurta a rota em 50 jd ou mais. A conta é contra o que a visita custa onde está: a ida e
         a volta do vilarejo (os passos de só entregar ou só aceitar a até 150 jd do NPC).
       - Ou a rota passa no NPC (parar custa até 60 jd): basta, sem conta de ganho.
-      - Cada passo por onde a rota passa assim é um lugar a tentar: com Krazek's Cookery pronta, a rota passa a
-        249 jd do Krazek no cais de Booty Bay e, cinco passos depois, no próprio Krazek.
+      - Cada passo por onde a rota passa assim é um lugar a tentar: com Krazek's Cookery pronta, a rota passa
+        perto do Krazek no cais de Booty Bay e, cinco passos depois, no próprio Krazek. Do passo vale o ponto de
+        menor desvio: com The Thandol Span pronta, o primeiro ponto de um passo de Wetlands passa a 54 jd de Rhag
+        Garmason e o terceiro, a 2.
+      - Um dos dois pontos tem de ficar na zona do NPC: a reta não vê a serra entre zonas, e Letter to Jin'Zil
+        (Malaka'Jin, em Stonetalon) ia para entre a Crossroads e Thunder Bluff.
+      - A quest que vem no diário de outro guia está pronta desde o primeiro ponto, se nenhum passo a faz:
+        Calling in the Reserves, carta de Stonetalon, passava por Grish Longrunner no começo de Thousand
+        Needles e só era entregue na volta, 1132 jd depois.
     - **FICA**: a PASSA que não dá para antecipar a nenhum desses lugares, com o porquê do lugar de menor desvio:
       - lá um perfil andaria mais, perderia uma entrega ou um aceite, pegaria quest abaixo do nível ou passaria
         de 18 quests no diário;
@@ -148,11 +158,11 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     - Primeiro a PASSA. Depois, com a mesma prova, a entrega que custa um desvio de até 1500 jd num ponto de antes
       e poupa mais que isso onde está (The Ashenvale Hunt, em Splintertree, antes de Ordanus, ali do lado).
     - A entrega vai para antes do ponto onde a rota passa. Se esse ponto é de um passo de objetivos com vários
-      pontos, o passo se parte em dois, e o `talk` do NPC fica com a linha do ponto dele (Kor'gar, em
-      Riverglades).
+      pontos, o passo se parte em dois, e o `talk` do NPC fica com a linha do ponto dele.
     - Vai a visita inteira: os passos de só entregar ou só aceitar do mesmo vilarejo; o aceite de quest com tempo
-      ou escolta fica. A visita atravessa o passo de classe ou raça, que os outros não andam; o de estado de
-      quest (`haveq`, `completed`, `level`) longe dali a quebra. Senão, a entrega e a seguinte no mesmo NPC, se
+      ou escolta fica. A visita atravessa o passo de classe ou raça (`only X`), que os outros não andam — não o
+      `only not X`, que quase todos andam; o de estado de quest (`haveq`, `completed`, `level`) longe dali a
+      quebra. Senão, a entrega e a seguinte no mesmo NPC, se
       só pede a entrega. A cópia que sobra sai.
     - A seguinte da cadeia, aceita mais adiante no mesmo lugar, vai junto; se não pode, a entrega fica (entregar
       Find the Lost Guards no corpo, sair e voltar ali só para aceitar Discover Rolf's Fate). A escolta e a quest
@@ -161,7 +171,8 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       não sai de Ratchet com The Missing Shipment pronta para Dizzywig, a 165 jd, nem leva Favorite Food de
       Borstan para longe de Migi, a 368 jd. A carta para outra zona vai só.
     - Não vai o aceite cujo pré-requisito (`preSingle`/`preGroup` ou `completed()`) é entregue entre lá e aqui.
-    - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais, perde uma entrega ou um aceite,
+    - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais — que o guia de agora e, somadas
+      as mudanças, que o guia antes da passada —, perde uma entrega ou um aceite,
       pega quest abaixo do nível, entrega antes de fazer o objetivo (ORDEM), para numa entrega sem ter a quest
       (o Guide.lua não pula esse passo) ou passa de 18 quests no diário (o `DIARIO` do roteador) — e algum
       encurta 50 jd ou mais, ou a rota passa no NPC.
@@ -171,7 +182,7 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     - Se os que piorariam são todos de uma classe ou raça, e ela tem passo próprio no trecho, vai uma cópia
       `not <ela>`. A original fica para eles; quem fez a cópia acha a original feita (`IsQuestComplete`). Vale
       também para o perfil de fora da simulação: The Ashenvale Hunt vai para Splintertree com `not Warlock`,
-      porque o bruxo no meio da cadeia de Dogran andaria 788 jd a mais.
+      porque o bruxo no meio da cadeia de Dogran andaria mais.
     - Nada entra entre o aceite e a entrega de quest com tempo (Apothecary Zamah), nem entre o aceite e o passo de
       uma escolta. "Within the time allowed" também é quest com tempo (The Rethban Gauntlet).
     - A `rev` é recalculada.
@@ -189,27 +200,29 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       pronta), pedia 100 jd de ganho até no próprio NPC (The Missing Kor'kron, em Azshara), media a distância da
       carta pela entrega que ia, não por quem a dá (Favorite Food saía de perto de Migi), e contava a perna de
       barco ou zepelim como 0.
+    - A quinta (79f1d7b) punha Letter to Jin'Zil entre a Crossroads e Thunder Bluff, pela reta que atravessa a
+      serra; provava só o primeiro ponto de cada passo (The Thandol Span ficava com a rota a 2 jd de Rhag);
+      não via a carta que vem de outro guia (Calling in the Reserves); voava só do mestre mais perto de cada
+      ponta, e dois FICA de Elwynn eram artefato disso (um com desvio negativo); e media os 30 jd de tolerância
+      só contra a última mudança, sem somar as do guia.
   - **Resultado** (90 guias de leveling, 28 perfis mais os dos guias fora da cadeia; antes = aa53f9b, o commit
     anterior ao #151, e depois pela mesma auditoria final):
-    - Antes: PASSA 93, SEMNPC 165, ATOA 1 e FICA 47. Depois: 0, 0, 0 e 46 FICA.
-    - 126 entregas antecipadas; 6 com cópia `not <classe ou raça>`: Zalazane em Durotar (o caçador volta a
-      Sen'jin pelo Hunter's Path), Return to Jahan na Barrens (o guerreiro tauren), The Defias Brotherhood em
-      Redridge (o guerreiro), Elmore's Task em Elwynn (o sacerdote), Speak with Shoni em Dun Morogh (o mago) e
-      The Ashenvale Hunt em Stonetalon (o bruxo).
-    - Rota somada de todos os perfis: −1,68 milhão de jd (−1,6%). Nenhum par guia × perfil ficou mais de 100 jd
-      mais longo; 1152 de 2207 encurtaram mais de 100 jd. O que mais cresceu foi Searing Gorge (Horda), +99 jd:
-      o ponto de voo foi descoberto mais cedo.
-    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−6619 jd), Stonetalon (−5663), Winterspring da
-      Horda (−4439), Darkshore da Aliança (−3875) e Felwood da Aliança (−3488).
-    - As 46 FICA: 31 em que um perfil andaria mais; 7 em que a rota volta lá depois; 4 no caminho de escolta ou
+    - Antes: PASSA 91, SEMNPC 165, ATOA 1 e FICA 39. Depois: 0, 0, 0 e 38 FICA.
+    - 107 entregas antecipadas; 4 com cópia `not <classe ou raça>`: Zalazane em Durotar (o caçador volta a
+      Sen'jin pelo Hunter's Path), Elmore's Task em Elwynn (o sacerdote), Speak with Shoni em Dun Morogh (o mago)
+      e The Ashenvale Hunt em Stonetalon (o bruxo).
+    - Rota somada dos 2207 pares guia × perfil da cadeia (sem os guias fora dela): −1,31 milhão de jd (−1,3%).
+      Nenhum par ficou mais de 100 jd mais longo; 1076 encurtaram mais de 100 jd. O que mais cresceu foi Searing
+      Gorge (Horda), +99 jd: o ponto de voo foi descoberto mais cedo.
+    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−6433 jd), Stonetalon (−5625), Winterspring da
+      Horda (−3929), Western Plaguelands da Aliança (−3423) e Silithus da Aliança (−3165).
+    - As 38 FICA: 25 em que um perfil andaria mais; 7 em que a rota volta lá depois; 4 no caminho de escolta ou
       de quest com tempo (Hamuul Runetotem, dentro da 853; Deliver the News, Wicked Wisdom e Deeproar Down); 2
-      pelo vizinho não simulado; 2 por um aceite que pede uma entrega do trecho (Prison Break In e Key to the
-      City, em Hillsbrad).
+      pelo vizinho não simulado (Speak with Shoni do ladino, em Dun Morogh; Cleansing Winds, em Mount Hyjal).
     - Harpy Lieutenants, do feedback, fica para o tauren: ele sai do norte para Camp Taurajo pegar Journey to the
       Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 110 jd a mais.
-    - Southsea Freebooters vai, com a cadeia de The Missing Shipment, para a primeira passada por Ratchet: todos
-      encurtam 97 jd.
-    - A geração é determinística (duas rodadas, os mesmos bytes). `guide_integrity`: 1254 ocorrências, todas
+    - Southsea Freebooters vai, com a cadeia de The Missing Shipment, para a primeira passada por Ratchet.
+    - A geração é determinística (duas rodadas, os mesmos bytes). `guide_integrity`: 1255 ocorrências, todas
       LOW/MED.
   - **Fica para #152** (já era assim antes):
     - A Barrens começa mandando de volta à capital para quest que o guia anterior podia ter dado ali.

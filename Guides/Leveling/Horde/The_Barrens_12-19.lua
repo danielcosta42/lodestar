@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "ce532ede",
+	rev = "de5b54a4",
 }, [[
 step
   ding 11
@@ -126,15 +126,6 @@ step
   only Warrior not completed(1819) not haveq(1819)
   talk Uzzek##5810
   accept Path of Defense##1498 |goto The Barrens 61.38,21.12
-step
-  only Shaman not completed(97243) not haveq(97243)
-  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
-  talk Telf Joolam##5900
-  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
-step
-  only Shaman not completed(97243) not haveq(97243)
-  talk Telf Joolam##5900
-  accept Call of Fire##1525 |goto Durotar 38.55,58.96
 step
   note Find and return Crossroads' Supply Crates to Thork in the Barrens.
   collect Crossroads' Supply Crates##12708 |q 5041 |goto The Barrens 58.55,25.86
@@ -749,14 +740,18 @@ step
   talk Nara Wildmane##5770
   turnin Nara Wildmane##1490 |goto Thunder Bluff 75.65,31.61 |tip {turninat}Thunder Bluff
 step
+  only Shaman not completed(97243) not haveq(97243)
+  note Bring the Torch of the Dormant Flame to Telf Joolam in Durotar.
+  talk Telf Joolam##5900
+  turnin Call of Fire##1524 |goto Durotar 38.55,58.96 |tip {turninat}Durotar
+step
+  only Shaman not completed(97243) not haveq(97243)
+  talk Telf Joolam##5900
+  accept Call of Fire##1525 |goto Durotar 38.55,58.96
+step
   only Warrior not completed(1819) not haveq(1819)
   note Bring 5 Singed Scales to Uzzek at Far Watch Post in the Barrens.
   collect 5 Singed Scale##6486 |q 1498 |goto Durotar 39.15,29.29 |tip {dropsfrom}Thunder Lizard, Lightning Hide
-step
-  only Tauren not Warrior
-  note Buy a wind rider to the Crossroads from the wind rider master Tal, then bring Ahanu's Leather Goods to Jahan Hawkwing.
-  talk Jahan Hawkwing##3483
-  turnin Return to Jahan##6364 |goto The Barrens 51.21,29.05
 step
   only Shaman not completed(97243) not haveq(97243)
   note Bring 1 Fire Tar and 1 Reagent Pouch to Telf Joolam in Durotar.
@@ -977,12 +972,12 @@ step
   talk Dendrite Starblaze##11802
   turnin Curing the Sick##6129 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
 step
+  talk Apothecary Zamah##3419
+  turnin Serpentbloom##962 |goto Thunder Bluff 22.81,20.89 |tip {turninat}Thunder Bluff
+step
   note Deliver Darsok's letter to Jin'Zil within his cave in Malaka'Jin, in Stonetalon.
   talk Witch Doctor Jin'Zil##3995
   turnin Letter to Jin'Zil##1060 |goto Stonetalon Mountains 74.54,97.94 |tip {turninat}Stonetalon Mountains
-step
-  talk Apothecary Zamah##3419
-  turnin Serpentbloom##962 |goto Thunder Bluff 22.81,20.89 |tip {turninat}Thunder Bluff
 step
   note Speak with Ziz Fizziks in Windshear Crag.
   talk Ziz Fizziks##4201

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Western Plaguelands (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Eastern Plaguelands (56-60)",
-	rev = "709d9d37",
+	rev = "05eae2e6",
 }, [[
 step
   ding 53
@@ -80,20 +80,6 @@ step
   kill Scarlet Mage##1826 |q 6004/3 |goto Western Plaguelands 52.77,37.56
   kill Scarlet Hunter##1831 |q 6004/2 |goto Western Plaguelands 47.33,51.38
   kill Scarlet Medic##10605 |q 6004 |goto Western Plaguelands 41.03,51.91
-step
-  only completed(5229)
-  note Bring the Filled Felstone Field Bottle to Shadow Priestess Vandis at the Bulwark, Western Plaguelands.
-  talk Shadow Priestess Vandis##11055
-  turnin Return to the Bulwark##5230 |goto Tirisfal Glades 83.04,71.91 |tip {turninat}Tirisfal Glades
-step
-  only completed(5229)
-  talk Shadow Priestess Vandis##11055
-  accept Target: Dalson's Tears##5231 |goto Tirisfal Glades 83.04,71.91
-step
-  only completed(5902)
-  note Release the Plagueland Termites in the Northridge Lumber Mill, then return with the Barrel of Plagueland Termites to Mickey Levine at the Bulwark in Tirisfal Glades.
-  talk Mickey Levine##11615
-  turnin A Plague Upon Thee##6390 |goto Tirisfal Glades 83.29,72.34 |tip {turninat}Tirisfal Glades
 step
   only level>=53
   talk Chromie##10667
@@ -170,6 +156,20 @@ step
   note Read from the Catalogue of the Wayward.
   click Catalogue of the Wayward##176192
   turnin Catalogue of the Wayward##5164 |goto Western Plaguelands 39.35,66.6
+step
+  only completed(5229)
+  note Bring the Filled Felstone Field Bottle to Shadow Priestess Vandis at the Bulwark, Western Plaguelands.
+  talk Shadow Priestess Vandis##11055
+  turnin Return to the Bulwark##5230 |goto Tirisfal Glades 83.04,71.91 |tip {turninat}Tirisfal Glades
+step
+  only completed(5229)
+  talk Shadow Priestess Vandis##11055
+  accept Target: Dalson's Tears##5231 |goto Tirisfal Glades 83.04,71.91
+step
+  only completed(5902)
+  note Release the Plagueland Termites in the Northridge Lumber Mill, then return with the Barrel of Plagueland Termites to Mickey Levine at the Bulwark in Tirisfal Glades.
+  talk Mickey Levine##11615
+  turnin A Plague Upon Thee##6390 |goto Tirisfal Glades 83.29,72.34 |tip {turninat}Tirisfal Glades
 step
   only not completed(5601) not haveq(5601)
   note Find Pamela Redpath.

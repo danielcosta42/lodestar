@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "b2033bdb",
+	rev = "e90b25f5",
 }, [[
 step
   ding 12
@@ -599,18 +599,6 @@ step
   talk Nessa Shadowsong##10118
   turnin Return to Nessa##6343 |goto Teldrassil 56.26,92.44 |tip {turninat}Teldrassil
 step
-  note Travel to Auberdine and look for signs of the dwarven excavation team.
-  talk Archaeologist Hollee##2913
-  turnin Trouble In Darkshore?##730 |goto Darkshore 37.44,41.84
-step
-  talk Archaeologist Hollee##2913
-  accept The Absent Minded Prospector##729 |goto Darkshore 37.44,41.84
-step
-  only completed(940)
-  note Deliver Fandral's message to Onu in the Grove of the Ancients in Darkshore, south of Auberdine.
-  talk Onu##3616
-  turnin Grove of the Ancients##952 |goto Darkshore 43.55,76.29
-step
   talk Sentinel Onaeya##11806
   turnin One Shot.  One Kill.##5713 |goto Ashenvale 26.6,36.73 |tip {turninat}Ashenvale
 step
@@ -628,6 +616,18 @@ step
   note Find Raene Wolfrunner in Ashenvale.
   talk Raene Wolfrunner##3691
   turnin Trek to Ashenvale##990 |goto Ashenvale 36.62,49.58 |tip {turninat}Ashenvale
+step
+  only completed(940)
+  note Deliver Fandral's message to Onu in the Grove of the Ancients in Darkshore, south of Auberdine.
+  talk Onu##3616
+  turnin Grove of the Ancients##952 |goto Darkshore 43.55,76.29
+step
+  note Travel to Auberdine and look for signs of the dwarven excavation team.
+  talk Archaeologist Hollee##2913
+  turnin Trouble In Darkshore?##730 |goto Darkshore 37.44,41.84
+step
+  talk Archaeologist Hollee##2913
+  accept The Absent Minded Prospector##729 |goto Darkshore 37.44,41.84
 step
   note Travel south and check on Prospector Remtravel.
   talk Prospector Remtravel##2917

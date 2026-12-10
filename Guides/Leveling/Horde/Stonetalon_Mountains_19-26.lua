@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "4d031264",
+	rev = "f019f0c2",
 }, [[
 step
   ding 18
@@ -318,14 +318,14 @@ step
   talk Ur'kyo##6018
   turnin Shadowguard##5642 |goto Orgrimmar 35.59,87.82 |tip {turninat}Orgrimmar
 step
-  note Tell Tammra Windfield in Sun Rock Retreat the good news.
-  talk Tammra Windfield##11864
-  turnin Kaya's Alive##6401 |goto Stonetalon Mountains 47.46,58.38
-step
   only not Orc not Undead not Troll Druid not completed(98393) not haveq(98393)
   note Speak with Dendrite Starblaze in the village of Nighthaven, Moonglade.
   talk Dendrite Starblaze##11802
   turnin The Great Cat Spirit##98340 |goto Moonglade 56.21,30.64 |tip {turninat}Moonglade
+step
+  note Tell Tammra Windfield in Sun Rock Retreat the good news.
+  talk Tammra Windfield##11864
+  turnin Kaya's Alive##6401 |goto Stonetalon Mountains 47.46,58.38
 step
   note Tah Winterhoof in Thunder Bluff wants 30 Mirkweed Pods from Mirkfallon Lake.
   collect 30 Mirkweed Pods##278201 |q 97538 |goto Stonetalon Mountains 49.57,39.77 |tip {dropsfrom}Mirkweed, Dried Mirkweed Pile

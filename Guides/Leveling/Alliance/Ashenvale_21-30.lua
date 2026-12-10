@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Ashenvale (21-30)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (21-28)",
-	rev = "96191d34",
+	rev = "eaf69006",
 }, [[
 step
   ding 20
@@ -361,10 +361,6 @@ step
   talk Raene Wolfrunner##3691
   turnin Raene's Cleansing##1046 |goto Ashenvale 36.62,49.58
 step
-  note Travel to Keeper Albagorm on Stonetalon Peak.
-  talk Keeper Albagorm##3994
-  turnin Journey to Stonetalon Peak##1056 |goto Stonetalon Mountains 37.1,8.1 |tip {turninat}Stonetalon Mountains
-step
   only haveq(1022)
   talk Sentinel Melyria Frostshadow##3880
   turnin The Howling Vale##1022 |goto Ashenvale 22.23,52.98
@@ -419,6 +415,10 @@ step
   only haveq(1032)
   talk Illiyana##3901
   turnin Satyr Slaying!##1032 |goto Ashenvale 21.73,53.34
+step
+  note Travel to Keeper Albagorm on Stonetalon Peak.
+  talk Keeper Albagorm##3994
+  turnin Journey to Stonetalon Peak##1056 |goto Stonetalon Mountains 37.1,8.1 |tip {turninat}Stonetalon Mountains
 step
   note Bring 12 Pridewing Venom Sacs to Shindrell Swiftfire in Astranaar.
   collect 12 Pridewing Venom Sac##5808 |q 1134 |goto Stonetalon Mountains 63.51,59.21 |tip {dropsfrom}Young Pridewing, Pridewing Wyvern, Unsuspecting Pridewing

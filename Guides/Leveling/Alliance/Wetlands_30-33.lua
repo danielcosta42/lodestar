@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "76d4402f",
+	rev = "c977c22c",
 }, [[
 step
   ding 28
@@ -88,6 +88,16 @@ step
   note Motley Garmason at Dun Modr wants you to kill 10 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.
   kill Dark Iron Saboteur##1052 |q 303/3 |goto Wetlands 48.1,18.09 |elite
   kill Dark Iron Tunneler##1053 |q 303/2 |goto Wetlands 47.11,17.92 |elite
+step
+  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
+  talk Rhag Garmason##1075
+  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
+step
+  talk Rhag Garmason##1075
+  accept The Thandol Span##633 |goto Wetlands 49.9,18.24
+step
+  only haveq(303)
+  note Motley Garmason at Dun Modr wants you to kill 10 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.
   kill Dark Iron Dwarf##1051 |q 303/1 |goto Wetlands 59.93,23.02 |elite
   kill Dark Iron Demolitionist##1054 |q 303 |goto Wetlands 60.1,24.36 |elite
 step
@@ -139,15 +149,8 @@ step
   talk Longbraid the Grim##1071
   turnin Fall of Dun Modr##472 |goto Wetlands 49.8,18.26
 step
-  note Report back to Rhag Garmason and show him the parchment you found on Rustlocke's corpse.
-  talk Rhag Garmason##1075
-  turnin The Thandol Span##632 |goto Wetlands 49.9,18.24
-step
   talk Ashlan Stonesmirk##1073
   turnin Bring Back a Bang##88756 |goto Wetlands 50.05,18.17
-step
-  talk Rhag Garmason##1075
-  accept The Thandol Span##633 |goto Wetlands 49.9,18.24
 step
   talk Comar Villard##5683
   accept Hearts of the Lost##87318 |goto Wetlands 49.93,12.55

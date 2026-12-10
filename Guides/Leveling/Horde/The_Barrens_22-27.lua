@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "f0631958",
+	rev = "bf035feb",
 }, [[
 step
   ding 21
@@ -212,10 +212,6 @@ step
   note Steal Silixiz's Tower Key from Foreman Silixiz, then kill two Mutated Venture Co. Drones, two Venture Co. Patrollers, and two Venture Co. Lookouts.
   kill Mutated Venture Co. Drone##7310 |q 2478 |goto The Barrens 54.72,5.75
 step
-  only Rogue completed(2458) haveq(2478)
-  talk Shenthul##3401
-  turnin Mission: Possible But Not Probable##2478 |goto Orgrimmar 43.05,53.74 |tip {turninat}Orgrimmar
-step
   only level>=25
   talk Tatternack Steelforge##3433
   accept A New Ore Sample##1153 |goto The Barrens 45.1,57.68
@@ -257,6 +253,10 @@ step
   only completed(1062)
   talk Seereth Stonebreak##4049
   turnin Shredding Machines##1068 |goto The Barrens 35.26,27.88
+step
+  only Rogue completed(2458) haveq(2478)
+  talk Shenthul##3401
+  turnin Mission: Possible But Not Probable##2478 |goto Orgrimmar 43.05,53.74 |tip {turninat}Orgrimmar
 step
   only not Orc not Tauren not Skyborne Mage completed(1944) level>=26
   talk Deino##5885

@@ -4,10 +4,12 @@
 10133 × 6756 jardas: 1% do mapa é ~100 jardas de leste a oeste e ~68 de norte a sul — a distância em % mentia.
 
 `trecho(a, za, b, zb, faccao)`: o custo de ir de `a` (na zona `za`) a `b`, em jardas de caminhada — a pé ou, se for
-mais rápido, pelo mestre de voo mais perto de cada ponta entre os `voos` que o jogador conhece (None: todos os da
-rede do TravelData), mais a troca de zona e a entrada ou a saída de uma capital, que a reta não vê (o portão, o
+mais rápido, pelo melhor par de mestres de voo perto das pontas (os VOO_PERTO mais perto de cada uma) entre os
+`voos` que o jogador conhece (None: todos os da rede do TravelData), mais a troca de zona e a entrada ou a saída de uma capital, que a reta não vê (o portão, o
 elevador de Thunder Bluff, o de Undercity).
 """
+import functools
+import heapq
 import json
 import os
 import re
@@ -67,6 +69,8 @@ CIDADES = {"Orgrimmar", "Thunder Bluff", "Undercity", "Stormwind City", "Ironfor
 CIDADE = 200                   # jardas a pé: entrar ou sair de uma capital (portão, elevador)
 FRONTEIRA = 200                # e passar de uma zona a outra (passo de serra, túnel de Timbermaw, Dun Algaz)
 VOO_REDE = 5                   # nós ligados por voo, ao menos, para contar como rede
+VOO_PERTO = 4                  # mestres mais perto de cada ponta entre os quais escolher o par: o mais perto de
+                               # uma pode ficar do lado errado, e outro, um pouco mais longe, poupar a volta
 _NOS = []                      # (id, ponto, facção, nome)
 
 
@@ -125,23 +129,33 @@ def _no(p, faccao, voos=None):
                 (voos is None or i in voos) and dist(p, pt) is not None), default=(None, None))
 
 
-def _pt(i):
-    return next(pt for j, pt, _, _ in _NOS if j == i)
+def _perto_de(p, faccao, voos):
+    """[(jardas, id)] dos VOO_PERTO mestres de voo da facção (entre `voos`) mais perto do ponto."""
+    if not _NOS:
+        _voos()
+    return heapq.nsmallest(VOO_PERTO, ((d, i) for i, pt, f, _ in _NOS if (not faccao or faccao[0] in f) and
+                                       (voos is None or i in voos) for d in (dist(p, pt),) if d is not None))
+
+
+@functools.lru_cache(maxsize=None)
+def _voo(na, nb):
+    """O voo de um mestre a outro, em jardas de caminhada (o tempo no grifo vezes a velocidade a pé)."""
+    pa, pb = (next(pt for j, pt, _, _ in _NOS if j == n) for n in (na, nb))
+    return (dist(pa, pb) * VOO_FATOR / VOA + VOO_PARADA) * ANDA
 
 
 def trecho(a, za, b, zb, faccao=None, voos=None):
     """Jardas de caminhada de `a` a `b` (None entre continentes): a pé — mais FRONTEIRA se muda de zona e CIDADE por
     capital em que entra ou de que sai — ou de voo entre os mestres que o jogador conhece (`voos`, ids; None: todos),
-    o que for mais rápido."""
+    pelo melhor par dos que ficam perto das pontas, o que for mais rápido."""
     d = dist(a, b)
     if d is None:
         return None
     if za != zb:
         d += FRONTEIRA + CIDADE * ((za in CIDADES) + (zb in CIDADES))
-    (da, na), (db, nb) = _no(a, faccao, voos), _no(b, faccao, voos)
-    if na is not None and nb is not None and na != nb:
-        d = min(d, da + db + (dist(_pt(na), _pt(nb)) * VOO_FATOR / VOA + VOO_PARADA) * ANDA)
-    return d
+    voo = min((da + db + _voo(na, nb) for da, na in _perto_de(a, faccao, voos)
+               for db, nb in _perto_de(b, faccao, voos) if na != nb), default=None)
+    return d if voo is None else min(d, voo)
 
 
 _CAIS = []                     # (cais de um lado, cais do outro, facção que embarca nos dois)

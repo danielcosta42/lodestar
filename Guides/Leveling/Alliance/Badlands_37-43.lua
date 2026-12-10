@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Badlands (37-43)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Riverglades (38-44)",
-	rev = "0c22c4ad",
+	rev = "c6e2be75",
 }, [[
 step
   ding 36
@@ -133,6 +133,7 @@ step
 step
   note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
   collect 8 Unstudied Artifact##278402 |q 97617/1 |goto Badlands 53.33,32.7 |tip {dropsfrom}Shadowforge Tunneler, Shadowforge Darkweaver, Stonevault Bonesnapper
+  collect Explorers' League Mining Helmet##278403 |q 97617/2 |goto Badlands 53.07,34.48 |tip {dropsfrom}Explorers' League Supplies
 step
   talk Sigrun Ironhew##2860
   turnin Mirages##718 |goto Badlands 53.8,43.3
@@ -150,16 +151,6 @@ step
   accept Scrounging##733 |goto Badlands 53.8,43.3
 step
   note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
-  collect Explorers' League Mining Helmet##278403 |q 97617/2 |goto Badlands 53.07,34.48 |tip {dropsfrom}Explorers' League Supplies
-step
-  talk Rigglefuzz##2817
-  turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
-step
-  only haveq(2418)
-  talk Rigglefuzz##2817
-  turnin Power Stones##2418 |goto Badlands 42.39,52.93
-step
-  note Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands.
   collect Pristine Mattock##278404 |q 97617 |goto Badlands 49.24,68.36
 step
   note Get 7 pieces of Scrap Metal for Sigrun.
@@ -170,6 +161,13 @@ step
 step
   talk Theldurin the Lost##2785
   accept To Ironforge for Yagyin's Digest##727 |goto Badlands 51.22,76.78
+step
+  talk Rigglefuzz##2817
+  turnin Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
+step
+  only haveq(2418)
+  talk Rigglefuzz##2817
+  turnin Power Stones##2418 |goto Badlands 42.39,52.93
 step
   talk Sigrun Ironhew##2860
   turnin Scrounging##733 |goto Badlands 53.8,43.3
@@ -369,21 +367,6 @@ step
   note Get Krom Stoutarm's treasured possession from his chest in the North Common Hall of Uldaman, and bring it to him in Ironforge.
   collect Krom Stoutarm's Treasure##8027 |q 1360 |goto Badlands 35.56,23.51 |tip {dropsfrom}Krom Stoutarm's Chest
 step
-  only completed(738)
-  talk Prospector Ironband##1344
-  turnin Murdaloc##739 |goto Loch Modan 65.93,65.62 |tip {turninat}Loch Modan
-step
-  only completed(738)
-  talk Prospector Ironband##1344
-  accept Agmond's Fate##704 |goto Loch Modan 65.93,65.62
-step
-  talk Krom Stoutarm##6294
-  turnin Reclaimed Treasures##1360 |goto Ironforge 74.19,9.39 |tip {turninat}Ironforge
-step
-  only haveq(762)
-  talk Advisor Belgrum##2918
-  turnin An Ambassador of Evil##762 |goto Ironforge 77.34,9.71 |tip {turninat}Ironforge
-step
   only not NightElf not Gnome not Skyborne Paladin not completed(4486) not haveq(4486) haveq(4485)
   note Speak to Duthorian Rall in Stormwind.
   talk Duthorian Rall##6171
@@ -408,8 +391,23 @@ step
   talk Acolyte Dellis##5386
   accept Mazen's Behest##1364 |goto Stormwind City 51.4,73.81
 step
+  talk Krom Stoutarm##6294
+  turnin Reclaimed Treasures##1360 |goto Ironforge 74.19,9.39 |tip {turninat}Ironforge
+step
+  only haveq(762)
+  talk Advisor Belgrum##2918
+  turnin An Ambassador of Evil##762 |goto Ironforge 77.34,9.71 |tip {turninat}Ironforge
+step
   note Retrieve Khadgar's Essays on Dimensional Convergence and deliver them to Watcher Mahar Ba in Nethergarde Keep.
   collect Khadgar's Essays on Dimensional Convergence##6065 |q 1364 |goto Swamp of Sorrows 15.81,36.55 |tip {dropsfrom}Swampwalker, Swampwalker Elder, Tangled Horror
+step
+  only completed(738)
+  talk Prospector Ironband##1344
+  turnin Murdaloc##739 |goto Loch Modan 65.93,65.62 |tip {turninat}Loch Modan
+step
+  only completed(738)
+  talk Prospector Ironband##1344
+  accept Agmond's Fate##704 |goto Loch Modan 65.93,65.62
 step
   only completed(738)
   note Bring 4 Carved Stone Urns to Prospector Ironband in Loch Modan.

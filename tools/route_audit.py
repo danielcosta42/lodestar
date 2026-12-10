@@ -11,7 +11,8 @@ em jardas (coordenadas de mundo do UiMapAssignment do cliente):
            pontos seguidos, parar lá custaria até DESVIO jardas a mais, a rota depois se afasta de lá (VOLTA jardas,
            ao menos) e entregar ali encurta a rota em GANHO jardas, ao menos, pelo que a entrega custa onde está —
            ou a rota passa no NPC (até PERTO jardas), o que basta. É o "passou pelo vilarejo e não mandou entregar".
-           Cada passo por onde a rota passa assim é um lugar a tentar.
+           Cada passo por onde a rota passa assim é um lugar a tentar, se um dos dois pontos fica na zona do NPC
+           (noutra zona, a reta não vê a serra entre elas).
   FICA   — a PASSA que não dá para antecipar a nenhum desses lugares, com o porquê do de menor desvio: lá um perfil
            que a faz andaria mais (ou a perderia); é o caminho de uma quest com tempo ou de uma escolta; um passo
            dela na mesma visita leva a rota lá de qualquer jeito; um passo entre lá e aqui depende dela.
@@ -28,7 +29,7 @@ Os guias que nenhuma cadeia alcança (os de nível 60 à parte) são andados por
 entrada, sem quest feita.
 
 `polir()` é a passada final do generate_all: antecipa nos arquivos a PASSA que, simulada em todo perfil do guia, não
-faz nenhum andar mais de TOLERA jardas (nem perder uma entrega, pegar quest abaixo do nível, entregar antes do
+faz nenhum andar mais de TOLERA jardas, somadas as mudanças no guia (nem perder uma entrega, pegar quest abaixo do nível, entregar antes do
 objetivo ou parar numa entrega sem a quest) e encurta a rota de algum em GANHO — ou a rota passa no NPC; depois,
 com a mesma prova, a que custa um desvio de até IDA jardas num ponto de antes e poupa mais que isso onde está.
 
@@ -109,8 +110,7 @@ class Passo:
 def _outra_vez(p, q):
     """O passo é outra vez a mesma entrega (a cópia para quem a original deixa de fora) ou a seguinte dela: pode
     ficar depois da entrega antecipada — quem faz as duas acha a de depois feita."""
-    return any(t[0] == q for t in p.turnins) or (
-        p.accepts and not p.turnins and not p.faz and not re.search(r"(##|\|q )%d\b" % q, " ".join(p.linhas)))
+    return any(t[0] == q for t in p.turnins) or (p.accepts and not p.turnins and not p.faz and not _cita(p, q))
 
 
 def _ponto(ln):
@@ -367,18 +367,19 @@ def custo_ali(feitos, k, e, fac, voos):
     return trecho(a[0], a[1], e[0], e[1], fac, voos) if b is None else _desvio(a, e, b, fac, voos)
 
 
-def passa(feitos, fac, voos0, desvio=DESVIO):
+def passa(feitos, fac, voos0, desvio=DESVIO, ja=()):
     """PASSA: [(passo da entrega, quest, passo onde passou, qual ponto dele, desvio, afastou, onde entrega)], cada
-    passo por onde a rota passa com ela pronta (o primeiro ponto dele que serve). Serve o ponto onde a entrega custa
-    até `desvio` (maior na passada final: o desvio médio que poupa mais) e poupa GANHO onde está — ou onde a rota
-    passa no NPC (até PERTO), que não precisa poupar."""
+    passo por onde a rota passa com ela pronta (o ponto dele de menor desvio), entre dois pontos dos quais um fica
+    na zona dela. Serve o ponto onde a entrega custa até `desvio` (maior na passada final: o desvio médio que poupa
+    mais) e poupa GANHO onde está — ou onde a rota passa no NPC (até PERTO), que não precisa poupar. A quest que
+    já vem no diário (`ja`, a carta de outro guia) está pronta desde o primeiro ponto, se nenhum passo a faz."""
     out, voos = [], _voos_de(feitos, fac, voos0)
     pontos, qual = [], []                         # (posição em feitos, (ponto, zona)); o índice do ponto no passo
     for k, (p, _, _, _) in enumerate(feitos):
         for m, pt in enumerate(p.pts):
             pontos.append((k, pt[:2]))
             qual.append(m)
-    pronta = {}                                   # quest -> posição em feitos a partir da qual está pronta
+    pronta = {q: -1 for q in ja}                  # quest -> posição em feitos a partir da qual está pronta
     for k, (p, acc, tur, faz) in enumerate(feitos):
         for q, _, _ in acc:
             pronta[q] = k
@@ -389,23 +390,24 @@ def passa(feitos, fac, voos0, desvio=DESVIO):
             if not e or q not in pronta or pronta[q] >= k:
                 continue
             # o ponto onde o jogador está quando a quest fica pronta é o último do passo pronta[q] (ou antes)
-            ini = max((n for n, (kk, _) in enumerate(pontos) if kk <= pronta[q]), default=None)
+            ini = 0 if pronta[q] < 0 else max((n for n, (kk, _) in enumerate(pontos) if kk <= pronta[q]), default=None)
             fim = next((n for n, (kk, _) in enumerate(pontos) if kk >= k), None)
             if ini is None or fim is None:
                 continue
-            agora, vistos = custo_ali(feitos, k, e, fac, voos[k]), set()
+            agora, melhor = custo_ali(feitos, k, e, fac, voos[k]), {}
             for n in range(ini, fim - 1):
-                if pontos[n + 1][0] in vistos:
-                    continue
+                if e[1] not in (pontos[n][1][1], pontos[n + 1][1][1]):
+                    continue                      # noutra zona: a reta não vê a serra (Malaka'Jin e Mulgore)
                 dv = _desvio(pontos[n][1], e, pontos[n + 1][1], fac, voos[pontos[n + 1][0]])
                 if dv is None or dv > desvio:
                     continue
                 longe = max((dist(pontos[x][1][0], e[0]) or 0) for x in range(n + 1, fim))
                 if longe < VOLTA:                 # dali em diante a rota não se afasta mais
                     break
-                if agora is None or agora - dv >= GANHO or dv <= PERTO:
-                    out.append((p, q, feitos[pontos[n + 1][0]][0], qual[n + 1], dv, longe, e))
-                    vistos.add(pontos[n + 1][0])
+                kk = pontos[n + 1][0]
+                if (agora is None or agora - dv >= GANHO or dv <= PERTO) and (kk not in melhor or dv < melhor[kk][4]):
+                    melhor[kk] = (p, q, feitos[kk][0], qual[n + 1], dv, longe, e)
+            out += [melhor[kk] for kk in sorted(melhor)]
     return out
 
 
@@ -553,7 +555,7 @@ def audita(so_fac=None, so_guia=None):
         if so_guia and so_guia not in k:
             continue
         for pf in lista:
-            for p, q, onde, m, dv, lg, e in passa(pf.feitos, pf.fac, pf.foto[4]):
+            for p, q, onde, m, dv, lg, e in passa(pf.feitos, pf.fac, pf.foto[4], ja=pf.foto[0]):
                 c = ("PASSA", k, p.i, q)
                 achados[c].add(pf.nome)
                 if (onde.i, m) not in lugares[c] or dv < lugares[c][(onde.i, m)][0]:
@@ -641,12 +643,13 @@ def _so_aceite(p):
 
 def _visita(passos, i, E):
     """Os índices da visita do passo `i`: os vizinhos seguidos a até HUB jardas de `E` — e, no meio, os sem ponto e
-    os de uma classe ou raça (`only`), que quem não os faz não anda. O de um estado de quest (`haveq`, `completed`,
+    os de uma classe ou raça (`only X`), que quem não os faz não anda — não o `only not X`, que quase todos
+    andam. O de um estado de quest (`haveq`, `completed`,
     `level`) longe dali quebra a visita: quem o anda sai de lá."""
     def junto(k):
         toks = _tokens(passos[k].cond)
         return all(_perto(pt[0], E, HUB) for pt in passos[k].pts) or \
-            bool(toks) and all(t.split()[-1] in PUBLICO for t in toks)
+            any(t in PUBLICO for t in toks) and all(t.split()[-1] in PUBLICO for t in toks)
     a, b = i, i
     while a > 0 and junto(a - 1):
         a -= 1
@@ -809,9 +812,10 @@ def _compat(a, b):
     return all(not (pa & g and pb & g) or pa & g == pb & g for g in (CLASSE_TOKEN, PUBLICO - CLASSE_TOKEN))
 
 
-def plano(perfis, passos, i, q, onde, m, junto=False):
+def plano(perfis, passos, i, q, onde, m, junto=False, base=None):
     """(os passos com a entrega `i` antes do ponto `m` do passo `onde`, None) ou (None, o porquê ela fica). Vale a
-    mudança que, andada por todo perfil do guia, não faz nenhum andar mais de TOLERA jardas, perder uma entrega ou um
+    mudança que, andada por todo perfil do guia, não faz nenhum andar mais de TOLERA jardas (que o guia de agora e,
+    com `base`, a rota dele antes da passada final: as mudanças somadas), perder uma entrega ou um
     aceite, pegar quest abaixo do nível, entregar antes do objetivo ou parar numa entrega sem a quest — e encurta a
     rota de algum em GANHO, a não ser que a rota passe ali no NPC (`junto`). O passo que nenhum perfil anda (o de um
     estado de quest que a simulação não cobre) não fica longe dela, colado ao bloco (`fantasma`), nem alonga a rota
@@ -873,9 +877,10 @@ def plano(perfis, passos, i, q, onde, m, junto=False):
                 _perto(novo[b].pts[0][0], novo[sb].pts[0][0], VOLTA):
             ref = _desvio(novo[sa].pts[-1][:2], e, novo[sb].pts[0][:2], None, set())
         if dv is None or dv > max(DESVIO, (ref or 0) + TOLERA):
-            return "o passo %d, que nenhum perfil simulado anda, ficaria a %s jd dela" % (
-                passos.index(next(p for p in passos if p.texto == novo[a if a not in andados else b].texto)),
-                "?" if dv is None else "%d" % dv)
+            x = a if a not in andados else b
+            n = next((n for n, p in enumerate(passos) if p.texto == novo[x].texto), None)
+            return "o passo %s, que nenhum perfil simulado anda, ficaria a %s jd dela" % (
+                "%d do guia novo" % x if n is None else n, "?" if dv is None else "%d" % dv)
         return None
 
     def testa(fora, leva, grupo):
@@ -897,8 +902,8 @@ def plano(perfis, passos, i, q, onde, m, junto=False):
                 piores.append((pf, "pararia numa entrega sem ter a quest"))
             elif d1 > max(d0, DIARIO):
                 piores.append((pf, "teria %d quests no diário" % d1))
-            elif c1 > c0 + TOLERA:
-                piores.append((pf, "andaria %d jd a mais" % (c1 - c0)))
+            elif c1 > min(c0, (base or {}).get(pf.nome, c0)) + TOLERA:
+                piores.append((pf, "andaria %d jd a mais" % (c1 - min(c0, (base or {}).get(pf.nome, c0)))))
             ganho = max(ganho, c0 - c1)
         if piores:
             return None, None, piores
@@ -941,11 +946,12 @@ def polir(limite=400):
     movidas = 0
     for k, perfis in sorted(_perfis().items()):
         passos, tentadas = GUIAS[k][2], set()
+        base = {pf.nome: pf.anda(passos)[1][0] for pf in perfis}  # a rota de cada um antes da passada
         for desvio in (DESVIO, IDA):
             for _ in range(limite):
                 achou = {}                        # (onde, ponto, passo da entrega, quest) -> o menor desvio
                 for pf in perfis:
-                    for p, q, onde, m, dv, _, _ in passa(pf.anda(passos)[0], pf.fac, pf.foto[4], desvio):
+                    for p, q, onde, m, dv, _, _ in passa(pf.anda(passos)[0], pf.fac, pf.foto[4], desvio, pf.foto[0]):
                         achou[(onde.i, m, p.i, q)] = min(dv, achou.get((onde.i, m, p.i, q), dv))
                 novo = None
                 for onde, m, i, q in sorted(achou):
@@ -953,7 +959,7 @@ def polir(limite=400):
                     if chave in tentadas:
                         continue
                     tentadas.add(chave)
-                    novo, _ = plano(perfis, passos, i, q, onde, m, achou[(onde, m, i, q)] <= PERTO)
+                    novo, _ = plano(perfis, passos, i, q, onde, m, achou[(onde, m, i, q)] <= PERTO, base)
                     if novo:
                         break
                 if not novo:

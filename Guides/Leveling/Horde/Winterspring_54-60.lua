@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "bb7d8f76",
+	rev = "e9fe3012",
 }, [[
 step
   ding 53
@@ -277,6 +277,14 @@ step
   note Seek out Gregan Brewspewer in northern Feralas. From him, learn how you may acquire the Videre Elixir, then return to Donova Snowden in Winterspring.
   collect Videre Elixir##11243 |q 3909 |goto Feralas 45.12,25.57 |tip {dropsfrom}Gregan Brewspewer
 step
+  only completed(3908)
+  talk Donova Snowden##9298
+  turnin The Videre Elixir##3909 |goto Winterspring 31.27,45.16
+step
+  only completed(3908)
+  talk Donova Snowden##9298
+  accept Meet at the Grave##3912 |goto Winterspring 31.27,45.16
+step
   note Speak with Winna Hazzard in Felwood.
   talk Winna Hazzard##9996
   turnin A Strange One##6605 |goto Felwood 34.21,52.34 |tip {turninat}Felwood
@@ -289,14 +297,6 @@ step
   only completed(4741) completed(4882)
   talk Trull Failbane##10306
   accept Guarding Secrets##4883 |goto Felwood 34.73,52.79
-step
-  only completed(3908)
-  talk Donova Snowden##9298
-  turnin The Videre Elixir##3909 |goto Winterspring 31.27,45.16
-step
-  only completed(3908)
-  talk Donova Snowden##9298
-  accept Meet at the Grave##3912 |goto Winterspring 31.27,45.16
 step
   only haveq(5084)
   note Search the Deadwood furbolg camp in northern Felwood for a clue.

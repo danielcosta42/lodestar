@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "53192711",
+	rev = "117e47c5",
 }, [[
 step
   ding 10
@@ -68,6 +68,9 @@ step
   note Dalar Dawnweaver at the Sepulcher wants you to kill 5 Moonrage Whitescalps.
   kill Moonrage Whitescalp##1769 |q 421 |goto Silverpine Forest 53,26.69
 step
+  note Collect 6 Grizzled Bear Hearts and 6 samples of Skittering Blood and deliver them to Master Apothecary Faranell in the Undercity.
+  collect 6 Grizzled Bear Heart##3253 |q 447/1 |goto Silverpine Forest 48.75,32.91 |tip {dropsfrom}Ferocious Grizzled Bear, Giant Grizzled Bear, Old Vicejaw
+step
   talk Dalar Dawnweaver##1938
   turnin Prove Your Worth##421 |goto Silverpine Forest 44.2,39.81
 step
@@ -101,7 +104,6 @@ step
   accept Zinge's Delivery##1359 |goto Silverpine Forest 42.8,40.86
 step
   note Collect 6 Grizzled Bear Hearts and 6 samples of Skittering Blood and deliver them to Master Apothecary Faranell in the Undercity.
-  collect 6 Grizzled Bear Heart##3253 |q 447/1 |goto Silverpine Forest 48.75,32.91 |tip {dropsfrom}Ferocious Grizzled Bear, Giant Grizzled Bear, Old Vicejaw
   collect Skittering Blood##3254 |q 447 |goto Silverpine Forest 35.63,14.14 |tip {dropsfrom}Moss Stalker, Mist Creeper, Krethis Shadowspinner
 step
   only haveq(430)
@@ -504,17 +506,6 @@ step
   talk Bethor Iceshard##1498
   accept Thule Ravenclaw##446 |goto Undercity 84.07,17.45
 step
-  note Bring Deliah's Ring to Magistrate Sevren in Brill.
-  talk Magistrate Sevren##1499
-  turnin The Engraved Ring##440 |goto Tirisfal Glades 61.26,50.84 |tip {turninat}Tirisfal Glades
-step
-  talk Magistrate Sevren##1499
-  accept Raleigh and the Undercity##441 |goto Tirisfal Glades 61.26,50.84
-step
-  only not Orc not Tauren not Skyborne Mage
-  talk Cain Firesong##2128
-  accept Report to Anastasia##1959 |goto Tirisfal Glades 61.97,52.47
-step
   only Undead haveq(6324)
   note Buy a bat ride to the Sepulcher from the bat master Michael Garrett, then bring Gordon's Crate to Deathguard Podrig in the Sepulcher.
   talk Deathguard Podrig##6389
@@ -610,6 +601,17 @@ step
   note Deliver Andron's Ledger to Varimathras in the Hall of the Dark Lady in the Undercity.
   talk Varimathras##2425
   turnin The Deathstalkers##1978 |goto Undercity 56.25,92.2 |tip {turninat}Undercity
+step
+  note Bring Deliah's Ring to Magistrate Sevren in Brill.
+  talk Magistrate Sevren##1499
+  turnin The Engraved Ring##440 |goto Tirisfal Glades 61.26,50.84 |tip {turninat}Tirisfal Glades
+step
+  talk Magistrate Sevren##1499
+  accept Raleigh and the Undercity##441 |goto Tirisfal Glades 61.26,50.84
+step
+  only not Orc not Tauren not Skyborne Mage
+  talk Cain Firesong##2128
+  accept Report to Anastasia##1959 |goto Tirisfal Glades 61.97,52.47
 step
   only not Orc not Tauren not Skyborne Mage
   note Speak with Anastasia Hartwell.
