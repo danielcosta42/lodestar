@@ -232,7 +232,9 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
         (+146 jd para todos); em Stranglethorn 43-47 da Horda, a 4062 jd de ida e volta. Vem antes das entregas.
     - Depois do voo, os aceites: o passo de só pegar quest (falar com quem dá, ou juntar o item que a começa, e
       aceitar) vai ao lugar de menor rota somada entre os de um passo cujo caminho passa a até 300 jd de quem a dá,
-      antes dele ou depois, até o primeiro passo que usa a quest. Aceites e entregas voltam, até 4 vezes, enquanto
+      antes dele ou depois, até o primeiro passo que usa a quest. Só antes, se o objetivo dela está só na nota da
+      entrega, que não diz onde ele se faz: Blademaster's Bonfires, em Mount Hyjal, ia para depois de Dae'gun, onde
+      ficam as fogueiras. Aceites e entregas voltam, até 4 vezes, enquanto
       as entregas mudam: um abre o outro (The Bloodsail Buccaneers, em Stranglethorn 33-40, ficava pronta no
       caminho depois de um aceite levado antes).
       - Só se a soma cai 50 jd e nenhum perfil anda mais de 30 jd acima da rota de antes da passada, perde nada,

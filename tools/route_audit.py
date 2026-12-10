@@ -1201,22 +1201,22 @@ def _tirar(andou, S, E):
 
 
 def aceite_no_caminho(perfis, passos, base, pre):
-    """O passo de só pegar quest (`_so_pegar`, num lugar só) vai ao lugar de menor rota somada dos perfis entre os
-    por onde o caminho passa a até DESVIO de quem a dá, antes dele ou depois, até o primeiro passo que usa a quest
-    (`_usa`): Avenge My Village, na Barrens, era uma ida de Walton a Makaba e de lá a Regthar, e o jogador fala com
-    Seereth, a 11 jd de Makaba, antes de ir aos Grimtotem. Vale se a soma cai GANHO e, como no `plano`, nenhum perfil
-    anda mais de TOLERA acima da rota de antes da passada (`base`: a passada pode desfazer o que um aceite levado
-    antes deu a um perfil, se dá mais aos outros — Centaur Bracers, levada ao começo, ficou longe das braçadeiras
-    depois de mudarem a ida à capital), perde uma entrega ou um aceite, pega a quest antes do nível (o do jogo ou
-    mais de LV_ACIMA acima dele: a regra do roteador) ou do pré-requisito, entrega antes do objetivo, para numa
-    entrega sem a quest ou passa de DIARIO quests, e o caminho que a simulação não cobre não alonga
-    (`outro_estado`).
-    Para antes, não passa da entrega de um pré-requisito (`preSingle`/`preGroup`, o `completed()` do `only`) nem de
-    um passo que a cita (o `haveq` dela, que o jogo pularia); para nenhum lado, do aceite de uma quest que exclui a
-    dela ou que ela exclui (`exclusiveTo`, que no banco nem sempre vem dos dois lados), do `ding` da entrada (quem
-    chega abaixo dele não pega a quest de `only level>=`: Tanaris punha cinco antes do `ding 40`) nem do último
-    ponto do guia (de onde o próximo começa). A quest com tempo ou de escolta fica, e nada entra no caminho de uma.
-    Uma de cada vez, em até três voltas pelo guia. (os passos, quantos moveu)."""
+    """O passo de só pegar quest (`_so_pegar`, num lugar só) vai ao lugar de menor rota somada dos perfis entre os por
+    onde o caminho passa a até DESVIO de quem a dá, antes dele ou depois, até o primeiro passo que usa a quest (`_usa`;
+    só antes, se o objetivo dela está só na nota da entrega, que não diz onde ele se faz): Avenge My Village, na
+    Barrens, era uma ida de Walton a Makaba e de lá a Regthar, e o jogador fala com Seereth, a 11 jd de Makaba, antes de
+    ir aos Grimtotem. Vale se a soma cai GANHO e, como no `plano`, nenhum perfil anda mais de TOLERA acima da rota de
+    antes da passada (`base`: a passada pode desfazer o que um aceite levado antes deu a um perfil, se dá mais aos
+    outros — Centaur Bracers, levada ao começo, ficou longe das braçadeiras depois de mudarem a ida à capital), perde
+    uma entrega ou um aceite, pega a quest antes do nível (o do jogo ou mais de LV_ACIMA acima dele: a regra do
+    roteador) ou do pré-requisito, entrega antes do objetivo, para numa entrega sem a quest ou passa de DIARIO quests, e
+    o caminho que a simulação não cobre não alonga (`outro_estado`). Para antes, não passa da entrega de um
+    pré-requisito (`preSingle`/`preGroup`, o `completed()` do `only`) nem de um passo que a cita (o `haveq` dela, que o
+    jogo pularia); para nenhum lado, do aceite de uma quest que exclui a dela ou que ela exclui (`exclusiveTo`, que no
+    banco nem sempre vem dos dois lados), do `ding` da entrada (quem chega abaixo dele não pega a quest de `only
+    level>=`: Tanaris punha cinco antes do `ding 40`) nem do último ponto do guia (de onde o próximo começa). A quest
+    com tempo ou de escolta fica, e nada entra no caminho de uma. Uma de cada vez, em até três voltas pelo guia. (os
+    passos, quantos moveu)."""
     movidos = 0
     for _ in range(3):                            # as outras voltas: o que uma mudança abriu
         mudou, i, tentados = False, 0, set()
@@ -1247,6 +1247,10 @@ def aceite_no_caminho(perfis, passos, base, pre):
                 precisa |= set(qa.get("preSingle") or ()) | set(qa.get("preGroup") or ())
                 exclui |= set(qa.get("exclusiveTo") or ())
             fim = next((k for k in range(i - 1, len(resto)) if any(_usa(resto[k], q) for q in qs)), len(resto))
+            if any(q in p.faz and any(t[0] == q for t in p.turnins) for p in resto for q in qs):
+                fim = i - 1                       # o objetivo só na nota da entrega não diz onde se faz: depois, o
+                                                  # aceite podia passar dele (Blademaster's Bonfires, em Mount Hyjal,
+                                                  # ia para depois de Dae'gun, onde estão as fogueiras)
             janelas, melhor, ant = _janelas(resto), None, None
             pub = [t for t in _tokens(S.cond) if t.split()[-1] in PUBLICO]   # quem não é da classe/raça não muda
             anda_ = [all(Jogador(pf.fac, pf.raca, pf.classe).token(t) for t in pub) for pf in perfis]
