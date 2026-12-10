@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Riverglades (38-44)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (43-50)",
-	rev = "c6b4fc2b",
+	rev = "0b2319ae",
 }, [[
 step
   ding 37
@@ -647,11 +647,32 @@ step
   note Gather 3 Crawler Spittle, Fresh Chum, Goblin Degreaser, and Expired Poison for Innkeeper Zizplink in Powderfuse Port.
   collect 3 Crawler Spittle##271650 |q 95988/1 |goto Riverglades 86.16,34.12 |tip {dropsfrom}Shore Crawler
   talk Kor'gar##260565
+step
+  talk Argo Brinewhistle##260231
+  turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
+step
+  talk Argo Brinewhistle##260231
+  accept The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
+step
+  note Gather 3 Crawler Spittle, Fresh Chum, Goblin Degreaser, and Expired Poison for Innkeeper Zizplink in Powderfuse Port.
   buy Goblin Degreaser##271653 |q 95988/3 |goto Riverglades 77.62,50.92
   talk Krikshank##260560
   buy Expired Poison##271654 |q 95988/4 |goto Riverglades 76.8,51.14
   talk Gritta Chumwater##260487
   buy Fresh Chum##271657 |q 95988 |goto Riverglades 78.4,54.98
+step
+  talk Innkeeper Zizplink##255894
+  turnin Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
+step
+  talk Innkeeper Zizplink##255894
+  accept Drink Up!##95957 |goto Riverglades 78.77,53.98
+step
+  note Deliver Zizplink's Frothing Mug to Gray Dawnbright in Powderfuse Port.
+  talk Gray Dawnbright##263120
+  turnin Drink Up!##95957 |goto Riverglades 78.85,54.23
+step
+  talk Gray Dawnbright##263120
+  accept Her World##95975 |goto Riverglades 78.85,54.23
 step
   note Kill 10 Eastsea Buccaneers and 10 Eastsea Musketeers along the Eastwind Shore, north of Powderfuse Port.
   kill Eastsea Musketeer##257910 |q 95119/2 |goto Riverglades 86.34,36.95
@@ -663,20 +684,8 @@ step
   talk Wharfmaster Whizzbuzz##259961
   turnin Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
 step
-  talk Argo Brinewhistle##260231
-  turnin It Takes Guts##95261 |goto Riverglades 79.95,52.49
-step
   talk Friz Frazzlespark##255897
   turnin Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
-step
-  talk Innkeeper Zizplink##255894
-  turnin Goes Down Smooth##95988 |goto Riverglades 78.77,53.98
-step
-  talk Innkeeper Zizplink##255894
-  accept Drink Up!##95957 |goto Riverglades 78.77,53.98
-step
-  talk Argo Brinewhistle##260231
-  accept The Monster Surfaces##95267 |goto Riverglades 79.95,52.49
 step
   talk Friz Frazzlespark##255897
   accept Smuggler's Special##95293 |goto Riverglades 77.1,52.9
@@ -686,13 +695,6 @@ step
 step
   talk Wharfmaster Whizzbuzz##259961
   accept A Blast Ye Scurvy Dogs!##95123 |goto Riverglades 79.45,52.71
-step
-  note Deliver Zizplink's Frothing Mug to Gray Dawnbright in Powderfuse Port.
-  talk Gray Dawnbright##263120
-  turnin Drink Up!##95957 |goto Riverglades 78.85,54.23
-step
-  talk Gray Dawnbright##263120
-  accept Her World##95975 |goto Riverglades 78.85,54.23
 step
   note Deliver The Friz Special to Captain Bentcoin in Eastwind Shore.
   talk Captain Bentcoin##260390

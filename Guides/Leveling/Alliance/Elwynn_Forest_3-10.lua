@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (3-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "4fcada22",
+	rev = "5c2b9e8f",
 }, [[
 step
   only level>=1
@@ -622,6 +622,23 @@ step
   click A half-eaten body##55
   turnin Find the Lost Guards##37 |goto Elwynn Forest 72.66,60.34
 step
+  click A half-eaten body##55
+  accept Discover Rolf's Fate##45 |goto Elwynn Forest 72.66,60.34
+step
+  note Search the murloc village for Rolf, or signs of his death.
+  click Rolf's corpse##56
+  turnin Discover Rolf's Fate##45 |goto Elwynn Forest 79.8,55.5
+step
+  click Rolf's corpse##56
+  accept Report to Thomas##71 |goto Elwynn Forest 79.8,55.5
+step
+  note Deliver Rolf and Malakai's Medallions to Guard Thomas at the eastern Elwynn bridge.
+  talk Guard Thomas##261
+  turnin Report to Thomas##71 |goto Elwynn Forest 73.97,72.18
+step
+  talk Guard Thomas##261
+  accept Deliver Thomas' Report##39 |goto Elwynn Forest 73.97,72.18
+step
   note Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.
   kill Young Forest Bear##822 |q 52 |goto Elwynn Forest 63.4,76.8
 step
@@ -651,28 +668,11 @@ step
   talk Supervisor Raelen##10616
   accept A Bundle of Trouble##5545 |goto Elwynn Forest 81.38,66.11
 step
-  click A half-eaten body##55
-  accept Discover Rolf's Fate##45 |goto Elwynn Forest 72.66,60.34
-step
   note Bring 8 Bundles of Wood to Raelen at the Eastvale Logging Camp.
   collect 8 Bundle of Wood##13872 |q 5545 |goto Elwynn Forest 80.24,61.47
 step
-  note Search the murloc village for Rolf, or signs of his death.
-  click Rolf's corpse##56
-  turnin Discover Rolf's Fate##45 |goto Elwynn Forest 79.8,55.5
-step
   talk Supervisor Raelen##10616
   turnin A Bundle of Trouble##5545 |goto Elwynn Forest 81.38,66.11
-step
-  click Rolf's corpse##56
-  accept Report to Thomas##71 |goto Elwynn Forest 79.8,55.5
-step
-  note Deliver Rolf and Malakai's Medallions to Guard Thomas at the eastern Elwynn bridge.
-  talk Guard Thomas##261
-  turnin Report to Thomas##71 |goto Elwynn Forest 73.97,72.18
-step
-  talk Guard Thomas##261
-  accept Deliver Thomas' Report##39 |goto Elwynn Forest 73.97,72.18
 step
   talk Hamish Bergwort##248242
   accept Delicate Instruments##91723 |goto Elwynn Forest 65.1,69.84

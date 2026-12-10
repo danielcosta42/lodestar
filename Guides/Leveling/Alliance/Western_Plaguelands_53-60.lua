@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "97fcf01b",
+	rev = "e5a2f61f",
 }, [[
 step
   ding 52
@@ -204,6 +204,9 @@ step
   talk Commander Ashlam Valorfist##10838
   accept All Along the Watchtowers##5097 |goto Western Plaguelands 42.7,84.03
 step
+  talk High Priestess MacDonnell##11053
+  accept Target: Gahrron's Withering##5225 |goto Western Plaguelands 42.97,84.5
+step
   talk Mulgris Deepriver##10739
   turnin The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
 step
@@ -281,9 +284,6 @@ step
   only haveq(5537)
   talk Alchemist Arbington##11056
   turnin Skeletal Fragments##5537 |goto Western Plaguelands 42.66,83.77
-step
-  talk High Priestess MacDonnell##11053
-  accept Target: Gahrron's Withering##5225 |goto Western Plaguelands 42.97,84.5
 step
   note Go to Gahrron's Withering in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Gahrron's Withering Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Gahrron's Withering Cauldron Key##13196 |q 5225 |goto Western Plaguelands 62.18,59.06 |tip {dropsfrom}Cauldron Lord Soulwrath

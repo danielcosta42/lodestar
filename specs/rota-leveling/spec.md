@@ -116,6 +116,7 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       - a rota volta lá depois (o ganho máximo, em jd, vai no porquê);
       - é o caminho de quest com tempo ou de escolta;
       - um passo entre lá e aqui depende dela, ou ela leva um aceite que pede uma entrega que fica entre lá e aqui;
+      - a seguinte dela, aceita mais adiante no mesmo lugar, não pode ir junto;
       - o passo vizinho que só um perfil não simulado anda (o `only` de outra quest de classe) ficaria mais longe
         dela que o dos simulados.
     - **ORDEM**: entrega antes de um passo que ainda faz a quest.
@@ -140,9 +141,17 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       pontos, o passo se parte em dois.
     - Vai a visita inteira: os passos de só entregar ou só aceitar do mesmo vilarejo; o aceite de quest com tempo
       ou escolta fica. Senão, a entrega e a seguinte no mesmo NPC, se só pede a entrega. A cópia que sobra sai.
+    - A seguinte da cadeia, aceita mais adiante no mesmo lugar, vai junto; se não pode, a entrega fica (entregar
+      Find the Lost Guards no corpo, sair e voltar ali só para aceitar Discover Rolf's Fate). A escolta e a quest
+      com tempo, que o roteador aceita por último de propósito, ficam sem prender a entrega.
+    - A carta (quest pronta ao aceitar) para alguém do mesmo vilarejo, a até 400 jd, vai com a entrega dela: o
+      jogador não sai de Ratchet com The Missing Shipment pronta para Dizzywig, a 165 jd. A carta para outra zona
+      vai só.
     - Não vai o aceite cujo pré-requisito (`preSingle`/`preGroup` ou `completed()`) é entregue entre lá e aqui.
-    - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais, perde uma entrega ou um aceite, ou
-      pega quest abaixo do nível — e algum encurta 100 jd ou mais.
+    - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais, perde uma entrega ou um aceite,
+      pega quest abaixo do nível, entrega antes de fazer o objetivo (ORDEM) ou para numa entrega sem ter a quest
+      (o Guide.lua não pula esse passo) — e algum encurta 100 jd ou mais.
+    - Depois de cada mudança, tenta de novo o que antes não dava.
     - Se os que piorariam são todos de uma classe ou raça, e ela tem passo próprio no trecho, vai uma cópia
       `not <ela>`. A original fica para eles; quem fez a cópia acha a original feita (`IsQuestComplete`).
     - Nada entra entre o aceite e a entrega de quest com tempo (Apothecary Zamah), nem entre o aceite e o passo de
@@ -155,22 +164,26 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     - A segunda (1f3f39e) já simulava, mas supunha todo voo conhecido: The Ashenvale Hunt ia para Splintertree com
       cópia `not Warrior`, por um voo que o jogador não tem. A rota de 70 pares ficou mais longa (Stonetalon +2773
       jd para o caçador tauren).
+    - A terceira (b455642) levava o aceite de The Missing Shipment para a primeira passada por Ratchet sem a
+      entrega, a 165 jd, e entregava Find the Lost Guards longe do aceite da seguinte, no mesmo corpo.
   - **Resultado** (90 guias de leveling, 28 perfis mais os dos guias fora da cadeia; antes e depois pela mesma
     auditoria):
-    - Antes: PASSA 55, SEMNPC 188, ATOA 1 e FICA 58. Depois: 0, 0, 0 e 54 FICA.
-    - 82 entregas antecipadas; 3 com cópia `not <classe>`: Zalazane em Durotar (o caçador volta a Sen'jin pelo
+    - Antes: PASSA 54, SEMNPC 188, ATOA 1 e FICA 59. Depois: 0, 0, 0 e 54 FICA.
+    - 87 entregas antecipadas; 3 com cópia `not <classe>`: Zalazane em Durotar (o caçador volta a Sen'jin pelo
       Hunter's Path), Messenger to Stormwind e The Defias Brotherhood em Redridge (o ladino e o guerreiro têm
       quest de classe no trecho).
-    - Rota somada de todos os perfis: −1,53 milhão de jd (−1,6%). Nenhum par guia × perfil ficou mais de 100 jd
-      mais longo; 1036 de 2207 encurtaram mais de 100 jd. O que mais cresceu foi Searing Gorge (Horda), +98 jd:
+    - Rota somada de todos os perfis: −1,66 milhão de jd (−1,7%). Nenhum par guia × perfil ficou mais de 100 jd
+      mais longo; 1092 de 2207 encurtaram mais de 100 jd. O que mais cresceu foi Searing Gorge (Horda), +98 jd:
       o ponto de voo foi descoberto mais cedo.
-    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−6615 jd), Stonetalon (−6332), Winterspring da
-      Horda (−4429), Felwood da Aliança (−3136) e Barrens 22-27 (−3128).
-    - As 54 FICA: 33 em que um perfil andaria mais; 17 em que a rota volta lá depois; 2 pelo vizinho não simulado;
-      1 no caminho de quest com tempo (Hamuul Runetotem, dentro da 853); 1 por um aceite que pede uma entrega do
-      trecho (Key to the City, em Hillsbrad).
+    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−6475 jd), Stonetalon (−6332), Winterspring da
+      Horda (−4439), Western Plaguelands da Aliança (−3423) e Felwood da Aliança (−3136).
+    - As 54 FICA: 29 em que um perfil andaria mais; 18 em que a rota volta lá depois; 3 pelo vizinho não simulado;
+      3 por um aceite que pede uma entrega do trecho (Parts and Pieces, na Barrens; Prison Break In e Key to the
+      City, em Hillsbrad); 1 no caminho de quest com tempo (Hamuul Runetotem, dentro da 853).
     - Harpy Lieutenants, do feedback, fica para o tauren: ele sai do norte para Camp Taurajo pegar Journey to the
-      Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 115 jd a mais.
+      Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 110 jd a mais.
+    - Southsea Freebooters fica para a volta a Ratchet, que a rota faz de qualquer jeito pelo Chen's Empty Keg:
+      entregar na primeira passada, com a cadeia de The Missing Shipment, faria o guerreiro orc andar 147 jd a mais.
     - `guide_integrity` segue com 1257 ocorrências, todas LOW/MED.
   - **Fica para #152** (já era assim antes):
     - A Barrens começa mandando de volta à capital para quest que o guia anterior podia ter dado ali.

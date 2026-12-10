@@ -3,7 +3,8 @@
 
 Percorre a cadeia `next` de cada raça × classe a partir do guia inicial dela, avaliando o `only` como o
 Guide.lua (raça, classe, `completed`/`haveq` pelo estado simulado, `level` pela XP das entregas e pelos `ding`),
-pulando o passo que o jogo pularia (aceitar o que já pegou ou entregou, fazer ou entregar o que não tem) e mede,
+pulando o passo que o jogo pularia (aceitar o que já pegou ou entregou, fazer o que não tem; a entrega do que não
+tem, o Guide.lua não pula: a simulação segue e conta, para a passada final não criar uma) e mede,
 em jardas (coordenadas de mundo do UiMapAssignment do cliente):
 
   PASSA  — quest pronta para entregar cuja entrega o guia adia com a rota passando por quem a recebe: entre dois
@@ -26,7 +27,9 @@ Os guias que nenhuma cadeia alcança (os de nível 60 à parte) são andados por
 entrada, sem quest feita.
 
 `polir()` é a passada final do generate_all: antecipa nos arquivos a PASSA que, simulada em todo perfil do guia, não
-faz nenhum andar mais (nem perder uma entrega ou pegar quest abaixo do nível) e encurta a rota de algum.
+faz nenhum andar mais de TOLERA jardas (nem perder uma entrega, pegar quest abaixo do nível, entregar antes do
+objetivo ou parar numa entrega sem a quest) e encurta a rota de algum em GANHO; depois, com a mesma prova, a que
+custa um desvio de até IDA jardas num ponto de antes e poupa mais que isso onde está.
 
 Uso: python3 tools/route_audit.py [--full] [--faction Horde|Alliance] [--guide <trecho da chave>]
 Sai com 1 se houver ocorrência além de FICA.
@@ -226,6 +229,7 @@ class Jogador:
         s.acc, s.feitas = set(), set()
         s.base, s.xp = 1, 0.0
         s.baixo = 0                                # quests que pegou abaixo do reqLevel
+        s.preso = 0                                # entregas que vê sem ter a quest: o Guide.lua para nelas
         s.voos = {i for i, n in nos(faccao).items() if VOO_INICIAL.get(raca) and n.startswith(VOO_INICIAL[raca])}
         if foto:
             s.acc, s.feitas, s.base, s.xp, s.voos = set(foto[0]), set(foto[1]), foto[2], foto[3], set(foto[4])
@@ -284,7 +288,10 @@ def anda(j, passos):
         if p.accepts and not acc and not p.turnins and not faz:
             continue                              # já pegou ou entregou: o jogo pula
         if p.turnins and not tur and not acc and not faz and not p.accepts:
-            continue                              # não tem a quest: o jogo pula
+            # entregue antes, o passo se dá por feito (IsQuestComplete); sem a quest, o Guide.lua para ali e o
+            # jogador pula à mão: a simulação segue, e conta
+            j.preso += any(t[0] not in j.feitas for t in p.turnins)
+            continue
         if p.faz and not faz and not acc and not tur and not (p.accepts or p.turnins):
             continue
         for q, _, _ in acc:
@@ -418,7 +425,8 @@ class Perfil:
         j = Jogador(s.fac, s.raca, s.classe, s.foto)
         feitos = anda(j, passos)
         return feitos, (rota(feitos, s.fac, s.foto[4]), frozenset(t[0] for _, _, tur, _ in feitos for t in tur),
-                        frozenset(a[0] for _, acc, _, _ in feitos for a in acc), j.baixo)
+                        frozenset(a[0] for _, acc, _, _ in feitos for a in acc), j.baixo, j.preso,
+                        len(ordem(feitos)))
 
 
 def ordem(feitos):
@@ -525,8 +533,8 @@ def _perfis(so_fac=None):
     return por_guia
 
 
-def audita(so_fac=None, so_guia=None, perfis=False):
-    """(achados, detalhe[, {guia: [Perfil]}]): achados[(tipo, guia, passo, quest)] = {perfis}."""
+def audita(so_fac=None, so_guia=None):
+    """(achados, detalhe): achados[(tipo, guia, passo, quest)] = {perfis}."""
     achados = defaultdict(set)                   # (tipo, guia, passo, detalhe) -> perfis
     detalhe = {}
     por_guia = _perfis(so_fac)
@@ -567,7 +575,7 @@ def audita(so_fac=None, so_guia=None, perfis=False):
             if a == arq:
                 achados[("SEMMAPA", k, i, 0)].add("-")
                 detalhe[("SEMMAPA", k, i, 0)] = (ln,)
-    return (achados, detalhe, por_guia) if perfis else (achados, detalhe)
+    return achados, detalhe
 
 
 # --- a passada final do gerador ----------------------------------------------------------------------------------
@@ -648,15 +656,70 @@ def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False):
                     "quest com tempo" if tempo else "escolta", t[0], a, u), None
     E = T.pts[-1][0]
     V = _visita(passos, i, E)
-    sem_hora = lambda p: not any(na_hora(Q.get(str(a[0])) or {}) for a in p.accepts)     # noqa: E731
-    if grupo and not fora:                        # (o aceite de quest com tempo ou escolta fica onde está)
-        mover = [k for k in V if k == i or k > onde and _da_visita(passos[k], E) and sem_hora(passos[k])]
+    def carta(k):
+        """O aceite do passo `k` é de quest pronta ao aceitar (levar uma carta) a alguém do mesmo vilarejo (até VOLTA
+        jardas), entregue mais adiante: ir sozinho o faria sair de lá com ela pronta e voltar (The Missing Shipment, de
+        Gazlowe a Dizzywig). [] se vai só (a carta para outra zona vai junto); [u] se vai com a entrega dela, o passo
+        `u` de só entregar (Guile of the Raptor, de Gor'mul a Tor'gan); None se fica."""
+        out = []
+        for a, _, _ in passos[k].accepts:
+            if na_hora(Q.get(str(a)) or {}):     # o aceite de quest com tempo ou escolta fica onde está
+                return None
+            u = next((u for u in range(k + 1, len(passos)) if any(t[0] == a for t in passos[u].turnins)), None)
+            if u is None or not passos[u].pts or not _perto(passos[u].pts[-1][0], E, VOLTA) or \
+                    any(a in passos[x].faz or any(a in POR_NOTA.get(n, ()) for n in passos[x].notas)
+                        for x in range(k + 1, u)):
+                continue
+            if not _so_entrega(passos[u]):
+                return None
+            out.append(u)
+        return out
+
+    def vai(k):
+        return carta(k) is not None
+    if grupo and not fora:
+        mover = [k for k in V if k == i or k > onde and _da_visita(passos[k], E) and vai(k)]
     else:                                         # a seguinte no mesmo NPC, se só pede a entrega
         pode, n = set(_tokens(T.cond)) | {"completed(%d)" % q}, i + 1
-        while leva and n < len(passos) and _so_aceite(passos[n]) and sem_hora(passos[n]) and passos[n].pts and \
+        while leva and n < len(passos) and _so_aceite(passos[n]) and vai(n) and passos[n].pts and \
                 _perto(passos[n].pts[0][0], E) and set(_tokens(passos[n].cond)) <= pode:
             n += 1
         mover = list(range(i, n))
+    # a seguinte da cadeia, aceita mais adiante no mesmo lugar (Discover Rolf's Fate, no corpo de Find the Lost
+    # Guards): vai junto, ou a entrega fica — senão o jogador entrega, sai e volta ali só para aceitá-la. Vale para
+    # cada entrega que vai, a carta também (Gazlowe → Dizzywig → Gazlowe)
+    def pede(pu):
+        out = {int(n) for g in re.findall(r"completed\(([\d, ]+)\)", pu.cond) for n in g.split(",") if n.strip()}
+        for a, _, _ in pu.accepts:
+            qa = Q.get(str(a)) or {}
+            out |= set(qa.get("preSingle") or ()) | set(qa.get("preGroup") or ())
+        return out
+    mover, vistos = set(mover), set()
+    while True:
+        novos = {u for k in mover if k != i for u in (carta(k) or [])} - mover
+        for k in sorted(mover - vistos):
+            vistos.add(k)
+            pk = passos[k]
+            if not pk.turnins or not pk.pts:
+                continue
+            for u in range(k + 1, len(passos)):
+                pu = passos[u]
+                if u in mover or not (_so_aceite(pu) and pu.pts and all(_perto(pt[0], pk.pts[-1][0], HUB)
+                                                                         for pt in pu.pts)):
+                    continue
+                if not pede(pu) & {t[0] for t in pk.turnins} or \
+                        any(na_hora(Q.get(str(a)) or {}) for a, _, _ in pu.accepts):
+                    continue                      # (a escolta e a com tempo se aceitam por último, de propósito)
+                if fora or not vai(u):
+                    return None, "o passo %d, a seguinte dela no mesmo lugar, fica e leva a rota lá de qualquer jeito" \
+                        % u, None
+                novos.add(u)
+        if not novos:
+            break
+        mover |= novos
+    if fora and len(mover) > 1 and any(carta(k) for k in mover):   # a cópia não leva a entrega de outra quest
+        return None, "a seguinte, pronta ao aceitar, se entrega ali do lado", None
+    mover = sorted(mover)
     ms = set(mover)
     for k in mover:                               # um passo que vai e pede uma entrega que fica entre lá e aqui (o
         precisa = {int(n) for g in re.findall(r"completed\(([\d, ]+)\)", passos[k].cond)   # aceite da seguinte)
@@ -723,8 +786,9 @@ def _compat(a, b):
 def plano(perfis, passos, i, q, onde, m):
     """(os passos com a entrega `i` antes do ponto `m` do passo `onde`, None) ou (None, o porquê ela fica). Vale a
     mudança que, andada por todo perfil do guia, não faz nenhum andar mais de TOLERA jardas, perder uma entrega ou um
-    aceite, ou pegar quest abaixo do nível — e encurta a rota de algum em GANHO. O vizinho do lugar novo que nenhum
-    perfil anda (o passo de um estado de quest que a simulação não cobre) também tem de caber em DESVIO, a pé.
+    aceite, pegar quest abaixo do nível, entregar antes do objetivo ou parar numa entrega sem a quest — e encurta a
+    rota de algum em GANHO. O vizinho do lugar novo que nenhum perfil anda (o passo de um estado de quest que a
+    simulação não cobre) não fica mais longe dela que o de quem anda (`fantasma`).
     Primeiro com os outros passos de entregar e aceitar da mesma visita (o vilarejo inteiro); depois só ela. Se os
     que piorariam são todos de uma classe (ou de uma raça) que tem passo próprio entre lá e aqui, vai uma cópia que
     os deixa de fora."""
@@ -757,13 +821,17 @@ def plano(perfis, passos, i, q, onde, m):
             return None, porque, []
         novo, piores, ganho, feitos = le_corpo(_corpo(novo)), [], 0, []
         for pf in perfis:
-            fs, (c1, t1, a1, b1) = pf.anda(novo)
-            (c0, t0, a0, b0) = antes[pf.nome]
+            fs, (c1, t1, a1, b1, p1, o1) = pf.anda(novo)
+            (c0, t0, a0, b0, p0, o0) = antes[pf.nome]
             feitos.append(fs)
             if (t1, a1) != (t0, a0):
                 piores.append((pf, "deixaria de entregar ou de pegar uma quest"))
             elif b1 > b0:
                 piores.append((pf, "pegaria uma quest abaixo do nível"))
+            elif o1 > o0:
+                piores.append((pf, "entregaria uma quest antes de fazer o objetivo"))
+            elif p1 > p0:
+                piores.append((pf, "pararia numa entrega sem ter a quest"))
             elif c1 > c0 + TOLERA:
                 piores.append((pf, "andaria %d jd a mais" % (c1 - c0)))
             ganho = max(ganho, c0 - c1)
@@ -819,7 +887,7 @@ def polir(limite=400):
                         break
                 if not novo:
                     break
-                passos = novo
+                passos, tentadas = novo, set()    # o guia mudou: o que não dava antes pode dar agora
                 movidas += 1
         if passos is not GUIAS[k][2]:
             _escreve(k, passos)

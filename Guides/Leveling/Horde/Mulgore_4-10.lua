@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "68347a75",
+	rev = "7e54c62e",
 }, [[
 step
   only level>=1
@@ -229,6 +229,10 @@ step
   talk Kaga Wildhoof##265810
   turnin The Great Outdoors##96605 |goto Mulgore 46.13,67.4
 step
+  only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96658) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96658)
+  talk Kaga Wildhoof##265810
+  accept Camping 101: Cooking##96661 |goto Mulgore 46.13,67.4
+step
   note Defeat 3 other players in duels or Novice Warriors for Tang Stonehoof.
   kill Novice Warrior##10721 |q 99108 |goto Mulgore 48.88,63.74
 step
@@ -244,10 +248,6 @@ step
 step
   talk Krang Stonehoof##3063
   turnin Sparring Match##99108 |goto Mulgore 48.35,63.74
-step
-  only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96658) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96658)
-  talk Kaga Wildhoof##265810
-  accept Camping 101: Cooking##96661 |goto Mulgore 46.13,67.4
 step
   talk Zarlman Two-Moons##3054
   accept Rite of Vision##771 |goto Mulgore 46.88,61.19

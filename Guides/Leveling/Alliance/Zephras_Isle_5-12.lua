@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Zephras Isle (5-12)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "190a1308",
+	rev = "92248189",
 }, [[
 step
   only level>=1
@@ -865,6 +865,24 @@ step
   note Use the Taming Rod to tame a Vuldren Alpha in the Gustberry Lowlands. Practice your skills, then return the Taming Rod to Quel'ana Quickgale in Valanaar.
   use Vuldren Alpha##250874 |q 94013 |goto Zephras Isle 53.94,75.77 |tip {useit}
 step
+  only Skyborne Hunter
+  note Report to Quel'ana Quickgale in Valanaar.
+  talk Quel'ana Quickgale##252389
+  turnin Taming the Beast##94007 |goto Zephras Isle 59.56,72.63
+step
+  only Skyborne Hunter not completed(6063) not haveq(6063)
+  talk Quel'ana Quickgale##252389
+  turnin Taming the Beast##94013 |goto Zephras Isle 59.56,72.63
+step
+  only Skyborne Hunter not completed(6063) not haveq(6063)
+  talk Quel'ana Quickgale##252389
+  accept Training the Beast##94050 |goto Zephras Isle 59.56,72.63
+step
+  only Skyborne Hunter not completed(6063) not haveq(6063)
+  note Speak to Quel'dora Quickgale in Valanaar.
+  talk Quel'dora Quickgale##254411
+  turnin Training the Beast##94050 |goto Zephras Isle 59.92,72.87
+step
   only not Dwarf not Gnome not Human not NightElf
   note Deliver the glowing crystal to Talanaanis Shadowsong in Valanaar.
   talk Talaanis Shadowsong##252476
@@ -920,19 +938,6 @@ step
   talk Seena Skybreaker##252377
   turnin The Skybreaker Bulwark##94003 |goto Zephras Isle 59.89,72.87
 step
-  only Skyborne Hunter
-  note Report to Quel'ana Quickgale in Valanaar.
-  talk Quel'ana Quickgale##252389
-  turnin Taming the Beast##94007 |goto Zephras Isle 59.56,72.63
-step
-  only Skyborne Hunter not completed(6063) not haveq(6063)
-  talk Quel'ana Quickgale##252389
-  turnin Taming the Beast##94013 |goto Zephras Isle 59.56,72.63
-step
-  only Skyborne Hunter not completed(6063) not haveq(6063)
-  talk Quel'ana Quickgale##252389
-  accept Training the Beast##94050 |goto Zephras Isle 59.56,72.63
-step
   only not Dwarf not Gnome not Human not NightElf
   note Speak with Valennia Stormfist in the Gustberry Lowlands.
   talk Valennia Stormfist##253844 |q 93065 |goto Zephras Isle 61.15,70.93
@@ -940,11 +945,6 @@ step
   only not Dwarf not Gnome not Human not NightElf
   talk Valennia Stormfist##253844
   turnin Prepare for Battle##93065 |goto Zephras Isle 61.15,70.93
-step
-  only Skyborne Hunter not completed(6063) not haveq(6063)
-  note Speak to Quel'dora Quickgale in Valanaar.
-  talk Quel'dora Quickgale##254411
-  turnin Training the Beast##94050 |goto Zephras Isle 59.92,72.87
 step
   only not Dwarf not Gnome not Human not NightElf
   talk Valennia Stormfist##253844

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "d5567ce7",
+	rev = "875e7a3d",
 }, [[
 step
   ding 11
@@ -192,15 +192,6 @@ step
   note Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet.
   collect 5 Handful of Complicated Parts##277331 |q 97253 |goto The Barrens 62.28,46.21 |tip {dropsfrom}Pile of Complicated Parts
 step
-  talk Gazlowe##3391
-  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
-step
-  talk Wrenix the Wretched##7161
-  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
-step
-  talk Gazlowe##3391
-  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
-step
   collect Chen's Empty Keg##3238 |goto The Barrens 55.7,27.3 |tip Loot the quest item here — it starts the quest.
   accept Chen's Empty Keg##819 |goto The Barrens 55.7,27.3
 step
@@ -228,6 +219,15 @@ step
   note Find someone who knows about Chen's Empty Keg.
   talk Brewmaster Drohn##3292
   turnin Chen's Empty Keg##819 |goto The Barrens 62.26,38.39
+step
+  talk Gazlowe##3391
+  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
+step
+  talk Wrenix the Wretched##7161
+  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
+  talk Gazlowe##3391
+  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
 step
   talk Brewmaster Drohn##3292
   accept Chen's Empty Keg##821 |goto The Barrens 62.26,38.39

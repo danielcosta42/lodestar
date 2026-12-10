@@ -4,8 +4,9 @@
 10133 × 6756 jardas: 1% do mapa é ~100 jardas de leste a oeste e ~68 de norte a sul — a distância em % mentia.
 
 `trecho(a, za, b, zb, faccao)`: o custo de ir de `a` (na zona `za`) a `b`, em jardas de caminhada — a pé ou, se for
-mais rápido, pelo mestre de voo mais perto de cada ponta (os do TravelData, todos conhecidos), mais a entrada ou a
-saída de uma capital, que a reta não vê (o portão, o elevador de Thunder Bluff, o de Undercity).
+mais rápido, pelo mestre de voo mais perto de cada ponta entre os `voos` que o jogador conhece (None: todos os da
+rede do TravelData), mais a troca de zona e a entrada ou a saída de uma capital, que a reta não vê (o portão, o
+elevador de Thunder Bluff, o de Undercity).
 """
 import json
 import os

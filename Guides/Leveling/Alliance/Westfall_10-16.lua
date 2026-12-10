@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Westfall (10-16)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dun Morogh (13-26)",
-	rev = "be79fa34",
+	rev = "e11b9ab5",
 }, [[
 step
   ding 9
@@ -290,15 +290,6 @@ step
   talk Highlord Bolvar Fordragon##1748
   turnin Exploring the Alliance##93963 |goto Stormwind City 80.21,38.35 |tip {turninat}Stormwind City
 step
-  only Human
-  note Buy a gryphon ride from the gryphon master Thor, then bring Lewis' Note to Osric Strang, in the shop Limited Immunity, in the Old Town of Stormwind.
-  talk Osric Strang##1323
-  turnin Continue to Stormwind##6281 |goto Stormwind City 77.17,60.99 |tip {turninat}Stormwind City
-step
-  only Human
-  talk Osric Strang##1323
-  accept Dungar Longdrink##6261 |goto Stormwind City 77.17,60.99
-step
   only haveq(92748)
   note Travel to the Dwarven District in Stormwind and find an engineer who can help.
   talk Sprite Jumpsprocket##11026
@@ -331,6 +322,15 @@ step
 step
   talk Elaine Trias##483
   turnin Gatehouse Goods##97222 |goto Stormwind City 66.56,73.37 |tip {turninat}Stormwind City
+step
+  only Human
+  note Buy a gryphon ride from the gryphon master Thor, then bring Lewis' Note to Osric Strang, in the shop Limited Immunity, in the Old Town of Stormwind.
+  talk Osric Strang##1323
+  turnin Continue to Stormwind##6281 |goto Stormwind City 77.17,60.99 |tip {turninat}Stormwind City
+step
+  only Human
+  talk Osric Strang##1323
+  accept Dungar Longdrink##6261 |goto Stormwind City 77.17,60.99
 step
   only Human
   note Bring Osric's Crate to Dungar Longdrink the gryphon master.

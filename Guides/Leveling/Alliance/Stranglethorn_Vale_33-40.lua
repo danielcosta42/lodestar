@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "2312831b",
+	rev = "d4781e57",
 }, [[
 step
   ding 32
@@ -50,6 +50,27 @@ step
   talk Private Thorsen##738
   accept Jungle Secrets##215 |goto Stranglethorn Vale 40.34,8.44
 step
+  note Speak with Lieutenant Doren at the Rebel Camp.
+  talk Lieutenant Doren##469
+  turnin Jungle Secrets##215 |goto Stranglethorn Vale 38.04,3.01
+step
+  talk Lieutenant Doren##469
+  accept Bookie Herod##200 |goto Stranglethorn Vale 38.04,3.01
+step
+  note Find Bookie Herod's Records.
+  click Bookie Herod's Records##287
+  turnin Bookie Herod##200 |goto Stranglethorn Vale 43.67,9.37
+step
+  click Bookie Herod's Records##287
+  accept The Hidden Key##328 |goto Stranglethorn Vale 43.67,9.37
+step
+  note Use the Small Brass Key to open Bookie Herod's Strongbox.
+  click Bookie Herod's Strongbox##288
+  turnin The Hidden Key##328 |goto Stranglethorn Vale 49.62,7.56
+step
+  click Bookie Herod's Strongbox##288
+  accept The Spy Revealed!##329 |goto Stranglethorn Vale 49.62,7.56
+step
   note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Young Panthers.
   kill Young Panther##683 |q 190 |goto Stranglethorn Vale 41.35,12.82
 step
@@ -60,6 +81,27 @@ step
   collect Jungle Remedy##2633 |q 204/1 |goto Stranglethorn Vale 44.45,9.79 |tip {dropsfrom}Kurzen Medicine Man, Kurzen Headshrinker, Kurzen Witch Doctor
   collect 1 Venom Fern Extract##2634 |q 204 |goto Stranglethorn Vale 44.1,9.54 |tip {dropsfrom}Kurzen Supplies
 step
+  talk Corporal Kaleb##770
+  accept Krazek's Cookery##210 |goto Stranglethorn Vale 37.74,3.3
+step
+  note Take the Muddy Note to Lieutenant Doren at the Rebel Camp.
+  talk Lieutenant Doren##469
+  turnin The Spy Revealed!##329 |goto Stranglethorn Vale 38.04,3.01
+step
+  talk Lieutenant Doren##469
+  accept Patrol Schedules##330 |goto Stranglethorn Vale 38.04,3.01
+step
+  note Speak with Corporal Sethman.
+  talk Corporal Sethman##1422
+  turnin Patrol Schedules##330 |goto Stranglethorn Vale 37.66,3.39
+step
+  talk Corporal Sethman##1422
+  accept Report to Doren##331 |goto Stranglethorn Vale 37.66,3.39
+step
+  note Speak with Lieutenant Doren.
+  talk Lieutenant Doren##469
+  turnin Report to Doren##331 |goto Stranglethorn Vale 38.04,3.01
+step
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##190 |goto Stranglethorn Vale 35.55,10.55
 step
@@ -69,22 +111,11 @@ step
   talk Sergeant Yohwa##733
   turnin Bad Medicine##204 |goto Stranglethorn Vale 38.02,3.33
 step
-  note Speak with Lieutenant Doren at the Rebel Camp.
-  talk Lieutenant Doren##469
-  turnin Jungle Secrets##215 |goto Stranglethorn Vale 38.04,3.01
-step
   talk Sir S. J. Erlgadin##718
   accept Panther Mastery##191 |goto Stranglethorn Vale 35.55,10.55
 step
   talk Ajeck Rouack##717
   accept Tiger Mastery##187 |goto Stranglethorn Vale 35.62,10.62
-step
-  talk Lieutenant Doren##469
-  accept Bookie Herod##200 |goto Stranglethorn Vale 38.04,3.01
-step
-  note Find Bookie Herod's Records.
-  click Bookie Herod's Records##287
-  turnin Bookie Herod##200 |goto Stranglethorn Vale 43.67,9.37
 step
   note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Panthers.
   kill Panther##736 |q 191 |goto Stranglethorn Vale 30.4,12.4
@@ -253,26 +284,6 @@ step
   talk Ajeck Rouack##717
   accept Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
-  talk Corporal Kaleb##770
-  accept Krazek's Cookery##210 |goto Stranglethorn Vale 37.74,3.3
-step
-  click Bookie Herod's Records##287
-  accept The Hidden Key##328 |goto Stranglethorn Vale 43.67,9.37
-step
-  note Use the Small Brass Key to open Bookie Herod's Strongbox.
-  click Bookie Herod's Strongbox##288
-  turnin The Hidden Key##328 |goto Stranglethorn Vale 49.62,7.56
-step
-  click Bookie Herod's Strongbox##288
-  accept The Spy Revealed!##329 |goto Stranglethorn Vale 49.62,7.56
-step
-  note Take the Muddy Note to Lieutenant Doren at the Rebel Camp.
-  talk Lieutenant Doren##469
-  turnin The Spy Revealed!##329 |goto Stranglethorn Vale 38.04,3.01
-step
-  talk Lieutenant Doren##469
-  accept Patrol Schedules##330 |goto Stranglethorn Vale 38.04,3.01
-step
   talk Sir S. J. Erlgadin##718
   accept Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
 step
@@ -285,17 +296,6 @@ step
   only not completed(94841) not completed(94895) not completed(94930) not haveq(94841) not haveq(94895) not haveq(94930) level>=36
   click Lost Shipping Crate##658116
   accept Lost Shipping Crate##93443 |goto Stranglethorn Vale 38,3
-step
-  note Speak with Corporal Sethman.
-  talk Corporal Sethman##1422
-  turnin Patrol Schedules##330 |goto Stranglethorn Vale 37.66,3.39
-step
-  talk Corporal Sethman##1422
-  accept Report to Doren##331 |goto Stranglethorn Vale 37.66,3.39
-step
-  note Speak with Lieutenant Doren.
-  talk Lieutenant Doren##469
-  turnin Report to Doren##331 |goto Stranglethorn Vale 38.04,3.01
 step
   note Ajeck Rouack of Nesingwary's Expedition wants you to kill Sin'Dall and return with her paw.
   collect Paw of Sin'Dall##3879 |q 188 |goto Stranglethorn Vale 32.21,17.39 |tip {dropsfrom}Sin'Dall

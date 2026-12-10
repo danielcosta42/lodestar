@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "ed21d652",
+	rev = "62bf44f5",
 }, [[
 step
   ding 10
@@ -96,6 +96,10 @@ step
   talk Apothecary Renferrel##1937
   turnin Speak with Renferrel##3221 |goto Silverpine Forest 42.8,40.86
 step
+  only completed(3221)
+  talk Apothecary Renferrel##1937
+  accept Zinge's Delivery##1359 |goto Silverpine Forest 42.8,40.86
+step
   note Collect 6 Grizzled Bear Hearts and 6 samples of Skittering Blood and deliver them to Master Apothecary Faranell in the Undercity.
   collect 6 Grizzled Bear Heart##3253 |q 447/1 |goto Silverpine Forest 48.75,32.91 |tip {dropsfrom}Ferocious Grizzled Bear, Giant Grizzled Bear, Old Vicejaw
   collect Skittering Blood##3254 |q 447 |goto Silverpine Forest 35.63,14.14 |tip {dropsfrom}Moss Stalker, Mist Creeper, Krethis Shadowspinner
@@ -168,10 +172,6 @@ step
 step
   talk Dalar Dawnweaver##1938
   accept Arugal's Folly##424 |goto Silverpine Forest 44.2,39.81
-step
-  only completed(3221)
-  talk Apothecary Renferrel##1937
-  accept Zinge's Delivery##1359 |goto Silverpine Forest 42.8,40.86
 step
   note Kill Grimson the Pale and bring his head to Dalar Dawnweaver at the Sepulcher.
   collect Head of Grimson##3634 |q 424 |goto Silverpine Forest 58.58,44.86 |tip {dropsfrom}Grimson the Pale

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Arathi Highlands (34-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (35-41)",
-	rev = "805fe423",
+	rev = "c45615bb",
 }, [[
 step
   ding 31
@@ -138,6 +138,10 @@ step
   talk Gor'mul##2792
   accept Guile of the Raptor##847 |goto Arathi Highlands 72.64,33.93
 step
+  note Speak with Tor'gan.
+  talk Tor'gan##2706
+  turnin Guile of the Raptor##847 |goto Arathi Highlands 74.72,36.29
+step
   talk Drum Fel##2771
   accept Call to Arms##678 |goto Arathi Highlands 74.24,33.92
 step
@@ -153,10 +157,6 @@ step
 step
   click Iridescent Shards##2701
   accept Stones of Binding##651 |goto Arathi Highlands 84.31,30.95
-step
-  note Speak with Tor'gan.
-  talk Tor'gan##2706
-  turnin Guile of the Raptor##847 |goto Arathi Highlands 74.72,36.29
 step
   note Kill 10 Boulderfist Brutes and 4 Boulderfist Magi, and return to Drum Fel in the Hammerfall outpost.
   kill Boulderfist Brute##2566 |q 678/1 |goto Arathi Highlands 53.1,75.93
