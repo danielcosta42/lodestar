@@ -1,7 +1,7 @@
-## [2.29.0](https://github.com/danielcosta42/lodestar/compare/v2.28.0...v2.29.0) (2026-12-07)
+## [2.30.0](https://github.com/danielcosta42/lodestar/compare/v2.29.0...v2.30.0) (2026-12-10)
 
 
 ### Features
 
-* **gear:** sets no Equipamento — 0.5 e todos os sets, com onde pegar ([#147](https://github.com/danielcosta42/lodestar/issues/147)) ([#148](https://github.com/danielcosta42/lodestar/issues/148)) ([38fa9e2](https://github.com/danielcosta42/lodestar/commit/38fa9e2589adf0a91f18fe2660fcd14e2e75a134))
+* **profs:** rotas de up das 12 profissões e rota de leveling revisada ([#149](https://github.com/danielcosta42/lodestar/issues/149), [#151](https://github.com/danielcosta42/lodestar/issues/151)) ([#150](https://github.com/danielcosta42/lodestar/issues/150)) ([590316a](https://github.com/danielcosta42/lodestar/commit/590316a29adba59258ecc2ef9a90fae6129c6e11)), closes [#152](https://github.com/danielcosta42/lodestar/issues/152) [#152](https://github.com/danielcosta42/lodestar/issues/152)
 
