@@ -1273,7 +1273,8 @@ def _no_npc(feitos, qs):
 
 def _com_entrega(novo, k, n, qs, fica=frozenset()):
     """`novo` com a entrega de cada quest de `qs` logo depois do bloco de `n` passos que entrou em `k` (`antecipa`,
-    com a seguinte no mesmo NPC, sem os passos de `fica`), ou None se uma não vai."""
+    com a seguinte no mesmo NPC; a visita vai sem os passos de `fica`, e a seguinte que é um deles segura a entrega),
+    ou None se uma não vai."""
     for q in qs:
         kt = next((j for j in range(k + n, len(novo)) if any(t[0] == q for t in novo[j].turnins)), None)
         onde = next((j for j in range(k + n, len(novo)) if novo[j].pts), None)
