@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silverpine Forest (11-20)",
-	rev = "7f4d8ef3",
+	rev = "3c4bc8a7",
 }, [[
 step
   only Undead level>=1
@@ -112,6 +112,9 @@ step
   talk Novice Elreth##1661
   turnin The Damned##376 |goto Tirisfal Glades 30.86,66.05
 step
+  talk Novice Elreth##1661
+  accept Marla's Last Wish##6395 |goto Tirisfal Glades 30.86,66.05
+step
   only Undead Warrior haveq(3095)
   note Read the Simple Scroll and speak to Dannal Stern in Deathknell.
   talk Dannal Stern##2119
@@ -126,6 +129,10 @@ step
   talk Shadow Priest Sarvis##1569
   turnin Rattling the Rattlecages##3901 |goto Tirisfal Glades 30.84,66.2
 step
+  only Undead
+  talk Aramis Hammerhand##244808
+  accept A Light in the Darkness##98389 |goto Tirisfal Glades 31.1,66.41
+step
   only Undead Paladin haveq(90902)
   talk Aramis Hammerhand##244808
   turnin Rediscovering the Light##90902 |goto Tirisfal Glades 31.1,66.41
@@ -135,13 +142,6 @@ step
 step
   talk Deathguard Saltain##1740
   accept Scavenging Deathknell##3902 |goto Tirisfal Glades 31.61,65.6
-step
-  only Undead
-  talk Aramis Hammerhand##244808
-  accept A Light in the Darkness##98389 |goto Tirisfal Glades 31.1,66.41
-step
-  talk Novice Elreth##1661
-  accept Marla's Last Wish##6395 |goto Tirisfal Glades 30.86,66.05
 step
   note Search Deathknell and the vicinity for 6 pieces of Scavenged Goods, and return them to Deathguard Saltain.
   collect Scavenged Goods##11127 |q 3902 |goto Tirisfal Glades 32.87,64.6 |tip {dropsfrom}Equipment Boxes
@@ -173,12 +173,12 @@ step
   talk Executor Arren##1570
   turnin Night Web's Hollow##380 |goto Tirisfal Glades 32.15,66.01
 step
+  talk Executor Arren##1570
+  accept The Scarlet Crusade##381 |goto Tirisfal Glades 32.15,66.01
+step
   only Undead
   talk Aramis Hammerhand##244808
   turnin A Light in the Darkness##98389 |goto Tirisfal Glades 31.1,66.41
-step
-  talk Executor Arren##1570
-  accept The Scarlet Crusade##381 |goto Tirisfal Glades 32.15,66.01
 step
   only Undead Paladin completed(90902)
   talk Aramis Hammerhand##244808
@@ -222,11 +222,11 @@ step
   talk Executor Arren##1570
   accept The Adventurer##96656 |goto Tirisfal Glades 32.15,66.01
 step
-  talk Deathguard Simmer##1519
-  accept Fields of Grief##365 |goto Tirisfal Glades 40.91,54.17
-step
   talk Gordo##10666
   accept Gordo's Task##5481 |goto Tirisfal Glades 43.06,54.69
+step
+  talk Deathguard Simmer##1519
+  accept Fields of Grief##365 |goto Tirisfal Glades 40.91,54.17
 step
   only not Tauren not Troll not Skyborne
   talk Bareth Dawnstone##275954
@@ -263,21 +263,27 @@ step
   talk Eleanor Shackleton##265812
   accept Camping 101: Cooking##96658 |goto Tirisfal Glades 57.28,55.49
 step
+  only not Tauren not Troll not Skyborne
+  talk Shari Stilwell##246152
+  turnin Seeking Refuge##99144 |goto Tirisfal Glades 60.22,52.66
+step
   only Undead Priest
   note Speak to Dark Cleric Beryl in Tirisfal Glades.
   talk Dark Cleric Beryl##2129
   turnin In Favor of Darkness##5651 |goto Tirisfal Glades 61.57,52.19
 step
-  only not Tauren not Troll not Skyborne
-  talk Shari Stilwell##246152
-  turnin Seeking Refuge##99144 |goto Tirisfal Glades 60.22,52.66
-step
   note Deliver the Nondescript Letter to Innkeeper Renee in Tirisfal Glades.
   talk Innkeeper Renee##5688
   turnin A Rogue's Deal##8 |goto Tirisfal Glades 61.72,52.05
 step
+  talk Magistrate Sevren##1499
+  accept Graverobbers##358 |goto Tirisfal Glades 61.26,50.84
+step
   talk Apothecary Johaan##1518
   turnin Fields of Grief##365 |goto Tirisfal Glades 59.45,52.4
+step
+  talk Executor Zygand##1515
+  accept At War With The Scarlet Crusade##427 |goto Tirisfal Glades 60.59,51.76
 step
   note Deliver the Scarlet Crusade Documents to Executor Zygand in Brill.
   talk Executor Zygand##1515
@@ -286,8 +292,19 @@ step
   talk Junior Apothecary Holland##10665
   turnin Gordo's Task##5481 |goto Tirisfal Glades 57.44,48.85
 step
+  talk Junior Apothecary Holland##10665
+  accept Doom Weed##5482 |goto Tirisfal Glades 57.44,48.85
+step
   talk Deathguard Dillinger##1496
   accept A Putrid Task##404 |goto Tirisfal Glades 58.2,51.45
+step
+  only not Troll not Skyborne
+  talk Deathguard Bartholomew##1742
+  accept Sticks and Bones##86784 |goto Tirisfal Glades 58.47,51.39
+step
+  only Undead Priest
+  talk Dark Cleric Beryl##2129
+  accept Garments of Darkness##5650 |goto Tirisfal Glades 61.57,52.19
 step
   talk Executor Zygand##1515
   accept Discipline##99134 |goto Tirisfal Glades 60.59,51.76
@@ -298,25 +315,8 @@ step
   talk Apothecary Johaan##1518
   accept Fields of Grief##407 |goto Tirisfal Glades 59.45,52.4
 step
-  talk Junior Apothecary Holland##10665
-  accept Doom Weed##5482 |goto Tirisfal Glades 57.44,48.85
-step
-  only Undead Priest
-  talk Dark Cleric Beryl##2129
-  accept Garments of Darkness##5650 |goto Tirisfal Glades 61.57,52.19
-step
-  only not Troll not Skyborne
-  talk Deathguard Bartholomew##1742
-  accept Sticks and Bones##86784 |goto Tirisfal Glades 58.47,51.39
-step
-  talk Magistrate Sevren##1499
-  accept Graverobbers##358 |goto Tirisfal Glades 61.26,50.84
-step
   talk Apothecary Johaan##1518
   accept A New Plague##367 |goto Tirisfal Glades 59.45,52.4
-step
-  talk Executor Zygand##1515
-  accept At War With The Scarlet Crusade##427 |goto Tirisfal Glades 60.59,51.76
 step
   note Apothecary Johaan in the town of Brill wants you to collect 5 Vials of Darkhound Blood.
   collect 5 Darkhound Blood##2858 |q 367 |goto Tirisfal Glades 57.81,52.71 |tip {dropsfrom}Decrepit Darkhound, Cursed Darkhound, Ravenous Darkhound
@@ -360,15 +360,15 @@ step
   collect Kristof's Report##286201 |q 99141/2 |goto Tirisfal Glades 65.25,60.2 |tip {dropsfrom}Deathguard Kristof
   collect Gordo's Report##286202 |q 99141 |goto Tirisfal Glades 43.06,54.69 |tip {dropsfrom}Gordo
 step
+  talk Gretchen Dedmar##1521
+  accept The Chill of Death##375 |goto Tirisfal Glades 61.89,52.73
+step
   note Punish 5 Deathguards for Executor Zygand.
   talk Executor Zygand##1515
   turnin Discipline##99134 |goto Tirisfal Glades 60.59,51.76
 step
   talk Executor Zygand##1515
   turnin Patience##99141 |goto Tirisfal Glades 60.59,51.76
-step
-  talk Gretchen Dedmar##1521
-  accept The Chill of Death##375 |goto Tirisfal Glades 61.89,52.73
 step
   note Bring five Duskbat Pelts and some Coarse Thread to Gretchen Dedmar in Brill.
   talk Abigail Shiel##2118
@@ -395,23 +395,32 @@ step
   talk Dark Cleric Beryl##2129
   turnin Garments of Darkness##5650 |goto Tirisfal Glades 61.57,52.19
 step
-  talk Magistrate Sevren##1499
-  accept The Prodigal Lich##405 |goto Tirisfal Glades 61.26,50.84
-step
   talk Gretchen Dedmar##1521
   turnin The Chill of Death##375 |goto Tirisfal Glades 61.89,52.73
+step
+  click Wanted!##711
+  accept WANTED: Maggot Eye##398 |goto Tirisfal Glades 60.74,51.5
+step
+  talk Carolai Anise##2132
+  accept That Shadowvale Green Elixir##95314 |goto Tirisfal Glades 59.43,52.19
 step
   talk Deathguard Dillinger##1496
   turnin A Putrid Task##404 |goto Tirisfal Glades 58.2,51.45
 step
-  talk Junior Apothecary Holland##10665
-  turnin Doom Weed##5482 |goto Tirisfal Glades 57.44,48.85
-step
   talk Deathguard Dillinger##1496
   accept The Mills Overrun##426 |goto Tirisfal Glades 58.2,51.45
 step
+  talk Junior Apothecary Holland##10665
+  turnin Doom Weed##5482 |goto Tirisfal Glades 57.44,48.85
+step
+  talk Magistrate Sevren##1499
+  accept The Prodigal Lich##405 |goto Tirisfal Glades 61.26,50.84
+step
   talk Magistrate Sevren##1499
   accept Forsaken Duties##359 |goto Tirisfal Glades 61.26,50.84
+step
+  talk Coleman Farthing##1500
+  accept The Haunted Mills##362 |goto Tirisfal Glades 61.72,52.29
 step
   note Speak with Deathguard Linnea.
   talk Deathguard Linnea##1495
@@ -423,15 +432,6 @@ step
   note Return to Magistrate Sevren in Brill.
   talk Magistrate Sevren##1499
   turnin Return to the Magistrate##360 |goto Tirisfal Glades 61.26,50.84
-step
-  talk Coleman Farthing##1500
-  accept The Haunted Mills##362 |goto Tirisfal Glades 61.72,52.29
-step
-  click Wanted!##711
-  accept WANTED: Maggot Eye##398 |goto Tirisfal Glades 60.74,51.5
-step
-  talk Carolai Anise##2132
-  accept That Shadowvale Green Elixir##95314 |goto Tirisfal Glades 59.43,52.19
 step
   note Apothecary Johaan of the town of Brill needs 5 Vile Fin Scales from Murlocs in Tirisfal Glades.
   collect 5 Vile Fin Scale##2859 |q 368 |goto Tirisfal Glades 62.63,30.69 |tip {dropsfrom}Vile Fin Puddlejumper, Vile Fin Minor Oracle, Vile Fin Muckdweller
@@ -473,23 +473,20 @@ step
   talk Apothecary Johaan##1518
   turnin A New Plague##368 |goto Tirisfal Glades 59.45,52.4
 step
-  talk Executor Zygand##1515
-  turnin WANTED: Maggot Eye##398 |goto Tirisfal Glades 60.59,51.76
-step
   talk Deathguard Dillinger##1496
   turnin The Mills Overrun##426 |goto Tirisfal Glades 58.2,51.45
 step
   talk Executor Zygand##1515
   turnin At War With The Scarlet Crusade##427 |goto Tirisfal Glades 60.59,51.76
 step
+  talk Coleman Farthing##1500
+  accept Deaths in the Family##354 |goto Tirisfal Glades 61.72,52.29
+step
   talk Deathguard Burgess##1652
   accept Proof of Demise##374 |goto Tirisfal Glades 60.93,52.01
 step
   talk Executor Zygand##1515
   accept At War With The Scarlet Crusade##370 |goto Tirisfal Glades 60.59,51.76
-step
-  talk Coleman Farthing##1500
-  accept Deaths in the Family##354 |goto Tirisfal Glades 61.72,52.29
 step
   talk Apothecary Johaan##1518
   accept A New Plague##369 |goto Tirisfal Glades 59.45,52.4
@@ -500,6 +497,9 @@ step
   only Undead Paladin
   talk Shari Stilwell##246152
   accept A Second Home##91282 |goto Tirisfal Glades 60.22,52.66
+step
+  talk Executor Zygand##1515
+  turnin WANTED: Maggot Eye##398 |goto Tirisfal Glades 60.59,51.76
 step
   talk Junior Apothecary Holland##10665
   accept Tomb Weed##99142 |goto Tirisfal Glades 57.44,48.85
@@ -661,6 +661,9 @@ step
   talk Apothecary Johaan##1518
   turnin A New Plague##369 |goto Tirisfal Glades 59.45,52.4
 step
+  talk Apothecary Johaan##1518
+  accept A New Plague##492 |goto Tirisfal Glades 59.45,52.4
+step
   talk Executor Zygand##1515
   turnin At War With The Scarlet Crusade##372 |goto Tirisfal Glades 60.59,51.76
 step
@@ -670,9 +673,6 @@ step
 step
   talk Coleman Farthing##1500
   accept Speak with Sevren##355 |goto Tirisfal Glades 61.72,52.29
-step
-  talk Apothecary Johaan##1518
-  accept A New Plague##492 |goto Tirisfal Glades 59.45,52.4
 step
   only Warrior
   talk Coleman Farthing##1500

@@ -5,22 +5,26 @@ ns:RegisterGuide("Leveling/Alliance/Swamp of Sorrows (35-42)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Arathi Highlands (31-40)",
-	rev = "3a605b66",
+	rev = "547ab857",
 }, [[
+step
+  only level>=38
+  talk Brohann Caskbelly##5384
+  accept In Search of The Temple##1448 |goto Stormwind City 69.45,40.4
 step
   ding 31
 step
   talk Magtoor##1776
   accept Draenethyst Crystals##1389 |goto Swamp of Sorrows 25.98,31.4
 step
+  talk Pelluk##254770
+  accept Taking the Bait Back##93430 |goto Swamp of Sorrows 26.51,30.35
+step
   talk Karana##254775
   accept Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
 step
   note Slay 10 Lost Ones in the Fallow Sanctuary.
   get Blood of My Blood |q 93429
-step
-  talk Pelluk##254770
-  accept Taking the Bait Back##93430 |goto Swamp of Sorrows 26.51,30.35
 step
   talk Karana##254775
   turnin Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
@@ -97,10 +101,6 @@ step
 step
   talk Watcher Biggs##5476
   accept Deliver the Shipment##1425 |goto Swamp of Sorrows 26.74,59.83
-step
-  only level>=38
-  talk Brohann Caskbelly##5384
-  accept In Search of The Temple##1448 |goto Stormwind City 69.45,40.4
 step
   only haveq(1448)
   note Brohann Caskbelly in Stormwind wants you to search for the Temple of Atal'Hakkar.

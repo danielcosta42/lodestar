@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "f019f0c2",
+	rev = "e25b7d3b",
 }, [[
 step
   ding 18
@@ -28,9 +28,16 @@ step
   note Escort Kaya Flathoof to Camp Aparaje, and then return to Makaba Flathoof near the southeastern edge of Stonetalon.
   goto Stonetalon Mountains 77.1,90.85 |tip Kaya Escorted to Camp Aparaje
 step
+  only level>=21
+  click Wanted Poster: Besseleth##177904
+  accept Arachnophobia##6284 |goto Stonetalon Mountains 59.06,75.71
+step
   note Xen'zilla at Malaka'Jin needs you to kill 10 Deepmoss Creepers and 7 Deepmoss Venomspitters.
   kill Deepmoss Creeper##4005 |q 6461/1 |goto Stonetalon Mountains 58.94,75.66
   kill Deepmoss Venomspitter##4007 |q 6461 |goto Stonetalon Mountains 53.97,61.45
+step
+  talk Tammra Windfield##11864
+  accept Cycle of Rebirth##6301 |goto Stonetalon Mountains 47.46,58.38
 step
   talk Mor'rogal##11861
   turnin Boulderslide Ravine##6421 |goto Stonetalon Mountains 47.22,64.04
@@ -46,10 +53,6 @@ step
   talk Xen'Zilla##12816
   turnin Blood Feeders##6461 |goto Stonetalon Mountains 71.25,95.02
 step
-  only level>=21
-  click Wanted Poster: Besseleth##177904
-  accept Arachnophobia##6284 |goto Stonetalon Mountains 59.06,75.71
-step
   only haveq(6284)
   note Kill Besseleth and bring Besseleth's Fang to Maggran at Sun Rock Retreat.
   kill Besseleth##11921 |q 6284 |goto Stonetalon Mountains 52.8,72.6 |elite
@@ -62,6 +65,10 @@ step
   only haveq(6481)
   talk Mor'rogal##11861
   turnin Earthen Arise##6481 |goto Stonetalon Mountains 47.22,64.04
+step
+  only level>=19
+  talk Tsunaman##11862
+  accept Elemental War##6393 |goto Stonetalon Mountains 47.36,64.25
 step
   talk Tsunaman##11862
   accept Trouble in the Deeps##6562 |goto Stonetalon Mountains 47.36,64.25
@@ -94,28 +101,21 @@ step
   talk Ziz Fizziks##4201
   accept Further Instructions##1094 |goto Stonetalon Mountains 58.99,62.6
 step
-  talk Tammra Windfield##11864
-  accept Cycle of Rebirth##6301 |goto Stonetalon Mountains 47.46,58.38
-step
   note Tammra Windfield at Sun Rock Retreat wants you to gather 10 Gaea Seeds.
   collect 10 Gaea Seed##16205 |q 6301 |goto Stonetalon Mountains 48.05,39.76
 step
   talk Tammra Windfield##11864
   turnin Cycle of Rebirth##6301 |goto Stonetalon Mountains 47.46,58.38
 step
-  note {fp}Tharm
-  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
+  talk Tammra Windfield##11864
+  accept New Life##6381 |goto Stonetalon Mountains 47.46,58.38
 step
   only level>=20
   talk Braelyn Firehand##4198
   accept Cenarius' Legacy##1087 |goto Stonetalon Mountains 45.94,60.42
 step
-  talk Tammra Windfield##11864
-  accept New Life##6381 |goto Stonetalon Mountains 47.46,58.38
-step
-  only level>=19
-  talk Tsunaman##11862
-  accept Elemental War##6393 |goto Stonetalon Mountains 47.36,64.25
+  note {fp}Tharm
+  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
 step
   only haveq(6393)
   note Bring 10 Incendrites to Tsunaman at Sun Rock Retreat.
@@ -134,12 +134,20 @@ step
   talk Braelyn Firehand##4198
   turnin Cenarius' Legacy##1087 |goto Stonetalon Mountains 45.94,60.42
 step
+  only completed(1087)
+  talk Braelyn Firehand##4198
+  accept Ordanus##1088 |goto Stonetalon Mountains 45.94,60.42
+step
   talk Tammra Windfield##11864
   turnin New Life##6381 |goto Stonetalon Mountains 47.46,58.38
 step
   only haveq(6393)
   talk Tsunaman##11862
   turnin Elemental War##6393 |goto Stonetalon Mountains 47.36,64.25
+step
+  only level>=23
+  talk Maggran Earthbinder##11860
+  accept Calling in the Reserves##5881 |goto Stonetalon Mountains 47.2,61.16
 step
   talk Maggran Earthbinder##11860
   accept Harpies Threaten##6282 |goto Stonetalon Mountains 47.2,61.16
@@ -189,14 +197,6 @@ step
   only haveq(1058)
   talk Witch Doctor Jin'Zil##3995
   turnin Jin'Zil's Forest Magic##1058 |goto Stonetalon Mountains 74.54,97.94
-step
-  only level>=23
-  talk Maggran Earthbinder##11860
-  accept Calling in the Reserves##5881 |goto Stonetalon Mountains 47.2,61.16
-step
-  only completed(1087)
-  talk Braelyn Firehand##4198
-  accept Ordanus##1088 |goto Stonetalon Mountains 45.94,60.42
 step
   talk Makaba Flathoof##11857
   turnin Protect Kaya##6523 |goto The Barrens 35.19,27.76 |tip {turninat}The Barrens

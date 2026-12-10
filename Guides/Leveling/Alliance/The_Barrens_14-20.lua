@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/The Barrens (14-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stonetalon Mountains (21-27)",
-	rev = "c139fa88",
+	rev = "a688c7e8",
 }, [[
 step
   ding 13
@@ -13,14 +13,14 @@ step
   talk Gazlowe##3391
   accept Southsea Freebooters##887 |goto The Barrens 62.68,36.23
 step
+  talk Wrenix the Wretched##7161
+  accept Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
   note {fp}Bragok
   goto The Barrens 63.08,37.16 |tip {vendor}
 step
   talk Sputtervalve##3442
   accept Samophlange##894 |goto The Barrens 62.98,37.22
-step
-  talk Wrenix the Wretched##7161
-  accept Parts and Pieces##97253 |goto The Barrens 63.07,36.32
 step
   note Kill 12 Southsea Brigands and 6 Southsea Cannoneers for Gazlowe in Ratchet.
   kill Southsea Brigand##3381 |q 887/1 |goto The Barrens 63.67,46.13
@@ -40,6 +40,9 @@ step
 step
   click WANTED##3972
   accept WANTED: Baron Longshore##895 |goto The Barrens 62.59,37.47
+step
+  talk Wharfmaster Dizzywig##3453
+  accept Miner's Fortune##896 |goto The Barrens 63.35,38.45
 step
   note Bring Gazlowe's Ledger to Wharfmaster Dizzywig.
   talk Wharfmaster Dizzywig##3453
@@ -68,11 +71,12 @@ step
   talk Gazlowe##3391
   turnin WANTED: Baron Longshore##895 |goto The Barrens 62.68,36.23
 step
+  only level>=15
+  talk Mebok Mizzyrix##3446
+  accept Deepmoss Spider Eggs##1069 |goto The Barrens 62.37,37.62
+step
   talk Mebok Mizzyrix##3446
   accept Raptor Horns##865 |goto The Barrens 62.37,37.62
-step
-  talk Wharfmaster Dizzywig##3453
-  accept Miner's Fortune##896 |goto The Barrens 63.35,38.45
 step
   note Gather 5 Intact Raptor Horns from Sunscale Scytheclaws, and bring them to Mebok Mizzyrix in Ratchet.
   collect 5 Intact Raptor Horn##5055 |q 865 |goto The Barrens 52.58,45.99 |tip {dropsfrom}Sunscale Scytheclaw, Ishamuhale, Takk the Leaper
@@ -134,10 +138,6 @@ step
   note Return the Samophlange to Sputtervalve in Ratchet.
   talk Sputtervalve##3442
   turnin Samophlange##902 |goto The Barrens 62.98,37.22
-step
-  only level>=15
-  talk Mebok Mizzyrix##3446
-  accept Deepmoss Spider Eggs##1069 |goto The Barrens 62.37,37.62
 step
   only level>=20
   click WANTED##3972

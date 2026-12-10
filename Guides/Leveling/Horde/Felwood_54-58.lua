@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "7e9e5d37",
+	rev = "625a9ee2",
 }, [[
 step
   ding 53
@@ -28,14 +28,14 @@ step
   talk Greta Mosshoof##10922
   accept Forces of Jaedenar##5155 |goto Felwood 51.21,82.11
 step
+  talk Kelek Skykeeper##10920
+  accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
+step
   talk Taronn Redfeather##10921
   accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
 step
   talk Maybess Riverbreeze##9529
   accept Cleansing Felwood##4102 |goto Felwood 46.75,83.13
-step
-  talk Kelek Skykeeper##10920
-  accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
 step
   note Bring 8 Putrescent Bear Organs and 10 Putrescent Wolf Organs to Kelek Skykeeper.
   collect 10 Putrescent Wolf Organs##277959 |q 86577/2 |goto Felwood 49.62,81.94 |tip {dropsfrom}Felpaw Wolf, Felpaw Scavenger, Felpaw Ravager
@@ -55,6 +55,10 @@ step
   talk Grazle##11554
   accept Speak to Nafien##8462 |goto Felwood 50.93,85.01
 step
+  only not completed(86611) not haveq(86611)
+  click Statue of Malorne##661778
+  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
+step
   only Warlock
   talk Niby the Almighty##14469
   accept What Niby Commands##7601 |goto Felwood 41.38,44.85
@@ -72,12 +76,11 @@ step
   talk Impsy##14470
   turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
 step
-  only not completed(86611) not haveq(86611)
-  click Statue of Malorne##661778
-  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
-step
   note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
   kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
+step
+  talk Dreka'Sur##9620
+  accept A Husband's Last Battle##6162 |goto Felwood 34.8,52.73
 step
   only haveq(5202)
   note Search through Jaedenar to discover what the Blood Red Key is used for.
@@ -91,9 +94,6 @@ step
   note Take the Stag Lord's Bauble to someone in Bloodvenom Post who may know about it.
   talk Winna Hazzard##9996
   turnin Stag Lord's Bauble##86612 |goto Felwood 34.21,52.34
-step
-  talk Dreka'Sur##9620
-  accept A Husband's Last Battle##6162 |goto Felwood 34.8,52.73
 step
   talk Winna Hazzard##9996
   accept Well of Corruption##4505 |goto Felwood 34.21,52.34
@@ -148,6 +148,9 @@ step
   note Bring 15 Blood Amber to Maybess Riverbreeze in Felwood.
   collect 15 Blood Amber##11503 |q 4102 |goto Felwood 57.16,18.28 |tip {dropsfrom}Warpwood Moss Flayer, Warpwood Shredder, Dessecus
 step
+  talk Nafien##15395
+  accept Deadwood of the North##8461 |goto Felwood 64.77,8.13
+step
   note Travel north along the main road in Felwood and speak with the furbolg named Nafien. He stands guard outside the entrance to Timbermaw Hold.
   talk Nafien##15395
   turnin Speak to Nafien##8462 |goto Felwood 64.77,8.13
@@ -156,9 +159,6 @@ step
   note Speak to Gorn One Eye in Timbermaw Hold and ask him to provide reinforcements.
   talk Gorn One Eye##11555
   turnin Timbermaw Reinforcements##86798 |goto Felwood 65.18,2.68
-step
-  talk Nafien##15395
-  accept Deadwood of the North##8461 |goto Felwood 64.77,8.13
 step
   only level>=55
   talk Gorn One Eye##11555
@@ -200,6 +200,9 @@ step
   talk Maybess Riverbreeze##9529
   turnin Cleansing Felwood##4102 |goto Felwood 46.75,83.13
 step
+  talk Maybess Riverbreeze##9529
+  accept Salve via Hunting##5887 |goto Felwood 46.75,83.13
+step
   talk Greta Mosshoof##10922
   turnin Forces of Jaedenar##5155 |goto Felwood 51.21,82.11
 step
@@ -212,9 +215,6 @@ step
 step
   talk Greta Mosshoof##10922
   accept Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
-step
-  talk Maybess Riverbreeze##9529
-  accept Salve via Hunting##5887 |goto Felwood 46.75,83.13
 step
   only completed(5203)
   talk Jessir Moonbow##11019
@@ -250,6 +250,9 @@ step
   talk Greta Mosshoof##10922
   turnin Collection of the Corrupt Water##5157 |goto Felwood 51.21,82.11
 step
+  talk Greta Mosshoof##10922
+  accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
+step
   only haveq(5385)
   note Return the Remains of Trey Lightforge to Jessir Moonbow in Felwood.
   talk Jessir Moonbow##11019
@@ -257,9 +260,6 @@ step
 step
   talk Maybess Riverbreeze##9529
   turnin Salve via Hunting##5887 |goto Felwood 46.75,83.13
-step
-  talk Greta Mosshoof##10922
-  accept Seeking Spiritual Aid##5158 |goto Felwood 51.21,82.11
 step
   only haveq(3908)
   note Take Linken's Sword to Donova Snowden in Winterspring.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Western Plaguelands (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Eastern Plaguelands (56-60)",
-	rev = "8baf1f5f",
+	rev = "eac67ac5",
 }, [[
 step
   ding 53
@@ -23,6 +23,10 @@ step
 step
   click Janice's Parcel##175894
   accept Better Late Than Never##5023 |goto Western Plaguelands 38.73,55.24
+step
+  only level>=53
+  talk Chromie##10667
+  accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
 step
   talk Mulgris Deepriver##10739
   accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
@@ -59,6 +63,9 @@ step
   talk Mulgris Deepriver##10739
   turnin The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
 step
+  talk Mulgris Deepriver##10739
+  accept The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
+step
   only completed(5902)
   click Termite Barrel##177491
   accept A Plague Upon Thee##6390 |goto Western Plaguelands 48.34,31.99
@@ -80,13 +87,6 @@ step
   kill Scarlet Mage##1826 |q 6004/3 |goto Western Plaguelands 52.77,37.56
   kill Scarlet Hunter##1831 |q 6004/2 |goto Western Plaguelands 47.33,51.38
   kill Scarlet Medic##10605 |q 6004 |goto Western Plaguelands 41.03,51.91
-step
-  only level>=53
-  talk Chromie##10667
-  accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
-step
-  talk Mulgris Deepriver##10739
-  accept The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
 step
   only haveq(4971)
   note Use the Temporal Displacer near one of Andorhal's silos and uncover Temporal Parasites.

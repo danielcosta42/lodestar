@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-51)",
-	rev = "407df754",
+	rev = "4c995b69",
 }, [[
 step
   ding 42
@@ -16,9 +16,16 @@ step
   talk Latronicus Moonspear##7877
   accept The Missing Courier##4124 |goto Feralas 30.38,46.17
 step
+  talk Pratt McGrubben##7852
+  accept The Mark of Quality##2821 |goto Feralas 30.63,42.71
+step
   only level>=43
   click WANTED!##581918
   accept WANTED: Ohk'zi##92858 |goto Feralas 31.09,43.83
+step
+  only level>=46
+  talk Angelas Moonbreeze##7900
+  accept The Sunken Temple##3445 |goto Feralas 31.83,45.61
 step
   talk Angelas Moonbreeze##7900
   accept The High Wilderness##2982 |goto Feralas 31.83,45.61
@@ -51,19 +58,19 @@ step
   talk Shandris Feathermoon##3936
   accept Against the Hatecrest##3130 |goto Feralas 30.28,46.17
 step
-  note Report to Latronicus Moonspear in Feathermoon Stronghold.
-  talk Latronicus Moonspear##7877
-  turnin Against the Hatecrest##3130 |goto Feralas 30.38,46.17
-step
-  talk Latronicus Moonspear##7877
-  accept Against the Hatecrest##2869 |goto Feralas 30.38,46.17
-step
   note Return to Feathermoon Stronghold and show Ginro Hearthkindle the Discarded Knife you have found.
   talk Ginro Hearthkindle##7880
   turnin Boat Wreckage##4127 |goto Feralas 31.86,45.13
 step
   talk Ginro Hearthkindle##7880
   accept The Knife Revealed##4129 |goto Feralas 31.86,45.13
+step
+  note Report to Latronicus Moonspear in Feathermoon Stronghold.
+  talk Latronicus Moonspear##7877
+  turnin Against the Hatecrest##3130 |goto Feralas 30.38,46.17
+step
+  talk Latronicus Moonspear##7877
+  accept Against the Hatecrest##2869 |goto Feralas 30.38,46.17
 step
   note Take the Discarded Knife to Quintis Jonespyre in Feathermoon Stronghold.
   talk Quintis Jonespyre##7879
@@ -78,9 +85,6 @@ step
 step
   talk Ginro Hearthkindle##7880
   accept The Woodpaw Gnolls##4131 |goto Feralas 31.86,45.13
-step
-  talk Pratt McGrubben##7852
-  accept The Mark of Quality##2821 |goto Feralas 30.63,42.71
 step
   note Bring 10 Hatecrest Naga Scales to Latronicus Moonspear in Feathermoon Stronghold.
   collect 10 Hatecrest Naga Scale##9247 |q 2869 |goto Feralas 29.57,53.56 |tip {dropsfrom}Hatecrest Warrior, Hatecrest Wave Rider, Hatecrest Myrmidon
@@ -169,6 +173,9 @@ step
   talk Pratt McGrubben##7852
   turnin The Mark of Quality##2821 |goto Feralas 30.63,42.71
 step
+  talk Pratt McGrubben##7852
+  accept Improved Quality##7733 |goto Feralas 30.63,42.71
+step
   talk Latronicus Moonspear##7877
   turnin Against Lord Shalzaru##2870 |goto Feralas 30.38,46.17
 step
@@ -190,9 +197,6 @@ step
 step
   talk Troyas Moonbreeze##7764
   accept In Search of Knowledge##2939 |goto Feralas 31.78,45.5
-step
-  talk Pratt McGrubben##7852
-  accept Improved Quality##7733 |goto Feralas 30.63,42.71
 step
   note Deliver the Mysterious Relic to Vestia Moonspear in Feathermoon Stronghold.
   talk Vestia Moonspear##7878
@@ -255,10 +259,6 @@ step
   only haveq(2845)
   talk Rockbiter##7765
   turnin Wandering Shay##2845 |goto Feralas 42.39,22
-step
-  only level>=46
-  talk Angelas Moonbreeze##7900
-  accept The Sunken Temple##3445 |goto Feralas 31.83,45.61
 step
   only NightElf haveq(95511)
   talk Lelanai##4730

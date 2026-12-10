@@ -5,8 +5,11 @@ ns:RegisterGuide("Leveling/Horde/Desolace (40-45)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Tanaris (43-48)",
-	rev = "7fb71096",
+	rev = "7c779278",
 }, [[
+step
+  click Shen'dralar Pylon##577959
+  accept Strange Pylons##92914 |goto Shen'dralas 43.71,34.42
 step
   ding 36
 step
@@ -144,9 +147,6 @@ step
   only haveq(93644)
   talk Mordent Evenshade##253471
   turnin Tattered Journal##93644 |goto Shen'dralas 35.17,46.61 |tip {turninat}Shen'dralas
-step
-  click Shen'dralar Pylon##577959
-  accept Strange Pylons##92914 |goto Shen'dralas 43.71,34.42
 step
   only completed(93066)
   talk Hagiak##253851

@@ -5,14 +5,43 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (53-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Western Plaguelands (54-58)",
-	rev = "8195fcf2",
+	rev = "20c993c1",
 }, [[
 step
+  only not completed(5401) not completed(5503) not haveq(5401) not haveq(5503)
+  talk Argent Officer Garush##10839
+  accept Argent Dawn Commission##5405 |goto Tirisfal Glades 83.19,68.45
+step
   ding 51
+step
+  only not completed(5401) not completed(5503) not haveq(5401) not haveq(5503)
+  talk Argent Officer Garush##10839
+  turnin Argent Dawn Commission##5405 |goto Tirisfal Glades 83.19,68.45
 step
   only not completed(5093) not completed(5095) not haveq(5093) not haveq(5095)
   talk Harbinger Balthazad##10879
   accept A Call to Arms: The Plaguelands!##5094 |goto Undercity 63.9,44.08
+step
+  only level>=54
+  talk Royal Overseer Bauhaus##10781
+  accept Wood Remains##97007 |goto Undercity 69.79,43.16
+step
+  only haveq(97007)
+  note Return the notarized Sawyer Family Ledger to Abigail Sawyer in the War Quarter.
+  talk Abigail Sawyer##4604
+  turnin Wood Remains##97007 |goto Undercity 54.7,38.76 |tip {turninat}Undercity
+step
+  only level>=54
+  talk Abigail Sawyer##4604
+  accept Notarized Claim##97006 |goto Undercity 54.7,38.76
+step
+  only haveq(97006)
+  note Take the Sawyer Family Ledger to Royal Overseer Bauhaus in Undercity's Trade Quarter.
+  talk Royal Overseer Bauhaus##10781
+  turnin Notarized Claim##97006 |goto Undercity 69.79,43.16 |tip {turninat}Undercity
+step
+  talk Mickey Levine##11615
+  accept A Plague Upon Thee##5901 |goto Tirisfal Glades 83.29,72.34
 step
   only not completed(5093) not completed(5095) not haveq(5093) not haveq(5095)
   note Seek out High Executor Derrington. His base camp is located at the Bulwark, east of Tirisfal Glade and the Undercity.
@@ -21,17 +50,6 @@ step
 step
   talk High Executor Derrington##10837
   accept Scarlet Diversions##5096 |goto Tirisfal Glades 83.13,68.94
-step
-  only not completed(5401) not completed(5503) not haveq(5401) not haveq(5503)
-  talk Argent Officer Garush##10839
-  accept Argent Dawn Commission##5405 |goto Tirisfal Glades 83.19,68.45
-step
-  talk Mickey Levine##11615
-  accept A Plague Upon Thee##5901 |goto Tirisfal Glades 83.29,72.34
-step
-  only not completed(5401) not completed(5503) not haveq(5401) not haveq(5503)
-  talk Argent Officer Garush##10839
-  turnin Argent Dawn Commission##5405 |goto Tirisfal Glades 83.19,68.45
 step
   only Paladin
   talk Knight of Mourning##276110
@@ -54,24 +72,6 @@ step
 step
   talk Mickey Levine##11615
   accept A Plague Upon Thee##5902 |goto Tirisfal Glades 83.29,72.34
-step
-  only level>=54
-  talk Royal Overseer Bauhaus##10781
-  accept Wood Remains##97007 |goto Undercity 69.79,43.16
-step
-  only haveq(97007)
-  note Return the notarized Sawyer Family Ledger to Abigail Sawyer in the War Quarter.
-  talk Abigail Sawyer##4604
-  turnin Wood Remains##97007 |goto Undercity 54.7,38.76 |tip {turninat}Undercity
-step
-  only level>=54
-  talk Abigail Sawyer##4604
-  accept Notarized Claim##97006 |goto Undercity 54.7,38.76
-step
-  only haveq(97006)
-  note Take the Sawyer Family Ledger to Royal Overseer Bauhaus in Undercity's Trade Quarter.
-  talk Royal Overseer Bauhaus##10781
-  turnin Notarized Claim##97006 |goto Undercity 69.79,43.16 |tip {turninat}Undercity
 step
   only level>=55
   talk Master Apothecary Faranell##2055

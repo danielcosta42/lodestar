@@ -5,8 +5,11 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (22-28)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Duskwood (30-35)",
-	rev = "4531a650",
+	rev = "db683af9",
 }, [[
+step
+  talk Theocritus##313
+  accept A Watchful Eye##94 |goto Elwynn Forest 65.22,69.71
 step
   ding 21
 step
@@ -18,9 +21,6 @@ step
   only completed(118)
   talk Smith Argus##514
   accept Return to Verner##119 |goto Elwynn Forest 41.71,65.54
-step
-  talk Theocritus##313
-  accept A Watchful Eye##94 |goto Elwynn Forest 65.22,69.71
 step
   only completed(69) level>=22
   talk Innkeeper Farley##295

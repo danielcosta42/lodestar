@@ -5,18 +5,28 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "de5b54a4",
+	rev = "39f5ef9a",
 }, [[
+step
+  talk Apothecary Helbrim##3390
+  accept Wharfmaster Dizzywig##1492 |goto The Barrens 51.44,30.15
+step
+  only Tauren
+  talk Jahan Hawkwing##3483
+  accept A Bundle of Hides##6361 |goto The Barrens 51.21,29.05
+step
+  talk Regthar Deathgate##3389
+  accept Centaur Bracers##855 |goto The Barrens 45.34,28.41
+step
+  only not Orc not Undead not Troll
+  talk Arch Druid Hamuul Runetotem##5769
+  accept The Barrens Oases##886 |goto Thunder Bluff 78.62,28.56
 step
   ding 11
 step
   only not Orc not Undead not Troll completed(861)
   talk Melor Stonehoof##3441
   accept Sergra Darkthorn##860 |goto Thunder Bluff 61.54,80.92
-step
-  only not Orc not Undead not Troll
-  talk Arch Druid Hamuul Runetotem##5769
-  accept The Barrens Oases##886 |goto Thunder Bluff 78.62,28.56
 step
   only Shaman not completed(1523) not completed(2983) not completed(2984) not haveq(1523) not haveq(2983) not haveq(2984)
   talk Searn Firewarder##5892
@@ -34,40 +44,36 @@ step
   talk Thrall##4949
   turnin Exploring the Horde##93739 |goto Orgrimmar 31.73,37.82 |tip {turninat}Orgrimmar
 step
-  only not Orc not Undead not Troll completed(861)
-  note Speak with Sergra Darkthorn at the Crossroads.
-  talk Sergra Darkthorn##3338
-  turnin Sergra Darkthorn##860 |goto The Barrens 52.23,31.01
+  only not Undead not Tauren not Skyborne
+  talk Zargh##3489
+  accept Meats to Orgrimmar##6365 |goto The Barrens 52.62,29.84
 step
   only Shaman not completed(1523) not completed(2983) not completed(2984) not haveq(1523) not haveq(2983) not haveq(2984)
   note Find Kranal Fiss in the Barrens.
   talk Kranal Fiss##5907
   turnin Call of Fire##1522 |goto The Barrens 56.03,19.89
 step
+  talk Gazrog##3464
+  accept Raptor Thieves##869 |goto The Barrens 51.93,30.32
+step
+  only not Orc not Undead not Troll completed(861)
+  note Speak with Sergra Darkthorn at the Crossroads.
+  talk Sergra Darkthorn##3338
+  turnin Sergra Darkthorn##860 |goto The Barrens 52.23,31.01
+step
+  talk Tonga Runetotem##3448
+  accept The Forgotten Pools##870 |goto The Barrens 52.26,31.93
+step
   only not Orc not Undead not Troll
   note Speak with Tonga Runetotem at the Crossroads.
   talk Tonga Runetotem##3448
   turnin The Barrens Oases##886 |goto The Barrens 52.26,31.93
 step
-  talk Apothecary Helbrim##3390
-  accept Wharfmaster Dizzywig##1492 |goto The Barrens 51.44,30.15
+  talk Thork##3429
+  accept Supplies for the Crossroads##5041 |goto The Barrens 51.5,30.87
 step
   talk Thork##3429
   accept Disrupt the Attacks##871 |goto The Barrens 51.5,30.87
-step
-  only Tauren
-  talk Jahan Hawkwing##3483
-  accept A Bundle of Hides##6361 |goto The Barrens 51.21,29.05
-step
-  only not Undead not Tauren not Skyborne
-  talk Zargh##3489
-  accept Meats to Orgrimmar##6365 |goto The Barrens 52.62,29.84
-step
-  talk Gazrog##3464
-  accept Raptor Thieves##869 |goto The Barrens 51.93,30.32
-step
-  talk Tonga Runetotem##3448
-  accept The Forgotten Pools##870 |goto The Barrens 52.26,31.93
 step
   only Tauren
   note Bring the Bundle of Hides to the wind rider master Devrak in the Crossroads.
@@ -86,12 +92,6 @@ step
   only not Undead not Tauren not Skyborne
   talk Devrak##3615
   accept Ride to Orgrimmar##6384 |goto The Barrens 51.5,30.34
-step
-  talk Regthar Deathgate##3389
-  accept Centaur Bracers##855 |goto The Barrens 45.34,28.41
-step
-  talk Thork##3429
-  accept Supplies for the Crossroads##5041 |goto The Barrens 51.5,30.87
 step
   note Bring 15 Centaur Bracers to Regthar Deathgate, west of the Crossroads.
   collect 15 Centaur Bracers##5030 |q 855 |goto The Barrens 45.7,25.99 |tip {dropsfrom}Kolkar Wrangler, Kolkar Stormer, Kolkar Pack Runner
@@ -114,14 +114,14 @@ step
   talk Kranal Fiss##5907
   accept Call of Fire##1524 |goto The Barrens 56.03,19.89
 step
+  only completed(840)
+  talk Kargal Battlescar##3337
+  accept Crossroads Conscription##842 |goto The Barrens 62.26,19.38
+step
   only completed(829)
   note Speak with Ak'Zeloth in the Barrens.
   talk Ak'Zeloth##3521
   turnin Ak'Zeloth##809 |goto The Barrens 62.34,20.07
-step
-  only completed(840)
-  talk Kargal Battlescar##3337
-  accept Crossroads Conscription##842 |goto The Barrens 62.26,19.38
 step
   only Warrior not completed(1819) not haveq(1819)
   talk Uzzek##5810
@@ -159,18 +159,24 @@ step
   talk Thork##3429
   turnin Supplies for the Crossroads##5041 |goto The Barrens 51.5,30.87
 step
-  note Bring the Secure Crate to Wharfmaster Dizzywig in Ratchet.
-  talk Wharfmaster Dizzywig##3453
-  turnin Wharfmaster Dizzywig##1492 |goto The Barrens 63.35,38.45
+  talk Apothecary Helbrim##3390
+  accept Fungal Spores##848 |goto The Barrens 51.44,30.15
+step
+  collect Chen's Empty Keg##3238 |goto The Barrens 55.7,27.3 |tip Loot the quest item here — it starts the quest.
+  accept Chen's Empty Keg##819 |goto The Barrens 55.7,27.3
 step
   talk Gazlowe##3391
   accept Southsea Freebooters##887 |goto The Barrens 62.68,36.23
 step
+  talk Wrenix the Wretched##7161
+  accept Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
   talk Sputtervalve##3442
   accept Samophlange##894 |goto The Barrens 62.98,37.22
 step
-  talk Wrenix the Wretched##7161
-  accept Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+  note Bring the Secure Crate to Wharfmaster Dizzywig in Ratchet.
+  talk Wharfmaster Dizzywig##3453
+  turnin Wharfmaster Dizzywig##1492 |goto The Barrens 63.35,38.45
 step
   note Kill 12 Southsea Brigands and 6 Southsea Cannoneers for Gazlowe in Ratchet.
   kill Southsea Brigand##3381 |q 887/1 |goto The Barrens 63.67,46.13
@@ -182,35 +188,6 @@ step
 step
   note Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet.
   collect 5 Handful of Complicated Parts##277331 |q 97253 |goto The Barrens 62.28,46.21 |tip {dropsfrom}Pile of Complicated Parts
-step
-  talk Gazlowe##3391
-  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
-step
-  talk Wrenix the Wretched##7161
-  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
-step
-  talk Gazlowe##3391
-  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
-step
-  note Bring Gazlowe's Ledger to Wharfmaster Dizzywig.
-  talk Wharfmaster Dizzywig##3453
-  turnin The Missing Shipment##890 |goto The Barrens 63.35,38.45
-step
-  talk Wharfmaster Dizzywig##3453
-  accept The Missing Shipment##892 |goto The Barrens 63.35,38.45
-step
-  note Return Gazlowe's Ledger to Gazlowe in Ratchet.
-  talk Gazlowe##3391
-  turnin The Missing Shipment##892 |goto The Barrens 62.68,36.23
-step
-  talk Gazlowe##3391
-  accept Stolen Booty##888 |goto The Barrens 62.68,36.23
-step
-  collect Chen's Empty Keg##3238 |goto The Barrens 55.7,27.3 |tip Loot the quest item here — it starts the quest.
-  accept Chen's Empty Keg##819 |goto The Barrens 55.7,27.3
-step
-  talk Apothecary Helbrim##3390
-  accept Fungal Spores##848 |goto The Barrens 51.44,30.15
 step
   talk Darsok Swiftdagger##3449
   accept Harpy Raiders##867 |goto The Barrens 51.62,30.9
@@ -236,6 +213,29 @@ step
 step
   talk Brewmaster Drohn##3292
   accept Chen's Empty Keg##821 |goto The Barrens 62.26,38.39
+step
+  talk Gazlowe##3391
+  turnin Southsea Freebooters##887 |goto The Barrens 62.68,36.23
+step
+  talk Gazlowe##3391
+  accept The Missing Shipment##890 |goto The Barrens 62.68,36.23
+step
+  talk Wrenix the Wretched##7161
+  turnin Parts and Pieces##97253 |goto The Barrens 63.07,36.32
+step
+  note Bring Gazlowe's Ledger to Wharfmaster Dizzywig.
+  talk Wharfmaster Dizzywig##3453
+  turnin The Missing Shipment##890 |goto The Barrens 63.35,38.45
+step
+  talk Wharfmaster Dizzywig##3453
+  accept The Missing Shipment##892 |goto The Barrens 63.35,38.45
+step
+  note Return Gazlowe's Ledger to Gazlowe in Ratchet.
+  talk Gazlowe##3391
+  turnin The Missing Shipment##892 |goto The Barrens 62.68,36.23
+step
+  talk Gazlowe##3391
+  accept Stolen Booty##888 |goto The Barrens 62.68,36.23
 step
   note Access the control console at the Venture Company research site.
   click Control Console##4141
@@ -269,14 +269,14 @@ step
   collect 5 Plainstrider Kidney##4894 |q 821/2 |goto The Barrens 51.33,23.04 |tip {dropsfrom}Greater Plainstrider, Fleeting Plainstrider, Ornery Plainstrider
   collect 1 Thunder Lizard Horn##4895 |q 821 |goto The Barrens 46.95,51.1 |tip {dropsfrom}Stormsnout, Thunderhead, Stormhide
 step
+  talk Regthar Deathgate##3389
+  accept Kolkar Leaders##850 |goto The Barrens 45.34,28.41
+step
   note Collect 8 Witchwing talons.
   collect 8 Witchwing Talon##5064 |q 867 |goto The Barrens 40.7,16.8 |tip {dropsfrom}Witchwing Harpy, Witchwing Roguefeather, Witchwing Slayer
 step
   talk Darsok Swiftdagger##3449
   turnin Harpy Raiders##867 |goto The Barrens 51.62,30.9
-step
-  talk Regthar Deathgate##3389
-  accept Kolkar Leaders##850 |goto The Barrens 45.34,28.41
 step
   talk Darsok Swiftdagger##3449
   accept Harpy Lieutenants##875 |goto The Barrens 51.62,30.9
@@ -356,15 +356,15 @@ step
   talk Darsok Swiftdagger##3449
   turnin Harpy Lieutenants##875 |goto The Barrens 51.62,30.9
 step
+  talk Sergra Darkthorn##3338
+  accept Plainstrider Menace##844 |goto The Barrens 52.23,31.01
+step
   talk Tonga Runetotem##3448
   turnin The Stagnant Oasis##877 |goto The Barrens 52.26,31.93
 step
   only Tauren Druid completed(6127) haveq(6128)
   talk Tonga Runetotem##3448
   turnin Gathering the Cure##6128 |goto The Barrens 52.26,31.93
-step
-  talk Sergra Darkthorn##3338
-  accept Plainstrider Menace##844 |goto The Barrens 52.23,31.01
 step
   talk Tonga Runetotem##3448
   accept Altered Beings##880 |goto The Barrens 52.26,31.93
@@ -430,11 +430,11 @@ step
   talk Sergra Darkthorn##3338
   turnin The Angry Scytheclaws##905 |goto The Barrens 52.23,31.01
 step
-  talk Regthar Deathgate##3389
-  accept Verog the Dervish##851 |goto The Barrens 45.34,28.41
-step
   talk Sergra Darkthorn##3338
   accept Jorn Skyseer##3261 |goto The Barrens 52.23,31.01
+step
+  talk Regthar Deathgate##3389
+  accept Verog the Dervish##851 |goto The Barrens 45.34,28.41
 step
   talk Gazrog##3464
   accept Stolen Silver##3281 |goto The Barrens 51.93,30.32
@@ -453,6 +453,9 @@ step
 step
   note {fp}Omusa Thunderhorn
   goto The Barrens 44.45,59.15 |tip {vendor}
+step
+  talk Mangletooth##3430
+  accept Tribes at War##878 |goto The Barrens 44.55,59.26
 step
   note Speak with Jorn Skyseer at Camp Taurajo.
   talk Jorn Skyseer##3387
@@ -549,6 +552,10 @@ step
   talk Regthar Deathgate##3389
   turnin Hezrul Bloodmark##852 |goto The Barrens 45.34,28.41
 step
+  only level>=17
+  talk Thork##3429
+  accept Report to Kadrak##6541 |goto The Barrens 51.5,30.87
+step
   talk Sputtervalve##3442
   turnin The Escape##863 |goto The Barrens 62.98,37.22
 step
@@ -569,10 +576,6 @@ step
 step
   talk Jorn Skyseer##3387
   turnin Enraged Thunder Lizards##907 |goto The Barrens 44.86,59.14
-step
-  only level>=17
-  talk Thork##3429
-  accept Report to Kadrak##6541 |goto The Barrens 51.5,30.87
 step
   only haveq(6541)
   note Report to Kadrak at the watch tower in northern Barrens.
@@ -600,13 +603,13 @@ step
   accept Serena Bloodfeather##876 |goto The Barrens 51.62,30.9
 step
   talk Mankrik##3432
+  accept Lost in Battle##4921 |goto The Barrens 51.95,31.58
+step
+  talk Mankrik##3432
   accept Consumed by Hatred##899 |goto The Barrens 51.95,31.58
 step
   talk Regthar Deathgate##3389
   accept Counterattack!##4021 |goto The Barrens 45.34,28.41
-step
-  talk Mankrik##3432
-  accept Lost in Battle##4921 |goto The Barrens 51.95,31.58
 step
   note Bring a Piece of Krom'zar's Banner to Regthar Deathgate, west of the Crossroads.
   collect Piece of Krom'zar's Banner##11227 |q 4021 |goto The Barrens 44.53,28.15 |tip {dropsfrom}Krom'zar's Banner
@@ -614,11 +617,11 @@ step
   talk Regthar Deathgate##3389
   turnin Counterattack!##4021 |goto The Barrens 45.34,28.41
 step
-  talk Captain Thalo'thas Brightsun##3339
-  accept The Guns of Northwatch##891 |goto The Barrens 62.29,39.03
-step
   talk Mebok Mizzyrix##3446
   accept Deepmoss Spider Eggs##1069 |goto The Barrens 62.37,37.62
+step
+  talk Captain Thalo'thas Brightsun##3339
+  accept The Guns of Northwatch##891 |goto The Barrens 62.29,39.03
 step
   note Captain Thalo'thas Brightsun of Ratchet wants you to collect 10 Theramore Medals and slay Captain Fairmount, Cannoneer Whessan and Cannoneer Smythe.
   kill Captain Fairmount##3393 |q 891 |goto The Barrens 61.85,54.65
@@ -637,9 +640,6 @@ step
 step
   talk Jorn Skyseer##3387
   accept Cry of the Thunderhawk##913 |goto The Barrens 44.86,59.14
-step
-  talk Mangletooth##3430
-  accept Tribes at War##878 |goto The Barrens 44.55,59.26
 step
   note Kill 6 Bristleback Water Seekers, 12 Bristleback Thornweavers and 12 Bristleback Geomancers and return to Mangletooth at Camp Taurajo in the Barrens.
   kill Bristleback Water Seeker##3260 |q 878/1 |goto The Barrens 46.46,54.17

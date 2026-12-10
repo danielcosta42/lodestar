@@ -5,13 +5,17 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "bf035feb",
+	rev = "cfc397ed",
 }, [[
-step
-  ding 21
 step
   click WANTED##3972
   accept WANTED: Bruuz##92706 |goto The Barrens 62.59,37.47
+step
+  only Shaman
+  talk Islen Waterseer##5901
+  accept Call of Water##1530 |goto The Barrens 65.83,43.78
+step
+  ding 21
 step
   note Bring Bruuz's Dorsal Fin to Gazlowe in Ratchet.
   kill Bruuz##209797 |q 92706 |goto The Barrens 65.32,39.24 |elite
@@ -20,12 +24,12 @@ step
   talk Gazlowe##3391
   turnin WANTED: Bruuz##92706 |goto The Barrens 62.68,36.23
 step
+  talk Korran##3428
+  accept Egg Hunt##868 |goto The Barrens 51.07,29.63
+step
   only level>=21
   talk Gur'ak##267310
   accept Chol'aruk the Ravener##97003 |goto The Barrens 52.65,29.06
-step
-  talk Korran##3428
-  accept Egg Hunt##868 |goto The Barrens 51.07,29.63
 step
   only haveq(97003)
   note Bring the head of Chol'aruk to Gur'ak in the Barrens.
@@ -36,12 +40,11 @@ step
   talk Gur'ak##267310
   turnin Chol'aruk the Ravener##97003 |goto The Barrens 52.65,29.06
 step
-  only Shaman
-  talk Islen Waterseer##5901
-  accept Call of Water##1530 |goto The Barrens 65.83,43.78
-step
   kill Lakota'mani##3474 |goto The Barrens 47.41,51.29 |tip Loot the quest item here — it starts the quest.
   accept Lakota'mani##883 |goto The Barrens 47.41,51.29
+step
+  talk Tatternack Steelforge##3433
+  accept Weapons of Choice##893 |goto The Barrens 45.1,57.68
 step
   note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
   talk Jorn Skyseer##3387
@@ -50,15 +53,16 @@ step
   note {fp}Omusa Thunderhorn
   goto The Barrens 44.45,59.15 |tip {vendor}
 step
+  only completed(5052)
+  talk Mangletooth##3430
+  accept Betrayal from Within##879 |goto The Barrens 44.55,59.26
+step
   only level>=23
   talk Grunt Logmar##5911
   accept Wrongly Blamed, Justly Corrected##97250 |goto The Barrens 44.62,59.27
 step
   kill Owatanka##3473 |goto The Barrens 49.2,61.6 |tip Loot the quest item here — it starts the quest.
   accept Owatanka##884 |goto The Barrens 49.2,61.6
-step
-  talk Tatternack Steelforge##3433
-  accept Weapons of Choice##893 |goto The Barrens 45.1,57.68
 step
   note Bring Owatanka's Tailspike to Jorn at Camp Taurajo.
   talk Jorn Skyseer##3387
@@ -131,14 +135,13 @@ step
   turnin Wrongly Blamed, Justly Corrected##97250 |goto The Barrens 44.62,59.27
 step
   only completed(5052)
-  talk Mangletooth##3430
-  accept Betrayal from Within##879 |goto The Barrens 44.55,59.26
-step
-  only completed(5052)
   note Kill Nak, Kuz, and Lok Orcbane and bring their skulls to Mangletooth at Camp Taurajo in the Barrens.
   collect Kuz's Skull##5074 |q 879/1 |goto The Barrens 45.12,80.07 |tip {dropsfrom}Kuz
   collect Nak's Skull##5073 |q 879/2 |goto The Barrens 43.75,83.26 |tip {dropsfrom}Nak
   collect Lok's Skull##5072 |q 879 |goto The Barrens 40.15,80.54 |tip {dropsfrom}Lok Orcbane
+step
+  talk Feegly the Exiled##3421
+  accept The Tear of the Moons##857 |goto The Barrens 48.97,86.31
 step
   note Gann Stonespire wants you to bring him 6 vials of Nitroglycerin, 6 bundles of Wood Pulp, and 6 samples of Sodium Nitrate.
   collect Nitroglycerin##5017 |q 846 |goto The Barrens 49.18,84.13 |tip {dropsfrom}Bael'dun Soldier, Bael'dun Rifleman, Bael'dun Officer
@@ -218,9 +221,6 @@ step
 step
   talk Jorn Skyseer##3387
   accept Melor Sends Word##1130 |goto The Barrens 44.86,59.14
-step
-  talk Feegly the Exiled##3421
-  accept The Tear of the Moons##857 |goto The Barrens 48.97,86.31
 step
   note Feegly the Exiled wants you to retrieve for him the Tear of the Moons.
   collect Tear of the Moons##5038 |q 857 |goto The Barrens 49.13,84.25 |tip {dropsfrom}General Twinbraid's Strongbox

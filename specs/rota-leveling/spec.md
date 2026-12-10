@@ -93,8 +93,9 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
   - **Auditoria** (`tools/route_audit.py`).
     - **Quem anda:** a cadeia `next` de cada raça × classe — por facção, as 20 combinações do jogo clássico, a
       Skyborne com as 8 classes e as outras que um `only` de guia cita (o Forever tem Undead Paladin e Orc Mage,
-      Troll Warlock, Dwarf Shaman, Gnome Priest e Human Hunter): 31 perfis por facção. O guia que nenhuma cadeia alcança (Alterac Mountains e Mulgore de nível 60)
-      é andado por todo perfil da facção, do `ding` da entrada, conhecendo todos os voos.
+      Troll Warlock, Dwarf Shaman, Gnome Priest e Human Hunter): 31 perfis por facção. O guia que nenhuma cadeia
+      alcança (Alterac Mountains e Mulgore de nível 60) é andado por todo perfil da facção, do `ding` da entrada,
+      conhecendo todos os voos.
     - **Como anda:** avalia o `only` como o Guide.lua e pula o passo que o jogo pularia. Como lá, `isdead` é
       falso, `skill(id)<N` é verdadeiro (a perícia que o perfil não aprendeu fica abaixo) e `level>=` sem o número
       é falso.
@@ -138,8 +139,8 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
         Calling in the Reserves, carta de Stonetalon, passava por Grish Longrunner no começo de Thousand
         Needles e só era entregue na volta, 1132 jd depois.
     - **FICA**: a PASSA que não dá para antecipar a nenhum desses lugares, com o porquê do lugar de menor desvio:
-      - lá um perfil andaria mais, perderia uma entrega ou um aceite, pegaria quest abaixo do nível ou passaria
-        de 18 quests no diário;
+      - lá um perfil andaria mais, perderia uma entrega ou um aceite, pegaria quest antes do nível ou do
+        pré-requisito, ou passaria de 18 quests no diário;
       - a rota volta lá depois (o ganho máximo, em jd, vai no porquê);
       - é o caminho de quest com tempo ou de escolta;
       - um passo entre lá e aqui depende dela, ou ela leva um aceite que pede uma entrega que fica entre lá e aqui;
@@ -199,11 +200,12 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
     - Um passo entre lá e aqui que depende da entrega (cita a quest no accept/turnin, num `|q` ou no `only`)
       prende a entrega. Só o aceite da seguinte com `completed(q)` pode ficar depois dela; com `not completed(q)`
       ou `haveq(q)`, o jogo pularia o passo. O `##id` de NPC, objeto ou item não conta como citar.
-    - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais — que o guia de agora e, somadas
-      as mudanças, que o guia antes da passada —, perde uma entrega ou um aceite,
-      pega quest abaixo do nível, entrega antes de fazer o objetivo (ORDEM), para numa entrega sem ter a quest
-      (o Guide.lua não pula esse passo) ou passa de 18 quests no diário (o `DIARIO` do roteador) — e algum
-      encurta 50 jd ou mais, ou a rota passa no NPC.
+    - Só vale se, andando o guia novo, nenhum perfil anda mais de 30 jd a mais — que o guia de agora e, somadas as
+      mudanças, que o guia antes da passada —, perde uma entrega ou um aceite, pega quest antes do nível (o
+      `reqLevel`, ou mais de 2 níveis acima dele: a regra do roteador) ou do pré-requisito (`preSingle`/`preGroup`),
+      entrega antes de fazer o objetivo (ORDEM), para numa entrega sem ter a quest (o Guide.lua não pula esse passo)
+      ou passa de 18 quests no diário (o `DIARIO` do roteador) — e algum encurta 50 jd ou mais, ou a rota passa no
+      NPC.
     - Alguém tem de entregar no lugar novo: a cópia de uma cópia, que não muda nada, não vale (em Tirisfal, a
       `not Undead` de Fields of Grief se repetia sem fim).
     - Depois de cada mudança, tenta de novo o que antes não dava.
@@ -218,16 +220,37 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       caminho passa a até 300 jd do mestre, ao primeiro onde cada perfil anda até 100 jd acima do lugar de menor
       rota somada, cada um desde a chegada. Aprender o voo cedo vale, e a conta não vê: pela menor soma, Omusa
       Thunderhorn ia para o passo 202 da Barrens 12-19, muito depois de a rota passar por ele no 130, a 42 jd.
-      - Só se a soma cai 50 jd e, como no `plano`, nenhum perfil anda mais de 30 jd, perde nada ou passa de 18
-        quests no diário, e o caminho que a simulação não cobre não alonga.
+      - O lugar do roteador fica se cabe nos 100 jd e nenhum antes dele cabe e encurta; senão, vai ao primeiro que
+        cabe e em que a soma cai 50 jd. Em Wetlands 22-29 o roteador o punha no passo 2, onde um elfo andava 113 jd
+        além do lugar de menor soma; o primeiro lugar que cabia não encurtava, e a versão de antes deixava o voo no
+        2. Agora ele vai a um lugar da folga em que todos andam menos.
+      - Nenhum perfil anda mais de 30 jd, perde nada ou passa de 18 quests no diário (como no `plano`), e o caminho
+        que a simulação não cobre não alonga.
       - Não entra entre o aceite e a entrega de quest com tempo nem no caminho da escolta.
       - Em Teldrassil 48-55 o roteador punha o voo depois de Daryn, entre ele e Troyas, que só quem fez a 2944 anda
         (+146 jd para todos); em Stranglethorn 43-47 da Horda, a 4062 jd de ida e volta. Vem antes das entregas.
+    - Depois do voo, os aceites: o passo de só pegar quest (falar com quem dá, ou juntar o item que a começa, e
+      aceitar) vai para antes, ao lugar de menor rota somada entre o começo do guia e os de antes de um passo cujo
+      caminho passa a até 300 jd de quem a dá.
+      - Só se a soma cai 50 jd e, como nas entregas, nenhum perfil anda mais de 30 jd (somadas as mudanças), perde
+        nada, pega a quest antes do nível ou do pré-requisito, entrega antes do objetivo, para numa entrega sem a
+        quest ou passa de 18 no diário, e o caminho que a simulação não cobre não alonga.
+      - Não passa da entrega de um pré-requisito (`preSingle`/`preGroup`, o `completed()` do `only`), do aceite de
+        uma quest que exclui a dela (`exclusiveTo`) nem de um passo que a cita: o jogo não a daria ali, ou pularia o
+        passo. Na simulação, cada falta conta à parte (o nível do jogo, o do roteador, o pré-requisito): A Lost
+        Master, em Darkshore, já vinha acima do nível, e isso escondia o pré-requisito que faltava antes.
+      - A quest com tempo ou de escolta fica, e nada entra no caminho de uma.
+      - Em Arathi Highlands 31-40, o jogador chega de Swamp of Sorrows em cima da Waterlogged Letter, e o guia o
+        mandava a Refuge Pointe, a Stormwind e de volta ao sul para pegá-la; ela vai para o começo.
+      - Na Barrens 12-19, Tribes at War vai para a passada por Camp Taurajo, e os aceites da Crossroads para a
+        primeira visita.
+      - Uma de cada vez, em duas voltas pelo guia; o que um perfil não anda pela classe ou pela raça não é andado
+        de novo para ele.
     - A `rev` é recalculada.
     - A passada não refaz a cadeia de guias: cada um prova as mudanças com quem chega a ele como o de antes o
       deixava. Se ela mudasse como um perfil chega a um guia — o estado (quests, nível, voos) ou o ponto: uma
       entrega que passa de um `ding`, o último passo do guia de antes —, a prova daquele guia não valeria, e o
-      gerador para.
+      gerador para antes de escrever.
   - **As versões de antes.**
     - A primeira (9f6d331) também antecipava no roteador, pela reta e sem simular: a rota de 826 pares guia ×
       perfil ficou mais longa (Felwood da Horda +3715 jd, com a entrega de Islen, na Barrens, entre Winterspring e
@@ -252,36 +275,51 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       as combinações do Forever (Undead Paladin passava por Shari Stilwell com Continue Your Training pronta e
       voltava 780 jd depois; o Dwarf Shaman passava por Thelsamar com Rat Catching pronta); e contava só a ida
       até o voo no primeiro passo (Searing Gorge: Kalaran → Grisha → Kalaran, 306 jd).
-    - A sétima (09dbb7a) punha o voo no lugar de menor soma (Omusa no passo 202 da Barrens 12-19); media a pé,
-      só contra a última mudança e só perto da entrega o caminho que a simulação não cobre (a cópia de Speak with
+    - A sétima (09dbb7a) punha o voo no lugar de menor soma (Omusa no passo 202 da Barrens 12-19); media a pé, só
+      contra a última mudança e só perto da entrega o caminho que a simulação não cobre (a cópia de Speak with
       Shoni); e não guardava o voo da quest com tempo nem da escolta.
+    - A oitava (750d599) deixava o voo no lugar do roteador quando o primeiro lugar dos 100 jd não encurtava
+      (Wetlands); escrevia os guias antes de provar a cadeia; tomava a Skyborne das duas facções por quem pode
+      pegar uma quest; e não levava aceite nenhum para o caminho (a carta de Arathi).
   - **Resultado** (90 guias de leveling, 31 perfis por facção mais os dos guias fora da cadeia; antes = aa53f9b, o
     commit anterior ao #151, e depois pela mesma auditoria final):
-    - Antes: PASSA 186, SEMNPC 165, ATOA 1 e FICA 48. Depois: 0, 0, 0 e 48 FICA.
-    - 180 entregas antecipadas; 3 com cópia `not <classe ou raça>`: Zalazane em Durotar (o caçador volta a
-      Sen'jin pelo Hunter's Path), Elmore's Task em Elwynn (o sacerdote) e The Ashenvale Hunt em Stonetalon (o
-      bruxo). Speak with Shoni, em Dun Morogh, fica: a cópia `not Mage` alongaria o caminho do bruxo gnomo.
-    - Rota somada dos 2445 pares guia × perfil da cadeia (sem os guias fora dela), desde a chegada: −2,14 milhões
-      de jd (−1,86%). 13 pares ficaram até 28 jd mais longos (o voo aprendido mais cedo; o limite é 30); 1499
-      encurtaram mais de 100 jd.
-    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−6483 jd), Stonetalon (−5664), Western
-      Plaguelands da Aliança (−4821), Hillsbrad da Aliança (−4422) e Winterspring da Horda (−3929).
-    - As 48 FICA: 28 em que um perfil andaria mais; 7 em que a rota volta lá depois; 6 em que um aceite que iria
-      junto pede uma entrega que fica (Tears of the Lady e Feathers for Binding, em Zephras, com o aceite seguinte
-      pedindo também a das heranças, que o jogador ainda junta); 4 no caminho de escolta ou de quest com tempo
-      (Hamuul Runetotem, dentro da 853; Deliver the News, Wicked Wisdom e Deeproar Down); 2 pelo vizinho não
-      simulado (Cleansing Winds, em Mount Hyjal; The Mills Overrun, em Tirisfal); 1 em que um perfil perderia uma entrega ou um aceite (The Cliffspring River, o guerreiro
-      elfo).
+    - Antes: PASSA 177, SEMNPC 165, ATOA 1 e FICA 57. Depois: 0, 0, 0 e 52 FICA.
+    - 573 aceites levados para o caminho e 201 entregas antecipadas; 4 com cópia `not <classe ou raça>`: Zalazane
+      em Durotar (o caçador volta a Sen'jin pelo Hunter's Path), Elmore's Task em Elwynn (o sacerdote), The
+      Ashenvale Hunt em Stonetalon (o bruxo) e Messenger to Stormwind em Redridge (o ladino). Speak with Shoni, em
+      Dun Morogh, fica: a cópia `not Mage` alongaria o caminho do bruxo gnomo.
+    - Rota somada dos 2445 pares guia × perfil da cadeia (sem os guias fora dela), desde a chegada: −5,59 milhões
+      de jd (−4,85%). Nenhum par ficou mais longo; 2080 encurtaram mais de 100 jd.
+    - Os que mais encurtaram, em média por perfil: Western Plaguelands da Aliança (−15232 jd), Barrens 12-19
+      (−11283), Stonetalon (−9814), Redridge (−7587) e Duskwood 21-28 (−5648).
+    - As 52 FICA:
+      - 31 em que um perfil andaria mais;
+      - 6 em que a rota volta lá depois;
+      - 5 em que um aceite que iria junto pede uma entrega que fica (Tears of the Lady e Feathers for Binding, em
+        Zephras, com o aceite seguinte pedindo também a das heranças, que o jogador ainda junta);
+      - 4 em que um perfil pegaria quest antes do nível ou do pré-requisito (Plagued Lands em Darkshore, Report to
+        Orgnil e This Fruit Could Bite Back em Durotar, Raptor Thieves na Barrens);
+      - 2 no caminho de escolta ou de quest com tempo (Hamuul Runetotem, dentro da 853; Deliver the News);
+      - 2 pelo vizinho não simulado (Cleansing Winds, em Mount Hyjal; The Mills Overrun, em Tirisfal);
+      - 1 cuja seguinte no mesmo lugar fica e leva a rota lá (Translate Abercrombie's Note, em Duskwood 30-35);
+      - 1 em que um perfil perderia uma entrega ou um aceite (The Cliffspring River, o guerreiro elfo).
     - Harpy Lieutenants, do feedback, fica para o tauren: ele sai do norte para Camp Taurajo pegar Journey to the
-      Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 110 jd a mais.
+      Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 113 jd a mais. O
+      tauren chega de Mulgore passando por Camp Taurajo, mas o guia de antes acaba na Crossroads, e a simulação o
+      faz chegar ali: pegar Journey na chegada fica para #152.
     - Southsea Freebooters vai, com a cadeia de The Missing Shipment, para a primeira passada por Ratchet.
-    - A geração é determinística (duas rodadas, os mesmos bytes). `guide_integrity`: 1255 ocorrências, todas
-      LOW/MED.
+    - A geração leva uns 9 min e é determinística (duas rodadas, os mesmos bytes). `guide_integrity`: 1251
+      ocorrências, todas LOW/MED.
   - **Fica para #152** (já era assim antes):
     - A Barrens começa mandando de volta à capital para quest que o guia anterior podia ter dado ali.
     - Call of Earth do Shaman vai na variante da outra raça.
     - O chifre do Chen's Empty Keg é uma ida ao sul só para ele.
-    - Há aceites fora do caminho.
+    - Há aceites fora do caminho que a passada não leva: o que pede chegar de outro guia (Journey to the
+      Crossroads do tauren) e o que o roteador segura pelo nível (Ishamuhale, na Barrens).
+    - Ordem dentro de um vilarejo ou caverna: Sickening Lights, em Riverglades, sai da caverna e volta; o Pilot
+      Bellowfiz, em Dun Morogh, vai e volta entre Kharanos e Steelgrill's Depot.
+    - Na Barrens da Horda, o morto-vivo e o Skyborne não aprendem o voo da Crossroads (o roteador põe um `{fp}`
+      por zona), e o de Ratchet não é passo de voo.
 
 ## Critérios de aceite
 

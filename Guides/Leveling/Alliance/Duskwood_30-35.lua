@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Duskwood (30-35)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (29-32)",
-	rev = "4ff0f348",
+	rev = "23e25f69",
 }, [[
 step
   ding 29
@@ -55,6 +55,14 @@ step
   talk Lord Ello Ebonlocke##263
   turnin Note to the Mayor##160 |goto Duskwood 71.93,46.42
 step
+  only completed(133)
+  talk Lord Ello Ebonlocke##263
+  accept Translate Abercrombie's Note##251 |goto Duskwood 71.93,46.42
+step
+  only completed(97)
+  talk Commander Althea Ebonlocke##264
+  accept The Legend of Stalvan##98 |goto Duskwood 73.54,46.82
+step
   only haveq(96138)
   talk Sirra Von'Indi##268
   turnin Merrick's Bow##96138 |goto Duskwood 72.62,47.62
@@ -63,20 +71,16 @@ step
   talk Commander Althea Ebonlocke##264
   accept The Night Watch##58 |goto Duskwood 73.54,46.82
 step
-  note {fp}Felicia Maline
-  goto Duskwood 77.49,44.29 |tip {vendor}
+  only completed(1243)
+  talk Watcher Backus##840
+  accept The Missing Diplomat##1244 |goto Duskwood 74.83,44.22
 step
   only completed(177)
   talk Viktori Prism'Antras##276
   accept Look To The Stars##181 |goto Duskwood 79.8,48.02
 step
-  only completed(133)
-  talk Lord Ello Ebonlocke##263
-  accept Translate Abercrombie's Note##251 |goto Duskwood 71.93,46.42
-step
-  only completed(1243)
-  talk Watcher Backus##840
-  accept The Missing Diplomat##1244 |goto Duskwood 74.83,44.22
+  note {fp}Felicia Maline
+  goto Duskwood 77.49,44.29 |tip {vendor}
 step
   only completed(221)
   talk Calor##663
@@ -143,6 +147,10 @@ step
   talk Calor##663
   turnin Worgen in the Woods##222 |goto Duskwood 75.75,47.57
 step
+  only completed(221)
+  talk Calor##663
+  accept Worgen in the Woods##223 |goto Duskwood 75.75,47.57
+step
   only completed(1243)
   talk Watcher Backus##840
   turnin The Missing Diplomat##1244 |goto Duskwood 74.83,44.22
@@ -150,10 +158,6 @@ step
   only completed(1243)
   talk Watcher Backus##840
   accept The Missing Diplomat##1245 |goto Duskwood 74.83,44.22
-step
-  only completed(221)
-  talk Calor##663
-  accept Worgen in the Woods##223 |goto Duskwood 75.75,47.57
 step
   only completed(221)
   note Bring Calor's note to Jonathan Carevin.
@@ -187,10 +191,6 @@ step
   note Speak with Sirra Von'Indi in Darkshire.
   talk Sirra Von'Indi##268
   turnin The Weathered Grave##225 |goto Duskwood 72.62,47.62
-step
-  only completed(97)
-  talk Commander Althea Ebonlocke##264
-  accept The Legend of Stalvan##98 |goto Duskwood 73.54,46.82
 step
   talk Sirra Von'Indi##268
   accept Morgan Ladimore##227 |goto Duskwood 72.62,47.62

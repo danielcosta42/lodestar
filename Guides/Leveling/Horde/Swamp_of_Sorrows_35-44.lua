@@ -5,16 +5,28 @@ ns:RegisterGuide("Leveling/Horde/Swamp of Sorrows (35-44)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (37-42)",
-	rev = "4291a72c",
+	rev = "16c668da",
 }, [[
+step
+  talk Helgrum the Swift##1442
+  accept Neeka Bloodscar##1418 |goto Swamp of Sorrows 47.74,55.2
+step
+  only level>=38
+  talk Fel'zerul##1443
+  accept Pool of Tears##1424 |goto Swamp of Sorrows 47.93,54.78
 step
   ding 31
 step
   note {fp}Breyk
   goto Swamp of Sorrows 46.07,54.83 |tip {vendor}
 step
-  talk Helgrum the Swift##1442
-  accept Neeka Bloodscar##1418 |goto Swamp of Sorrows 47.74,55.2
+  only level>=35
+  talk Dar##5591
+  accept Fresh Meat##1430 |goto Swamp of Sorrows 44.7,57.21
+step
+  only level>=35
+  talk Dar##5591
+  accept Lack of Surplus##698 |goto Swamp of Sorrows 44.7,57.21
 step
   talk Dar##5591
   accept Lost in Transit##93663 |goto Swamp of Sorrows 44.7,57.21
@@ -22,14 +34,14 @@ step
   note Find the missing courier, and ensure Dar's shipment is delivered to the Harborage.
   collect Courier's Shipment##260452 |q 93663 |goto Swamp of Sorrows 44.7,57.21
 step
+  talk Karana##254775
+  accept Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
+step
   talk Magtoor##1776
   turnin Lost in Transit##93663 |goto Swamp of Sorrows 25.98,31.4
 step
   talk Magtoor##1776
   accept Draenethyst Crystals##1389 |goto Swamp of Sorrows 25.98,31.4
-step
-  talk Karana##254775
-  accept Blood of My Blood##93429 |goto Swamp of Sorrows 24.72,32.64
 step
   note Slay 10 Lost Ones in the Fallow Sanctuary.
   get Blood of My Blood |q 93429
@@ -68,10 +80,6 @@ step
   talk Magtoor##1776
   turnin Noboru the Cudgel##1392 |goto Swamp of Sorrows 25.98,31.4
 step
-  only level>=35
-  talk Dar##5591
-  accept Lack of Surplus##698 |goto Swamp of Sorrows 44.7,57.21
-step
   only haveq(698)
   note Bring 8 Unprepared Sawtooth Flanks to Tok'Kar in Swamp of Sorrows.
   collect 8 Unprepared Sawtooth Flank##6169 |q 698 |goto Swamp of Sorrows 55.17,41.34 |tip {dropsfrom}Sawtooth Crocolisk, Sawtooth Snapper
@@ -92,9 +100,9 @@ step
   talk Tok'Kar##5592
   turnin Lack of Surplus##699 |goto Swamp of Sorrows 81.32,80.97
 step
-  only level>=38
-  talk Fel'zerul##1443
-  accept Pool of Tears##1424 |goto Swamp of Sorrows 47.93,54.78
+  only completed(699) level>=35
+  talk Tok'Kar##5592
+  accept Threat From the Sea##1422 |goto Swamp of Sorrows 81.32,80.97
 step
   only haveq(1424)
   note Fel'zerul in Stonard wants you to gather 10 Atal'ai Artifacts.
@@ -108,10 +116,6 @@ step
   talk Fel'zerul##1443
   accept The Atal'ai Exile##1429 |goto Swamp of Sorrows 47.93,54.78
 step
-  only level>=35
-  talk Dar##5591
-  accept Fresh Meat##1430 |goto Swamp of Sorrows 44.7,57.21
-step
   only haveq(1430)
   note Bring 10 Monstrous Crawler Legs to Dar in the Swamp of Sorrows.
   collect 10 Monstrous Crawler Leg##6184 |q 1430 |goto Swamp of Sorrows 94.2,57.8 |tip {dropsfrom}Monstrous Crawler
@@ -119,10 +123,6 @@ step
   only haveq(1430)
   talk Dar##5591
   turnin Fresh Meat##1430 |goto Swamp of Sorrows 44.7,57.21
-step
-  only completed(699) level>=35
-  talk Tok'Kar##5592
-  accept Threat From the Sea##1422 |goto Swamp of Sorrows 81.32,80.97
 step
   only haveq(1422)
   note Speak to Katar in the Swamp of Sorrows.

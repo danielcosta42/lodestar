@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (22-28)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Thousand Needles (28-33)",
-	rev = "67ddf752",
+	rev = "53eb96ea",
 }, [[
 step
   ding 21
@@ -39,6 +39,10 @@ step
 step
   note {fp}Zarise
   goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
+step
+  only level>=21
+  talk Apothecary Lydon##2216
+  accept Elixir of Pain##501 |goto Hillsbrad Foothills 61.44,19.06
 step
   note Deliver Apothecary Renferrel's findings to Apothecary Lydon in the town of Tarren Mill in the Hillsbrad Foothills.
   talk Apothecary Lydon##2216
@@ -92,10 +96,6 @@ step
   talk Apothecary Lydon##2216
   accept Return to Thunder Bluff##1067 |goto Hillsbrad Foothills 61.44,19.06
 step
-  only level>=21
-  talk Apothecary Lydon##2216
-  accept Elixir of Pain##501 |goto Hillsbrad Foothills 61.44,19.06
-step
   talk High Executor Darthalia##2215
   accept Battle of Hillsbrad##527 |goto Hillsbrad Foothills 62.33,20.45
 step
@@ -112,6 +112,10 @@ step
   kill Hillsbrad Farmer##2266 |q 527/1 |goto Hillsbrad Foothills 34.79,38.52
   kill Hillsbrad Farmhand##2360 |q 527/2 |goto Hillsbrad Foothills 33.83,40.09
   kill Farmer Ray##232 |q 527 |goto Hillsbrad Foothills 33.22,34.76
+step
+  only level>=24
+  talk Apothecary Lydon##2216
+  accept Elixir of Agony##509 |goto Hillsbrad Foothills 61.44,19.06
 step
   talk Apothecary Lydon##2216
   turnin Elixir of Suffering##496 |goto Hillsbrad Foothills 61.44,19.06
@@ -230,10 +234,6 @@ step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##532 |goto Hillsbrad Foothills 62.33,20.45
 step
-  only level>=24
-  talk Apothecary Lydon##2216
-  accept Elixir of Agony##509 |goto Hillsbrad Foothills 61.44,19.06
-step
   talk High Executor Darthalia##2215
   accept Battle of Hillsbrad##539 |goto Hillsbrad Foothills 62.33,20.45
 step
@@ -258,15 +258,15 @@ step
   talk Apothecary Lydon##2216
   turnin Elixir of Agony##509 |goto Hillsbrad Foothills 61.44,19.06
 step
+  only completed(509) level>=24
+  talk Apothecary Lydon##2216
+  accept Elixir of Agony##513 |goto Hillsbrad Foothills 61.44,19.06
+step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##539 |goto Hillsbrad Foothills 62.33,20.45
 step
   talk High Executor Darthalia##2215
   turnin Dangerous!##567 |goto Hillsbrad Foothills 62.33,20.45
-step
-  only completed(509) level>=24
-  talk Apothecary Lydon##2216
-  accept Elixir of Agony##513 |goto Hillsbrad Foothills 61.44,19.06
 step
   only completed(515) level>=24
   talk Apothecary Lydon##2216

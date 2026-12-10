@@ -149,14 +149,18 @@ def trecho(a, za, b, zb, faccao=None, voos=None):
     """Jardas de caminhada de `a` a `b` (None entre continentes): a pé — mais FRONTEIRA se muda de zona e CIDADE por
     capital em que entra ou de que sai — ou de voo entre os mestres que o jogador conhece (`voos`, ids; None: todos),
     pelo melhor par dos que ficam perto das pontas, o que for mais rápido."""
+    return _trecho(a, za, b, zb, faccao, voos if voos is None or isinstance(voos, frozenset) else frozenset(voos))
+
+
+@functools.lru_cache(maxsize=1 << 20)      # a passada final mede o mesmo trecho a cada lugar que prova
+def _trecho(a, za, b, zb, faccao, voos):
     d = dist(a, b)
     if d is None:
         return None
     if za != zb:
         d += FRONTEIRA + CIDADE * ((za in CIDADES) + (zb in CIDADES))
-    vs = voos if voos is None or isinstance(voos, frozenset) else frozenset(voos)
-    voo = min((da + db + _voo(na, nb) for da, na in _perto_de(a, faccao, vs)
-               for db, nb in _perto_de(b, faccao, vs) if na != nb), default=None)
+    voo = min((da + db + _voo(na, nb) for da, na in _perto_de(a, faccao, voos)
+               for db, nb in _perto_de(b, faccao, voos) if na != nb), default=None)
     return d if voo is None else min(d, voo)
 
 

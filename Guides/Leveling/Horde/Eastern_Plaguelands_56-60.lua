@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Eastern Plaguelands (56-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Winterspring (54-60)",
-	rev = "fa1b88ea",
+	rev = "e4108e21",
 }, [[
 step
   ding 55
@@ -27,6 +27,9 @@ step
 step
   talk Pamela Redpath##10926
   accept Uncle Carlin##5241 |goto Eastern Plaguelands 31.15,77.98
+step
+  talk Nathanos Blightcaller##11878
+  accept The Ranger Lord's Behest##6133 |goto Eastern Plaguelands 22.23,63.51
 step
   note Speak with Nathanos Blightcaller in the Eastern Plaguelands. He is said to have taken up residence at the Marris Stead.
   talk Nathanos Blightcaller##11878
@@ -56,6 +59,9 @@ step
   only completed(5542) completed(5543) completed(5544)
   talk Tirion Fordring##1855
   accept Of Forgotten Memories##5781 |goto Eastern Plaguelands 5.16,35.57
+step
+  click Torn Scroll##177667
+  accept Hameya's Plea##6024 |goto Eastern Plaguelands 22.9,72.96
 step
   only completed(5542) completed(5543) completed(5544)
   note Travel to the Undercroft - at the southernmost section of the Eastern Plaguelands - and recover Taelan's Hammer. Return to Tirion Fordring upon completion of your objective.
@@ -153,6 +159,10 @@ step
   talk Caretaker Alen##11038
   accept The Restless Souls##5281 |goto Eastern Plaguelands 69.93,53.72
 step
+  only level>=55
+  talk Rohan the Assassin##16131
+  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
   only completed(5464) level>=57
   talk Leonid Barthalomew the Revered##11036
   accept Soulbound Keepsake##5465 |goto Eastern Plaguelands 71.89,48.29
@@ -164,10 +174,6 @@ step
   only level>=55
   talk Huntsman Leopold##16132
   accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
-step
-  only level>=55
-  talk Rohan the Assassin##16131
-  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
 step
   only level>=55
   talk Korfax, Champion of the Light##16112
@@ -209,12 +215,6 @@ step
   only completed(5848)
   talk Tirion Fordring##1855
   accept Find Myranda##5861 |goto Eastern Plaguelands 5.16,35.57
-step
-  talk Nathanos Blightcaller##11878
-  accept The Ranger Lord's Behest##6133 |goto Eastern Plaguelands 22.23,63.51
-step
-  click Torn Scroll##177667
-  accept Hameya's Plea##6024 |goto Eastern Plaguelands 22.9,72.96
 step
   only haveq(9124)
   talk Huntsman Leopold##16132

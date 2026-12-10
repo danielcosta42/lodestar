@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (43-47)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Hinterlands (47-51)",
-	rev = "85c99259",
+	rev = "c5044128",
 }, [[
 step
   ding 41
@@ -17,16 +17,16 @@ step
   talk Nimboya##2497
   accept Grim Message##2932 |goto Stranglethorn Vale 32.16,27.72
 step
-  note {fp}Thysta
-  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
+  only completed(569) level>=44
+  talk Commander Aggro'gosh##2464
+  accept The Offense of Grom'gol##97386 |goto Stranglethorn Vale 32.17,28.9
 step
   only completed(571)
   talk Far Seer Mok'thardin##2465
   accept Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
 step
-  only completed(569) level>=44
-  talk Commander Aggro'gosh##2464
-  accept The Offense of Grom'gol##97386 |goto Stranglethorn Vale 32.17,28.9
+  note {fp}Thysta
+  goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
 step
   only completed(596) completed(629)
   note Bring 25 Split Bone Necklaces to Kin'weelay at the Grom'gol Base camp.
@@ -42,6 +42,10 @@ step
   only completed(196) level>=43
   talk Hemet Nesingwary##715
   accept Raptor Mastery##197 |goto Stranglethorn Vale 35.66,10.81
+step
+  only completed(584)
+  click Bubbling Cauldron##2076
+  accept Speaking with Gan'zulah##586 |goto Stranglethorn Vale 32.22,27.6
 step
   only completed(596) completed(629)
   talk Kin'weelay##2519
@@ -60,9 +64,15 @@ step
   note Far Seer Mok'thardin of Grom'gol needs Holy Spring Water. He also wants you to kill 10 Naga Explorers.
   kill Naga Explorer##1907 |q 573 |goto Stranglethorn Vale 26.2,62.42
 step
+  talk Privateer Bloads##2494
+  accept Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
+step
   only completed(189)
   talk Kebok##737
   accept Skullsplitter Tusks##209 |goto Stranglethorn Vale 27,77.13
+step
+  talk Crank Fizzlebub##2498
+  accept Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
 step
   only completed(597)
   talk Dizzy One-Eye##2493
@@ -72,15 +82,9 @@ step
   talk Fleet Master Seahorn##2487
   accept The Bloodsail Buccaneers##604 |goto Stranglethorn Vale 27.17,77.01
 step
-  talk Privateer Bloads##2494
-  accept Akiris by the Bundle##617 |goto Stranglethorn Vale 26.76,76.38
-step
   only completed(607)
   talk "Sea Wolf" MacKinley##2501
   accept Voodoo Dues##609 |goto Stranglethorn Vale 27.78,77.07
-step
-  talk Crank Fizzlebub##2498
-  accept Zanzil's Secret##621 |goto Stranglethorn Vale 27.12,77.21
 step
   talk Fin Fizracket##2486
   accept Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
@@ -133,6 +137,9 @@ step
   talk Fin Fizracket##2486
   turnin Stranglethorn Fever##348 |goto Stranglethorn Vale 27.61,76.74
 step
+  talk Whiskey Slim##2491
+  accept Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
+step
   collect Cortello's Riddle##2554 |goto Stranglethorn Vale 29.19,88.6 |tip Loot the quest item here — it starts the quest.
   accept Cortello's Riddle##624 |goto Stranglethorn Vale 29.19,88.6
 step
@@ -166,10 +173,6 @@ step
   only completed(571)
   talk Far Seer Mok'thardin##2465
   turnin Mok'thardin's Enchantment##573 |goto Stranglethorn Vale 32.12,29.24
-step
-  only completed(584)
-  click Bubbling Cauldron##2076
-  accept Speaking with Gan'zulah##586 |goto Stranglethorn Vale 32.22,27.6
 step
   only completed(189)
   note Acquire 18 Skullsplitter Tusks and return them to Kebok.
@@ -267,9 +270,6 @@ step
   only completed(584) completed(585) haveq(592)
   talk Nimboya##2497
   turnin Saving Yenniku##592 |goto Stranglethorn Vale 32.16,27.72
-step
-  talk Whiskey Slim##2491
-  accept Whiskey Slim's Lost Grog##580 |goto Stranglethorn Vale 27.14,77.45
 step
   only level>=50
   kill Mok'rash##1493 |goto Stranglethorn Vale 23.25,72.1 |elite |tip Loot the quest item here — it starts the quest.

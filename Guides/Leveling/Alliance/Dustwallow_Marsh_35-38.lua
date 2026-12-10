@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dustwallow Marsh (35-38)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Thousand Needles (30-41)",
-	rev = "54a5c970",
+	rev = "d4fc842d",
 }, [[
 step
   ding 34
@@ -57,11 +57,35 @@ step
   talk Mudcrush Durtfeet##4503
   accept Hungry!##1177 |goto Dustwallow Marsh 35.15,38.26
 step
+  click Theramore Guard Badge##21042
+  accept Lieutenant Paval Reethe##1252 |goto Dustwallow Marsh 29.83,48.24
+step
   click Black Shield##20992
   accept The Black Shield##1253 |goto Dustwallow Marsh 29.63,48.62
 step
   click Hoofprints##21015
   accept Suspicious Hoofprints##1284 |goto Dustwallow Marsh 29.7,47.64
+step
+  note Bring Reethe's Badge to Captain Garran Vimes in Theramore.
+  talk Captain Garran Vimes##4944
+  turnin Lieutenant Paval Reethe##1252 |goto Dustwallow Marsh 68.21,48.62
+step
+  talk Captain Garran Vimes##4944
+  accept Lieutenant Paval Reethe##1259 |goto Dustwallow Marsh 68.21,48.62
+step
+  note Find out more about Reethe from Adjutant Tesoran in Theramore.
+  talk Adjutant Tesoran##4948
+  turnin Lieutenant Paval Reethe##1259 |goto Dustwallow Marsh 68.05,48.11
+step
+  talk Adjutant Tesoran##4948
+  accept Daelin's Men##1285 |goto Dustwallow Marsh 68.05,48.11
+step
+  note Return the information about Reethe to Captain Garran Vimes in Theramore.
+  talk Captain Garran Vimes##4944
+  turnin Daelin's Men##1285 |goto Dustwallow Marsh 68.21,48.62
+step
+  talk Captain Garran Vimes##4944
+  accept The Deserters##1286 |goto Dustwallow Marsh 68.21,48.62
 step
   note Bring the Spy's Report to a Theramore Lieutenant.
   talk Theramore Lieutenant##4947
@@ -160,30 +184,6 @@ step
   note Speak to Jaina Proudmore in Dustwallow Swamp.
   talk Lady Jaina Proudmoore##4968
   turnin The Missing Diplomat##1267 |goto Dustwallow Marsh 66.27,49.04
-step
-  click Theramore Guard Badge##21042
-  accept Lieutenant Paval Reethe##1252 |goto Dustwallow Marsh 29.83,48.24
-step
-  note Bring Reethe's Badge to Captain Garran Vimes in Theramore.
-  talk Captain Garran Vimes##4944
-  turnin Lieutenant Paval Reethe##1252 |goto Dustwallow Marsh 68.21,48.62
-step
-  talk Captain Garran Vimes##4944
-  accept Lieutenant Paval Reethe##1259 |goto Dustwallow Marsh 68.21,48.62
-step
-  note Find out more about Reethe from Adjutant Tesoran in Theramore.
-  talk Adjutant Tesoran##4948
-  turnin Lieutenant Paval Reethe##1259 |goto Dustwallow Marsh 68.05,48.11
-step
-  talk Adjutant Tesoran##4948
-  accept Daelin's Men##1285 |goto Dustwallow Marsh 68.05,48.11
-step
-  note Return the information about Reethe to Captain Garran Vimes in Theramore.
-  talk Captain Garran Vimes##4944
-  turnin Daelin's Men##1285 |goto Dustwallow Marsh 68.21,48.62
-step
-  talk Captain Garran Vimes##4944
-  accept The Deserters##1286 |goto Dustwallow Marsh 68.21,48.62
 step
   note Get information about Reethe from Balos Jacken and the deserters in Dustwallow Marsh.
   talk Balos Jacken##5089

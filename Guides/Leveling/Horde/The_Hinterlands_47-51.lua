@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Hinterlands (47-51)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Searing Gorge (48-50)",
-	rev = "4329e7be",
+	rev = "4fd23730",
 }, [[
 step
   ding 46
@@ -53,6 +53,12 @@ step
   talk Katoom the Angler##14740
   accept Gammerita, Mon!##7816 |goto The Hinterlands 80.33,81.54
 step
+  talk Lard##14731
+  accept Lard Lost His Lunch##7840 |goto The Hinterlands 78.14,81.38
+step
+  talk Smith Slagtree##14737
+  accept Vilebranch Hooligans##7839 |goto The Hinterlands 77.23,80.13
+step
   talk Huntsman Markhor##14741
   accept Stalking the Stalkers##7828 |goto The Hinterlands 79.16,79.53
 step
@@ -61,9 +67,6 @@ step
 step
   talk Huntsman Markhor##14741
   accept Avenging the Fallen##7830 |goto The Hinterlands 79.16,79.53
-step
-  talk Smith Slagtree##14737
-  accept Vilebranch Hooligans##7839 |goto The Hinterlands 77.23,80.13
 step
   talk Otho Moji'ko##14738
   accept Message to the Wildhammer##7841 |goto The Hinterlands 79.38,79.08
@@ -140,6 +143,9 @@ step
   talk Smith Slagtree##14737
   turnin Vilebranch Hooligans##7839 |goto The Hinterlands 77.23,80.13
 step
+  talk Qujo##270780
+  accept Witch Doctor Ti'ik##98203 |goto The Hinterlands 77.95,77.83
+step
   talk Otho Moji'ko##14738
   turnin Message to the Wildhammer##7841 |goto The Hinterlands 79.38,79.08
 step
@@ -148,12 +154,6 @@ step
 step
   talk Otho Moji'ko##14738
   accept Another Message to the Wildhammer##7842 |goto The Hinterlands 79.38,79.08
-step
-  talk Lard##14731
-  accept Lard Lost His Lunch##7840 |goto The Hinterlands 78.14,81.38
-step
-  talk Qujo##270780
-  accept Witch Doctor Ti'ik##98203 |goto The Hinterlands 77.95,77.83
 step
   talk Katoom the Angler##14740
   accept Snapjaws, Mon!##7815 |goto The Hinterlands 80.33,81.54

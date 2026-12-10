@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stranglethorn Vale (33-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (37-39)",
-	rev = "4c9b8b8a",
+	rev = "49d663c4",
 }, [[
 step
   ding 32
@@ -53,6 +53,25 @@ step
   talk Private Thorsen##738
   accept Jungle Secrets##215 |goto Stranglethorn Vale 40.34,8.44
 step
+  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Young Panthers.
+  kill Young Panther##683 |q 190 |goto Stranglethorn Vale 41.35,12.82
+step
+  note Kill 15 Kurzen Jungle Fighters.
+  kill Kurzen Jungle Fighter##937 |q 203 |goto Stranglethorn Vale 44.64,9.98
+step
+  note Bring 7 Jungle Remedies and 1 Venom Fern Extract to Sergeant Yohwa at the Rebel Camp.
+  collect Jungle Remedy##2633 |q 204/1 |goto Stranglethorn Vale 44.45,9.79 |tip {dropsfrom}Kurzen Medicine Man, Kurzen Headshrinker, Kurzen Witch Doctor
+  collect 1 Venom Fern Extract##2634 |q 204 |goto Stranglethorn Vale 44.1,9.54 |tip {dropsfrom}Kurzen Supplies
+step
+  talk Sir S. J. Erlgadin##718
+  turnin Panther Mastery##190 |goto Stranglethorn Vale 35.55,10.55
+step
+  talk Sergeant Yohwa##733
+  turnin The Second Rebellion##203 |goto Stranglethorn Vale 38.02,3.33
+step
+  talk Sergeant Yohwa##733
+  turnin Bad Medicine##204 |goto Stranglethorn Vale 38.02,3.33
+step
   note Speak with Lieutenant Doren at the Rebel Camp.
   talk Lieutenant Doren##469
   turnin Jungle Secrets##215 |goto Stranglethorn Vale 38.04,3.01
@@ -74,57 +93,20 @@ step
   click Bookie Herod's Strongbox##288
   accept The Spy Revealed!##329 |goto Stranglethorn Vale 49.62,7.56
 step
-  note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Young Panthers.
-  kill Young Panther##683 |q 190 |goto Stranglethorn Vale 41.35,12.82
-step
-  note Kill 15 Kurzen Jungle Fighters.
-  kill Kurzen Jungle Fighter##937 |q 203 |goto Stranglethorn Vale 44.64,9.98
-step
-  note Bring 7 Jungle Remedies and 1 Venom Fern Extract to Sergeant Yohwa at the Rebel Camp.
-  collect Jungle Remedy##2633 |q 204/1 |goto Stranglethorn Vale 44.45,9.79 |tip {dropsfrom}Kurzen Medicine Man, Kurzen Headshrinker, Kurzen Witch Doctor
-  collect 1 Venom Fern Extract##2634 |q 204 |goto Stranglethorn Vale 44.1,9.54 |tip {dropsfrom}Kurzen Supplies
-step
-  talk Sir S. J. Erlgadin##718
-  turnin Panther Mastery##190 |goto Stranglethorn Vale 35.55,10.55
-step
-  note Take the Muddy Note to Lieutenant Doren at the Rebel Camp.
-  talk Lieutenant Doren##469
-  turnin The Spy Revealed!##329 |goto Stranglethorn Vale 38.04,3.01
-step
-  talk Lieutenant Doren##469
-  accept Patrol Schedules##330 |goto Stranglethorn Vale 38.04,3.01
-step
-  note Speak with Corporal Sethman.
-  talk Corporal Sethman##1422
-  turnin Patrol Schedules##330 |goto Stranglethorn Vale 37.66,3.39
-step
-  talk Corporal Sethman##1422
-  accept Report to Doren##331 |goto Stranglethorn Vale 37.66,3.39
-step
-  note Speak with Lieutenant Doren.
-  talk Lieutenant Doren##469
-  turnin Report to Doren##331 |goto Stranglethorn Vale 38.04,3.01
-step
-  talk Sergeant Yohwa##733
-  turnin The Second Rebellion##203 |goto Stranglethorn Vale 38.02,3.33
-step
-  talk Sergeant Yohwa##733
-  turnin Bad Medicine##204 |goto Stranglethorn Vale 38.02,3.33
-step
   talk Sir S. J. Erlgadin##718
   accept Panther Mastery##191 |goto Stranglethorn Vale 35.55,10.55
 step
   talk Ajeck Rouack##717
   accept Tiger Mastery##187 |goto Stranglethorn Vale 35.62,10.62
 step
+  click Thoroughly Scavenged Supplies##661516
+  accept Anything of Value##97328 |goto Stranglethorn Vale 31.47,12.88
+step
   note Sir S. J. Erlgadin of Nesingwary's Expedition wants you to kill 10 Panthers.
   kill Panther##736 |q 191 |goto Stranglethorn Vale 30.4,12.4
 step
   talk Sir S. J. Erlgadin##718
   turnin Panther Mastery##191 |goto Stranglethorn Vale 35.55,10.55
-step
-  click Thoroughly Scavenged Supplies##661516
-  accept Anything of Value##97328 |goto Stranglethorn Vale 31.47,12.88
 step
   note Ajeck Rouack of Nesingwary's Expedition wants you to kill 10 Elder Stranglethorn Tigers.
   kill Elder Stranglethorn Tiger##1085 |q 187 |goto Stranglethorn Vale 33.53,18.31
@@ -150,8 +132,14 @@ step
   note Escort Zimmix Sputterspark away from the Ruins of Zul'Kunda then tell Wharfmaster Lozgil in Booty Bay of your successful rescue.
   goto Stranglethorn Vale 26.85,11.42 |tip Escort Zimmix Sputterspark to safety
 step
+  talk Sir S. J. Erlgadin##718
+  accept Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
+step
   talk Ajeck Rouack##717
   turnin Tiger Mastery##187 |goto Stranglethorn Vale 35.62,10.62
+step
+  talk Ajeck Rouack##717
+  accept Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
   talk Hemet Nesingwary##715
   turnin Raptor Mastery##194 |goto Stranglethorn Vale 35.66,10.81
@@ -168,15 +156,19 @@ step
   talk Wharfmaster Lozgil##4631
   turnin Zimmix's Great Escape##97331 |goto Stranglethorn Vale 26.35,73.56
 step
+  only level>=36
+  talk Wharfmaster Lozgil##4631
+  accept Twice Misplaced Trust##97332 |goto Stranglethorn Vale 26.35,73.56
+step
   only completed(1040)
   talk Caravaneer Ruzzgot##3945
   accept The Caravan Road##1041 |goto Stranglethorn Vale 27.37,74.08
 step
-  note {fp}Gyll
-  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
-step
   talk Drizzlik##2495
   accept Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
+step
+  note {fp}Gyll
+  goto Stranglethorn Vale 27.53,77.79 |tip {vendor}
 step
   talk Krazek##773
   accept Supplies to Private Thorsen##198 |goto Stranglethorn Vale 26.95,77.21
@@ -218,6 +210,34 @@ step
   note Bring 10 Singing Crystal Shards to Crank Fizzlebub.
   collect 10 Singing Crystal Shard##3918 |q 605 |goto Stranglethorn Vale 34.68,6.74 |tip {dropsfrom}Stone Maw Basilisk, Crystal Spine Basilisk, Cold Eye Basilisk
 step
+  note Take the Muddy Note to Lieutenant Doren at the Rebel Camp.
+  talk Lieutenant Doren##469
+  turnin The Spy Revealed!##329 |goto Stranglethorn Vale 38.04,3.01
+step
+  talk Lieutenant Doren##469
+  accept Patrol Schedules##330 |goto Stranglethorn Vale 38.04,3.01
+step
+  only not completed(94841) not completed(94895) not completed(94930) not haveq(94841) not haveq(94895) not haveq(94930) level>=36
+  click Lost Shipping Crate##658116
+  accept Lost Shipping Crate##93443 |goto Stranglethorn Vale 38,3
+step
+  talk Brother Nimetz##739
+  accept Kurzen's Mystery##207 |goto Stranglethorn Vale 37.83,3.56
+step
+  talk Sergeant Yohwa##733
+  accept Special Forces##574 |goto Stranglethorn Vale 38.02,3.33
+step
+  note Speak with Corporal Sethman.
+  talk Corporal Sethman##1422
+  turnin Patrol Schedules##330 |goto Stranglethorn Vale 37.66,3.39
+step
+  talk Corporal Sethman##1422
+  accept Report to Doren##331 |goto Stranglethorn Vale 37.66,3.39
+step
+  note Speak with Lieutenant Doren.
+  talk Lieutenant Doren##469
+  turnin Report to Doren##331 |goto Stranglethorn Vale 38.04,3.01
+step
   note Deliver the Miscellaneous Goblin Supplies to Private Thorsen.
   talk Private Thorsen##738
   turnin Supplies to Private Thorsen##198 |goto Stranglethorn Vale 40.34,8.44
@@ -240,11 +260,14 @@ step
   talk Drizzlik##2495
   turnin Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
 step
+  talk Drizzlik##2495
+  accept Some Assembly Required##577 |goto Stranglethorn Vale 28.29,77.59
+step
   talk Crank Fizzlebub##2498
   turnin Singing Blue Shards##605 |goto Stranglethorn Vale 27.12,77.21
 step
-  talk Drizzlik##2495
-  accept Some Assembly Required##577 |goto Stranglethorn Vale 28.29,77.59
+  talk Crank Fizzlebub##2498
+  accept Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
 step
   talk Krazek##773
   accept The Haunted Isle##616 |goto Stranglethorn Vale 26.95,77.21
@@ -281,24 +304,11 @@ step
   talk Corporal Kaleb##770
   turnin Return to Corporal Kaleb##622 |goto Stranglethorn Vale 37.74,3.3
 step
-  talk Ajeck Rouack##717
-  accept Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
-step
   talk Corporal Kaleb##770
   accept Krazek's Cookery##210 |goto Stranglethorn Vale 37.74,3.3
 step
-  talk Brother Nimetz##739
-  accept Kurzen's Mystery##207 |goto Stranglethorn Vale 37.83,3.56
-step
-  talk Sergeant Yohwa##733
-  accept Special Forces##574 |goto Stranglethorn Vale 38.02,3.33
-step
-  only not completed(94841) not completed(94895) not completed(94930) not haveq(94841) not haveq(94895) not haveq(94930) level>=36
-  click Lost Shipping Crate##658116
-  accept Lost Shipping Crate##93443 |goto Stranglethorn Vale 38,3
-step
-  talk Sir S. J. Erlgadin##718
-  accept Panther Mastery##192 |goto Stranglethorn Vale 35.55,10.55
+  talk Wendel Mathers##218230
+  accept The Cook in the Cage##97047 |goto Stranglethorn Vale 44.27,7.9
 step
   note Ajeck Rouack of Nesingwary's Expedition wants you to kill Sin'Dall and return with her paw.
   collect Paw of Sin'Dall##3879 |q 188 |goto Stranglethorn Vale 32.21,17.39 |tip {dropsfrom}Sin'Dall
@@ -311,9 +321,6 @@ step
 step
   note Bring 5 Snapjaw Crocolisks Skins to Drizzlik in Booty Bay.
   collect 5 Snapjaw Crocolisk Skin##4104 |q 577 |goto Stranglethorn Vale 40.74,22.18 |tip {dropsfrom}Snapjaw Crocolisk
-step
-  talk Wendel Mathers##218230
-  accept The Cook in the Cage##97047 |goto Stranglethorn Vale 44.27,7.9
 step
   note Kill 10 Kurzen Commandoes and 6 Kurzen Headshrinkers.
   kill Kurzen Commando##938 |q 574/1 |goto Stranglethorn Vale 45.93,7.9
@@ -342,6 +349,9 @@ step
 step
   talk Drizzlik##2495
   turnin Some Assembly Required##577 |goto Stranglethorn Vale 28.29,77.59
+step
+  talk "Sea Wolf" MacKinley##2501
+  accept Scaring Shaky##606 |goto Stranglethorn Vale 27.78,77.07
 step
   talk Baron Revilgaz##2496
   turnin The Stone of the Tides##578 |goto Stranglethorn Vale 27.23,76.87
@@ -390,6 +400,10 @@ step
 step
   talk Baron Revilgaz##2496
   accept Magical Analysis##602 |goto Stranglethorn Vale 27.23,76.87
+step
+  only level>=37
+  talk First Mate Crazz##2490
+  accept The Bloodsail Buccaneers##595 |goto Stranglethorn Vale 28.1,76.22
 step
   only level>=40
   talk Sir S. J. Erlgadin##718
@@ -473,20 +487,6 @@ step
   note Hemet Nesingwary wants you to kill 10 Jungle Stalkers.
   kill Jungle Stalker##687 |q 196 |goto Stranglethorn Vale 28.91,44.16
 step
-  only level>=37
-  talk First Mate Crazz##2490
-  accept The Bloodsail Buccaneers##595 |goto Stranglethorn Vale 28.1,76.22
-step
-  talk Crank Fizzlebub##2498
-  accept Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
-step
-  talk "Sea Wolf" MacKinley##2501
-  accept Scaring Shaky##606 |goto Stranglethorn Vale 27.78,77.07
-step
-  only level>=36
-  talk Wharfmaster Lozgil##4631
-  accept Twice Misplaced Trust##97332 |goto Stranglethorn Vale 26.35,73.56
-step
   only haveq(595)
   note First Mate Crazz wants you to check the cove north of Booty Bay.
   click Bloodsail Correspondence##2083
@@ -516,19 +516,19 @@ step
   talk First Mate Crazz##2490
   turnin The Bloodsail Buccaneers##597 |goto Stranglethorn Vale 28.1,76.22
 step
+  only completed(597) level>=37
+  talk First Mate Crazz##2490
+  accept The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 28.1,76.22
+step
   talk Crank Fizzlebub##2498
   turnin Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
-step
-  talk "Shaky" Phillipe##2502
-  turnin Scaring Shaky##606 |goto Stranglethorn Vale 26.9,73.59
 step
   only completed(597) level>=37
   talk Deeg##2488
   accept Up to Snuff##587 |goto Stranglethorn Vale 26.92,77.35
 step
-  only completed(597) level>=37
-  talk First Mate Crazz##2490
-  accept The Bloodsail Buccaneers##599 |goto Stranglethorn Vale 28.1,76.22
+  talk "Shaky" Phillipe##2502
+  turnin Scaring Shaky##606 |goto Stranglethorn Vale 26.9,73.59
 step
   talk "Shaky" Phillipe##2502
   accept Return to MacKinley##607 |goto Stranglethorn Vale 26.9,73.59

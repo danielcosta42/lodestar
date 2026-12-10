@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Un'Goro Crater (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Blasted Lands (50-55)",
-	rev = "65dc4626",
+	rev = "072ef163",
 }, [[
 step
   ding 49
@@ -15,6 +15,9 @@ step
 step
   note {fp}Gryfe
   goto Un'Goro Crater 45.23,5.83 |tip {vendor}
+step
+  talk Hol'anyee Marshal##9271
+  accept Alien Ecology##3883 |goto Un'Goro Crater 43.89,7.24
 step
   only level>=49
   talk Spark Nilminer##9272
@@ -40,6 +43,9 @@ step
   note Bring 8 Dinosaur Bones to Spark Nilminer in Un'Goro Crater.
   collect 8 Dinosaur Bone##11114 |q 3882 |goto Un'Goro Crater 32.66,73.52
 step
+  talk Muigin##9119
+  accept Muigin and Larion##4141 |goto Un'Goro Crater 42.94,9.64
+step
   only haveq(3882)
   talk Spark Nilminer##9272
   turnin Roll the Bones##3882 |goto Un'Goro Crater 43.5,7.42
@@ -52,12 +58,6 @@ step
   only haveq(4503)
   talk Shizzle##9998
   turnin Shizzle's Flyer##4503 |goto Un'Goro Crater 44.23,11.59
-step
-  talk Hol'anyee Marshal##9271
-  accept Alien Ecology##3883 |goto Un'Goro Crater 43.89,7.24
-step
-  talk Muigin##9119
-  accept Muigin and Larion##4141 |goto Un'Goro Crater 42.94,9.64
 step
   click A Wrecked Raft##161505
   accept It's a Secret to Everybody##3844 |goto Un'Goro Crater 63.02,68.6
@@ -105,17 +105,23 @@ step
   talk Linken##8737
   turnin It's a Secret to Everybody##3845 |goto Un'Goro Crater 44.66,8.1
 step
+  talk Linken##8737
+  accept It's a Secret to Everybody##3908 |goto Un'Goro Crater 44.66,8.1
+step
   talk Hol'anyee Marshal##9271
   turnin Alien Ecology##3883 |goto Un'Goro Crater 43.89,7.24
+step
+  click Beware of Pterrordax##174682
+  accept Beware of Pterrordax##4501 |goto Un'Goro Crater 43.53,8.44
 step
   talk Muigin##9119
   turnin Muigin and Larion##4141 |goto Un'Goro Crater 42.94,9.64
 step
-  talk Linken##8737
-  accept It's a Secret to Everybody##3908 |goto Un'Goro Crater 44.66,8.1
-step
   talk Muigin##9119
   accept A Visit to Gregan##4142 |goto Un'Goro Crater 42.94,9.64
+step
+  talk Karna Remtravel##9618
+  accept Chasing A-Me 01##4243 |goto Un'Goro Crater 46.38,13.44
 step
   talk Williden Marshal##9270
   accept Expedition Salvation##3881 |goto Un'Goro Crater 43.95,7.14
@@ -123,9 +129,6 @@ step
   only completed(4143)
   talk Muigin##9119
   accept Bloodpetal Sprouts##4144 |goto Un'Goro Crater 42.94,9.64
-step
-  talk Karna Remtravel##9618
-  accept Chasing A-Me 01##4243 |goto Un'Goro Crater 46.38,13.44
 step
   talk J.D. Collie##9117
   accept Crystals of Power##4284 |goto Un'Goro Crater 41.92,2.7
@@ -201,9 +204,6 @@ step
 step
   talk J.D. Collie##9117
   accept Making Sense of It##4321 |goto Un'Goro Crater 41.92,2.7
-step
-  click Beware of Pterrordax##174682
-  accept Beware of Pterrordax##4501 |goto Un'Goro Crater 43.53,8.44
 step
   note Speak with J.D. Collie in a moment.
   talk J.D. Collie##9117
@@ -334,6 +334,10 @@ step
   talk Gregan Brewspewer##7775
   turnin A Visit to Gregan##4142 |goto Feralas 45.12,25.57 |tip {turninat}Feralas
 step
+  only not completed(3787) not haveq(3787)
+  talk Innkeeper Shyria##7736
+  accept Jonespyre's Request##3788 |goto Feralas 30.97,43.49
+step
   talk Quintis Jonespyre##7879
   accept The Mystery of Morrowgrain##3791 |goto Feralas 32.45,43.79
 step
@@ -342,10 +346,6 @@ step
 step
   talk Quintis Jonespyre##7879
   turnin The Mystery of Morrowgrain##3791 |goto Feralas 32.45,43.79 |tip {turninat}Feralas
-step
-  only not completed(3787) not haveq(3787)
-  talk Innkeeper Shyria##7736
-  accept Jonespyre's Request##3788 |goto Feralas 30.97,43.49
 step
   only not completed(3787) not haveq(3787)
   note Speak with Quintis Jonespyre in Feathermoon Stronghold.

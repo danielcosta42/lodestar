@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Tanaris (50-54)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Azshara (48-56)",
-	rev = "f65ef16b",
+	rev = "1dae3de5",
 }, [[
 step
   ding 49
@@ -36,21 +36,24 @@ step
   click Uldum Pedestal##142343
   accept Return to Ironforge##2977 |goto Tanaris 37.63,81.4
 step
+  only completed(3380,3445)
+  talk Marvon Rivetseeker##7771
+  accept The Stone Circle##3444 |goto Tanaris 52.71,45.92
+step
   note Show Tooga the way back to his wife, Torta.
   talk Torta##6015 |q 1560 |goto Tanaris 66.58,25.67
 step
   talk Torta##6015
   turnin Tooga's Quest##1560 |goto Tanaris 66.58,25.67
 step
+  click Egg-O-Matic##142071
+  accept The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97
+step
   talk Tran'rek##7876
   accept Thistleshrub Valley##3362 |goto Tanaris 51.57,26.76
 step
   note {fp}Bera Stonehammer
   goto Tanaris 51.01,29.34 |tip {vendor}
-step
-  only completed(3380,3445)
-  talk Marvon Rivetseeker##7771
-  accept The Stone Circle##3444 |goto Tanaris 52.71,45.92
 step
   note Tran'rek in Gadgetzan wants you to kill 8 Gnarled Thistleshrubs and 8 Thistleshrub Rootshapers.
   kill Thistleshrub Rootshaper##5485 |q 3362/2 |goto Tanaris 29.69,66.35
@@ -61,9 +64,6 @@ step
 step
   talk Tran'rek##7876
   accept Super Sticky##4504 |goto Tanaris 51.57,26.76
-step
-  click Egg-O-Matic##142071
-  accept The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97
 step
   only completed(3380,3445)
   note Retrieve the Stone Circle from Marvon Rivetseeker's workshop in Ratchet.

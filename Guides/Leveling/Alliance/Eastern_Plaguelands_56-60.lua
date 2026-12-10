@@ -5,8 +5,12 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "25ea6908",
+	rev = "afe93aa1",
 }, [[
+step
+  only level>=55
+  talk Caretaker Alen##11038
+  accept The Restless Souls##5281 |goto Eastern Plaguelands 69.93,53.72
 step
   ding 55
 step
@@ -24,6 +28,11 @@ step
   only completed(98109)
   talk Adon##11706
   accept Stormwind's High Order##97987 |goto Eastern Plaguelands 50.92,11.48
+step
+  only haveq(5281)
+  note Find Egan. You only know that he was last seen around Stratholme.
+  talk Egan##11140
+  turnin The Restless Souls##5281 |goto Eastern Plaguelands 11.36,26.6
 step
   talk Augustus the Touched##12384
   accept Augustus' Receipt Book##6164 |goto Eastern Plaguelands 11.36,26.37
@@ -49,6 +58,9 @@ step
   only completed(5542) completed(5543) completed(5544)
   talk Tirion Fordring##1855
   accept Of Forgotten Memories##5781 |goto Eastern Plaguelands 5.16,35.57
+step
+  click Torn Scroll##177667
+  accept Hameya's Plea##6024 |goto Eastern Plaguelands 22.9,72.96
 step
   only completed(5542) completed(5543) completed(5544)
   note Travel to the Undercroft - at the southernmost section of the Eastern Plaguelands - and recover Taelan's Hammer. Return to Tirion Fordring upon completion of your objective.
@@ -108,6 +120,18 @@ step
   note Travel to Northdale, in the northeastern region of the Eastern Plaguelands, and recover the Symbol of Lost Honor. Return to Tirion Fordring upon completion of your objective.
   collect Symbol of Lost Honor##14625 |q 5845 |goto Eastern Plaguelands 62.53,26.81
 step
+  only level>=55
+  talk Korfax, Champion of the Light##16112
+  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
+step
+  only level>=55
+  talk Rohan the Assassin##16131
+  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
+  only level>=55
+  talk Huntsman Leopold##16132
+  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
+step
   talk Carlin Redpath##11063
   turnin Defenders of Darrowshire##5211 |goto Eastern Plaguelands 71.7,50.04
 step
@@ -127,13 +151,6 @@ step
   talk Tirion Fordring##1855
   accept Find Myranda##5861 |goto Eastern Plaguelands 5.16,35.57
 step
-  click Torn Scroll##177667
-  accept Hameya's Plea##6024 |goto Eastern Plaguelands 22.9,72.96
-step
-  only level>=55
-  talk Caretaker Alen##11038
-  accept The Restless Souls##5281 |goto Eastern Plaguelands 69.93,53.72
-step
   only completed(5464) level>=57
   talk Leonid Barthalomew the Revered##11036
   accept Soulbound Keepsake##5465 |goto Eastern Plaguelands 71.89,48.29
@@ -142,22 +159,10 @@ step
   talk Leonid Barthalomew the Revered##11036
   accept Betina Bigglezink##5531 |goto Eastern Plaguelands 71.89,48.29
 step
-  only level>=55
-  talk Huntsman Leopold##16132
-  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
-step
-  only level>=55
-  talk Rohan the Assassin##16131
-  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
-step
   only completed(5522) haveq(5531)
   note Bring the Frozen Eggs to Betina Bigglezink.
   talk Betina Bigglezink##11035
   turnin Betina Bigglezink##5531 |goto Eastern Plaguelands 71.66,49.94
-step
-  only level>=55
-  talk Korfax, Champion of the Light##16112
-  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
 step
   note Kill Infiltrator Hameya. Use his key on the Mound of Dirt behind the Undercroft.
   collect Hameya's Key##15767 |q 6024 |goto Eastern Plaguelands 61.96,11.11 |tip {dropsfrom}Infiltrator Hameya
@@ -165,11 +170,6 @@ step
   only haveq(9126)
   note Rohan the Assassin at Light's Hope Chapel in the Eastern Plaguelands wants 30 Bone Fragments.
   collect 30 Bone Fragments##22526 |q 9126 |goto Eastern Plaguelands 23.27,27.39 |tip {dropsfrom}Scourge Soldier, Cursed Mage, Scourge Warder
-step
-  only haveq(5281)
-  note Find Egan. You only know that he was last seen around Stratholme.
-  talk Egan##11140
-  turnin The Restless Souls##5281 |goto Eastern Plaguelands 11.36,26.6
 step
   only haveq(9124)
   note Huntsman Leopold at Light's Hope Chapel in the Eastern Plaguelands wants 30 Crypt Fiend Parts.

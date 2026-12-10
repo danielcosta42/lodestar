@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Un'Goro Crater (51-55)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Azshara (52-56)",
-	rev = "1277239f",
+	rev = "6e2c8e91",
 }, [[
 step
   ding 50
@@ -16,20 +16,29 @@ step
   talk Jes'rimon##8659
   accept Bone-Bladed Weapons##4300 |goto Orgrimmar 55.52,34.08
 step
+  talk J.D. Collie##9117
+  accept Crystals of Power##4284 |goto Un'Goro Crater 41.92,2.7
+step
   note {fp}Gryfe
   goto Un'Goro Crater 45.23,5.83 |tip {vendor}
-step
-  talk Spark Nilminer##9272
-  accept Roll the Bones##3882 |goto Un'Goro Crater 43.5,7.42
 step
   talk Shizzle##9998
   accept Shizzle's Flyer##4503 |goto Un'Goro Crater 44.23,11.59
 step
+  talk Spark Nilminer##9272
+  accept Roll the Bones##3882 |goto Un'Goro Crater 43.5,7.42
+step
   talk Hol'anyee Marshal##9271
   accept Alien Ecology##3883 |goto Un'Goro Crater 43.89,7.24
 step
+  talk Williden Marshal##9270
+  accept Expedition Salvation##3881 |goto Un'Goro Crater 43.95,7.14
+step
   talk Larion##9118
   accept Larion and Muigin##4145 |goto Un'Goro Crater 45.54,8.72
+step
+  talk Karna Remtravel##9618
+  accept Chasing A-Me 01##4243 |goto Un'Goro Crater 46.38,13.44
 step
   note Hunt 5 Bloodpetal Lashers, 5 Bloodpetal Threshers, 5 Bloodpetal Flayers and 5 Bloodpetal Trappers for Larion at Marshal's Refuge.
   kill Bloodpetal Lasher##6509 |q 4145/1 |goto Un'Goro Crater 67.79,31.77
@@ -53,6 +62,9 @@ step
 step
   click A Small Pack##161504
   accept It's a Secret to Everybody##3845 |goto Un'Goro Crater 63.11,69.06
+step
+  talk Torwa Pathfinder##9619
+  accept The Fare of Lar'korwi##4290 |goto Un'Goro Crater 71.64,75.96
 step
   note Examine the items inside the pack and bring them to their owner.
   collect Large Compass##11104 |q 3845/1
@@ -111,27 +123,18 @@ step
   talk Larion##9118
   turnin Larion and Muigin##4145 |goto Un'Goro Crater 45.54,8.72
 step
+  talk Larion##9118
+  accept Marvon's Workshop##4147 |goto Un'Goro Crater 45.54,8.72
+step
   talk Shizzle##9998
   turnin Shizzle's Flyer##4503 |goto Un'Goro Crater 44.23,11.59
 step
   talk Linken##8737
   accept It's a Secret to Everybody##3908 |goto Un'Goro Crater 44.66,8.1
 step
-  talk Larion##9118
-  accept Marvon's Workshop##4147 |goto Un'Goro Crater 45.54,8.72
-step
-  talk Williden Marshal##9270
-  accept Expedition Salvation##3881 |goto Un'Goro Crater 43.95,7.14
-step
   only completed(4146)
   talk Larion##9118
   accept Bloodpetal Zapper##4148 |goto Un'Goro Crater 45.54,8.72
-step
-  talk Karna Remtravel##9618
-  accept Chasing A-Me 01##4243 |goto Un'Goro Crater 46.38,13.44
-step
-  talk J.D. Collie##9117
-  accept Crystals of Power##4284 |goto Un'Goro Crater 41.92,2.7
 step
   note Find A-Me 01 in Un'Goro Crater.
   talk A-Me 01##9623
@@ -171,9 +174,6 @@ step
 step
   note Discover the location of the Eastern Crystal Pylon in Un'Goro Crater.
   click Eastern Crystal Pylon##164957 |q 4287 |goto Un'Goro Crater 77.16,49.98
-step
-  talk Torwa Pathfinder##9619
-  accept The Fare of Lar'korwi##4290 |goto Un'Goro Crater 71.64,75.96
 step
   note Find the carcass of Lar'korwi's freshest kill and steal a Piece of Threshadon Carcass before returning to Torwa Pathfinder in Un'Goro Crater.
   collect Piece of Threshadon Carcass##11504 |q 4290 |goto Un'Goro Crater 68.74,56.71 |tip {dropsfrom}Fresh Threshadon Carcass

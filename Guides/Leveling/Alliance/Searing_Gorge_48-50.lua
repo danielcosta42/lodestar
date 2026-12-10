@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Searing Gorge (48-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Teldrassil (48-55)",
-	rev = "69286f39",
+	rev = "7739e680",
 }, [[
 step
   ding 46
@@ -22,6 +22,9 @@ step
   talk Kalaran Windblade##8479
   accept The Flawless Flame##3442 |goto Searing Gorge 39.06,38.99
 step
+  talk Dorius Stonetender##8284
+  accept Suntara Stones##3367 |goto Searing Gorge 63.92,60.99
+step
   only hasitem(11818)
   use Grimesilt Outhouse Key##11818 |tip It starts the quest.
   accept The Key to Freedom##4451
@@ -34,9 +37,6 @@ step
   only level>=48
   kill Margol the Rager##5833 |goto Searing Gorge 73.52,82.31 |elite |tip Loot the quest item here — it starts the quest.
   accept The Horn of the Beast##3181 |goto Searing Gorge 73.52,82.31
-step
-  talk Dorius Stonetender##8284
-  accept Suntara Stones##3367 |goto Searing Gorge 63.92,60.99
 step
   note Help Dorius get back to Ironforge.
   goto Searing Gorge 74.47,19.44 |tip Dorius Escort
@@ -74,6 +74,9 @@ step
 step
   talk Hansel Heavyhands##14627
   turnin Incendosaurs? Whateverosaur is More Like It##7727 |goto Searing Gorge 38.58,27.81
+step
+  talk Master Smith Burninate##14624
+  accept What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   talk Kalaran Windblade##8479
   turnin The Flawless Flame##3442 |goto Searing Gorge 39.06,38.99
@@ -120,9 +123,6 @@ step
   only level>=50
   click Wanted/Missing/Lost & Found##179827
   accept WANTED: Overseer Maltorius##7701 |goto Searing Gorge 37.65,26.47
-step
-  talk Master Smith Burninate##14624
-  accept What the Flux?##7722 |goto Searing Gorge 38.8,28.51
 step
   talk Zamael Lunthistle##8436
   accept Prayer to Elune##3377 |goto Searing Gorge 29.57,26.29

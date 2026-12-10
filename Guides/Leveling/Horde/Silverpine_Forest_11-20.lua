@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "458a4769",
+	rev = "817ff545",
 }, [[
 step
   ding 10
@@ -71,21 +71,21 @@ step
   talk Dalar Dawnweaver##1938
   turnin Prove Your Worth##421 |goto Silverpine Forest 44.2,39.81
 step
+  talk Dalar Dawnweaver##1938
+  accept Arugal's Folly##422 |goto Silverpine Forest 44.2,39.81
+step
   only haveq(429)
   talk Apothecary Renferrel##1937
   turnin Wild Hearts##429 |goto Silverpine Forest 42.8,40.86
+step
+  only completed(429)
+  talk Apothecary Renferrel##1937
+  accept Return to Quinn##430 |goto Silverpine Forest 42.8,40.86
 step
   only haveq(449)
   note Bring the Deathstalker Report to High Executor Hadrec at the Sepulcher.
   talk High Executor Hadrec##1952
   turnin The Deathstalkers' Report##449 |goto Silverpine Forest 43.42,40.86
-step
-  talk Dalar Dawnweaver##1938
-  accept Arugal's Folly##422 |goto Silverpine Forest 44.2,39.81
-step
-  only completed(429)
-  talk Apothecary Renferrel##1937
-  accept Return to Quinn##430 |goto Silverpine Forest 42.8,40.86
 step
   only completed(449)
   talk High Executor Hadrec##1952
@@ -122,6 +122,9 @@ step
   talk Dalar Dawnweaver##1938
   turnin Arugal's Folly##422 |goto Silverpine Forest 44.2,39.81
 step
+  talk Dalar Dawnweaver##1938
+  accept Arugal's Folly##423 |goto Silverpine Forest 44.2,39.81
+step
   only haveq(91920)
   talk Apothecary Renferrel##1937
   turnin Wild Eyes##91920 |goto Silverpine Forest 42.8,40.86
@@ -129,9 +132,6 @@ step
   only completed(91920)
   talk Apothecary Renferrel##1937
   accept Return to Quinn (Again)##91921 |goto Silverpine Forest 42.8,40.86
-step
-  talk Dalar Dawnweaver##1938
-  accept Arugal's Folly##423 |goto Silverpine Forest 44.2,39.81
 step
   talk High Executor Hadrec##1952
   accept The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
@@ -166,11 +166,11 @@ step
   talk Dalar Dawnweaver##1938
   turnin Arugal's Folly##423 |goto Silverpine Forest 44.2,39.81
 step
-  talk High Executor Hadrec##1952
-  turnin The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
-step
   talk Dalar Dawnweaver##1938
   accept Arugal's Folly##424 |goto Silverpine Forest 44.2,39.81
+step
+  talk High Executor Hadrec##1952
+  turnin The Dead Fields##437 |goto Silverpine Forest 43.42,40.86
 step
   note {fp}Karos Razok
   goto Silverpine Forest 45.62,42.6 |tip {vendor}
@@ -236,6 +236,9 @@ step
   turnin Dalaran's Intentions##482 |goto Silverpine Forest 43.98,40.93
 step
   talk Shadow Priest Allister##2121
+  accept Watching the Roads##95981 |goto Silverpine Forest 43.98,40.93
+step
+  talk Shadow Priest Allister##2121
   accept Ambermill Investigations##479 |goto Silverpine Forest 43.98,40.93
 step
   note Go to the Decrepit Ferry.
@@ -299,9 +302,6 @@ step
   only completed(461)
   click Dusty Shelf##112888
   accept Wand to Bethor##491 |goto Silverpine Forest 65.36,24.81
-step
-  talk Shadow Priest Allister##2121
-  accept Watching the Roads##95981 |goto Silverpine Forest 43.98,40.93
 step
   only completed(99)
   talk Dalar Dawnweaver##1938

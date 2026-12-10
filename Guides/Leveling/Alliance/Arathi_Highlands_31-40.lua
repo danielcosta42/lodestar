@@ -5,8 +5,23 @@ ns:RegisterGuide("Leveling/Alliance/Arathi Highlands (31-40)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Desolace (33-40)",
-	rev = "62cec9d0",
+	rev = "e343c879",
 }, [[
+step
+  collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
+  accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
+step
+  only level>=30
+  talk Apprentice Kryten##2788
+  accept Worth Its Weight in Gold##691 |goto Arathi Highlands 46.2,47.75
+step
+  only level>=36
+  talk Captain Nials##2700
+  accept The Riverglades Report##95315 |goto Arathi Highlands 45.83,47.56
+step
+  only level>=30
+  talk Captain Nials##2700
+  accept Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
 step
   ding 30
 step
@@ -22,13 +37,6 @@ step
   talk Skuerto##2789
   turnin Malin's Request##690 |goto Arathi Highlands 46.65,47.01
 step
-  only level>=30
-  talk Captain Nials##2700
-  accept Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
-step
-  collect Waterlogged Letter##2656 |goto Arathi Highlands 44.29,92.88 |tip Loot the quest item here — it starts the quest.
-  accept Sully Balloo's Letter##637 |goto Arathi Highlands 44.29,92.88
-step
   only haveq(681)
   note Kill 10 Syndicate Highwaymen and 6 Syndicate Mercenaries.
   kill Syndicate Highwayman##2586 |q 681/1 |goto Arathi Highlands 30.97,29.79
@@ -38,15 +46,19 @@ step
   talk Captain Nials##2700
   turnin Northfold Manor##681 |goto Arathi Highlands 45.83,47.56
 step
-  only level>=30
-  talk Apprentice Kryten##2788
-  accept Worth Its Weight in Gold##691 |goto Arathi Highlands 46.2,47.75
+  only completed(681) level>=37
+  talk Captain Nials##2700
+  accept Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
 step
   only haveq(691)
   note Find 10 Witherbark Tusks, 4 Witherbark Medicine Pouches and a Shadow Hunter Knife for Apprentice Kryten at Refuge Pointe.
   collect 10 Witherbark Tusk##4503 |q 691/1 |goto Arathi Highlands 35.1,46.16 |tip {dropsfrom}Witherbark Troll, Witherbark Shadowcaster, Witherbark Axe Thrower
   collect 4 Witherbark Medicine Pouch##4522 |q 691/2 |goto Arathi Highlands 69.34,68.69 |tip {dropsfrom}Witherbark Witch Doctor
   collect Shadow Hunter Knife##5040 |q 691 |goto Arathi Highlands 67.53,80.51 |tip {dropsfrom}Witherbark Shadow Hunter
+step
+  only completed(659) level>=30
+  talk Quae##2712
+  accept Hints of a New Plague?##658 |goto Arathi Highlands 60.18,53.85
 step
   only Rogue completed(96783)
   click Syndicate Footlocker##656157
@@ -55,10 +67,6 @@ step
   only haveq(691)
   talk Apprentice Kryten##2788
   turnin Worth Its Weight in Gold##691 |goto Arathi Highlands 46.2,47.75
-step
-  only completed(659) level>=30
-  talk Quae##2712
-  accept Hints of a New Plague?##658 |goto Arathi Highlands 60.18,53.85
 step
   only completed(659) haveq(658)
   note Find the Forsaken Courier and bring back her Sealed Folder to Quae near the Go'Shek Farm.
@@ -109,9 +117,9 @@ step
   click Iridescent Shards##2701
   accept Stones of Binding##651 |goto Arathi Highlands 84.31,30.95
 step
-  only completed(681) level>=37
-  talk Captain Nials##2700
-  accept Stromgarde Badges##682 |goto Arathi Highlands 45.83,47.56
+  only completed(691)
+  talk Skuerto##2789
+  accept Wand over Fist##693 |goto Arathi Highlands 46.65,47.01
 step
   only Rogue completed(96783)
   note While disguised as a member of the Syndicate, find someone inside Stromgarde Keep who knows about the secret deal.
@@ -172,10 +180,6 @@ step
   only level>=39
   click Wanted Board##2713
   accept WANTED: Marez Cowl##684 |goto Arathi Highlands 46.04,47.76
-step
-  only completed(691)
-  talk Skuerto##2789
-  accept Wand over Fist##693 |goto Arathi Highlands 46.65,47.01
 step
   only haveq(693)
   note Find Trelane's Wand of Invocation and return it to Skuerto at Refuge Pointe.
@@ -333,10 +337,6 @@ step
   only haveq(696)
   talk Skuerto##2789
   turnin Attack on the Tower##696 |goto Arathi Highlands 46.65,47.01
-step
-  only level>=36
-  talk Captain Nials##2700
-  accept The Riverglades Report##95315 |goto Arathi Highlands 45.83,47.56
 step
   only completed(696)
   talk Skuerto##2789

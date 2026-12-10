@@ -5,16 +5,16 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "80a61ba7",
+	rev = "9bd65bbc",
 }, [[
-step
-  only level>=1
-  talk Grull Hawkwind##2980
-  accept The Hunt Begins##747 |goto Mulgore 44.47,77.5
 step
   only level>=1
   talk Chief Hawkwind##2981
   accept A Humble Task##752 |goto Mulgore 43.89,76.66
+step
+  only level>=1
+  talk Grull Hawkwind##2980
+  accept The Hunt Begins##747 |goto Mulgore 44.47,77.5
 step
   only haveq(752)
   note Chief Hawkwind wants you to search for his mother near the water well to the southeast of Camp Narache.
@@ -37,25 +37,25 @@ step
   talk Grull Hawkwind##2980
   turnin The Hunt Begins##747 |goto Mulgore 44.47,77.5
 step
-  only haveq(753)
-  talk Chief Hawkwind##2981
-  turnin A Humble Task##753 |goto Mulgore 43.89,76.66
-step
-  only completed(747)
+  only Tauren Hunter completed(747)
   talk Grull Hawkwind##2980
-  accept The Hunt Continues##750 |goto Mulgore 44.47,77.5
-step
-  only completed(753)
-  talk Chief Hawkwind##2981
-  accept Rites of the Earthmother##755 |goto Mulgore 43.89,76.66
+  accept Etched Note##3092 |goto Mulgore 44.47,77.5
 step
   only Tauren Warrior completed(747)
   talk Grull Hawkwind##2980
   accept Simple Note##3091 |goto Mulgore 44.47,77.5
 step
-  only Tauren Hunter completed(747)
+  only completed(747)
   talk Grull Hawkwind##2980
-  accept Etched Note##3092 |goto Mulgore 44.47,77.5
+  accept The Hunt Continues##750 |goto Mulgore 44.47,77.5
+step
+  only haveq(753)
+  talk Chief Hawkwind##2981
+  turnin A Humble Task##753 |goto Mulgore 43.89,76.66
+step
+  only completed(753)
+  talk Chief Hawkwind##2981
+  accept Rites of the Earthmother##755 |goto Mulgore 43.89,76.66
 step
   only Tauren Shaman completed(747)
   talk Grull Hawkwind##2980
@@ -85,6 +85,9 @@ step
   talk Gart Mistrunner##3060
   turnin Verdant Note##3094 |goto Mulgore 44.65,76.55
 step
+  talk Antur Fallow##6775
+  accept A Task Unfinished##1656 |goto Mulgore 39.16,81.24
+step
   only haveq(755)
   note Travel to Seer Graytongue who lives in the hills directly south of Camp Narache.
   talk Seer Graytongue##2982
@@ -98,18 +101,6 @@ step
   note Grull Hawkwind in Camp Narache wants you to bring him 10 Mountain Cougar Pelts.
   collect 10 Mountain Cougar Pelt##4742 |q 750 |goto Mulgore 47.51,88.11 |tip {dropsfrom}Mountain Cougar
 step
-  only completed(755)
-  talk Seer Graytongue##2982
-  accept Grace of An'she and Mu'sha##95805 |goto Mulgore 42.54,90.13
-step
-  only haveq(95805)
-  note Carry the Smoldering Incense to the shrine of An'she and Mu'sha in the southeastern hills before the incense burns to ash in ten minutes!
-  click Ritual Fire##660739
-  turnin Grace of An'she and Mu'sha##95805 |goto Mulgore 56.61,88.7
-step
-  talk Antur Fallow##6775
-  accept A Task Unfinished##1656 |goto Mulgore 39.16,81.24
-step
   only haveq(750)
   talk Grull Hawkwind##2980
   turnin The Hunt Continues##750 |goto Mulgore 44.47,77.5
@@ -120,6 +111,15 @@ step
 step
   talk Brave Windfeather##3209
   accept Break Sharptusk!##3376 |goto Mulgore 44.18,77.03
+step
+  only completed(755)
+  talk Seer Graytongue##2982
+  accept Grace of An'she and Mu'sha##95805 |goto Mulgore 42.54,90.13
+step
+  only haveq(95805)
+  note Carry the Smoldering Incense to the shrine of An'she and Mu'sha in the southeastern hills before the incense burns to ash in ten minutes!
+  click Ritual Fire##660739
+  turnin Grace of An'she and Mu'sha##95805 |goto Mulgore 56.61,88.7
 step
   collect Dirt-stained Map##3076 |goto Mulgore 59.8,82.2 |tip Loot the quest item here — it starts the quest.
   accept Attack on Camp Narache##781 |goto Mulgore 59.8,82.2
@@ -134,6 +134,10 @@ step
 step
   note Bring the head of Chief Sharptusk Thornmantle to Brave Windfeather in Red Cloud Mesa.
   collect Chief Sharptusk Thornmantle's Head##10459 |q 3376 |goto Mulgore 61.02,78 |tip {dropsfrom}Chief Sharptusk Thornmantle
+step
+  only Shaman not completed(1516) not completed(92466) not haveq(1516) not haveq(92466)
+  talk Seer Ravenfeather##5888
+  accept Call of Earth##1519 |goto Mulgore 44.35,76.77
 step
   only haveq(757)
   talk Chief Hawkwind##2981
@@ -153,10 +157,6 @@ step
   only completed(757)
   talk Chief Hawkwind##2981
   accept Rites of the Earthmother##763 |goto Mulgore 43.89,76.66
-step
-  only Shaman not completed(1516) not completed(92466) not haveq(1516) not haveq(92466)
-  talk Seer Ravenfeather##5888
-  accept Call of Earth##1519 |goto Mulgore 44.35,76.77
 step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96638) not completed(96652) not completed(96656) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96656) completed(757)
   talk Chief Hawkwind##2981
@@ -187,10 +187,17 @@ step
   talk Innkeeper Kauth##6747
   turnin A Task Unfinished##1656 |goto Mulgore 45.93,64.16
 step
+  only not completed(95998) not completed(96101) not completed(96604) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96606) not haveq(96607) not haveq(96608)
+  talk Kaga Wildhoof##265810
+  accept The Great Outdoors##96605 |goto Mulgore 46.13,67.4
+step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96638) not completed(96652) not completed(96656) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96656) haveq(96659)
   note Deliver the Supply Bundle to Kaga Wildhoof near Bloodhoof Village.
   talk Kaga Wildhoof##265810
   turnin The Adventurer##96659 |goto Mulgore 46.13,67.4
+step
+  talk Baine Bloodhoof##2993
+  accept Rite of Vision##767 |goto Mulgore 46.67,63.38
 step
   only haveq(763)
   note Take the Totem of Hawkwind to Baine Bloodhoof in Bloodhoof Village. Follow the road out of Camp Narache.
@@ -201,11 +208,11 @@ step
   talk Mull Thunderhorn##2948
   accept Poison Water##748 |goto Mulgore 47.52,63.58
 step
+  talk Krang Stonehoof##3063
+  accept Sparring Match##99108 |goto Mulgore 48.35,63.74
+step
   talk Harken Windtotem##2947
   accept Swoop Hunting##761 |goto Mulgore 47.67,62.68
-step
-  talk Baine Bloodhoof##2993
-  accept Rite of Vision##767 |goto Mulgore 46.67,63.38
 step
   note Speak with Zarlman Two-Moons in Bloodhoof Village.
   talk Zarlman Two-Moons##3054
@@ -218,15 +225,14 @@ step
   talk Yaw Sharpmane##3065
   accept Chakuyak##96130 |goto Mulgore 46.93,59.65
 step
-  only not completed(95998) not completed(96101) not completed(96604) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96606) not haveq(96607) not haveq(96608)
-  talk Kaga Wildhoof##265810
-  accept The Great Outdoors##96605 |goto Mulgore 46.13,67.4
-step
-  talk Krang Stonehoof##3063
-  accept Sparring Match##99108 |goto Mulgore 48.35,63.74
-step
   talk Ahab Wheathoof##277182
   accept Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
+step
+  talk Maur Raincaller##3055
+  accept Mazzranache##766 |goto Mulgore 46.23,60.8
+step
+  talk Ruul Eagletalon##2985
+  accept Dangers of the Windfury##743 |goto Mulgore 46.54,64.94
 step
   only not completed(95998) not completed(96101) not completed(96604) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96606) not haveq(96607) not haveq(96608)
   note Sit near Kaga's Basic Campfire and wait until you receive the Boosted Rest buff.
@@ -252,17 +258,11 @@ step
   talk Ahab Wheathoof##277182
   turnin Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
 step
-  talk Ruul Eagletalon##2985
-  accept Dangers of the Windfury##743 |goto Mulgore 46.54,64.94
-step
   talk Baine Bloodhoof##2993
   accept Sharing the Land##745 |goto Mulgore 46.67,63.38
 step
   talk Baine Bloodhoof##2993
   accept Dwarven Digging##746 |goto Mulgore 46.67,63.38
-step
-  talk Maur Raincaller##3055
-  accept Mazzranache##766 |goto Mulgore 46.23,60.8
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96658) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96658)
   note Speak with Pyall Silentstride in Bloodhoof Village to learn to become a cook.
@@ -294,8 +294,15 @@ step
   talk Mull Thunderhorn##2948
   turnin Poison Water##748 |goto Mulgore 47.52,63.58
 step
+  only Tauren
+  talk Mull Thunderhorn##2948
+  accept Winterhoof Cleansing##754 |goto Mulgore 47.52,63.58
+step
   talk Harken Windtotem##2947
   turnin Swoop Hunting##761 |goto Mulgore 47.67,62.68
+step
+  talk Brave Wildrunner##3222
+  accept Longwalker Malah##99079 |goto Mulgore 46.68,63.83
 step
   talk Maur Raincaller##3055
   turnin Mazzranache##766 |goto Mulgore 46.23,60.8
@@ -304,19 +311,12 @@ step
   talk Yaw Sharpmane##3065
   turnin Chakuyak##96130 |goto Mulgore 46.93,59.65
 step
-  only Tauren
-  talk Mull Thunderhorn##2948
-  accept Winterhoof Cleansing##754 |goto Mulgore 47.52,63.58
-step
-  talk Brave Wildrunner##3222
-  accept Longwalker Malah##99079 |goto Mulgore 46.68,63.83
+  talk Morin Cloudstalker##2988
+  accept The Ravaged Caravan##749 |goto Mulgore 54.76,64.27
 step
   note Find Longwalker Malah Longwind east of Bloodhoof Village, near the edge of Mulgore.
   talk Malah Longwind##275789
   turnin Longwalker Malah##99079 |goto Mulgore 57.62,63.18
-step
-  talk Morin Cloudstalker##2988
-  accept The Ravaged Caravan##749 |goto Mulgore 54.76,64.27
 step
   talk Malah Longwind##275789
   accept Grim Tidings##99081 |goto Mulgore 57.62,63.18
@@ -329,13 +329,13 @@ step
   talk Mull Thunderhorn##2948
   turnin Winterhoof Cleansing##754 |goto Mulgore 47.52,63.58
 step
-  note Bring Longwalker Malah's Report to Brave Wildrunner in Bloodhoof Village.
-  talk Brave Wildrunner##3222
-  turnin Grim Tidings##99081 |goto Mulgore 46.68,63.83
-step
   only Tauren
   talk Mull Thunderhorn##2948
   accept Thunderhorn Totem##756 |goto Mulgore 47.52,63.58
+step
+  note Bring Longwalker Malah's Report to Brave Wildrunner in Bloodhoof Village.
+  talk Brave Wildrunner##3222
+  turnin Grim Tidings##99081 |goto Mulgore 46.68,63.83
 step
   only not Orc not Troll not Skyborne
   talk Brave Wildrunner##3222
@@ -366,15 +366,15 @@ step
   talk Mull Thunderhorn##2948
   turnin Thunderhorn Totem##756 |goto Mulgore 47.52,63.58
 step
+  only Tauren
+  talk Mull Thunderhorn##2948
+  accept Thunderhorn Cleansing##758 |goto Mulgore 47.52,63.58
+step
   talk Zarlman Two-Moons##3054
   turnin Rite of Vision##771 |goto Mulgore 46.88,61.19
 step
   talk Zarlman Two-Moons##3054
   accept Rite of Vision##772 |goto Mulgore 46.88,61.19
-step
-  only Tauren
-  talk Mull Thunderhorn##2948
-  accept Thunderhorn Cleansing##758 |goto Mulgore 47.52,63.58
 step
   note Return the Venture Co. Documents to Morin Cloudstalker near Bloodhoof Village.
   talk Morin Cloudstalker##2988
@@ -435,6 +435,10 @@ step
   talk Ruul Eagletalon##2985
   turnin Dangers of the Windfury##743 |goto Mulgore 46.54,64.94
 step
+  only not Orc not Skyborne not Troll
+  talk Baine Bloodhoof##2993
+  accept Drive Them Out##99080 |goto Mulgore 46.67,63.38
+step
   talk Baine Bloodhoof##2993
   turnin Sharing the Land##745 |goto Mulgore 46.67,63.38
 step
@@ -449,9 +453,9 @@ step
   talk Mull Thunderhorn##2948
   accept Wildmane Totem##759 |goto Mulgore 47.52,63.58
 step
-  only not Orc not Skyborne not Troll
-  talk Baine Bloodhoof##2993
-  accept Drive Them Out##99080 |goto Mulgore 46.67,63.38
+  only Warrior not completed(1819) not haveq(1819)
+  talk Krang Stonehoof##3063
+  accept Veteran Uzzek##1505 |goto Mulgore 48.35,63.74
 step
   talk Morin Cloudstalker##2988
   turnin The Venture Co.##764 |goto Mulgore 54.76,64.27
@@ -500,13 +504,13 @@ step
   talk Mull Thunderhorn##2948
   turnin Wildmane Totem##759 |goto Mulgore 47.52,63.58
 step
-  only not Orc not Skyborne not Troll
-  talk Baine Bloodhoof##2993
-  turnin Drive Them Out##99080 |goto Mulgore 46.67,63.38
-step
   only Tauren
   talk Mull Thunderhorn##2948
   accept Wildmane Cleansing##760 |goto Mulgore 47.52,63.58
+step
+  only not Orc not Skyborne not Troll
+  talk Baine Bloodhoof##2993
+  turnin Drive Them Out##99080 |goto Mulgore 46.67,63.38
 step
   only not Orc not Skyborne not Troll
   talk Baine Bloodhoof##2993
@@ -515,10 +519,6 @@ step
   only not completed(844) not haveq(844)
   talk Skorn Whitecloud##3052
   accept The Hunter's Way##861 |goto Mulgore 46.03,63.44
-step
-  only Warrior not completed(1819) not haveq(1819)
-  talk Krang Stonehoof##3063
-  accept Veteran Uzzek##1505 |goto Mulgore 48.35,63.74
 step
   only Shaman not completed(1522) not completed(1523) not completed(2983) not haveq(1522) not haveq(1523) not haveq(2983)
   talk Narm Skychaser##3066

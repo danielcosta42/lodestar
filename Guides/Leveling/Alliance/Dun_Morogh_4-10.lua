@@ -5,16 +5,16 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (4-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "97efc063",
+	rev = "41866c7f",
 }, [[
-step
-  only level>=1
-  talk Sten Stoutarm##658
-  accept Dwarven Outfitters##179 |goto Dun Morogh 29.93,71.2
 step
   only level>=1
   talk Talin Keeneye##714
   accept The Boar Hunter##183 |goto Dun Morogh 22.6,71.43
+step
+  only level>=1
+  talk Sten Stoutarm##658
+  accept Dwarven Outfitters##179 |goto Dun Morogh 29.93,71.2
 step
   only haveq(179)
   note Sten Stoutarm would like 8 pieces of Tough Wolf Meat.
@@ -208,6 +208,10 @@ step
   talk Mountaineer Thalos##1965
   turnin Senir's Observations##282 |goto Dun Morogh 33.48,71.84
 step
+  only not completed(287) not completed(96627) not completed(96630) not completed(96638) not completed(96652) not completed(96656) not completed(96659) not haveq(287) not haveq(96627) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96656) not haveq(96659)
+  talk Mountaineer Thalos##1965
+  accept The Adventurer##96628 |goto Dun Morogh 33.48,71.84
+step
   only not completed(287) not haveq(287)
   talk Mountaineer Thalos##1965
   accept Senir's Observations##420 |goto Dun Morogh 33.48,71.84
@@ -218,19 +222,15 @@ step
   talk Felix Whindlebolt##8416
   accept A Refugee's Quandary##3361 |goto Dun Morogh 28.55,67.64
 step
+  talk Grund Drokda##2756
+  accept Grund and Gozwin##97277 |goto Dun Morogh 28.67,67.52
+step
   talk Durnan Furcutter##836
   accept Bring Back the Mug##3365 |goto Dun Morogh 28.77,66.37
 step
   only Dwarf Shaman not completed(1516) not completed(1519) not completed(92466) not haveq(1516) not haveq(1519) not haveq(92466)
   talk Teo Hammerstorm##257446
   accept Call of Earth##94373 |goto Dun Morogh 28.79,66.18
-step
-  only not completed(287) not completed(96627) not completed(96630) not completed(96638) not completed(96652) not completed(96656) not completed(96659) not haveq(287) not haveq(96627) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96656) not haveq(96659)
-  talk Mountaineer Thalos##1965
-  accept The Adventurer##96628 |goto Dun Morogh 33.48,71.84
-step
-  talk Grund Drokda##2756
-  accept Grund and Gozwin##97277 |goto Dun Morogh 28.67,67.52
 step
   note Find Grund and Gozwin's camp in the hills to the northwest. Recover Gozwin's Mechanic's Log and kill the Snow Leopard Prowler.
   kill Snow Leopard Prowler##269075 |q 97277 |goto Dun Morogh 27.37,62.86
@@ -294,24 +294,27 @@ step
   talk Maxan Anvol##1226
   turnin In Favor of the Light##5626 |goto Dun Morogh 47.34,52.19
 step
+  only not Human not NightElf not Skyborne not completed(95998) not completed(96101) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607)
+  talk Eric Brighthammer##265813
+  accept The Great Outdoors##96608 |goto Dun Morogh 46.7,53.94
+step
   only not completed(287) not completed(96627) not completed(96630) not completed(96638) not completed(96652) not completed(96656) not completed(96659) not haveq(287) not haveq(96627) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96656) not haveq(96659)
   note Deliver the Supply Bundle to Eric Brighthammer near Kharanos.
   talk Eric Brighthammer##265813
   turnin The Adventurer##96628 |goto Dun Morogh 46.7,53.94
 step
+  talk Tognus Flintfire##1241
+  accept Flintfire's Shipment##98321 |goto Dun Morogh 45.34,51.94
+step
   talk Tharek Blackstone##1872
   accept Tools for Steelgrill##400 |goto Dun Morogh 46.02,51.68
-step
-  talk Pilot Bellowfiz##1378
-  accept Stocking Jetsteam##317 |goto Dun Morogh 49.43,48.41
 step
   only not Human not NightElf not Skyborne Shaman
   talk Ingrid Dunwald##258113
   accept Call of Earth##96243 |goto Dun Morogh 47.58,51.95
 step
-  only not Human not NightElf not Skyborne not completed(95998) not completed(96101) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not haveq(95998) not haveq(96101) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607)
-  talk Eric Brighthammer##265813
-  accept The Great Outdoors##96608 |goto Dun Morogh 46.7,53.94
+  talk Pilot Bellowfiz##1378
+  accept Stocking Jetsteam##317 |goto Dun Morogh 49.43,48.41
 step
   talk Pilot Stonegear##1377
   accept The Grizzled Den##313 |goto Dun Morogh 49.62,48.61
@@ -326,9 +329,6 @@ step
   only not Human not NightElf not Skyborne Priest
   talk Maxan Anvol##1226
   accept Garments of the Light##5625 |goto Dun Morogh 47.34,52.19
-step
-  talk Tognus Flintfire##1241
-  accept Flintfire's Shipment##98321 |goto Dun Morogh 45.34,51.94
 step
   only not Human not NightElf not Skyborne Priest
   note Find Mountaineer Dolf and heal his wounds using Lesser Heal (Rank 2). Afterwards, grant him Power Word: Fortitude and then return to Maxan Anvol in Kharanos.
@@ -350,6 +350,9 @@ step
   talk Eric Brighthammer##265813
   accept Camping 101: Cooking##96629 |goto Dun Morogh 46.7,53.94
 step
+  talk Senir Whitebeard##1252
+  accept Secure the Mountain##98322 |goto Dun Morogh 46.73,53.83
+step
   only not completed(96626) not completed(96634) not completed(96646) not completed(96655) not completed(96658) not completed(96661) not haveq(96626) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96658) not haveq(96661)
   note Speak with Gremlock Pilsnor in Kharanos to learn to become a cook.
   talk Gremlock Pilsnor##1699 |q 96629 |goto Dun Morogh 47.67,52.31
@@ -363,6 +366,15 @@ step
 step
   note Gather 4 Chunks of Boar Meat and 2 Thick Bear Furs, and deliver them to Pilot Bellowfiz at Steelgrill's Depot.
   collect 2 Thick Bear Fur##6952 |q 317/2 |goto Dun Morogh 44.75,55.26 |tip {dropsfrom}Young Black Bear, Black Bear, Ice Claw Bear
+step
+  note Check in on Mountaineer Gretchen west of Kharanos.
+  talk Mountaineer Gretchen##271546
+  turnin Secure the Mountain##98322 |goto Dun Morogh 44.1,57.07
+step
+  talk Mountaineer Gretchen##271546
+  accept Secure the Mountain##98319 |goto Dun Morogh 44.1,57.07
+step
+  note Gather 4 Chunks of Boar Meat and 2 Thick Bear Furs, and deliver them to Pilot Bellowfiz at Steelgrill's Depot.
   collect 4 Chunk of Boar Meat##769 |q 317 |goto Dun Morogh 44.24,59.37 |tip {dropsfrom}Crag Boar, Large Crag Boar, Elder Crag Boar
 step
   note Bring Rumbleshot's Ammo to Hegnar Rumbleshot in Dun Morogh.
@@ -377,18 +389,11 @@ step
   talk Pilot Bellowfiz##1378
   accept Evershine##318 |goto Dun Morogh 49.43,48.41
 step
-  talk Senir Whitebeard##1252
-  accept Secure the Mountain##98322 |goto Dun Morogh 46.73,53.83
-step
   talk Maxan Anvol##1226
   accept Dawn in the Mountains##99158 |goto Dun Morogh 47.34,52.19
 step
-  note Check in on Mountaineer Gretchen west of Kharanos.
-  talk Mountaineer Gretchen##271546
-  turnin Secure the Mountain##98322 |goto Dun Morogh 44.1,57.07
-step
-  talk Mountaineer Gretchen##271546
-  accept Secure the Mountain##98319 |goto Dun Morogh 44.1,57.07
+  talk Senir Whitebeard##1252
+  accept Frostmane Hold##287 |goto Dun Morogh 46.73,53.83
 step
   talk Hegnar Rumbleshot##1243
   turnin Ammo for Rumbleshot##5541 |goto Dun Morogh 40.68,65.13
@@ -450,8 +455,8 @@ step
   talk Tognus Flintfire##1241
   turnin Flintfire's Shipment##98321 |goto Dun Morogh 45.34,51.94
 step
-  talk Senir Whitebeard##1252
-  accept Frostmane Hold##287 |goto Dun Morogh 46.73,53.83
+  talk Razzle Sprysprocket##1269
+  accept Operation Recombobulation##412 |goto Dun Morogh 45.85,49.37
 step
   note Give the cask of Evershine to Pilot Bellowfiz at Steelgrill's Depot.
   talk Pilot Bellowfiz##1378
@@ -495,9 +500,6 @@ step
   talk Senir Whitebeard##1252
   accept The Reports##291 |goto Dun Morogh 46.73,53.83
 step
-  talk Razzle Sprysprocket##1269
-  accept Operation Recombobulation##412 |goto Dun Morogh 45.85,49.37
-step
   talk Pilot Bellowfiz##1378
   accept Rejold's New Brew##415 |goto Dun Morogh 49.43,48.41
 step
@@ -531,6 +533,9 @@ step
   talk Rudra Amberstill##1265
   accept Never Saddle on Quality##95212 |goto Dun Morogh 63.08,49.85
 step
+  talk Senator Mehr Stonehallow##1977
+  accept The Public Servant##433 |goto Dun Morogh 68.67,55.97
+step
   talk Foreman Stonebrow##1254
   accept Those Blasted Troggs!##432 |goto Dun Morogh 69.08,56.33
 step
@@ -555,9 +560,6 @@ step
   only completed(95213)
   talk Quarrymaster Thesten##1256
   accept Stolen Blasting Powder##95214 |goto Dun Morogh 69.16,54.8
-step
-  talk Senator Mehr Stonehallow##1977
-  accept The Public Servant##433 |goto Dun Morogh 68.67,55.97
 step
   note Kill 10 Rockjaw Bonesnappers for Senator Mehr Stonehallow at the Gol'Bolar quarry.
   kill Rockjaw Bonesnapper##1117 |q 433 |goto Dun Morogh 72.41,52.9
@@ -687,22 +689,6 @@ step
   talk High Priestess Mims##258785
   turnin Confounding Flash##94817 |goto Dun Morogh 55.05,22.38
 step
-  only Dwarf Shaman
-  note Find Bruegs Kindleborn in Dun Morogh.
-  talk Bruegs Kindleborn##257597
-  turnin Call of Fire##94449 |goto Dun Morogh 87.94,44.8
-step
-  only Shaman
-  talk Bruegs Kindleborn##257597
-  accept Call of Fire##94465 |goto Dun Morogh 87.94,44.8
-step
-  note Take the Barrel of Shimmer Stout to Mountaineer Barleybrew.
-  talk Mountaineer Barleybrew##1959
-  turnin Shimmer Stout##413 |goto Dun Morogh 86.28,48.81
-step
-  talk Mountaineer Barleybrew##1959
-  accept Stout to Kadrell##414 |goto Dun Morogh 86.28,48.81
-step
   talk Pilot Hammerfoot##1960
   accept The Lost Pilot##419 |goto Dun Morogh 83.89,39.19
 step
@@ -718,6 +704,22 @@ step
 step
   talk Pilot Hammerfoot##1960
   turnin A Pilot's Revenge##417 |goto Dun Morogh 83.89,39.19
+step
+  note Take the Barrel of Shimmer Stout to Mountaineer Barleybrew.
+  talk Mountaineer Barleybrew##1959
+  turnin Shimmer Stout##413 |goto Dun Morogh 86.28,48.81
+step
+  talk Mountaineer Barleybrew##1959
+  accept Stout to Kadrell##414 |goto Dun Morogh 86.28,48.81
+step
+  only Dwarf Shaman
+  note Find Bruegs Kindleborn in Dun Morogh.
+  talk Bruegs Kindleborn##257597
+  turnin Call of Fire##94449 |goto Dun Morogh 87.94,44.8
+step
+  only Shaman
+  talk Bruegs Kindleborn##257597
+  accept Call of Fire##94465 |goto Dun Morogh 87.94,44.8
 step
   only Warrior not completed(1639) not completed(1683) not haveq(1639) not haveq(1683)
   note Speak with Muren Stormpike.

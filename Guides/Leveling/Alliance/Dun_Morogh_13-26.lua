@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (13-26)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Loch Modan (12-18)",
-	rev = "be44788e",
+	rev = "759b8ecd",
 }, [[
 step
   ding 12
@@ -46,6 +46,10 @@ step
   talk Beldin Steelgrill##1376
   accept A Visitor to Dun Morogh##96408 |goto Dun Morogh 50.44,49.09
 step
+  only Rogue level>=16
+  talk Hogral Bakkan##1234
+  accept To Hulfdan!##2299 |goto Dun Morogh 47.56,52.61
+step
   only not Dwarf not NightElf not Skyborne Mage level>=15
   talk Magis Sparkmantle##1228
   accept Report to Jennea##1919 |goto Dun Morogh 47.5,52.08
@@ -84,10 +88,6 @@ step
   note Deliver the Dark Iron Map to Earthseer Farsen in Dun Morogh.
   talk Earthseer Farsen##264936
   turnin Underground Map##96391 |goto Dun Morogh 64.87,58.47
-step
-  only Rogue level>=16
-  talk Hogral Bakkan##1234
-  accept To Hulfdan!##2299 |goto Dun Morogh 47.56,52.61
 step
   only Shaman level>=20
   talk Ingrid Dunwald##258113

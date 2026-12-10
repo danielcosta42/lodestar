@@ -5,8 +5,15 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "ef379422",
+	rev = "020d6eab",
 }, [[
+step
+  talk Belgrom Rockmaul##4485
+  accept Betrayed##3504 |goto Orgrimmar 75.23,34.24
+step
+  only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
+  talk Jes'rimon##8659
+  accept Remote Contact##91735 |goto Orgrimmar 55.52,34.08
 step
   ding 51
 step
@@ -25,13 +32,6 @@ step
   only Warlock not completed(8420) not haveq(8420)
   talk Zevrost##3326
   accept An Imp's Request##8419 |goto Orgrimmar 48.47,45.43
-step
-  only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
-  talk Jes'rimon##8659
-  accept Remote Contact##91735 |goto Orgrimmar 55.52,34.08
-step
-  talk Belgrom Rockmaul##4485
-  accept Betrayed##3504 |goto Orgrimmar 75.23,34.24
 step
   talk Eitrigg##3144
   accept The Missing Kor'kron##95283 |goto Orgrimmar 34.28,39.35
@@ -58,6 +58,10 @@ step
   kill Haldarr Satyr##6125 |q 5536/1 |goto Azshara 20.99,61.79
   kill Haldarr Felsworn##6127 |q 5536 |goto Azshara 20.54,61.2
 step
+  only not completed(89001) not haveq(89001)
+  talk Kurll##3621
+  accept Home on the Range##91488 |goto Azshara 21.82,52.1
+step
   only not completed(91734) not completed(91737) not haveq(91734) not haveq(91737)
   note Speak to Jediga in Azshara.
   talk Jediga##8587
@@ -71,10 +75,6 @@ step
   note Seek out Sanath Lim-yo and gain passage to see Archmage Xylem.
   talk Sanath Lim-yo##8395
   turnin Magecraft##8250 |goto Azshara 28.11,50.09
-step
-  only not completed(89001) not haveq(89001)
-  talk Kurll##3621
-  accept Home on the Range##91488 |goto Azshara 21.82,52.1
 step
   talk Izvi Gildfizz##247473
   accept Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
@@ -143,12 +143,12 @@ step
   talk Kurll##3621
   turnin Home on the Range##91488 |goto Azshara 21.82,52.1
 step
-  talk Izvi Gildfizz##247473
-  turnin Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
-step
   only not completed(89013) not haveq(89013)
   talk Kurll##3621
   accept Gettin' Buzzed##91608 |goto Azshara 21.82,52.1
+step
+  talk Izvi Gildfizz##247473
+  turnin Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
 step
   talk Jediga##8587
   accept Delivery to Magatha##3518 |goto Azshara 22.56,51.42
@@ -297,6 +297,12 @@ step
   talk Kim'jael##8420
   accept Kim'jael's "Missing" Equipment##5534 |goto Azshara 53.45,21.82
 step
+  talk Furze##235909
+  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
+step
+  talk Gatekeeper Rageroar##236573
+  accept Missing Blackmaw Scouts##86791 |goto Azshara 42.28,20.13
+step
   note Speak with Gatekeeper Rageroar at Ursolan.
   talk Gatekeeper Rageroar##236573
   turnin Report to Rageroar##86752 |goto Azshara 42.28,20.13
@@ -305,19 +311,13 @@ step
   talk Gatekeeper Rageroar##236573
   turnin Return to Rageroar##86797 |goto Azshara 42.28,20.13
 step
-  note Bring the Legashi Firewater to Elder Bramblesnap at Ursolan.
-  talk Elder Bramblesnap##235906
-  turnin Running Firewater##86927 |goto Azshara 41.67,19.54
-step
-  talk Gatekeeper Rageroar##236573
-  accept Missing Blackmaw Scouts##86791 |goto Azshara 42.28,20.13
-step
-  talk Furze##235909
-  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
-step
   note Speak to Elder Bramblesnap about Furze's illness.
   talk Elder Bramblesnap##235906
   turnin Encroaching Corruption##86799 |goto Azshara 41.67,19.54
+step
+  note Bring the Legashi Firewater to Elder Bramblesnap at Ursolan.
+  talk Elder Bramblesnap##235906
+  turnin Running Firewater##86927 |goto Azshara 41.67,19.54
 step
   talk Elder Bramblesnap##235906
   accept An Unlikely Source##86804 |goto Azshara 41.67,19.54
@@ -361,20 +361,20 @@ step
   talk Ogtinc##8405
   turnin Courser Antlers##8153 |goto Azshara 42.4,42.62
 step
-  only Priest
-  talk Ogtinc##8405
-  turnin Of Coursers We Know##8255 |goto Azshara 42.4,42.62
-step
-  talk Ekkal##235903
-  turnin The Legashi Threat##86746 |goto Azshara 42,38.88
-step
   only Hunter
   talk Ogtinc##8405
   accept Wavethrashing##8231 |goto Azshara 42.4,42.62
 step
   only Priest
   talk Ogtinc##8405
+  turnin Of Coursers We Know##8255 |goto Azshara 42.4,42.62
+step
+  only Priest
+  talk Ogtinc##8405
   accept The Ichor of Undeath##8256 |goto Azshara 42.4,42.62
+step
+  talk Ekkal##235903
+  turnin The Legashi Threat##86746 |goto Azshara 42,38.88
 step
   only Rogue completed(8234)
   talk Archmage Xylem##8379

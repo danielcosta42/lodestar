@@ -5,19 +5,23 @@ ns:RegisterGuide("Leveling/Horde/Desolace (33-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Dustwallow Marsh (35-44)",
-	rev = "ca50d6fd",
+	rev = "99c1412a",
 }, [[
 step
-  ding 32
+  only not completed(93224) not haveq(93224)
+  talk Gurda Wildmane##5412
+  accept Carved Centaur Totems##93225 |goto Desolace 56.29,59.68
 step
-  only completed(1431)
-  talk Keldran##5640
-  accept Alliance Relations##1432 |goto Orgrimmar 22.56,52.63
+  ding 32
 step
   only haveq(1362)
   note Speak with Felgur Twocuts at Ghost Walker Post in Desolace.
   talk Felgur Twocuts##5395
   turnin The Kolkar of Desolace##1362 |goto Desolace 56.19,59.57
+step
+  only completed(1431)
+  talk Keldran##5640
+  accept Alliance Relations##1432 |goto Orgrimmar 22.56,52.63
 step
   only completed(1431)
   note Speak to Takata Steelblade in Desolace.
@@ -35,6 +39,9 @@ step
   talk Gurda Wildmane##5412
   accept Gelkis Alliance##1368 |goto Desolace 56.29,59.68
 step
+  talk Felgur Twocuts##5395
+  accept Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
+step
   only completed(1431)
   talk Takata Steelblade##5641
   accept Alliance Relations##1433 |goto Desolace 52.57,54.39
@@ -42,9 +49,6 @@ step
   only completed(1431)
   talk Takata Steelblade##5641
   accept Befouled by Satyr##1434 |goto Desolace 52.57,54.39
-step
-  talk Felgur Twocuts##5395
-  accept Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
 step
   only completed(1431)
   note Speak to Maurin Bonesplitter in Desolace.
@@ -78,6 +82,18 @@ step
   note Escort the Gizelton Caravan past the Kolkar Centaur village. Talk with Smeed at Scrabblescrew's Camp for your reward.
   goto Desolace 67.17,56.62 |tip Escort Gizelton Caravan past Kolkar Centaur Village
 step
+  talk Nataka Longhorn##11259
+  accept Catch of the Day##5386 |goto Desolace 55.41,55.81
+step
+  talk Felgur Twocuts##5395
+  turnin Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
+step
+  talk Felgur Twocuts##5395
+  accept Centaur Bounty##1366 |goto Desolace 56.19,59.57
+step
+  talk Smeed Scrabblescrew##11596
+  turnin Bodyguard for Hire##5821 |goto Desolace 60.86,61.86
+step
   only completed(1431)
   note Return the Burning Gem and 15 Infused Burning Gems to Maurin Bonesplitter in Desolace.
   collect 15 Infused Burning Gem##6435 |q 1435 |goto Desolace 55.95,27.4 |tip {dropsfrom}Burning Blade Augur, Burning Blade Reaver, Burning Blade Adept
@@ -95,8 +111,8 @@ step
   talk Azore Aldamort##11863
   turnin Sceptre of Light##5741 |goto Desolace 38.88,27.16
 step
-  talk Felgur Twocuts##5395
-  turnin Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
+  talk Azore Aldamort##11863
+  accept Book of the Ancients##6027 |goto Desolace 38.88,27.16
 step
   only completed(1431)
   talk Maurin Bonesplitter##4498
@@ -107,15 +123,9 @@ step
   talk Maurin Bonesplitter##4498
   turnin The Corrupter##1480 |goto Desolace 52.25,53.44
 step
-  talk Felgur Twocuts##5395
-  accept Centaur Bounty##1366 |goto Desolace 56.19,59.57
-step
   only completed(1480)
   talk Maurin Bonesplitter##4498
   accept The Corrupter##1481 |goto Desolace 52.25,53.44
-step
-  talk Smeed Scrabblescrew##11596
-  turnin Bodyguard for Hire##5821 |goto Desolace 60.86,61.86
 step
   note Gain a Friendly reputation with the Gelkis, then speak with Uthek the Wise.
   talk Uthek the Wise##5397
@@ -202,9 +212,6 @@ step
   talk Maurin Bonesplitter##4498
   accept The Corrupter##1482 |goto Desolace 52.25,53.44
 step
-  talk Nataka Longhorn##11259
-  accept Catch of the Day##5386 |goto Desolace 55.41,55.81
-step
   talk Uthek the Wise##5397
   turnin Stealing Supplies##1370 |goto Desolace 36.22,79.25
 step
@@ -240,11 +247,11 @@ step
   talk Nataka Longhorn##11259
   turnin Catch of the Day##5386 |goto Desolace 55.41,55.81
 step
+  talk Bibbly F'utzbuckle##11438
+  accept Bone Collector##5501 |goto Desolace 62.33,38.99
+step
   note Retrieve the Demon Box from Thunder Axe Fortress, and return it, along with the Demon Pick to Taiga Wisemane in Shadowprey Village.
   collect Demon Box##13542 |q 5381 |goto Desolace 55,26.6 |tip {dropsfrom}Demon Spirit
-step
-  talk Azore Aldamort##11863
-  accept Book of the Ancients##6027 |goto Desolace 38.88,27.16
 step
   only haveq(1482)
   note Bring an Oracle Crystal to Maurin Bonesplitter in Desolace.
@@ -312,9 +319,6 @@ step
   talk Hornizz Brimbuzzle##6019
   turnin Ghost-o-plasm Round Up##6134 |goto Desolace 47.83,61.83
 step
-  talk Bibbly F'utzbuckle##11438
-  accept Bone Collector##5501 |goto Desolace 62.33,38.99
-step
   note Bring 10 Kodo Bones from the Kodo Graveyard to Bibbly F'utzbuckle at Kormek's Hut.
   collect 10 Kodo Bone##13703 |q 5501 |goto Desolace 53.26,61.24 |tip {dropsfrom}Kodo Bones
 step
@@ -332,10 +336,6 @@ step
   only completed(1484) level>=40
   talk Takata Steelblade##5641
   accept The Corrupter##1488 |goto Desolace 52.57,54.39
-step
-  only not completed(93224) not haveq(93224)
-  talk Gurda Wildmane##5412
-  accept Carved Centaur Totems##93225 |goto Desolace 56.29,59.68
 step
   only not completed(93224) not haveq(93224)
   note Acquire 5 Carved Centaur Totems by slaying centaur of any clan throughout Desolace, then return them to Gurda Wildmane at Ghost Walker Post.
@@ -387,6 +387,10 @@ step
   talk Zevrost##3326
   accept Knowledge of the Orb of Orahil##4967 |goto Orgrimmar 48.47,45.43
 step
+  only Warlock not completed(4963) not haveq(4963) level>=35
+  talk Acolyte Wytula##6254
+  accept Shard of a Felhound##4962 |goto The Barrens 62.64,35.3
+step
   only Warlock not completed(4965) not completed(4968) not completed(4969) not haveq(4965) not haveq(4968) not haveq(4969) haveq(4967)
   note Speak to Menara Voidrender in the Barrens.
   talk Menara Voidrender##6266
@@ -395,10 +399,6 @@ step
   only Warlock level>=35
   talk Menara Voidrender##6266
   accept Fragments of the Orb of Orahil##1799 |goto The Barrens 62.51,35.45
-step
-  only Warlock not completed(4963) not haveq(4963) level>=35
-  talk Acolyte Wytula##6254
-  accept Shard of a Felhound##4962 |goto The Barrens 62.64,35.3
 step
   only Warlock not completed(4963) not haveq(4963) haveq(4962)
   note Take the Felhas Ruby and use it on one of the Felhounds found in Desolace. After successful, bring the Felhas Ruby and the Imprisoned Felhound Spirit back to Menara Voidrender in the Barrens.

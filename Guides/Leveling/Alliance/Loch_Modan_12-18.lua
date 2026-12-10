@@ -5,28 +5,31 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (12-18)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Redridge Mountains (15-24)",
-	rev = "c992a0b9",
+	rev = "ba571b9b",
 }, [[
+step
+  talk Vidra Hearthstove##1963
+  accept Thelsamar Blood Sausages##418 |goto Loch Modan 34.83,49.28
+step
+  only not Human not NightElf not Skyborne
+  talk Brock Stoneseeker##1681
+  accept Honor Students##6387 |goto Loch Modan 37.02,47.81
 step
   ding 11
 step
   note {fp}Thorgrum Borrelson
   goto Loch Modan 33.94,50.95 |tip {vendor}
 step
+  talk Mountaineer Kadrell##1340
+  accept Mountaineer Stormpike's Task##1339 |goto Loch Modan 32.63,49.74
+step
   only haveq(414)
   note Take the Cask of Shimmer Stout to Mountaineer Kadrell.
   talk Mountaineer Kadrell##1340
   turnin Stout to Kadrell##414 |goto Loch Modan 32.63,49.74
 step
-  talk Vidra Hearthstove##1963
-  accept Thelsamar Blood Sausages##418 |goto Loch Modan 34.83,49.28
-step
   talk Mountaineer Kadrell##1340
   accept Rat Catching##416 |goto Loch Modan 32.63,49.74
-step
-  only not Human not NightElf not Skyborne
-  talk Brock Stoneseeker##1681
-  accept Honor Students##6387 |goto Loch Modan 37.02,47.81
 step
   only not Human not NightElf not Skyborne
   note Bring Brock's List to Thorgrum Borrelson in Thelsamar.
@@ -122,6 +125,9 @@ step
   talk Mountaineer Wallbang##1090
   turnin In Defense of the King's Lands##263 |goto Loch Modan 23.47,74.51
 step
+  talk Captain Rugelfuss##1092
+  accept In Defense of the King's Lands##217 |goto Loch Modan 23.23,73.68
+step
   talk Prospector Ironband##1344
   accept Excavation Progress Report##298 |goto Loch Modan 65.93,65.62
 step
@@ -146,6 +152,9 @@ step
   note Get 5 pieces of Crocolisk Meat and 6 Crocolisk Skins for Marek Ironheart at the Farstrider Lodge.
   collect Crocolisk Meat##2924 |q 385 |goto Loch Modan 56.87,39.12 |tip {dropsfrom}Loch Crocolisk, Daggerfang, Large Loch Crocolisk
 step
+  talk Jern Hornhelm##1105
+  accept Ironband's Excavation##436 |goto Loch Modan 37.24,47.38
+step
   note Bring Ironband's Progress Report to Jern Hornhelm in Thelsamar.
   talk Jern Hornhelm##1105
   turnin Excavation Progress Report##298 |goto Loch Modan 37.24,47.38
@@ -153,8 +162,9 @@ step
   talk Jern Hornhelm##1105
   accept Report to Ironforge##301 |goto Loch Modan 37.24,47.38
 step
-  talk Mountaineer Kadrell##1340
-  accept Mountaineer Stormpike's Task##1339 |goto Loch Modan 32.63,49.74
+  only level>=19
+  talk Magistrate Bluntnose##1139
+  accept Mercenaries##255 |goto Loch Modan 34.6,44.47
 step
   note Speak with Mountaineer Stormpike.
   talk Mountaineer Stormpike##1343
@@ -187,8 +197,12 @@ step
   talk Daryl the Youngling##1187
   turnin A Hunter's Challenge##258 |goto Loch Modan 83.47,65.46
 step
-  talk Captain Rugelfuss##1092
-  accept In Defense of the King's Lands##217 |goto Loch Modan 23.23,73.68
+  note Speak with Explorer Fellhew.
+  talk Magmar Fellhew##1345
+  turnin Ironband's Excavation##436 |goto Loch Modan 64.9,66.66
+step
+  talk Magmar Fellhew##1345
+  accept Gathering Idols##297 |goto Loch Modan 64.9,66.66
 step
   talk Mountaineer Ylva##269153
   accept Banner of the Fallen##86585 |goto Loch Modan 31.77,86.26
@@ -207,16 +221,6 @@ step
   talk Captain Rugelfuss##1092
   turnin Banner of the Fallen##86585 |goto Loch Modan 23.23,73.68
 step
-  talk Jern Hornhelm##1105
-  accept Ironband's Excavation##436 |goto Loch Modan 37.24,47.38
-step
-  note Speak with Explorer Fellhew.
-  talk Magmar Fellhew##1345
-  turnin Ironband's Excavation##436 |goto Loch Modan 64.9,66.66
-step
-  talk Magmar Fellhew##1345
-  accept Gathering Idols##297 |goto Loch Modan 64.9,66.66
-step
   collect Excavation Tools##665282 |goto Loch Modan 70.65,64.94 |tip Loot the quest item here — it starts the quest.
   accept Excavation Tools##86613 |goto Loch Modan 70.65,64.94
 step
@@ -232,15 +236,14 @@ step
   talk Prospector Ironband##1344
   turnin Excavation Tools##86613 |goto Loch Modan 65.93,65.62
 step
-  only level>=19
-  talk Magistrate Bluntnose##1139
-  accept Mercenaries##255 |goto Loch Modan 34.6,44.47
-step
   only haveq(255)
   note Magistrate Bluntnose of Thelsamar has hired you to kill 4 Mo'grosh Ogres, 4 Mo'grosh Brutes and 4 Mo'grosh Enforcers.
   kill Mo'grosh Ogre##1178 |q 255/1 |goto Loch Modan 69.67,25.54 |elite
   kill Mo'grosh Enforcer##1179 |q 255/3 |goto Loch Modan 70.83,23.85 |elite
   kill Mo'grosh Brute##1180 |q 255 |goto Loch Modan 75.09,15.98 |elite
+step
+  click Discarded Fishing Toolbox##665289
+  accept Silver of the Waves##86614 |goto Loch Modan 45.68,43.29
 step
   only haveq(255)
   talk Magistrate Bluntnose##1139
@@ -268,9 +271,6 @@ step
   talk Chief Engineer Hinderweir VII##1093
   accept A Dark Threat Looms##161 |goto Loch Modan 46.05,13.61
 step
-  click Discarded Fishing Toolbox##665289
-  accept Silver of the Waves##86614 |goto Loch Modan 45.68,43.29
-step
   note Return the Monogrammed Silver Hair clip to its owner.
   talk Khara Deepwater##1684
   turnin Silver of the Waves##86614 |goto Loch Modan 40.28,39.28
@@ -292,12 +292,12 @@ step
   talk Furen Longbeard##5413
   turnin Stormpike's Order##1338 |goto Stormwind City 64.62,37.23 |tip {turninat}Stormwind City
 step
-  talk Grimand Elmore##1416
-  accept Stormpike's Delivery##353 |goto Stormwind City 59.73,33.78
-step
   only completed(92748)
   talk Sprite Jumpsprocket##11026
   accept Detonation at a Distance##92750 |goto Stormwind City 61.88,30.56
+step
+  talk Grimand Elmore##1416
+  accept Stormpike's Delivery##353 |goto Stormwind City 59.73,33.78
 step
   talk Roy Lewells##268568
   accept Reading Room##97234 |goto Stormwind City 38.84,62.35

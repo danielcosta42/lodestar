@@ -5,8 +5,11 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (50-54)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Un'Goro Crater (51-55)",
-	rev = "ca715c99",
+	rev = "655f76fc",
 }, [[
+step
+  talk Tran'rek##7876
+  accept Super Sticky##4504 |goto Tanaris 51.57,26.76
 step
   ding 49
 step
@@ -68,9 +71,6 @@ step
 step
   talk Torta##6015
   turnin Tooga's Quest##1560 |goto Tanaris 66.58,25.67
-step
-  talk Tran'rek##7876
-  accept Super Sticky##4504 |goto Tanaris 51.57,26.76
 step
   click Egg-O-Matic##142071
   accept The Super Egg-O-Matic##2741 |goto Tanaris 52.39,26.97

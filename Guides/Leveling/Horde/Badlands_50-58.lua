@@ -5,8 +5,20 @@ ns:RegisterGuide("Leveling/Horde/Badlands (50-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Blasted Lands (50-55)",
-	rev = "5f9f3ad7",
+	rev = "088dc5a3",
 }, [[
+step
+  only level>=52
+  talk Thunderheart##9084
+  accept Disharmony of Flame##3906 |goto Badlands 3.33,48.26
+step
+  only level>=52
+  talk Hierophant Theodora Mulvadania##9079
+  accept The Rise of the Machines##4061 |goto Badlands 3.02,47.81
+step
+  only completed(782) level>=50
+  talk Gorn##1068
+  accept Broken Alliances##793 |goto Badlands 2.91,45.6
 step
   ding 49
 step
@@ -16,10 +28,6 @@ step
 step
   note {fp}Gorrik
   goto Badlands 3.99,44.78 |tip {vendor}
-step
-  only completed(782) level>=50
-  talk Gorn##1068
-  accept Broken Alliances##793 |goto Badlands 2.91,45.6
 step
   only completed(782) haveq(793)
   note Use the Sign of the Earth to activate the Pillars of Diamond, Opal, and Amethyst and obtain the Runestones.
@@ -34,14 +42,6 @@ step
 step
   talk Thal'trak Proudtusk##9082
   accept Dreadmaul Rock##3821 |goto Badlands 3.36,48.06
-step
-  only level>=52
-  talk Thunderheart##9084
-  accept Disharmony of Flame##3906 |goto Badlands 3.33,48.26
-step
-  only level>=52
-  talk Hierophant Theodora Mulvadania##9079
-  accept The Rise of the Machines##4061 |goto Badlands 3.02,47.81
 step
   only completed(4082) level>=52
   talk Lexlort##9080

@@ -5,8 +5,15 @@ ns:RegisterGuide("Leveling/Horde/Winterspring (54-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Mount Hyjal (57-60)",
-	rev = "e9fe3012",
+	rev = "5c789822",
 }, [[
+step
+  only level>=55
+  talk Harlo Wigglesworth##11755
+  accept A Little Luck##6606 |goto Winterspring 61.12,38.43
+step
+  talk Salfa##11556
+  accept Winterfall Activity##8464 |goto Winterspring 27.73,34.5
 step
   ding 53
 step
@@ -16,6 +23,18 @@ step
 step
   note {fp}Yugrek
   goto Winterspring 60.47,36.3 |tip {vendor}
+step
+  talk Umi Rumplesnicker##10305
+  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
+step
+  only haveq(6606)
+  note Speak with Witch Doctor Mau'ari in Everlook.
+  talk Witch Doctor Mau'ari##10307
+  turnin A Little Luck##6606 |goto Winterspring 61.92,38.3
+step
+  only level>=56
+  talk Storm Shadowhoof##10303
+  accept Ursius of the Shardtooth##5054 |goto Winterspring 61.93,38.38
 step
   only completed(4808)
   talk Felnok Steelspring##10468
@@ -31,13 +50,6 @@ step
   only completed(4808)
   talk Felnok Steelspring##10468
   turnin Chillwind Horns##4809 |goto Winterspring 61.63,38.61
-step
-  talk Umi Rumplesnicker##10305
-  accept Are We There, Yeti?##3783 |goto Winterspring 60.88,37.62
-step
-  only level>=56
-  talk Storm Shadowhoof##10303
-  accept Ursius of the Shardtooth##5054 |goto Winterspring 61.93,38.38
 step
   talk Meggi Peppinrocker##11754
   accept Trouble in Winterspring!##6603 |goto Winterspring 60.66,38.17
@@ -90,6 +102,10 @@ step
   note Donova Snowden in Winterspring wants you to kill 8 Winterfall Pathfinders, 8 Winterfall Den Watchers, and 8 Winterfall Totemics.
   kill Winterfall Den Watcher##7440 |q 5082 |goto Winterspring 66.54,35.92
 step
+  only level>=55
+  talk Evie Whirlbrew##11188
+  accept Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
+step
   talk Donova Snowden##9298
   turnin Threat of the Winterfall##5082 |goto Winterspring 31.27,45.16
 step
@@ -100,9 +116,6 @@ step
   only completed(980)
   talk Donova Snowden##9298
   turnin Strange Sources##4842 |goto Winterspring 31.27,45.16
-step
-  talk Salfa##11556
-  accept Winterfall Activity##8464 |goto Winterspring 27.73,34.5
 step
   only completed(5054) level>=58
   talk Storm Shadowhoof##10303
@@ -180,19 +193,6 @@ step
   accept Shy-Rotam##5056 |goto Winterspring 61.93,38.38
 step
   only level>=55
-  talk Harlo Wigglesworth##11755
-  accept A Little Luck##6606 |goto Winterspring 61.12,38.43
-step
-  only level>=55
-  talk Evie Whirlbrew##11188
-  accept Shroud of the Winter Wilds##92859 |goto Winterspring 60.75,37.78
-step
-  only haveq(6606)
-  note Speak with Witch Doctor Mau'ari in Everlook.
-  talk Witch Doctor Mau'ari##10307
-  turnin A Little Luck##6606 |goto Winterspring 61.92,38.3
-step
-  only level>=55
   talk Witch Doctor Mau'ari##10307
   accept Luck Be With You##969 |goto Winterspring 61.92,38.3
 step
@@ -222,6 +222,10 @@ step
   talk Witch Doctor Mau'ari##10307
   turnin Luck Be With You##969 |goto Winterspring 61.92,38.3
 step
+  only completed(969) level>=55
+  talk Witch Doctor Mau'ari##10307
+  accept Cache of Mau'ari##975 |goto Winterspring 61.92,38.3
+step
   only haveq(5056)
   talk Storm Shadowhoof##10303
   turnin Shy-Rotam##5056 |goto Winterspring 61.93,38.38
@@ -233,10 +237,6 @@ step
   only haveq(97490)
   talk Umaron Stragarelm##11757
   turnin Halt the Hail##97490 |goto Winterspring 61.86,38.23
-step
-  only completed(969) level>=55
-  talk Witch Doctor Mau'ari##10307
-  accept Cache of Mau'ari##975 |goto Winterspring 61.92,38.3
 step
   only completed(5056)
   talk Storm Shadowhoof##10303

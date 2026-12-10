@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "799e79ec",
+	rev = "f46418d0",
 }, [[
 step
   ding 55
@@ -47,6 +47,10 @@ step
   note {fp}Cloud Skydancer
   goto Silithus 50.58,34.45 |tip {vendor}
 step
+  only level>=58
+  talk Commander Mar'alith##15181
+  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
+step
   only completed(1124)
   talk Layo Starstrike##13220
   turnin Hive in the Tower##1126 |goto Silithus 81.87,18.93
@@ -74,22 +78,25 @@ step
   talk Geologist Larksbane##15183
   turnin The Twilight Mystery##8284 |goto Silithus 49.67,37.46
 step
+  talk Geologist Larksbane##15183
+  accept The Deserter##8285 |goto Silithus 49.67,37.46
+step
+  only level>=59
+  click Wanted Poster: Deathclasp##180448
+  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
+step
   talk Beetix Ficklespragg##15189
   accept Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
 step
   talk Windcaller Proudhorn##15191
   accept Stepping Up Security##8281 |goto Silithus 51.15,38.29
 step
-  only level>=59
-  click Wanted Poster: Deathclasp##180448
-  accept Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 51.35,38.27
-step
-  talk Geologist Larksbane##15183
-  accept The Deserter##8285 |goto Silithus 49.67,37.46
-step
   note Take the restored tablet to Hermit Ortell in Silithus.
   talk Hermit Ortell##15194
   turnin The Deserter##8285 |goto Silithus 67.19,69.76
+step
+  talk Hermit Ortell##15194
+  accept The Twilight Lexicon##8279 |goto Silithus 67.19,69.76
 step
   only haveq(8283)
   note Bring Deathclasp's Pincer to Vish Kozus, Captain of the Guard.
@@ -104,8 +111,15 @@ step
   note Windcaller Proudhorn at Cenarion Hold in Silithus wants you to slay 20 Dredge Crushers.
   kill Dredge Crusher##11741 |q 8281 |goto Silithus 38.71,54.21
 step
+  only level>=57
+  talk Bor Wildmane##15306
+  accept Secret Communication##8318 |goto Silithus 48.57,37.78
+step
   talk Beetix Ficklespragg##15189
   turnin Noggle's Last Hope##8278 |goto Silithus 51.61,38.63
+step
+  talk Noggle Ficklespragg##15190
+  accept Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
 step
   talk Windcaller Proudhorn##15191
   turnin Stepping Up Security##8281 |goto Silithus 51.15,38.29
@@ -113,17 +127,6 @@ step
   only haveq(8283)
   talk Vish Kozus##15182
   turnin Wanted - Deathclasp, Terror of the Sands##8283 |goto Silithus 50.75,33.65
-step
-  talk Noggle Ficklespragg##15190
-  accept Noggle's Lost Satchel##8282 |goto Silithus 51.63,38.5
-step
-  only level>=58
-  talk Commander Mar'alith##15181
-  accept Dearest Natalia##8304 |goto Silithus 49.2,34.18
-step
-  only level>=57
-  talk Bor Wildmane##15306
-  accept Secret Communication##8318 |goto Silithus 48.57,37.78
 step
   talk Rifleman Torrig##17082
   accept Report to Marshal Bluewall##9415 |goto Silithus 50.68,34.71
@@ -135,9 +138,6 @@ step
   only haveq(8318)
   talk Bor Wildmane##15306
   turnin Secret Communication##8318 |goto Silithus 48.57,37.78
-step
-  talk Hermit Ortell##15194
-  accept The Twilight Lexicon##8279 |goto Silithus 67.19,69.76
 step
   note Retrieve Noggle's Satchel from the mountains in the south of Silithus and return it to him at Cenarion Hold.
   collect Noggle's Satchel##20379 |q 8282 |goto Silithus 44.56,91.38
@@ -180,6 +180,10 @@ step
   collect Twilight Lexicon - Chapter 1##20394 |q 8279/1 |goto Silithus 26.35,36.62 |tip {dropsfrom}Twilight Keeper Mayna
   collect Twilight Lexicon - Chapter 2##20395 |q 8279 |goto Silithus 16.09,86.37 |tip {dropsfrom}Twilight Keeper Exeter
 step
+  only completed(8304) level>=60
+  talk Frankal Stonebridge##15171
+  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
+step
   only haveq(8308)
   note Take Brann Bronzebeard's Letter to Bronzebeard's Encampment in southern Silithus.
   talk Rutgar Glyphshaper##15170
@@ -188,10 +192,6 @@ step
   only completed(8304) level>=58
   talk Rutgar Glyphshaper##15170
   accept Glyph Chasing##8309 |goto Silithus 41.28,88.45
-step
-  only completed(8304) level>=60
-  talk Frankal Stonebridge##15171
-  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
 step
   talk Hermit Ortell##15194
   turnin The Twilight Lexicon##8279 |goto Silithus 67.19,69.76

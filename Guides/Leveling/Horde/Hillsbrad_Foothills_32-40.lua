@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "7bced45b",
+	rev = "4a0206ec",
 }, [[
 step
   ding 31
@@ -21,6 +21,9 @@ step
   talk Deathguard Humbert##2419
   accept Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
 step
+  talk Novice Thaivand##2429
+  accept Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
+step
   talk Tallow##2770
   accept The Hammer May Fall##676 |goto Hillsbrad Foothills 61.87,19.57
 step
@@ -29,9 +32,6 @@ step
 step
   talk Magus Wordeen Voidglare##2410
   accept Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
-step
-  talk Novice Thaivand##2429
-  accept Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
 step
   talk Keeper Bel'varil##2437
   accept Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
@@ -68,21 +68,21 @@ step
   talk High Executor Darthalia##2215
   turnin Battle of Hillsbrad##541 |goto Hillsbrad Foothills 62.33,20.45
 step
+  only completed(539)
+  talk High Executor Darthalia##2215
+  accept Battle of Hillsbrad##550 |goto Hillsbrad Foothills 62.33,20.45
+step
   talk Deathguard Humbert##2419
   turnin Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
 step
   talk Novice Thaivand##2429
   turnin Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
 step
-  talk Keeper Bel'varil##2437
-  turnin Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
-step
-  only completed(539)
-  talk High Executor Darthalia##2215
-  accept Battle of Hillsbrad##550 |goto Hillsbrad Foothills 62.33,20.45
-step
   talk Novice Thaivand##2429
   accept Helcular's Revenge##553 |goto Hillsbrad Foothills 63.88,19.66
+step
+  talk Keeper Bel'varil##2437
+  turnin Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
 step
   talk Keeper Bel'varil##2437
   accept Bracers of Binding##557 |goto Hillsbrad Foothills 61.5,20.93

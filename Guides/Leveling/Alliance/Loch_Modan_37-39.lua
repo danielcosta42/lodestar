@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Loch Modan (37-39)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (35-42)",
-	rev = "7daf0396",
+	rev = "f648d294",
 }, [[
 step
   ding 31
@@ -20,16 +20,16 @@ step
   note {fp}Thorgrum Borrelson
   goto Loch Modan 33.94,50.95 |tip {vendor}
 step
+  only level>=36
+  talk Ghak Healtouch##1470
+  accept Badlands Reagent Run##2500 |goto Loch Modan 37.07,49.38
+step
   note Speak with Prospector Ironband at Ironband's Excavation Site in Loch Modan.
   talk Prospector Ironband##1344
   turnin Ironband Wants You!##707 |goto Loch Modan 65.93,65.62
 step
   talk Prospector Ironband##1344
   accept Find Agmond##738 |goto Loch Modan 65.93,65.62
-step
-  only level>=36
-  talk Ghak Healtouch##1470
-  accept Badlands Reagent Run##2500 |goto Loch Modan 37.07,49.38
 step
   only Shaman completed(94494)
   note Find Hervdana Saegrund in the Wetlands.

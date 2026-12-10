@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Blasted Lands (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Burning Steppes (52-54)",
-	rev = "4f943035",
+	rev = "8844fa9d",
 }, [[
 step
   ding 48
@@ -66,6 +66,14 @@ step
   talk Bernie Heisten##3546
   accept Deflective Surface##87295 |goto Blasted Lands 63.51,17.01
 step
+  only level>=50
+  talk Enohar Thunderbrew##9540
+  accept Ragnar Thunderbrew##4128 |goto Blasted Lands 63.63,20.63
+step
+  only level>=50
+  talk Ambassador Ardalan##7826
+  accept Petty Squabbles##2783 |goto Blasted Lands 67.57,19.29
+step
   note {fp}Alexandra Constantine
   goto Blasted Lands 65.54,24.34 |tip {vendor}
 step
@@ -96,10 +104,6 @@ step
   only completed(96797)
   talk Lieutenant Connar##266524
   accept A Heavy Responsibility##96799 |goto Blasted Lands 66.07,19.4
-step
-  only level>=50
-  talk Enohar Thunderbrew##9540
-  accept Ragnar Thunderbrew##4128 |goto Blasted Lands 63.63,20.63
 step
   only completed(96797)
   note Speak with Sergeant Danneth at Nethergarde Keep.
@@ -136,10 +140,6 @@ step
 step
   talk Kum'isha the Collector##7363
   turnin Kum'isha's Endeavors##93686 |goto Blasted Lands 51.98,35.65
-step
-  only level>=50
-  talk Ambassador Ardalan##7826
-  accept Petty Squabbles##2783 |goto Blasted Lands 67.57,19.29
 step
   only haveq(2977)
   note Speak with Historian Karnik in Ironforge.

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (43-48)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Feralas (43-50)",
-	rev = "5b9b9db8",
+	rev = "8d4f0cc5",
 }, [[
 step
   ding 41
@@ -25,6 +25,10 @@ step
   only completed(95296)
   talk Tazzik##260857
   accept Coming to Collect##95312 |goto Tanaris 67.35,23.98
+step
+  only level>=44
+  talk Andi Lynn##11758
+  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
 step
   only completed(95296)
   note Speak with Fizbuz Mithril in Gadgetzan.
@@ -58,6 +62,9 @@ step
 step
   talk Stoley##7881
   accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
+step
+  click Wanted Poster##142122
+  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
 step
   click Wanted Poster##142122
   accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
@@ -113,8 +120,9 @@ step
   talk Senior Surveyor Fizzledowser##7724
   turnin Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
 step
-  click Wanted Poster##142122
-  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
+  only level>=44
+  talk Marin Noggenfogger##7564
+  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
 step
   note Bring Stoley's Shipment to Stoley in Steamwheedle Port.
   collect Stoley's Shipment##9244 |q 2873 |goto Tanaris 72.17,46.76 |tip {dropsfrom}Stolen Cargo
@@ -233,14 +241,6 @@ step
   talk Senior Surveyor Fizzledowser##7724
   accept Rise of the Silithid##32 |goto Tanaris 50.21,27.48
 step
-  only level>=44
-  talk Marin Noggenfogger##7564
-  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
-step
-  only level>=44
-  talk Andi Lynn##11758
-  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
-step
   only haveq(5863)
   note Andi Lynn in Gadgetzan wants you to destroy the Dunemaul Compound by killing 10 Dunemaul Brutes, 10 Dunemaul Enforcers, and Gor'marok the Ravager.
   kill Dunemaul Brute##5474 |q 5863/1 |goto Tanaris 40.65,54.35
@@ -258,13 +258,13 @@ step
   talk Marin Noggenfogger##7564
   turnin The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
 step
-  only haveq(5863)
-  talk Andi Lynn##11758
-  turnin The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
-step
   only completed(2605) level>=44
   talk Marin Noggenfogger##7564
   accept In Good Taste##2606 |goto Tanaris 51.81,28.66
+step
+  only haveq(5863)
+  talk Andi Lynn##11758
+  turnin The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
 step
   only haveq(2606)
   note Marin Noggenfogger wants you to speak with Sprinkle in Gadgetzan.

@@ -5,8 +5,16 @@ ns:RegisterGuide("Leveling/Alliance/Westfall (10-16)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dun Morogh (13-26)",
-	rev = "e11b9ab5",
+	rev = "c471e081",
 }, [[
+step
+  only Human
+  talk Quartermaster Lewis##491
+  accept A Swift Message##6181 |goto Westfall 57,47.17
+step
+  only level>=9
+  talk Farmer Furlbrow##237
+  accept The Forgotten Heirloom##64 |goto Westfall 59.95,19.36
 step
   ding 9
 step
@@ -23,10 +31,6 @@ step
   talk Salma Saldean##235
   accept Goretusk Liver Pie##22 |goto Westfall 56.42,30.52
 step
-  only level>=9
-  talk Farmer Furlbrow##237
-  accept The Forgotten Heirloom##64 |goto Westfall 59.95,19.36
-step
   only haveq(64)
   note Farmer Furlbrow wants you to retrieve his pocket watch from the wardrobe in his farmhouse at the pumpkin farm to the West.
   collect Furlbrow's Pocket Watch##841 |q 64 |goto Westfall 49.33,19.28 |tip {dropsfrom}Furlbrow's Wardrobe
@@ -38,6 +42,15 @@ step
   only level>=9
   talk Gryan Stoutmantle##234
   accept The People's Militia##12 |goto Westfall 56.33,47.52
+step
+  only Human
+  note Bring Lewis' Note to Thor the gryphon master.
+  talk Thor##523
+  turnin A Swift Message##6181 |goto Westfall 56.55,52.64
+step
+  only Human
+  talk Thor##523
+  accept Continue to Stormwind##6281 |goto Westfall 56.55,52.64
 step
   note {fp}Thor
   goto Westfall 56.55,52.64 |tip {vendor}
@@ -81,19 +94,6 @@ step
   only haveq(12)
   talk Gryan Stoutmantle##234
   turnin The People's Militia##12 |goto Westfall 56.33,47.52
-step
-  only Human
-  talk Quartermaster Lewis##491
-  accept A Swift Message##6181 |goto Westfall 57,47.17
-step
-  only Human
-  note Bring Lewis' Note to Thor the gryphon master.
-  talk Thor##523
-  turnin A Swift Message##6181 |goto Westfall 56.55,52.64
-step
-  only Human
-  talk Thor##523
-  accept Continue to Stormwind##6281 |goto Westfall 56.55,52.64
 step
   only completed(12)
   talk Gryan Stoutmantle##234
@@ -286,6 +286,9 @@ step
   talk Captain Grayson##392
   turnin The Coast Isn't Clear##152 |goto Westfall 30.01,86.02
 step
+  talk Baros Alexston##1646
+  accept Humble Beginnings##399 |goto Stormwind City 57.74,47.86
+step
   only Skyborne haveq(93963)
   talk Highlord Bolvar Fordragon##1748
   turnin Exploring the Alliance##93963 |goto Stormwind City 80.21,38.35 |tip {turninat}Stormwind City
@@ -294,9 +297,6 @@ step
   note Travel to the Dwarven District in Stormwind and find an engineer who can help.
   talk Sprite Jumpsprocket##11026
   turnin Explosive Consultation##92748 |goto Stormwind City 61.88,30.56 |tip {turninat}Stormwind City
-step
-  talk Baros Alexston##1646
-  accept Humble Beginnings##399 |goto Stormwind City 57.74,47.86
 step
   only Human Paladin completed(1642)
   talk Duthorian Rall##6171

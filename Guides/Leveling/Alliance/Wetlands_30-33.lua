@@ -5,8 +5,11 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "c977c22c",
+	rev = "1bcf2733",
 }, [[
+step
+  click Dragonmaw Armaments##672330
+  accept Forced Disarmament##98293 |goto Wetlands 58.86,45.15
 step
   ding 28
 step
@@ -30,9 +33,6 @@ step
   only completed(275) level>=30
   talk Rethiel the Greenwarden##1244
   accept Carnage##98283 |goto Wetlands 56.37,40.4
-step
-  click Dragonmaw Armaments##672330
-  accept Forced Disarmament##98293 |goto Wetlands 58.86,45.15
 step
   only completed(275) haveq(98283)
   note Bring Carnage's Head to Rethiel the Greenwarden in The Green Belt.
@@ -108,6 +108,13 @@ step
   talk Prospector Whelgar##1077
   accept Gleaning Our Future##98310 |goto Wetlands 38.81,52.39
 step
+  talk Harlo Barnaby##2097
+  accept Fall of Dun Modr##472 |goto Wetlands 10.85,55.9
+step
+  only completed(289)
+  talk First Mate Fitzsimmons##1239
+  accept Lifting the Curse##290 |goto Wetlands 10.9,59.64
+step
   note {fp}Shellei Brondir
   goto Wetlands 9.49,59.69 |tip {vendor}
 step
@@ -117,13 +124,6 @@ step
 step
   talk Captain Stoutfist##2104
   turnin Forced Disarmament##98293 |goto Wetlands 9.86,57.49
-step
-  only completed(289)
-  talk First Mate Fitzsimmons##1239
-  accept Lifting the Curse##290 |goto Wetlands 10.9,59.64
-step
-  talk Harlo Barnaby##2097
-  accept Fall of Dun Modr##472 |goto Wetlands 10.85,55.9
 step
   only completed(464) completed(98221)
   talk Captain Stoutfist##2104
@@ -215,13 +215,13 @@ step
   talk Glorin Steelbrow##1217
   turnin The Eye of Paleth##292 |goto Wetlands 10.58,60.59
 step
-  only completed(464) completed(98221) haveq(474)
-  talk Captain Stoutfist##2104
-  turnin Defeat Nek'rosh##474 |goto Wetlands 9.86,57.49
-step
   only completed(289)
   talk Glorin Steelbrow##1217
   accept Cleansing the Eye##293 |goto Wetlands 10.58,60.59
+step
+  only completed(464) completed(98221) haveq(474)
+  talk Captain Stoutfist##2104
+  turnin Defeat Nek'rosh##474 |goto Wetlands 9.86,57.49
 step
   only completed(98245) completed(98246) completed(98291) level>=34
   talk Howin Kindfeather##270637

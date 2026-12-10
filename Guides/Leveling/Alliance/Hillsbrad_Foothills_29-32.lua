@@ -5,13 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Hillsbrad Foothills (29-32)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Wetlands (30-33)",
-	rev = "c076fe23",
+	rev = "c051fb91",
 }, [[
 step
   ding 28
 step
   note {fp}Darla Harris
   goto Hillsbrad Foothills 49.34,52.27 |tip {vendor}
+step
+  only completed(1245)
+  talk Elling Trias##482
+  accept The Missing Diplomat##1246 |goto Stormwind City 66.03,74.1
 step
   only completed(391)
   talk Warden Thelwater##1719
@@ -130,10 +134,6 @@ step
   note Speak to Elling Trias in Stormwind.
   talk Elling Trias##482
   turnin Look to an Old Friend##350 |goto Stormwind City 66.03,74.1 |tip {turninat}Stormwind City
-step
-  only completed(1245)
-  talk Elling Trias##482
-  accept The Missing Diplomat##1246 |goto Stormwind City 66.03,74.1
 step
   only completed(391)
   talk Elling Trias##482

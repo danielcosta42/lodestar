@@ -5,17 +5,8 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (22-29)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Elwynn Forest (22-28)",
-	rev = "09148ac4",
+	rev = "782250ad",
 }, [[
-step
-  ding 21
-step
-  only completed(161)
-  talk Ashlan Stonesmirk##1073
-  accept A Dark Threat Looms##274 |goto Wetlands 50.05,18.17
-step
-  note {fp}Shellei Brondir
-  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   talk Karl Boran##1242
   accept Claws from the Deep##279 |goto Wetlands 8.32,58.57
@@ -23,14 +14,36 @@ step
   talk James Halloran##2094
   accept Young Crocolisk Skins##484 |goto Wetlands 8.55,55.74
 step
+  only completed(455) level>=23
+  talk Valstag Ironjaw##2086
+  accept Report to Captain Stoutfist##473 |goto Wetlands 10.1,56.9
+step
   talk Valstag Ironjaw##2086
   accept Spoils of War##98197 |goto Wetlands 10.1,56.9
+step
+  only completed(455) haveq(473)
+  note Speak with Captain Stoutfist.
+  talk Captain Stoutfist##2104
+  turnin Report to Captain Stoutfist##473 |goto Wetlands 9.86,57.49
+step
+  talk Sida##2111
+  accept Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
 step
   talk Caitlin Grassman##1480
   accept Alchemical Hazards##98282 |goto Wetlands 11.88,58.82
 step
+  ding 21
+step
+  only completed(161)
+  talk Ashlan Stonesmirk##1073
+  accept A Dark Threat Looms##274 |goto Wetlands 50.05,18.17
+step
   note Kill 12 Bluegill Murlocs.
   kill Bluegill Murloc##1024 |q 279 |goto Wetlands 15.26,39.83
+step
+  only level>=21
+  talk Tarrel Rockweaver##2096
+  accept In Search of The Excavation Team##305 |goto Wetlands 11.5,52.17
 step
   note Recover 6 Khaz Modan Timber and 30 Khaz Modan Iron from Menethil Harbor for Valstag Ironjaw.
   collect 30 Khaz Modan Iron##279822 |q 98197/2 |goto Wetlands 11.34,52.99
@@ -39,28 +52,28 @@ step
   talk Karl Boran##1242
   turnin Claws from the Deep##279 |goto Wetlands 8.32,58.57
 step
+  talk Karl Boran##1242
+  accept Reclaiming Goods##281 |goto Wetlands 8.32,58.57
+step
   talk Valstag Ironjaw##2086
   turnin Spoils of War##98197 |goto Wetlands 10.1,56.9
-step
-  only level>=21
-  talk Tarrel Rockweaver##2096
-  accept In Search of The Excavation Team##305 |goto Wetlands 11.5,52.17
-step
-  talk Sida##2111
-  accept Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
 step
   only completed(942)
   talk Archaeologist Flagongut##2911
   accept The Absent Minded Prospector##943 |goto Wetlands 10.84,60.43
 step
+  only level>=22
+  talk Ormer Ironbraid##1078
+  accept Ormer's Revenge##294 |goto Wetlands 38.18,50.89
+step
+  only level>=22
+  talk Prospector Whelgar##1077
+  accept Uncovering the Past##299 |goto Wetlands 38.81,52.39
+step
   only haveq(305)
   note Tarrel Rockweaver wants you to travel to the Excavation Site and contact Merrin Rockweaver.
   talk Merrin Rockweaver##1076
   turnin In Search of The Excavation Team##305 |goto Wetlands 38.91,52.34
-step
-  only level>=22
-  talk Ormer Ironbraid##1078
-  accept Ormer's Revenge##294 |goto Wetlands 38.18,50.89
 step
   only completed(305) level>=21
   talk Merrin Rockweaver##1076
@@ -91,6 +104,9 @@ step
   talk Rethiel the Greenwarden##1244
   turnin Fire Taboo##277 |goto Wetlands 56.37,40.4
 step
+  talk Rethiel the Greenwarden##1244
+  accept Blisters on The Land##275 |goto Wetlands 56.37,40.4
+step
   note One of the oozes at Ironbeard's Tomb has Sida's bag, retrieve it and bring it back to her in Menethil Harbor.
   collect Sida's Bag##3349 |q 470 |goto Wetlands 44.63,24.76 |tip {dropsfrom}Crimson Ooze, Black Ooze, Monstrous Ooze
 step
@@ -102,14 +118,21 @@ step
   talk Caitlin Grassman##1480
   turnin Alchemical Hazards##98282 |goto Wetlands 11.88,58.82
 step
-  talk Karl Boran##1242
-  accept Reclaiming Goods##281 |goto Wetlands 8.32,58.57
+  only level>=22
+  talk First Mate Fitzsimmons##1239
+  accept The Third Fleet##288 |goto Wetlands 10.9,59.64
 step
   talk Sida##2111
   turnin Digging Through the Ooze##470 |goto Wetlands 11.8,57.99
 step
   talk James Halloran##2094
   turnin Young Crocolisk Skins##484 |goto Wetlands 8.55,55.74
+step
+  talk James Halloran##2094
+  accept Apprentice's Duties##471 |goto Wetlands 8.55,55.74
+step
+  note {fp}Shellei Brondir
+  goto Wetlands 9.49,59.69 |tip {vendor}
 step
   only haveq(294)
   note Ormer Ironbraid at the Whelgar Excavation Site wants you to kill 10 Mottled Screechers and 10 Mottled Raptors.
@@ -153,19 +176,12 @@ step
   talk Karl Boran##1242
   accept Return the Statuette##98189 |goto Wetlands 8.32,58.57
 step
-  talk James Halloran##2094
-  accept Apprentice's Duties##471 |goto Wetlands 8.55,55.74
-step
   note Bring the Menethil Statuette to Captain Stoutfist in Menethil Keep.
   talk Captain Stoutfist##2104
   turnin Return the Statuette##98189 |goto Wetlands 9.86,57.49
 step
   talk Captain Stoutfist##2104
   accept A Friend of the Family##98190 |goto Wetlands 9.86,57.49
-step
-  only level>=22
-  talk First Mate Fitzsimmons##1239
-  accept The Third Fleet##288 |goto Wetlands 10.9,59.64
 step
   only haveq(288)
   note Buy First Mate Fitzsimmons a Flagon of Mead.
@@ -184,10 +200,6 @@ step
   talk Ormer Ironbraid##1078
   accept Ormer's Revenge##295 |goto Wetlands 38.18,50.89
 step
-  only level>=22
-  talk Prospector Whelgar##1077
-  accept Uncovering the Past##299 |goto Wetlands 38.81,52.39
-step
   only haveq(295)
   note Ormer Ironbraid wants you to kill 10 Mottled Scytheclaw raptors and 10 Mottled Razormaw raptors then return to him at the Whelgar Excavation Site.
   kill Mottled Scytheclaw##1022 |q 295/1 |goto Wetlands 35.3,49.49
@@ -201,12 +213,13 @@ step
   talk Ormer Ironbraid##1078
   turnin Ormer's Revenge##295 |goto Wetlands 38.18,50.89
 step
+  only completed(295)
+  talk Ormer Ironbraid##1078
+  accept Ormer's Revenge##296 |goto Wetlands 38.18,50.89
+step
   only haveq(299)
   talk Prospector Whelgar##1077
   turnin Uncovering the Past##299 |goto Wetlands 38.81,52.39
-step
-  talk Rethiel the Greenwarden##1244
-  accept Blisters on The Land##275 |goto Wetlands 56.37,40.4
 step
   note Kill 12 Fen Creepers, then return to Rethiel the Greenwarden in the Wetlands.
   kill Fen Creeper##1040 |q 275 |goto Wetlands 35.56,33.45
@@ -220,22 +233,17 @@ step
   talk James Halloran##2094
   accept Crocs of the Sky##98072 |goto Wetlands 8.55,55.74
 step
-  only completed(455) level>=23
-  talk Valstag Ironjaw##2086
-  accept Report to Captain Stoutfist##473 |goto Wetlands 10.1,56.9
-step
   only level>=23
   talk Captain Stoutfist##2104
   accept From the Ashes##98221 |goto Wetlands 9.86,57.49
 step
-  only completed(455) haveq(473)
-  note Speak with Captain Stoutfist.
-  talk Captain Stoutfist##2104
-  turnin Report to Captain Stoutfist##473 |goto Wetlands 9.86,57.49
-step
   only level>=23
   talk Captain Stoutfist##2104
   accept War Banners##464 |goto Wetlands 9.86,57.49
+step
+  only completed(288)
+  talk First Mate Fitzsimmons##1239
+  accept The Cursed Crew##289 |goto Wetlands 10.9,59.64
 step
   only haveq(98221)
   note Captain Stoutfist in Menethil Keep wants you to destroy the 4 sets of Attack Plans in the Angerfang Encampment.
@@ -262,10 +270,6 @@ step
   talk Captain Stoutfist##2104
   turnin From the Ashes##98221 |goto Wetlands 9.86,57.49
 step
-  only completed(288)
-  talk First Mate Fitzsimmons##1239
-  accept The Cursed Crew##289 |goto Wetlands 10.9,59.64
-step
   talk Sylessa Duskwhisper##270844
   accept Bloom of the Heavens##98208 |goto Wetlands 7.92,55.8
 step
@@ -274,10 +278,6 @@ step
 step
   note Recover Nord'el for Sylessa Duskwhisper in Menethil Harbor.
   collect Nord'el##279915 |q 98208 |goto Wetlands 12.17,63.76
-step
-  only completed(295)
-  talk Ormer Ironbraid##1078
-  accept Ormer's Revenge##296 |goto Wetlands 38.18,50.89
 step
   only haveq(296)
   note Ormer Ironbraid at the Whelgar Excavation Site wants you to kill Sarltooth and return to him with one of his talons once the task is fulfilled.

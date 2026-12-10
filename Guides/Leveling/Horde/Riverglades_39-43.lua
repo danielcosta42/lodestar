@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Riverglades (39-43)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (40-45)",
-	rev = "9efe755c",
+	rev = "1fac9809",
 }, [[
 step
   ding 38
@@ -16,16 +16,19 @@ step
   talk Sleebo Fizzlespout##263367
   accept Gaseous Gold##96063 |goto Riverglades 68.15,48.57
 step
+  talk Friz Frazzlespark##255897
+  accept Frazzlespark's Crate##95062 |goto Riverglades 77.1,52.9
+step
   only haveq(97332)
   note Deliver the Twice Reordered Package to Wharfmaster Whizzbuzz at Powderfuse Port in the Riverglades.
   talk Wharfmaster Whizzbuzz##259961
   turnin Twice Misplaced Trust##97332 |goto Riverglades 79.45,52.71
 step
-  talk Friz Frazzlespark##255897
-  accept Frazzlespark's Crate##95062 |goto Riverglades 77.1,52.9
-step
   talk Fimbo Greasemitz##259962
   accept A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
+step
+  click Painted Hide##629761
+  accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
 step
   talk Picked Carcass##263316
   accept A Feast for Buzzards##96103 |goto Riverglades 61.64,58.82
@@ -44,6 +47,9 @@ step
 step
   talk Sleebo Fizzlespout##263367
   turnin Rock 'em and Sock 'em##96067 |goto Riverglades 68.15,48.57
+step
+  talk Kreza Darkthorn##256657
+  accept Borrowed Blades##93788 |goto Riverglades 59.92,45.97
 step
   note Deliver Frazzlespark's Crate to Krom'rosh at Rog'mar.
   talk Krom'rosh##256418
@@ -68,9 +74,6 @@ step
 step
   talk Krom'rosh##256418
   accept Food for the Taking##93787 |goto Riverglades 59.39,45.63
-step
-  talk Kreza Darkthorn##256657
-  accept Borrowed Blades##93788 |goto Riverglades 59.92,45.97
 step
   talk Tan'jani##263190
   accept Fetch 'n' Fletch##95951 |goto Riverglades 58.13,45.32
@@ -224,8 +227,15 @@ step
   talk Tran'gul##256710
   turnin Twilight Missives##94680 |goto Riverglades 59.51,43.96
 step
+  talk Tran'gul##256710
+  accept Digging for Answers##94727 |goto Riverglades 59.51,43.96
+step
   talk Neza Bloodsnout##258031
   turnin A Hunter's Quiver##96109 |goto Riverglades 60.46,47.86
+step
+  only not completed(94679) not haveq(94679) level>=40
+  talk Neza Bloodsnout##258031
+  accept Snargl's Snout##94533 |goto Riverglades 60.46,47.86
 step
   only not completed(94678) not haveq(94678)
   talk Neza Bloodsnout##258031
@@ -233,13 +243,6 @@ step
 step
   talk Kreza Darkthorn##256657
   accept Bristle Hills Bandits##94535 |goto Riverglades 59.92,45.97
-step
-  only not completed(94679) not haveq(94679) level>=40
-  talk Neza Bloodsnout##258031
-  accept Snargl's Snout##94533 |goto Riverglades 60.46,47.86
-step
-  talk Tran'gul##256710
-  accept Digging for Answers##94727 |goto Riverglades 59.51,43.96
 step
   only level>=42
   click WANTED!##645164
@@ -332,9 +335,6 @@ step
   kill Snargl##255906 |q 94533 |goto Riverglades 16,73.2 |elite
   collect Snargl's Snout##265357 |q 94533 |goto Riverglades 16,73.2
 step
-  click Painted Hide##629761
-  accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
-step
   note Gather 12 Murloc Eyes and 6 pieces of Sand Crawler Meat for Fimbo Greasemitz.
   collect Saltwater Murloc Eye##268344 |q 95121/1 |goto Riverglades 73.76,69.78 |tip {dropsfrom}Murloc Oracle, Murloc Tideskimmer, Murloc Warrior
   collect Sand Crawler Meat##268345 |q 95121 |goto Riverglades 70.57,71.82 |tip {dropsfrom}Sand Crawler, Shore Crawler
@@ -342,6 +342,9 @@ step
   note Deliver the blade to Kreza Darkthorn's acquaintance at the docks east of Rog'mar.
   talk Friz Frazzlespark##255897
   turnin The Goblin Trader##93976 |goto Riverglades 77.1,52.9
+step
+  talk Friz Frazzlespark##255897
+  accept Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
 step
   talk Fimbo Greasemitz##259962
   turnin A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
@@ -424,13 +427,13 @@ step
   talk Tran'gul##256710
   turnin Spread the Word##95418 |goto Riverglades 59.51,43.96
 step
-  only haveq(95992)
-  talk Tan'jani##263190
-  turnin WANTED: Ghostmaw##95992 |goto Riverglades 58.13,45.32
-step
   only completed(95418)
   talk Tran'gul##256710
   accept Land of Giants##95420 |goto Riverglades 59.51,43.96
+step
+  only haveq(95992)
+  talk Tan'jani##263190
+  turnin WANTED: Ghostmaw##95992 |goto Riverglades 58.13,45.32
 step
   only level>=43
   click Wanted##707249
@@ -456,9 +459,6 @@ step
 step
   talk Wharfmaster Whizzbuzz##259961
   accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
-step
-  talk Friz Frazzlespark##255897
-  accept Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
 step
   note Kill 10 Eastsea Buccaneers and 10 Eastsea Musketeers along the Eastwind Shore, north of Powderfuse Port.
   kill Eastsea Musketeer##257910 |q 95119/2 |goto Riverglades 86.34,36.95
@@ -563,13 +563,13 @@ step
   talk Jezap Jinglesprocket##257062
   turnin Pay to Play##94669 |goto Riverglades 65.59,21.32
 step
-  only haveq(95183)
-  talk Hamur##263440
-  turnin Step One: Rock##95183 |goto Riverglades 67.24,21.75
-step
   only completed(94669) level>=41
   talk Jezap Jinglesprocket##257062
   accept Bloodmaster's Ring##94670 |goto Riverglades 65.59,21.32
+step
+  only haveq(95183)
+  talk Hamur##263440
+  turnin Step One: Rock##95183 |goto Riverglades 67.24,21.75
 step
   only haveq(94670)
   note Defeat Buzzbeak in the Bloodmaster's Ring.
@@ -692,6 +692,9 @@ step
   talk Wharfmaster Whizzbuzz##259961
   accept See Ya, Scallywags!##95165 |goto Riverglades 79.45,52.71
 step
+  talk Wharfmaster Whizzbuzz##259961
+  accept Admiral Lamora##95124 |goto Riverglades 79.45,52.71
+step
   note Plant a remote explosive charge on each of the Eastsea's three boats.
   click Cannon Ammunition##629427 |q 95165/3 |goto Riverglades 90.87,39.35
   click Cannon Ammunition##629426 |q 95165/2 |goto Riverglades 90.63,29.45
@@ -763,9 +766,6 @@ step
   only haveq(95063)
   talk Clugfist##255829
   turnin Bloodmaster's Ring##95063 |goto Riverglades 64.5,14.69
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Admiral Lamora##95124 |goto Riverglades 79.45,52.71
 step
   note Slay Admiral Lamora, locate his stash of loot, and return it to Wharfmaster Whizzbuzz.
   kill Admiral Lamora##257861 |q 95124 |goto Riverglades 90.6,30.32

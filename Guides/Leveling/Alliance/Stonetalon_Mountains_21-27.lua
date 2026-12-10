@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stonetalon Mountains (21-27)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Ashenvale (21-30)",
-	rev = "10d63520",
+	rev = "32ecc376",
 }, [[
 step
   ding 20
@@ -69,6 +69,9 @@ step
   note Collect 6 Stonetalon Supplies from Pridewing Wyverns and deliver them to Innkeeper Faralia.
   collect 6 Stonetalon Supply Bundle##277917 |q 86574 |goto Stonetalon Mountains 63.51,59.21 |tip {dropsfrom}Young Pridewing, Pridewing Wyvern, Pridewing Skyhunter
 step
+  talk Keeper Albagorm##3994
+  accept Reclaiming the Charred Vale##1057 |goto Stonetalon Mountains 37.1,8.1
+step
   note {fp}Teloren
   goto Stonetalon Mountains 36.44,7.18 |tip {vendor}
 step
@@ -87,9 +90,6 @@ step
   only completed(1091)
   talk Kaela Shadowspear##4080
   turnin Enraged Spirits##1083 |goto Stonetalon Mountains 59.9,66.85
-step
-  talk Keeper Albagorm##3994
-  accept Reclaiming the Charred Vale##1057 |goto Stonetalon Mountains 37.1,8.1
 step
   note Keeper Albagorm on Stonetalon Peak wants you to slay 7 Bloodfury Harpies, 7 Bloodfury Ambushers, 7 Bloodfury Slayers and 7 Bloodfury Roguefeathers.
   kill Bloodfury Harpy##4022 |q 1057/1 |goto Stonetalon Mountains 32.57,60.66

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Azshara (48-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Un'Goro Crater (50-55)",
-	rev = "20781218",
+	rev = "fec93e00",
 }, [[
 step
   ding 47
@@ -64,6 +64,10 @@ step
   talk Commander Truesong##239822
   turnin Slay the Spitelash##88807 |goto Azshara 11.81,78.36
 step
+  only level>=47
+  talk Commander Truesong##239822
+  accept Making Contact##88821 |goto Azshara 11.81,78.36
+step
   note Help Keldara Sunblade escape the Haldarr Encampment, then speak to Commander Truesong at Talrendis Point.
   talk Commander Truesong##239822
   turnin Saving a Sentinel##88857 |goto Azshara 11.81,78.36
@@ -75,10 +79,6 @@ step
   only not completed(91608) not haveq(91608)
   talk Berdun Cliffbrew##240482
   accept Gettin' Buzzed##89013 |goto Azshara 12.6,77.36
-step
-  only level>=47
-  talk Commander Truesong##239822
-  accept Making Contact##88821 |goto Azshara 11.81,78.36
 step
   only not completed(91608) not haveq(91608)
   note Gather 5 Wild Honey from Wasp Nests using Berdun's Pellet Gun.
@@ -135,6 +135,13 @@ step
   talk Ekkal##235903
   accept Report to Rageroar##86752 |goto Azshara 42,38.88
 step
+  only level>=47
+  talk Furze##235909
+  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
+step
+  talk Gatekeeper Rageroar##236573
+  accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
+step
   only haveq(86752)
   note Speak with Gatekeeper Rageroar at Ursolan.
   talk Gatekeeper Rageroar##236573
@@ -143,10 +150,6 @@ step
   only level>=47
   talk Gatekeeper Rageroar##236573
   accept Missing Blackmaw Scouts##86791 |goto Azshara 42.28,20.13
-step
-  only level>=47
-  talk Furze##235909
-  accept Encroaching Corruption##86799 |goto Azshara 45.27,22.34
 step
   only haveq(86799)
   note Speak to Elder Bramblesnap about Furze's illness.
@@ -173,14 +176,14 @@ step
   talk Elder Bramblesnap##235906
   turnin Potential Panacea##86813 |goto Azshara 41.67,19.54
 step
+  only level>=47
+  talk Kim'jael##8420
+  accept Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
+step
   only haveq(86804)
   note Find a way to get Legashi Firewater in the Legashi Encampment.
   click Legashi Cauldron##506307
   turnin An Unlikely Source##86804 |goto Azshara 57.7,21.02
-step
-  only level>=47
-  talk Kim'jael##8420
-  accept Kim'jael Indeed!##3601 |goto Azshara 53.45,21.82
 step
   only level>=47
   click Legashi Cauldron##506307
@@ -221,6 +224,13 @@ step
   kill Legashi Rogue##6201 |q 86746/2 |goto Azshara 61.24,23.41
   kill Legashi Hellcaller##6202 |q 86746 |goto Azshara 65.26,16.41
 step
+  talk Graal##237007
+  accept Later, Satyr##86796 |goto Azshara 66.58,14.58
+step
+  note Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold.
+  talk Korsa##236770
+  turnin Later, Satyr##86796 |goto Azshara 63.01,21.43
+step
   only haveq(86777)
   note Kill Master Feardred, and bring his amulet to Korsa.
   collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.44,24.87 |tip {dropsfrom}Master Feardred
@@ -255,13 +265,6 @@ step
   only haveq(86926)
   click Legashi Cauldron##506307
   turnin Felfire Burn, Cauldron Bubble##86926 |goto Azshara 57.7,21.02
-step
-  talk Graal##237007
-  accept Later, Satyr##86796 |goto Azshara 66.58,14.58
-step
-  note Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold.
-  talk Korsa##236770
-  turnin Later, Satyr##86796 |goto Azshara 63.01,21.43
 step
   only haveq(3601)
   talk Kim'jael##8420
@@ -328,9 +331,6 @@ step
   only haveq(92070)
   talk Unele##249855
   turnin A Lost Memento##92070 |goto Azshara 43.17,18.09
-step
-  talk Gatekeeper Rageroar##236573
-  accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13
 step
   only haveq(5534)
   talk Kim'jael##8420

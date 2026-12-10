@@ -5,13 +5,37 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "54aa9b75",
+	rev = "bff02ba8",
 }, [[
+step
+  talk Janice Felstone##10778
+  accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
 step
   ding 52
 step
+  note The ramblings of the ghostly woman indicated that she needed a package delivered. She claimed that it was where her horse was. As to where the horse is or where the package was to be delivered - the ghost remains incomprehensible.
+  click Janice's Parcel##175894
+  turnin Better Late Than Never##5021 |goto Western Plaguelands 38.73,55.24
+step
+  click Janice's Parcel##175894
+  accept Better Late Than Never##5022 |goto Western Plaguelands 38.73,55.24
+step
   note {fp}Bibilfaz Featherwhistle
   goto Western Plaguelands 42.92,85.06 |tip {vendor}
+step
+  note Check with the Royal Factors of Stormwind to learn the whereabouts of an Emma Felstone. There is usually a census officer located in City Hall.
+  talk Royal Factor Bathrilor##10782
+  turnin Better Late Than Never##5022 |goto Stormwind City 57.17,48.07 |tip {turninat}Stormwind City
+step
+  talk Royal Factor Bathrilor##10782
+  accept Good Natured Emma##5048 |goto Stormwind City 57.17,48.07
+step
+  note Find Ol' Emma in Stormwind and see if she is in fact Emma Felstone. If she is, then perhaps she'd like the package Janice Felstone made for her.
+  talk Ol' Emma##3520
+  turnin Good Natured Emma##5048 |goto Stormwind City 60.2,57.03 |tip {turninat}Stormwind City
+step
+  talk Ol' Emma##3520
+  accept Good Luck Charm##5050 |goto Stormwind City 60.2,57.03
 step
   only not completed(5090) not completed(5091) not haveq(5090) not haveq(5091)
   talk Crier Goodman##2198
@@ -38,21 +62,38 @@ step
   talk Commander Ashlam Valorfist##10838
   accept Dispelling Evil##8414 |goto Western Plaguelands 42.7,84.03
 step
-  talk Janice Felstone##10778
-  accept Better Late Than Never##5021 |goto Western Plaguelands 38.4,54.05
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
 step
-  note The ramblings of the ghostly woman indicated that she needed a package delivered. She claimed that it was where her horse was. As to where the horse is or where the package was to be delivered - the ghost remains incomprehensible.
-  click Janice's Parcel##175894
-  turnin Better Late Than Never##5021 |goto Western Plaguelands 38.73,55.24
-step
-  click Janice's Parcel##175894
-  accept Better Late Than Never##5022 |goto Western Plaguelands 38.73,55.24
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
 step
   talk Mulgris Deepriver##10739
   accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
 step
+  only level>=52
+  click Mrs. Dalson's Diary##175926
+  accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
+step
+  only haveq(5058)
+  click Mrs. Dalson's Diary##175926
+  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
+step
+  only level>=52
+  click Locked Cabinet##175924
+  accept Locked Away##5060 |goto Western Plaguelands 47.35,49.63
+step
   note Destroy 8 Diseased Wolves, and then return to Mulgris Deepriver at the Writhing Haunt, Western Plaguelands.
   kill Diseased Wolf##1817 |q 4984 |goto Western Plaguelands 46.52,44.91
+step
+  note Return to Janice Felstone in Western Plaguelands her Good Luck Half-Charm.
+  talk Janice Felstone##10778
+  turnin Good Luck Charm##5050 |goto Western Plaguelands 38.4,54.05
+step
+  talk Janice Felstone##10778
+  accept Two Halves Become One##5051 |goto Western Plaguelands 38.4,54.05
 step
   note Kill 10 Skeletal Flayers and 10 Slavering Ghouls in Sorrow Hill.
   kill Skeletal Flayer##1783 |q 5092/1 |goto Western Plaguelands 37.61,58.49
@@ -91,16 +132,8 @@ step
   talk High Priestess MacDonnell##11053
   accept Target: Felstone Field##5216 |goto Western Plaguelands 42.97,84.5
 step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
-step
   talk Nathaniel Dumah##11616
   accept A Plague Upon Thee##5903 |goto Western Plaguelands 43.42,84.83
-step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
 step
   note Go to Felstone Field in Western Plaguelands to locate and defeat the Cauldron Lord present there. It may have a key that will allow access to the cauldron. You must have the Empty Felstone Field Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Felstone Field Cauldron Key##13194 |q 5216 |goto Western Plaguelands 36.93,57.41 |tip {dropsfrom}Cauldron Lord Bilemaw
@@ -111,6 +144,10 @@ step
   click Scourge Cauldron##176361
   accept Return to Chillwind Camp##5217 |goto Western Plaguelands 37.25,56.78
 step
+  only level>=53
+  talk Chromie##10667
+  accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
+step
   note Bring the Filled Felstone Field Bottle to High Priestess MacDonnell at Chillwind Camp, Western Plaguelands.
   talk High Priestess MacDonnell##11053
   turnin Return to Chillwind Camp##5217 |goto Western Plaguelands 42.97,84.5
@@ -118,23 +155,11 @@ step
   talk High Priestess MacDonnell##11053
   accept Target: Dalson's Tears##5219 |goto Western Plaguelands 42.97,84.5
 step
-  only level>=52
-  click Mrs. Dalson's Diary##175926
-  accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
-step
-  only level>=52
-  click Locked Cabinet##175924
-  accept Locked Away##5060 |goto Western Plaguelands 47.35,49.63
-step
   only haveq(5060)
   collect Dalson Cabinet Key##12739 |q 5060 |goto Western Plaguelands 48.23,49.67 |tip {dropsfrom}Farmer Dalson
 step
   note Go to Dalson's Tears in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Dalson's Tears Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Dalson's Tears Cauldron Key##13195 |q 5219 |goto Western Plaguelands 46.11,52.61 |tip {dropsfrom}Cauldron Lord Malvinious
-step
-  only haveq(5058)
-  click Mrs. Dalson's Diary##175926
-  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
   only haveq(5060)
   click Locked Cabinet##175924
@@ -192,10 +217,6 @@ step
   kill Scarlet Mage##1826 |q 6004/3 |goto Western Plaguelands 52.77,37.56
   kill Scarlet Hunter##1831 |q 6004/2 |goto Western Plaguelands 47.33,51.38
   kill Scarlet Medic##10605 |q 6004 |goto Western Plaguelands 41.03,51.91
-step
-  only level>=53
-  talk Chromie##10667
-  accept A Matter of Time##4971 |goto Western Plaguelands 39.46,66.76
 step
   note Bring the Filled Writhing Haunt Bottle to High Priestess MacDonnell at Chillwind Camp, Western Plaguelands.
   talk High Priestess MacDonnell##11053
@@ -255,6 +276,9 @@ step
   talk Kirsta Deepshadow##11610
   turnin Unfinished Business##6023 |goto Western Plaguelands 51.92,28.06
 step
+  talk Kirsta Deepshadow##11610
+  accept Unfinished Business##6025 |goto Western Plaguelands 51.92,28.06
+step
   only level>=53
   talk Fallen Skyborne##270191
   accept River Ends##7790 |goto Western Plaguelands 70.09,44.15
@@ -303,9 +327,6 @@ step
 step
   talk Commander Ashlam Valorfist##10838
   turnin Mission Accomplished!##5237 |goto Western Plaguelands 42.7,84.03
-step
-  talk Kirsta Deepshadow##11610
-  accept Unfinished Business##6025 |goto Western Plaguelands 51.92,28.06
 step
   note Enter Hearthglen and find a high vantage point from which you can see the town and gauge the Scarlet Crusade's forces, then return to Kirsta Deepshadow in Western Plaguelands.
   goto Western Plaguelands 45.81,18.25 |tip Overlook Hearthglen from a high vantage point
@@ -410,20 +431,6 @@ step
   talk Nathaniel Dumah##11616
   turnin A Plague Upon Thee##6389 |goto Western Plaguelands 43.42,84.83
 step
-  note Check with the Royal Factors of Stormwind to learn the whereabouts of an Emma Felstone. There is usually a census officer located in City Hall.
-  talk Royal Factor Bathrilor##10782
-  turnin Better Late Than Never##5022 |goto Stormwind City 57.17,48.07 |tip {turninat}Stormwind City
-step
-  talk Royal Factor Bathrilor##10782
-  accept Good Natured Emma##5048 |goto Stormwind City 57.17,48.07
-step
-  note Find Ol' Emma in Stormwind and see if she is in fact Emma Felstone. If she is, then perhaps she'd like the package Janice Felstone made for her.
-  talk Ol' Emma##3520
-  turnin Good Natured Emma##5048 |goto Stormwind City 60.2,57.03 |tip {turninat}Stormwind City
-step
-  talk Ol' Emma##3520
-  accept Good Luck Charm##5050 |goto Stormwind City 60.2,57.03
-step
   only level>=57
   talk Count Remington Ridgewell##2285
   accept Mayara Brightwing##4766 |goto Stormwind City 76.94,47.83
@@ -445,13 +452,6 @@ step
   only completed(6183) completed(6184) level>=56
   talk Flint Shadowmore##12425
   accept The Eastern Plagues##6185 |goto Western Plaguelands 43.61,84.51
-step
-  note Return to Janice Felstone in Western Plaguelands her Good Luck Half-Charm.
-  talk Janice Felstone##10778
-  turnin Good Luck Charm##5050 |goto Western Plaguelands 38.4,54.05
-step
-  talk Janice Felstone##10778
-  accept Two Halves Become One##5051 |goto Western Plaguelands 38.4,54.05
 step
   note Locate the other half of the Good Luck Charm somewhere on the Felstone Farm in Western Plaguelands and reassemble it.
   collect Good Luck Charm##12723 |q 5051 |goto Western Plaguelands 38.4,54.05

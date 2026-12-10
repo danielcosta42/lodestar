@@ -5,13 +5,23 @@ ns:RegisterGuide("Leveling/Horde/Feralas (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (43-47)",
-	rev = "664a87d8",
+	rev = "c4037d7f",
 }, [[
 step
   ding 41
 step
   talk Belgrom Rockmaul##4485
   accept A Threat in Feralas##2981 |goto Orgrimmar 75.23,34.24
+step
+  talk Krueg Skullsplitter##4544
+  accept A New Cloak's Sheen##2973 |goto Feralas 75.94,42.74
+step
+  talk Hadoken Swiftstrider##7875
+  accept War on the Woodpaw##2862 |goto Feralas 74.91,42.46
+step
+  only level>=43
+  talk Blaise Montgomery##11752
+  accept Lost for Words##92878 |goto Feralas 74.91,44.02
 step
   note {fp}Shyn
   goto Feralas 75.45,44.36 |tip {vendor}
@@ -20,18 +30,15 @@ step
   talk Rok Orhan##7777
   turnin A Threat in Feralas##2981 |goto Feralas 75.8,43.58
 step
-  talk Hadoken Swiftstrider##7875
-  accept War on the Woodpaw##2862 |goto Feralas 74.91,42.46
-step
   talk Rok Orhan##7777
   accept The Ogres of Feralas##2975 |goto Feralas 75.8,43.58
 step
+  only level>=45
+  talk Talo Thornhoof##7776
+  accept Vengeance on the Northspring##3063 |goto Feralas 76.18,43.83
+step
   talk Orwin Gizzmick##8021
   accept Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
-step
-  only level>=43
-  talk Blaise Montgomery##11752
-  accept Lost for Words##92878 |goto Feralas 74.91,44.02
 step
   note Bring 10 Woodpaw Gnoll Manes to Hadoken Swiftstrider in Camp Mojache.
   collect 10 Woodpaw Gnoll Mane##9237 |q 2862 |goto Feralas 70.38,51.01 |tip {dropsfrom}Woodpaw Mongrel, Woodpaw Trapper, Woodpaw Brute
@@ -48,11 +55,11 @@ step
   talk Blaise Montgomery##11752
   turnin Lost for Words##92878 |goto Feralas 74.91,44.02
 step
-  talk Krueg Skullsplitter##4544
-  accept A New Cloak's Sheen##2973 |goto Feralas 75.94,42.74
-step
   talk Witch Doctor Uzer'i##8115
   accept A Strange Request##3121 |goto Feralas 74.42,43.36
+step
+  talk Jangdor Swiftstrider##7854
+  accept The Mark of Quality##2822 |goto Feralas 74.43,42.91
 step
   talk Hadoken Swiftstrider##7875
   accept Alpha Strike##2863 |goto Feralas 74.91,42.46
@@ -101,6 +108,9 @@ step
   talk Rok Orhan##7777
   turnin The Gordunni Scroll##2978 |goto Feralas 75.8,43.58
 step
+  talk Rok Orhan##7777
+  accept Dark Ceremony##2979 |goto Feralas 75.8,43.58
+step
   talk Orwin Gizzmick##8021
   turnin Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
 step
@@ -112,12 +122,6 @@ step
 step
   talk Hadoken Swiftstrider##7875
   accept Zukk'ash Infestation##7730 |goto Feralas 74.91,42.46
-step
-  talk Jangdor Swiftstrider##7854
-  accept The Mark of Quality##2822 |goto Feralas 74.43,42.91
-step
-  talk Rok Orhan##7777
-  accept Dark Ceremony##2979 |goto Feralas 75.8,43.58
 step
   talk Hadoken Swiftstrider##7875
   accept Stinglasher##7731 |goto Feralas 74.91,42.46
@@ -215,10 +219,6 @@ step
   talk Talo Thornhoof##7776
   accept Dark Heart##3062 |goto Feralas 76.18,43.83
 step
-  only level>=45
-  talk Talo Thornhoof##7776
-  accept Vengeance on the Northspring##3063 |goto Feralas 76.18,43.83
-step
   only haveq(3062)
   note Talo Thornhoof in Camp Mojache wants Edana Hatetalon's Dark Heart.
   kill Edana Hatetalon##8075 |q 3062 |goto Feralas 40.55,8.6 |elite
@@ -231,6 +231,10 @@ step
   kill Northspring Slayer##5364 |q 3063/3 |goto Feralas 38.86,14.63
   kill Northspring Roguefeather##5363 |q 3063 |goto Feralas 41.55,14.39
 step
+  only level>=46
+  talk Witch Doctor Uzer'i##8115
+  accept The Sunken Temple##3380 |goto Feralas 74.42,43.36
+step
   only haveq(3062)
   talk Talo Thornhoof##7776
   turnin Dark Heart##3062 |goto Feralas 76.18,43.83
@@ -238,10 +242,6 @@ step
   only haveq(3063)
   talk Talo Thornhoof##7776
   turnin Vengeance on the Northspring##3063 |goto Feralas 76.18,43.83
-step
-  only level>=46
-  talk Witch Doctor Uzer'i##8115
-  accept The Sunken Temple##3380 |goto Feralas 74.42,43.36
 step
   only level>=47
   talk Talo Thornhoof##7776

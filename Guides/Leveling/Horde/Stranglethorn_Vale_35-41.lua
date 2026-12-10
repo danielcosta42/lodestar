@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stranglethorn Vale (35-41)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (33-40)",
-	rev = "0071be0a",
+	rev = "475fa48b",
 }, [[
 step
   ding 34
@@ -104,6 +104,9 @@ step
   talk Ajeck Rouack##717
   turnin Tiger Mastery##188 |goto Stranglethorn Vale 35.62,10.62
 step
+  talk Nimboya##2497
+  accept Hunt for Yenniku##581 |goto Stranglethorn Vale 32.16,27.72
+step
   note {fp}Thysta
   goto Stranglethorn Vale 32.54,29.35 |tip {vendor}
 step
@@ -156,9 +159,6 @@ step
   only completed(1180)
   talk Baron Revilgaz##2496
   accept Goblin Sponsorship##1182 |goto Stranglethorn Vale 27.23,76.87
-step
-  talk Nimboya##2497
-  accept Hunt for Yenniku##581 |goto Stranglethorn Vale 32.16,27.72
 step
   talk Commander Aggro'gosh##2464
   accept The Defense of Grom'gol##568 |goto Stranglethorn Vale 32.17,28.9
@@ -284,11 +284,11 @@ step
   talk Nimboya##2497
   turnin Headhunting##582 |goto Stranglethorn Vale 32.16,27.72
 step
-  talk Kin'weelay##2519
-  accept The Gurubashi Legends of Old##95748 |goto Stranglethorn Vale 32.27,27.71
-step
   talk Nimboya##2497
   accept Bloodscalp Clan Heads##584 |goto Stranglethorn Vale 32.16,27.72
+step
+  talk Kin'weelay##2519
+  accept The Gurubashi Legends of Old##95748 |goto Stranglethorn Vale 32.27,27.71
 step
   talk Kebok##737
   turnin Bloodscalp Ears##189 |goto Stranglethorn Vale 27,77.13
@@ -302,8 +302,14 @@ step
   talk Drizzlik##2495
   turnin Supply and Demand##575 |goto Stranglethorn Vale 28.29,77.59
 step
+  talk Drizzlik##2495
+  accept Some Assembly Required##577 |goto Stranglethorn Vale 28.29,77.59
+step
   talk Crank Fizzlebub##2498
   turnin Singing Blue Shards##605 |goto Stranglethorn Vale 27.12,77.21
+step
+  talk Crank Fizzlebub##2498
+  accept Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
 step
   only completed(1180)
   talk Baron Revilgaz##2496
@@ -312,9 +318,6 @@ step
   note Speak to Captain Aransas in Booty Bay.
   talk Captain Aransas##218229
   turnin Returning to Port##97048 |goto Stranglethorn Vale 27.69,76.66
-step
-  talk Drizzlik##2495
-  accept Some Assembly Required##577 |goto Stranglethorn Vale 28.29,77.59
 step
   only completed(669)
   talk Fleet Master Seahorn##2487
@@ -452,9 +455,6 @@ step
   only level>=37
   talk First Mate Crazz##2490
   accept The Bloodsail Buccaneers##595 |goto Stranglethorn Vale 28.1,76.22
-step
-  talk Crank Fizzlebub##2498
-  accept Venture Company Mining##600 |goto Stranglethorn Vale 27.12,77.21
 step
   talk "Sea Wolf" MacKinley##2501
   accept Scaring Shaky##606 |goto Stranglethorn Vale 27.78,77.07

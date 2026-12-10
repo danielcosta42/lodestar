@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Thousand Needles (30-41)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Alterac Mountains (34-40)",
-	rev = "5ea85303",
+	rev = "cc310d8d",
 }, [[
 step
   ding 29
@@ -20,12 +20,19 @@ step
   talk Wizzle Brassbolts##4453
   accept Hardened Shells##1105 |goto Thousand Needles 78.14,77.12
 step
+  only level>=30
+  talk Kravel Koalbeard##4452
+  accept Wharfmaster Dizzywig##1111 |goto Thousand Needles 77.79,77.27
+step
   talk Kravel Koalbeard##4452
   accept Rocket Car Parts##1110 |goto Thousand Needles 77.79,77.27
 step
   only level>=29
   talk Pozzik##4630
   accept Load Lightening##1176 |goto Thousand Needles 80.18,75.88
+step
+  talk Trackmaster Zherin##4629
+  accept A Bump in the Road##1175 |goto Thousand Needles 81.63,77.95
 step
   only haveq(1176)
   note Get 10 Hollow Vulture Bones for Pozzik in the Shimmering Flats.
@@ -53,12 +60,13 @@ step
   talk Pozzik##4630
   turnin Load Lightening##1176 |goto Thousand Needles 80.18,75.88
 step
+  only completed(1176)
+  talk Pozzik##4630
+  accept Goblin Sponsorship##1178 |goto Thousand Needles 80.18,75.88
+step
   only Mage completed(1949) level>=30
   talk Magus Tirth##6548
   accept Get the Scoop##1950 |goto Thousand Needles 78.29,75.7
-step
-  talk Trackmaster Zherin##4629
-  accept A Bump in the Road##1175 |goto Thousand Needles 81.63,77.95
 step
   only Mage completed(1949) haveq(1950)
   note Find the phrase to Tirth's strongbox, then return to Tirth.
@@ -82,14 +90,6 @@ step
   only Warrior completed(1782)
   note Bring 20 Sunscorched Shells to Mathiel in Darnassus.
   collect 20 Sunscorched Shell##6849 |q 1710 |goto Thousand Needles 11.41,36.76
-step
-  only level>=30
-  talk Kravel Koalbeard##4452
-  accept Wharfmaster Dizzywig##1111 |goto Thousand Needles 77.79,77.27
-step
-  only completed(1176)
-  talk Pozzik##4630
-  accept Goblin Sponsorship##1178 |goto Thousand Needles 80.18,75.88
 step
   only completed(1183)
   talk Pozzik##4630

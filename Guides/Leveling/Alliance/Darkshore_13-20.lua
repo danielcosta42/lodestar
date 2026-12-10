@@ -5,8 +5,11 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "2b7561da",
+	rev = "205013ee",
 }, [[
+step
+  talk Wizbang Cranktoggle##3666
+  accept Buzzbox 827##983 |goto Darkshore 36.97,44.13
 step
   ding 12
 step
@@ -18,9 +21,6 @@ step
   note Bring 8 loads of Elunite Ore and the Medallion of Elura to Elanaria in Darnassus.
   collect Elunite Ore##6808 |q 1686/1 |goto Darkshore 32.21,44.42 |tip {dropsfrom}Crate of Elunite
   collect Elura's Medallion##6809 |q 1686 |goto Darkshore 31.64,44.86 |tip {dropsfrom}Shade of Elura
-step
-  talk Wizbang Cranktoggle##3666
-  accept Buzzbox 827##983 |goto Darkshore 36.97,44.13
 step
   talk Thundris Windweaver##3649
   accept Bashal'Aran##954 |goto Darkshore 37.4,40.13
@@ -104,12 +104,12 @@ step
   talk Gwennyth Bly'Leggonde##10219
   turnin Washed Ashore##3524 |goto Darkshore 36.62,45.59
 step
+  talk Gwennyth Bly'Leggonde##10219
+  accept Washed Ashore##4681 |goto Darkshore 36.62,45.59
+step
   only haveq(4811)
   talk Sentinel Glynda Nal'Shea##2930
   turnin The Red Crystal##4811 |goto Darkshore 37.7,43.41
-step
-  talk Gwennyth Bly'Leggonde##10219
-  accept Washed Ashore##4681 |goto Darkshore 36.62,45.59
 step
   only completed(4811)
   talk Sentinel Glynda Nal'Shea##2930
@@ -164,6 +164,28 @@ step
   talk Terenthis##3693
   turnin How Big a Threat?##984 |goto Darkshore 39.37,43.48
 step
+  talk Terenthis##3693
+  accept How Big a Threat?##985 |goto Darkshore 39.37,43.48
+step
+  talk Terenthis##3693
+  accept Thundris Windweaver##4761 |goto Darkshore 39.37,43.48
+step
+  note Speak with Thundris Windweaver in Auberdine.
+  talk Thundris Windweaver##3649
+  turnin Thundris Windweaver##4761 |goto Darkshore 37.4,40.13
+step
+  talk Thundris Windweaver##3649
+  accept The Cliffspring River##4762 |goto Darkshore 37.4,40.13
+step
+  talk Thundris Windweaver##3649
+  accept Expanding Horizons##97914 |goto Darkshore 37.4,40.13
+step
+  talk Thundris Windweaver##3649
+  turnin Tools of the Highborne##958 |goto Darkshore 37.4,40.13
+step
+  talk Gorbold Steelhand##6301
+  accept Deep Ocean, Vast Sea##982 |goto Darkshore 38.11,41.17
+step
   talk Tharnariun Treetender##3701
   turnin Plagued Lands##2118 |goto Darkshore 38.84,43.42
 step
@@ -175,27 +197,11 @@ step
   talk Sentinel Glynda Nal'Shea##2930
   turnin WANTED: Jai'vhanel##98025 |goto Darkshore 37.7,43.41
 step
-  talk Terenthis##3693
-  accept How Big a Threat?##985 |goto Darkshore 39.37,43.48
-step
-  talk Terenthis##3693
-  accept Thundris Windweaver##4761 |goto Darkshore 39.37,43.48
+  talk Cerellean Whiteclaw##3644
+  accept For Love Eternal##963 |goto Darkshore 35.74,43.71
 step
   talk Tharnariun Treetender##3701
   accept Cleansing of the Infected##2138 |goto Darkshore 38.84,43.42
-step
-  note Speak with Thundris Windweaver in Auberdine.
-  talk Thundris Windweaver##3649
-  turnin Thundris Windweaver##4761 |goto Darkshore 37.4,40.13
-step
-  talk Thundris Windweaver##3649
-  accept The Cliffspring River##4762 |goto Darkshore 37.4,40.13
-step
-  talk Thundris Windweaver##3649
-  turnin Tools of the Highborne##958 |goto Darkshore 37.4,40.13
-step
-  talk Cerellean Whiteclaw##3644
-  accept For Love Eternal##963 |goto Darkshore 35.74,43.71
 step
   only not Human not Dwarf not Gnome Druid completed(6122) level>=14
   talk Alanndarian Nightsong##3702
@@ -220,6 +226,9 @@ step
   talk Terenthis##3693
   turnin How Big a Threat?##985 |goto Darkshore 39.37,43.48
 step
+  talk Terenthis##3693
+  accept A Lost Master##986 |goto Darkshore 39.37,43.48
+step
   talk Tharnariun Treetender##3701
   turnin Cleansing of the Infected##2138 |goto Darkshore 38.84,43.42
 step
@@ -230,15 +239,9 @@ step
   talk Barithras Moonshade##3583
   accept Cave Mushrooms##947 |goto Darkshore 37.32,43.64
 step
-  talk Gorbold Steelhand##6301
-  accept Deep Ocean, Vast Sea##982 |goto Darkshore 38.11,41.17
-step
   only level>=15
   talk Gubber Blump##10216
   accept Fruit of the Sea##1138 |goto Darkshore 36.1,44.93
-step
-  talk Thundris Windweaver##3649
-  accept Expanding Horizons##97914 |goto Darkshore 37.4,40.13
 step
   talk Asterion##3650
   turnin Bashal'Aran##957 |goto Darkshore 44.17,36.29
@@ -298,22 +301,22 @@ step
   talk Thundris Windweaver##3649
   turnin The Cliffspring River##4762 |goto Darkshore 37.4,40.13
 step
+  only level>=15
+  talk Thundris Windweaver##3649
+  accept The Blackwood Corrupted##4763 |goto Darkshore 37.4,40.13
+step
   talk Barithras Moonshade##3583
   accept Onu##948 |goto Darkshore 37.32,43.64
+step
+  only level>=15
+  click WANTED: Murkdeep!##175320
+  accept WANTED: Murkdeep!##4740 |goto Darkshore 37.22,44.22
 step
   talk Sentinel Elissa Starbreeze##3657
   accept The Tower of Althalaxx##965 |goto Darkshore 39.05,43.55
 step
   talk Tharnariun Treetender##3701
   accept Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
-step
-  only level>=15
-  click WANTED: Murkdeep!##175320
-  accept WANTED: Murkdeep!##4740 |goto Darkshore 37.22,44.22
-step
-  only level>=15
-  talk Thundris Windweaver##3649
-  accept The Blackwood Corrupted##4763 |goto Darkshore 37.4,40.13
 step
   note Find and kill the Den Mother.
   kill Den Mother##6788 |q 2139 |goto Darkshore 51.48,38.26
@@ -437,12 +440,12 @@ step
   talk Gwennyth Bly'Leggonde##10219
   turnin Beached Sea Creature##4733 |goto Darkshore 36.62,45.59
 step
+  talk Gwennyth Bly'Leggonde##10219
+  accept Holy Diver##87760 |goto Darkshore 36.62,45.59
+step
   only haveq(4740)
   talk Sentinel Glynda Nal'Shea##2930
   turnin WANTED: Murkdeep!##4740 |goto Darkshore 37.7,43.41
-step
-  talk Gwennyth Bly'Leggonde##10219
-  accept Holy Diver##87760 |goto Darkshore 36.62,45.59
 step
   talk Tharnariun Treetender##3701
   turnin Tharnariun's Hope##2139 |goto Darkshore 38.84,43.42
@@ -461,9 +464,6 @@ step
   only not Human not Dwarf not Gnome Druid completed(6122) completed(6123)
   talk Alanndarian Nightsong##3702
   accept Curing the Sick##6124 |goto Darkshore 37.69,40.66
-step
-  talk Terenthis##3693
-  accept A Lost Master##986 |goto Darkshore 39.37,43.48
 step
   note Find a Stormscale Beastmistress, slay her, and bring back her Rod of Deep Dominion.
   collect Rod of Deep Dominion##280686 |q 87760 |goto Darkshore 49.12,13.33 |tip {dropsfrom}Stormscale Beastmistress

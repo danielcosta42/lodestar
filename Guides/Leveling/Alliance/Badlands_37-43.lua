@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Badlands (37-43)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Riverglades (38-44)",
-	rev = "c6e2be75",
+	rev = "e7b06746",
 }, [[
 step
   ding 36
@@ -21,6 +21,10 @@ step
   note Find Agmond.
   click Battered Dwarven Skeleton##2875
   turnin Find Agmond##738 |goto Badlands 50.89,62.4
+step
+  only completed(738)
+  click Battered Dwarven Skeleton##2875
+  accept Murdaloc##739 |goto Badlands 50.89,62.4
 step
   talk Lotwil Veriatus##2921
   accept Study of the Elements: Rock##710 |goto Badlands 25.95,44.87
@@ -50,6 +54,10 @@ step
   talk Prospector Ryedol##2910
   accept A Dwarf and His Tools##719 |goto Badlands 53.42,43.39
 step
+  only level>=40
+  talk Sigrun Ironhew##2860
+  accept Fiery Blaze Enchantments##706 |goto Badlands 53.8,43.3
+step
   talk Sigrun Ironhew##2860
   accept Mirages##718 |goto Badlands 53.8,43.3
 step
@@ -73,6 +81,9 @@ step
   talk Martek the Exiled##4618
   accept Indurium##1108 |goto Badlands 42.22,52.69
 step
+  talk Theldurin the Lost##2785
+  accept Solution to Doom##709 |goto Badlands 51.22,76.78
+step
   only completed(1106)
   note Bring 10 Indurium Flakes to Martek the Exiled in the Badlands.
   collect 10 Indurium Flake##5797 |q 1108 |goto Badlands 51.35,69.72 |tip {dropsfrom}Stonevault Bonesnapper, Stonevault Basher, Stonevault Seer
@@ -89,9 +100,6 @@ step
 step
   talk Rigglefuzz##2817
   accept Barbecued Buzzard Wings##703 |goto Badlands 42.39,52.93
-step
-  talk Theldurin the Lost##2785
-  accept Solution to Doom##709 |goto Badlands 51.22,76.78
 step
   note Bring 4 Buzzard Wings to Rigglefuzz.
   collect 4 Buzzard Wing##3404 |q 703 |goto Badlands 57.46,28.59 |tip {dropsfrom}Starving Buzzard, Buzzard, Giant Buzzard
@@ -211,10 +219,6 @@ step
   accept Tremors of the Earth##732 |goto Badlands 61.94,54.26
 step
   only completed(738)
-  click Battered Dwarven Skeleton##2875
-  accept Murdaloc##739 |goto Badlands 50.89,62.4
-step
-  only completed(738)
   note Slay Agmond's killer, Murdaloc.
   kill Murdaloc##2945 |q 739/1 |goto Badlands 49.63,66.31
   kill Stonevault Bonesnapper##2893 |q 739 |goto Badlands 51.35,69.72
@@ -226,10 +230,6 @@ step
   only haveq(732)
   talk Garek##2888
   turnin Tremors of the Earth##732 |goto Badlands 61.94,54.26
-step
-  only level>=40
-  talk Sigrun Ironhew##2860
-  accept Fiery Blaze Enchantments##706 |goto Badlands 53.8,43.3
 step
   only haveq(706)
   note Acquire a Black Drake's Heart for Sigrun Ironhew.

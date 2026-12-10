@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Zephras Isle (5-12)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "b74e0966",
+	rev = "1470af43",
 }, [[
 step
   only level>=1
@@ -33,6 +33,60 @@ step
   talk Rorian the Dayseeker##251361
   turnin Harmony in Balance##92461 |goto Zephras Isle 42.05,23.49
 step
+  only Warrior completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept The Warrior's Path##92532 |goto Zephras Isle 42.05,23.49
+step
+  only Druid completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept A Student of Nature##92485 |goto Zephras Isle 42.05,23.49
+step
+  only Rogue completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept At Home in the Shadows##92483 |goto Zephras Isle 42.05,23.49
+step
+  only Hunter completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept The Way of the Hunter##92482 |goto Zephras Isle 42.05,23.49
+step
+  only Mage completed(92461)
+  talk Rorian the Dayseeker##251361
+  accept A Student of the Arcane##92481 |goto Zephras Isle 42.05,23.49
+step
+  only Mage haveq(92481)
+  note Examine the Glowing Recall Crystal, then speak with Dorii Brightwhisper in Thendal Grove.
+  talk Dorii Brightwhisper##251379
+  turnin A Student of the Arcane##92481 |goto Zephras Isle 41.55,23.68
+step
+  only Druid haveq(92485)
+  note Read the Folded Parchment then speak with Xyton Silverwind in Thendal Grove.
+  talk Xyton Silverwind##251373
+  turnin A Student of Nature##92485 |goto Zephras Isle 41.66,23.33
+step
+  talk Rorian the Dayseeker##251361
+  accept Elemental Unrest##92464 |goto Zephras Isle 42.05,23.49
+step
+  only Hunter haveq(92482)
+  note Read the Scribbled Note and then speak with Tai'ree Farsight in Thendal Grove.
+  talk Tai'ree Farsight##251376
+  turnin The Way of the Hunter##92482 |goto Zephras Isle 42.49,23.79
+step
+  only Warrior haveq(92532)
+  note Read the Crumpled Note you've been given, then seek out Blademaster Ren inside the Thendal Village watchtower.
+  talk Blademaster Ren##251964
+  turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
+step
+  only completed(92461)
+  talk Dalia the Collector##251363
+  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
+step
+  only Skyborne
+  talk Myriaal Mistwake##263113
+  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
+step
+  talk Halaan Hawk-Eye##257554
+  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
+step
   only haveq(92462)
   note Slay 8 Pesky Cirrusflies in Thendal Grove.
   kill Pesky Cirrusfly##251169 |q 92462 |goto Zephras Isle 45.65,27
@@ -45,43 +99,9 @@ step
   talk Elatrell Featherlight##251368
   accept The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
 step
-  talk Rorian the Dayseeker##251361
-  accept Elemental Unrest##92464 |goto Zephras Isle 42.05,23.49
-step
-  only Skyborne
-  talk Myriaal Mistwake##263113
-  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
-step
-  only Mage completed(92461)
-  talk Rorian the Dayseeker##251361
-  accept A Student of the Arcane##92481 |goto Zephras Isle 42.05,23.49
-step
-  only Hunter completed(92461)
-  talk Rorian the Dayseeker##251361
-  accept The Way of the Hunter##92482 |goto Zephras Isle 42.05,23.49
-step
-  only Rogue completed(92461)
-  talk Rorian the Dayseeker##251361
-  accept At Home in the Shadows##92483 |goto Zephras Isle 42.05,23.49
-step
-  only Druid completed(92461)
-  talk Rorian the Dayseeker##251361
-  accept A Student of Nature##92485 |goto Zephras Isle 42.05,23.49
-step
-  only Warrior completed(92461)
-  talk Rorian the Dayseeker##251361
-  accept The Warrior's Path##92532 |goto Zephras Isle 42.05,23.49
-step
   only Skyborne completed(92461)
   talk Falorne Fallwind##251371
   accept Reading the Leylines##92597 |goto Zephras Isle 43.33,24.92
-step
-  only completed(92461)
-  talk Dalia the Collector##251363
-  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
-step
-  talk Halaan Hawk-Eye##257554
-  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
 step
   only haveq(93552)
   note Collect 15 Windstone Clusters from Raw Windstones in Thendal Grove.
@@ -95,30 +115,10 @@ step
   talk Rorian the Dayseeker##251361
   turnin Falling With Style##92474 |goto Zephras Isle 42.05,23.49
 step
-  only Mage haveq(92481)
-  note Examine the Glowing Recall Crystal, then speak with Dorii Brightwhisper in Thendal Grove.
-  talk Dorii Brightwhisper##251379
-  turnin A Student of the Arcane##92481 |goto Zephras Isle 41.55,23.68
-step
-  only Hunter haveq(92482)
-  note Read the Scribbled Note and then speak with Tai'ree Farsight in Thendal Grove.
-  talk Tai'ree Farsight##251376
-  turnin The Way of the Hunter##92482 |goto Zephras Isle 42.49,23.79
-step
   only Rogue haveq(92483)
   note Read the Simple Note then speak with Akeri Duskblade within the watchtower in Thendal Grove.
   talk Akeri Duskblade##251389
   turnin At Home in the Shadows##92483 |goto Zephras Isle 43.74,24.36
-step
-  only Druid haveq(92485)
-  note Read the Folded Parchment then speak with Xyton Silverwind in Thendal Grove.
-  talk Xyton Silverwind##251373
-  turnin A Student of Nature##92485 |goto Zephras Isle 41.66,23.33
-step
-  only Warrior haveq(92532)
-  note Read the Crumpled Note you've been given, then seek out Blademaster Ren inside the Thendal Village watchtower.
-  talk Blademaster Ren##251964
-  turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
 step
   only haveq(93552)
   talk Dalia the Collector##251363
@@ -156,6 +156,9 @@ step
   talk Elatrell Featherlight##251368
   turnin The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
 step
+  talk Rorian the Dayseeker##251361
+  accept Aetheen of the Gales##92471 |goto Zephras Isle 42.05,23.49
+step
   note Bring word of the Al'Aketh to Rorian the Dayseeker in Thendal Grove.
   talk Rorian the Dayseeker##251361
   turnin Return to Rorian##92469 |goto Zephras Isle 42.05,23.49
@@ -163,9 +166,6 @@ step
   only Skyborne haveq(92597)
   talk Falorne Fallwind##251371
   turnin Reading the Leylines##92597 |goto Zephras Isle 43.33,24.92
-step
-  talk Rorian the Dayseeker##251361
-  accept Aetheen of the Gales##92471 |goto Zephras Isle 42.05,23.49
 step
   note Speak with Aetheen of the Gales in Thendal Grove.
   talk Aetheen of the Gales##251366
@@ -207,9 +207,16 @@ step
   talk Aetheen of the Gales##251366
   accept The Adventurer##96638 |goto Zephras Isle 42.76,23.66
 step
+  talk Constable Aonda##251523
+  accept Welcome to Shen'dar Village##93461 |goto Zephras Isle 45.67,45.5
+step
   note Report to Constable Aonda in Shen'dar Village.
   talk Constable Aonda##251523
   turnin The Next Step##92472 |goto Zephras Isle 45.67,45.5
+step
+  only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
+  talk Raan Wildwind##263664
+  accept The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
 step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96652) not completed(96656) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96652) not haveq(96656) not haveq(96659)
   note Speak to Raan Wildwind near Shen'dar Village.
@@ -218,13 +225,6 @@ step
 step
   talk Rathiril Sunlance##251903
   accept The High Order##92596 |goto Zephras Isle 44.98,46.36
-step
-  talk Constable Aonda##251523
-  accept Welcome to Shen'dar Village##93461 |goto Zephras Isle 45.67,45.5
-step
-  only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
-  talk Raan Wildwind##263664
-  accept The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
 step
   note Have a seat and speak with Rathiril Sunlance.
   talk Rathiril Sunlance##251903 |q 92596 |goto Zephras Isle 44.98,46.36
@@ -254,6 +254,12 @@ step
   talk Constable Aonda##251523
   turnin Welcome to Shen'dar Village##93461 |goto Zephras Isle 45.67,45.5
 step
+  talk Constable Aonda##251523
+  accept The Criminal Element##92517 |goto Zephras Isle 45.67,45.5
+step
+  talk Taleen Shimmerthread##251991
+  accept A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
+step
   talk Indari Sunseam##251993
   accept The Problem With Prideclaws##92515 |goto Zephras Isle 44.68,44.52
 step
@@ -263,14 +269,8 @@ step
   talk Teeri Wellwind##251906
   accept Hippogryph Harassment##92516 |goto Zephras Isle 44.46,44.96
 step
-  talk Constable Aonda##251523
-  accept The Criminal Element##92517 |goto Zephras Isle 45.67,45.5
-step
   talk Teeri Wellwind##251906
   accept Pilfered Windstones##93319 |goto Zephras Isle 44.46,44.96
-step
-  talk Taleen Shimmerthread##251991
-  accept A Little Beauty##93951 |goto Zephras Isle 44.88,44.18
 step
   note Collect 10 Prideclaw Pelts from the Prideclaws in Shen'dar Highlands.
   collect 10 Prideclaw Pelt##252670 |q 92515 |goto Zephras Isle 42.8,47.26 |tip {dropsfrom}Prideclaw
@@ -302,11 +302,11 @@ step
   talk Constable Aonda##251523
   turnin The Criminal Element##92517 |goto Zephras Isle 45.67,45.5
 step
-  talk Teeri Wellwind##251906
-  turnin Pilfered Windstones##93319 |goto Zephras Isle 44.46,44.96
-step
   talk Constable Aonda##251523
   accept Infiltrating the Cult##93036 |goto Zephras Isle 45.67,45.5
+step
+  talk Teeri Wellwind##251906
+  turnin Pilfered Windstones##93319 |goto Zephras Isle 44.46,44.96
 step
   only level>=9
   click Bounty Available: Vulgara the Insatiable!##610954
@@ -407,12 +407,19 @@ step
   talk Constable Aonda##251523
   accept Deliver the Signet##93948 |goto Zephras Isle 45.67,45.5
 step
+  talk Fendaal Windstone##273017
+  accept Al'Aketh Assassins##98512 |goto Zephras Isle 56.81,61.11
+step
+  talk Nyalah Brightfire##257006
+  accept Crab Season##93317 |goto Zephras Isle 60.64,72.66
+step
   talk Alvarion Windfield##252448
   accept Blood Tithe##92679 |goto Zephras Isle 62.1,73.34
   talk Alvarion Windfield##252448 |tip Talk again after accepting: it is part of the quest.
 step
-  talk Nyalah Brightfire##257006
-  accept Crab Season##93317 |goto Zephras Isle 60.64,72.66
+  only not completed(94493) not haveq(94493)
+  talk Lotheluum Starbreeze##252359
+  accept Unnerving Silence##94484 |goto Zephras Isle 63.99,75.08
 step
   note Deliver Aonda's Written Report to Valennia Stormfist in Valanaar.
   talk Valennia Stormfist##252383
@@ -428,10 +435,6 @@ step
   talk Valennia Stormfist##252383
   accept The Supreme Magister##92699 |goto Zephras Isle 66.14,76.67
 step
-  only not completed(94493) not haveq(94493)
-  talk Lotheluum Starbreeze##252359
-  accept Unnerving Silence##94484 |goto Zephras Isle 63.99,75.08
-step
   talk Ealaane Nimbuswalker##259012
   accept Aid For The Refugees##94896 |goto Zephras Isle 65.96,74.31
 step
@@ -445,11 +448,11 @@ step
   talk Elaadrin Evengale##252475
   turnin The Supreme Magister##92699 |goto Zephras Isle 66.63,79.94
 step
-  talk Valennia Stormfist##252383
-  turnin Bugged##93949 |goto Zephras Isle 66.14,76.67
-step
   talk Dondallion Whisperwind##253204
   accept The Missing Scholar##92727 |goto Zephras Isle 66.28,79.83
+step
+  talk Valennia Stormfist##252383
+  turnin Bugged##93949 |goto Zephras Isle 66.14,76.67
 step
   note Discover what became of Fillion Flamebreeze.
   click Bloodstained Satchel##581822
@@ -537,6 +540,14 @@ step
   talk Aamelia Windfield##252800
   accept Deliver the News##92703 |goto Zephras Isle 46.7,81.95
 step
+  only Skyborne Druid
+  talk Lotheluum Starbreeze##252359
+  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
+step
+  only Mage
+  talk Anathamaas Aetherwind##252373
+  accept Speak with Belann##93791 |goto Zephras Isle 65.91,80.57
+step
   only Skyborne
   talk Fillion Flamebreeze##253285
   turnin The Missing Scholar##92850 |goto Zephras Isle 66.22,79.93
@@ -552,14 +563,6 @@ step
 step
   talk Elaadrin Evengale##252475
   accept A Grand Adventure##92709 |goto Zephras Isle 66.63,79.94
-step
-  only Mage
-  talk Anathamaas Aetherwind##252373
-  accept Speak with Belann##93791 |goto Zephras Isle 65.91,80.57
-step
-  only Skyborne Druid
-  talk Lotheluum Starbreeze##252359
-  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
 step
   note Listen to what Elaadrin Evengale in Valanaar has to say.
   talk Elaadrin Evengale##252475 |q 92709 |goto Zephras Isle 66.63,79.94
@@ -596,6 +599,9 @@ step
   talk Elaadrin Evengale##252475
   accept In Service of Zephras##92860 |goto Zephras Isle 66.63,79.94
 step
+  talk Iaadaria Bitterwind##253004
+  accept Unwelcome Visitors##92741 |goto Zephras Isle 66.34,79.5
+step
   only not Dwarf not Gnome not Human not NightElf
   note Report to Valennia Stormfist and let her know that the High Order is with them in their fight against the Al'Aketh.
   talk Valennia Stormfist##252383
@@ -620,9 +626,6 @@ step
   only Mage
   note Bring a Wind-Infused Bough to Belann Windwood in Valanaar.
   collect Wind-Infused Bough##262668 |q 93797 |goto Zephras Isle 48.57,67.63
-step
-  talk Fendaal Windstone##273017
-  accept Al'Aketh Assassins##98512 |goto Zephras Isle 56.81,61.11
 step
   note Collect 6 pieces of Windsong Crawler Meat.
   collect 6 Windsong Crawler Meat##257941 |q 93317 |goto Zephras Isle 52.47,60.55 |tip {dropsfrom}Windsong Crawler
@@ -652,9 +655,6 @@ step
   talk Belann Windwood##256507
   turnin Boughs in the Wind##93797 |goto Zephras Isle 62.89,77.44
 step
-  talk Iaadaria Bitterwind##253004
-  accept Unwelcome Visitors##92741 |goto Zephras Isle 66.34,79.5
-step
   only not Dwarf not Gnome not Human not NightElf
   note Report to Yorana Windyreed at the eastern watchtower in the Gustberry Lowlands.
   talk Yorana Windyreed##252378
@@ -665,6 +665,10 @@ step
   talk Urs'endris##255853
   turnin The Great Ursera Spirit##94006 |goto Zephras Isle 69.81,61.71
 step
+  only Skyborne Druid
+  talk Urs'endris##255853
+  accept Strength and Mercy##94638 |goto Zephras Isle 69.81,61.71
+step
   only not Dwarf not Gnome not Human not NightElf
   talk Yorana Windyreed##252378
   accept Disrupting Logistics##92642 |goto Zephras Isle 69.65,67.07
@@ -672,10 +676,6 @@ step
   only not Dwarf not Gnome not Human not NightElf
   talk Yorana Windyreed##252378
   accept Breaking the Breaker##92645 |goto Zephras Isle 69.65,67.07
-step
-  only Skyborne Druid
-  talk Urs'endris##255853
-  accept Strength and Mercy##94638 |goto Zephras Isle 69.81,61.71
 step
   only not Dwarf not Gnome not Human not NightElf
   note Slay 4 Al'Aketh Healers and 8 Al'Aketh Brawlers in the Gustberry Lowlands.
