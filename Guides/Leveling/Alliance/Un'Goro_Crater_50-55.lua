@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Un'Goro Crater (50-55)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Blasted Lands (50-55)",
-	rev = "9c5e6633",
+	rev = "f3b0e867",
 }, [[
 step
   ding 49
@@ -120,15 +120,15 @@ step
   talk Muigin##9119
   accept A Visit to Gregan##4142 |goto Un'Goro Crater 42.94,9.64
 step
-  only completed(4143)
-  talk Muigin##9119
-  accept Bloodpetal Sprouts##4144 |goto Un'Goro Crater 42.94,9.64
-step
   talk J.D. Collie##9117
   accept Crystals of Power##4284 |goto Un'Goro Crater 41.92,2.7
 step
   talk Williden Marshal##9270
   accept Expedition Salvation##3881 |goto Un'Goro Crater 43.95,7.14
+step
+  only completed(4143)
+  talk Muigin##9119
+  accept Bloodpetal Sprouts##4144 |goto Un'Goro Crater 42.94,9.64
 step
   talk Karna Remtravel##9618
   accept Chasing A-Me 01##4243 |goto Un'Goro Crater 46.38,13.44
@@ -171,6 +171,16 @@ step
 step
   note Discover the location of the Eastern Crystal Pylon in Un'Goro Crater.
   click Eastern Crystal Pylon##164957 |q 4287 |goto Un'Goro Crater 77.16,49.98
+step
+  talk Torwa Pathfinder##9619
+  accept The Apes of Un'Goro##4289 |goto Un'Goro Crater 71.64,75.96
+step
+  only level>=50
+  talk Torwa Pathfinder##9619
+  accept Uncanny Crystal##87492 |goto Un'Goro Crater 71.64,75.96
+step
+  talk Torwa Pathfinder##9619
+  accept Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
 step
   talk Torwa Pathfinder##9619
   accept The Fare of Lar'korwi##4290 |goto Un'Goro Crater 71.64,75.96
@@ -224,16 +234,6 @@ step
   note Kill 10 Pterrordax and 15 Frenzied Pterrordax, then speak to Spraggle Frock at Marshal's Refuge.
   kill Frenzied Pterrordax##9167 |q 4501/2 |goto Un'Goro Crater 32.4,42
   kill Pterrordax##9166 |q 4501 |goto Un'Goro Crater 56.2,88.2
-step
-  talk Torwa Pathfinder##9619
-  accept The Apes of Un'Goro##4289 |goto Un'Goro Crater 71.64,75.96
-step
-  only level>=50
-  talk Torwa Pathfinder##9619
-  accept Uncanny Crystal##87492 |goto Un'Goro Crater 71.64,75.96
-step
-  talk Torwa Pathfinder##9619
-  accept Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
 step
   only haveq(87492)
   note Bring 1 Damaged Blue Crystal back to Torwa Pathfinder.

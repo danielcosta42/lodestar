@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Felwood (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Badlands (50-58)",
-	rev = "2f8a599e",
+	rev = "7f785ef1",
 }, [[
 step
   ding 53
@@ -28,12 +28,12 @@ step
   talk Kelek Skykeeper##10920
   accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
 step
+  talk Taronn Redfeather##10921
+  accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
+step
   note Bring 8 Putrescent Bear Organs and 10 Putrescent Wolf Organs to Kelek Skykeeper.
   collect 10 Putrescent Wolf Organs##277959 |q 86577/2 |goto Felwood 49.62,81.94 |tip {dropsfrom}Felpaw Wolf, Felpaw Scavenger, Felpaw Ravager
   collect 8 Putrescent Bear Organs##277958 |q 86577 |goto Felwood 48.43,78.77 |tip {dropsfrom}Angerclaw Bear, Angerclaw Grizzly, Angerclaw Mauler
-step
-  talk Taronn Redfeather##10921
-  accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
 step
   talk Kelek Skykeeper##10920
   turnin A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
@@ -55,6 +55,14 @@ step
   talk Maybess Riverbreeze##9529
   accept Cleansing Felwood##4102 |goto Felwood 46.75,83.13
 step
+  only not completed(86611) not haveq(86611)
+  click Statue of Malorne##661778
+  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
+step
+  only Warlock
+  talk Niby the Almighty##14469
+  accept What Niby Commands##7601 |goto Felwood 41.38,44.85
+step
   only Warlock not completed(8419) not haveq(8419)
   talk Impsy##14470
   accept Hot and Itchy##8420 |goto Felwood 41.36,45.02
@@ -63,21 +71,13 @@ step
   use Blood Red Key##13140 |tip It starts the quest.
   accept A Strange Red Key##5202
 step
-  only not completed(86611) not haveq(86611)
-  click Statue of Malorne##661778
-  accept Stag Lord's Bauble##86612 |goto Felwood 42.06,47.3
-step
-  note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
-  kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
-step
-  only Warlock
-  talk Niby the Almighty##14469
-  accept What Niby Commands##7601 |goto Felwood 41.38,44.85
-step
   only Warlock
   note Speak with Impsy in Felwood.
   talk Impsy##14470
   turnin What Niby Commands##7601 |goto Felwood 41.36,45.02
+step
+  note Seek out and destroy 2 Entropic Beasts and 2 Entropic Horrors while exploring Shatter Scar Vale. After checking to see if the craters there are still filled with corrupt fel water, return to Taronn Redfeather in Felwood.
+  kill Entropic Beast##9878 |q 5156 |goto Felwood 41.73,40.15
 step
   talk Dreka'Sur##9620
   accept A Husband's Last Battle##6162 |goto Felwood 34.8,52.73

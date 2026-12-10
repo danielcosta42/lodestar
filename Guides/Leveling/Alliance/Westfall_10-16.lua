@@ -5,10 +5,17 @@ ns:RegisterGuide("Leveling/Alliance/Westfall (10-16)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Dun Morogh (13-26)",
-	rev = "fcad8e4b",
+	rev = "b1dce0e6",
 }, [[
 step
   ding 9
+step
+  only level>=9
+  talk Gryan Stoutmantle##234
+  accept The People's Militia##12 |goto Westfall 56.33,47.52
+step
+  note {fp}Thor
+  goto Westfall 56.55,52.64 |tip {vendor}
 step
   only Human
   talk Quartermaster Lewis##491
@@ -38,30 +45,6 @@ step
   only haveq(64)
   talk Farmer Furlbrow##237
   turnin The Forgotten Heirloom##64 |goto Westfall 59.95,19.36
-step
-  only level>=9
-  talk Gryan Stoutmantle##234
-  accept The People's Militia##12 |goto Westfall 56.33,47.52
-step
-  only Human
-  note Bring Lewis' Note to Thor the gryphon master.
-  talk Thor##523
-  turnin A Swift Message##6181 |goto Westfall 56.55,52.64
-step
-  only Human
-  talk Thor##523
-  accept Continue to Stormwind##6281 |goto Westfall 56.55,52.64
-step
-  note {fp}Thor
-  goto Westfall 56.55,52.64 |tip {vendor}
-step
-  only level>=9
-  talk Alba Fairmoon##253092
-  accept Testing the Wells##92742 |goto Westfall 52.48,52.97
-step
-  only level>=9
-  talk Alba Fairmoon##253092
-  accept Murloc Gills##92744 |goto Westfall 52.48,52.97
 step
   only haveq(12)
   note Gryan Stoutmantle wants you to kill 15 Defias Trappers and 15 Defias Smugglers then return to him on Sentinel Hill.
@@ -95,6 +78,15 @@ step
   talk Gryan Stoutmantle##234
   turnin The People's Militia##12 |goto Westfall 56.33,47.52
 step
+  only Human
+  note Bring Lewis' Note to Thor the gryphon master.
+  talk Thor##523
+  turnin A Swift Message##6181 |goto Westfall 56.55,52.64
+step
+  only Human
+  talk Thor##523
+  accept Continue to Stormwind##6281 |goto Westfall 56.55,52.64
+step
   only completed(12)
   talk Gryan Stoutmantle##234
   accept The People's Militia##13 |goto Westfall 56.33,47.52
@@ -106,6 +98,14 @@ step
   note Gryan Stoutmantle wants you to kill 15 Defias Pillagers and 15 Defias Looters and return to him on Sentinel Hill.
   kill Defias Looter##590 |q 13/2 |goto Westfall 38.65,58.11
   kill Defias Pillager##589 |q 13 |goto Westfall 38.76,69.61
+step
+  only level>=9
+  talk Alba Fairmoon##253092
+  accept Testing the Wells##92742 |goto Westfall 52.48,52.97
+step
+  only level>=9
+  talk Alba Fairmoon##253092
+  accept Murloc Gills##92744 |goto Westfall 52.48,52.97
 step
   only haveq(13)
   talk Gryan Stoutmantle##234

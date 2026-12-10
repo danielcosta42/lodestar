@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Thousand Needles (28-33)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (32-40)",
-	rev = "d32a4888",
+	rev = "93cda2f1",
 }, [[
 step
   ding 27
@@ -19,14 +19,14 @@ step
   talk Muln Earthfury##259118
   accept Defending the Dead##96259 |goto Mulgore 33.41,22.59
 step
+  only completed(1195)
+  talk Zangen Stonehoof##4721
+  accept The Sacred Flame##1196 |goto Thunder Bluff 54.97,51.41
+step
   only haveq(1067)
   note Bring Lydon's Toxin to Apothecary Zamah in Thunder Bluff.
   talk Apothecary Zamah##3419
   turnin Return to Thunder Bluff##1067 |goto Thunder Bluff 22.81,20.89 |tip {turninat}Thunder Bluff
-step
-  only completed(1195)
-  talk Zangen Stonehoof##4721
-  accept The Sacred Flame##1196 |goto Thunder Bluff 54.97,51.41
 step
   only haveq(1130)
   note Speak with Melor Stonehoof in Thunder Bluff.
@@ -347,21 +347,21 @@ step
   talk Muln Earthfury##259118
   turnin The Broodmother##96261 |goto Mulgore 33.41,22.59 |tip {turninat}Mulgore
 step
-  only haveq(1148)
-  talk Korran##3428
-  turnin Parts of the Swarm##1148 |goto The Barrens 51.07,29.63 |tip {turninat}The Barrens
-step
-  only completed(1148)
-  talk Korran##3428
-  accept Parts of the Swarm##1184 |goto The Barrens 51.07,29.63
-step
   only level>=30
   talk Regthar Deathgate##3389
   accept The Kolkar of Desolace##1362 |goto The Barrens 45.34,28.41
 step
+  only haveq(1148)
+  talk Korran##3428
+  turnin Parts of the Swarm##1148 |goto The Barrens 51.07,29.63 |tip {turninat}The Barrens
+step
   only level>=29
   talk Korran##3428
   accept The Swarm Grows##1145 |goto The Barrens 51.07,29.63
+step
+  only completed(1148)
+  talk Korran##3428
+  accept Parts of the Swarm##1184 |goto The Barrens 51.07,29.63
 step
   only Warlock completed(4782) level>=31
   talk Menara Voidrender##6266

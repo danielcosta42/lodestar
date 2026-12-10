@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (22-27)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Hillsbrad Foothills (22-28)",
-	rev = "62fe789b",
+	rev = "d86bf960",
 }, [[
 step
   ding 21
@@ -46,10 +46,6 @@ step
   talk Tatternack Steelforge##3433
   accept Weapons of Choice##893 |goto The Barrens 45.1,57.68
 step
-  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
-  talk Jorn Skyseer##3387
-  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
-step
   note {fp}Omusa Thunderhorn
   goto The Barrens 44.45,59.15 |tip {vendor}
 step
@@ -60,6 +56,10 @@ step
   only level>=23
   talk Grunt Logmar##5911
   accept Wrongly Blamed, Justly Corrected##97250 |goto The Barrens 44.62,59.27
+step
+  note Bring the Hoof of Lakota'mani to Jorn at Camp Taurajo.
+  talk Jorn Skyseer##3387
+  turnin Lakota'mani##883 |goto The Barrens 44.86,59.14
 step
   kill Owatanka##3473 |goto The Barrens 49.2,61.6 |tip Loot the quest item here — it starts the quest.
   accept Owatanka##884 |goto The Barrens 49.2,61.6

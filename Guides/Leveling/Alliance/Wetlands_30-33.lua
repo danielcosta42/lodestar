@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Wetlands (30-33)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Hillsbrad Foothills (33-38)",
-	rev = "a362f150",
+	rev = "53f8796a",
 }, [[
 step
   ding 28
@@ -60,19 +60,19 @@ step
   talk Howin Kindfeather##270637
   turnin Death to the Dragonmaw##98291 |goto Wetlands 49.36,42.13
 step
-  talk Rhag Garmason##1075
-  accept The Thandol Span##631 |goto Wetlands 49.9,18.24
-step
-  only level>=30
-  talk Motley Garmason##1074
-  accept The Dark Iron War##303 |goto Wetlands 49.67,18.23
-step
   talk Captive Fire Elemental##271481
   accept Spark of Freedom##87491 |goto Wetlands 45.67,16.68
 step
   note Escort the captive fire elemental out of Dun Modr and to its freedom.
   talk Roggo Harlbarrow##1072
   turnin Spark of Freedom##87491 |goto Wetlands 49.85,18.09
+step
+  talk Rhag Garmason##1075
+  accept The Thandol Span##631 |goto Wetlands 49.9,18.24
+step
+  only level>=30
+  talk Motley Garmason##1074
+  accept The Dark Iron War##303 |goto Wetlands 49.67,18.23
 step
   note Rhag Garmason wants you to locate Ol' Rustlocke.
   click Ebenezer Rustlocke's Corpse##2652

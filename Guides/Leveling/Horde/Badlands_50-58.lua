@@ -5,10 +5,29 @@ ns:RegisterGuide("Leveling/Horde/Badlands (50-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Blasted Lands (50-55)",
-	rev = "1751acb5",
+	rev = "6406f8fd",
 }, [[
 step
   ding 49
+step
+  talk Thal'trak Proudtusk##9082
+  accept Dreadmaul Rock##3821 |goto Badlands 3.36,48.06
+step
+  only level>=52
+  talk Thunderheart##9084
+  accept Disharmony of Flame##3906 |goto Badlands 3.33,48.26
+step
+  only level>=52
+  talk Hierophant Theodora Mulvadania##9079
+  accept The Rise of the Machines##4061 |goto Badlands 3.02,47.81
+step
+  only completed(4082) level>=52
+  talk Lexlort##9080
+  accept Grark Lorkrub##4122 |goto Badlands 5.88,47.63
+step
+  only level>=55
+  talk Warlord Goretooth##9077
+  accept Blood and Thunder##98325 |goto Badlands 5.81,47.52
 step
   only completed(782) level>=50
   talk Gorn##1068
@@ -31,25 +50,6 @@ step
   only completed(782) haveq(793)
   talk Gorn##1068
   turnin Broken Alliances##793 |goto Badlands 2.91,45.6
-step
-  talk Thal'trak Proudtusk##9082
-  accept Dreadmaul Rock##3821 |goto Badlands 3.36,48.06
-step
-  only level>=52
-  talk Thunderheart##9084
-  accept Disharmony of Flame##3906 |goto Badlands 3.33,48.26
-step
-  only level>=52
-  talk Hierophant Theodora Mulvadania##9079
-  accept The Rise of the Machines##4061 |goto Badlands 3.02,47.81
-step
-  only completed(4082) level>=52
-  talk Lexlort##9080
-  accept Grark Lorkrub##4122 |goto Badlands 5.88,47.63
-step
-  only level>=55
-  talk Warlord Goretooth##9077
-  accept Blood and Thunder##98325 |goto Badlands 5.81,47.52
 step
   only haveq(98325)
   note Speak to Warlord Goretooth to serve the Kargath Expeditionary Force.

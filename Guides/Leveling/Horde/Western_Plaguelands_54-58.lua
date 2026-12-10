@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Western Plaguelands (54-58)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Eastern Plaguelands (56-60)",
-	rev = "01b0be6c",
+	rev = "959acbe6",
 }, [[
 step
   ding 53
@@ -66,6 +66,9 @@ step
   talk Mulgris Deepriver##10739
   accept The Wildlife Suffers Too##4985 |goto Western Plaguelands 53.73,64.66
 step
+  talk Kirsta Deepshadow##11610
+  accept Unfinished Business##6004 |goto Western Plaguelands 51.92,28.06
+step
   talk Lord Tirion Fordring##12126
   accept Demon Dogs##5542 |goto Western Plaguelands 53.95,24.45
 step
@@ -74,9 +77,6 @@ step
 step
   talk Lord Tirion Fordring##12126
   accept Carrion Grubbage##5544 |goto Western Plaguelands 53.95,24.45
-step
-  talk Kirsta Deepshadow##11610
-  accept Unfinished Business##6004 |goto Western Plaguelands 51.92,28.06
 step
   note Kill 2 Scarlet Medics, 2 Scarlet Hunters, 2 Scarlet Magi and 2 Scarlet Knights before returning to Kirsta Deepshadow in Western Plaguelands.
   kill Scarlet Knight##1833 |q 6004/4 |goto Western Plaguelands 53.18,36.97

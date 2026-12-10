@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Badlands (37-43)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Riverglades (38-44)",
-	rev = "18de8519",
+	rev = "8dfd6ad9",
 }, [[
 step
   ding 36
@@ -63,6 +63,13 @@ step
   note Find Ryedol's Lucky Pick and return it to Prospector Ryedol south of Hammertoe's Dig Site.
   collect Ryedol's Lucky Pick##4616 |q 719 |goto Badlands 53.33,32.7 |tip {dropsfrom}Shadowforge Tunneler, Shadowforge Darkweaver, Shadowforge Chanter
 step
+  only level>=40
+  talk Sigrun Ironhew##2860
+  accept Fiery Blaze Enchantments##706 |goto Badlands 53.8,43.3
+step
+  talk Sigrun Ironhew##2860
+  accept Mirages##718 |goto Badlands 53.8,43.3
+step
   talk Prospector Ryedol##2910
   turnin A Dwarf and His Tools##719 |goto Badlands 53.42,43.39
 step
@@ -96,13 +103,6 @@ step
   only completed(1106)
   talk Martek the Exiled##4618
   turnin Indurium##1108 |goto Badlands 42.22,52.69
-step
-  only level>=40
-  talk Sigrun Ironhew##2860
-  accept Fiery Blaze Enchantments##706 |goto Badlands 53.8,43.3
-step
-  talk Sigrun Ironhew##2860
-  accept Mirages##718 |goto Badlands 53.8,43.3
 step
   note Bring 4 Buzzard Wings to Rigglefuzz.
   collect 4 Buzzard Wing##3404 |q 703 |goto Badlands 57.46,28.59 |tip {dropsfrom}Starving Buzzard, Buzzard, Giant Buzzard

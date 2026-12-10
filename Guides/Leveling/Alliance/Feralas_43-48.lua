@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Feralas (43-48)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Hinterlands (43-51)",
-	rev = "e99fdc98",
+	rev = "d6c59805",
 }, [[
 step
   ding 42
@@ -16,19 +16,19 @@ step
   talk Latronicus Moonspear##7877
   accept The Missing Courier##4124 |goto Feralas 30.38,46.17
 step
-  note Speak with Ginro Hearthkindle in Feathermoon Stronghold.
-  talk Ginro Hearthkindle##7880
-  turnin The Missing Courier##4124 |goto Feralas 31.86,45.13
-step
-  talk Ginro Hearthkindle##7880
-  accept The Missing Courier##4125 |goto Feralas 31.86,45.13
-step
   only level>=46
   talk Angelas Moonbreeze##7900
   accept The Sunken Temple##3445 |goto Feralas 31.83,45.61
 step
   talk Angelas Moonbreeze##7900
   accept The High Wilderness##2982 |goto Feralas 31.83,45.61
+step
+  note Speak with Ginro Hearthkindle in Feathermoon Stronghold.
+  talk Ginro Hearthkindle##7880
+  turnin The Missing Courier##4124 |goto Feralas 31.86,45.13
+step
+  talk Ginro Hearthkindle##7880
+  accept The Missing Courier##4125 |goto Feralas 31.86,45.13
 step
   note Locate the courier's boat somewhere along the coast of Feralas.
   click Wrecked Row Boat##164909
@@ -65,6 +65,13 @@ step
   talk Latronicus Moonspear##7877
   accept Against the Hatecrest##2869 |goto Feralas 30.38,46.17
 step
+  talk Pratt McGrubben##7852
+  accept The Mark of Quality##2821 |goto Feralas 30.63,42.71
+step
+  only level>=43
+  click WANTED!##581918
+  accept WANTED: Ohk'zi##92858 |goto Feralas 31.09,43.83
+step
   note Take the Discarded Knife to Quintis Jonespyre in Feathermoon Stronghold.
   talk Quintis Jonespyre##7879
   turnin The Knife Revealed##4129 |goto Feralas 32.45,43.79
@@ -79,12 +86,8 @@ step
   talk Ginro Hearthkindle##7880
   accept The Woodpaw Gnolls##4131 |goto Feralas 31.86,45.13
 step
-  only level>=43
-  click WANTED!##581918
-  accept WANTED: Ohk'zi##92858 |goto Feralas 31.09,43.83
-step
-  talk Pratt McGrubben##7852
-  accept The Mark of Quality##2821 |goto Feralas 30.63,42.71
+  talk Troyas Moonbreeze##7764
+  accept In Search of Knowledge##2939 |goto Feralas 31.78,45.5
 step
   note Bring 10 Hatecrest Naga Scales to Latronicus Moonspear in Feathermoon Stronghold.
   collect 10 Hatecrest Naga Scale##9247 |q 2869 |goto Feralas 29.57,53.56 |tip {dropsfrom}Hatecrest Warrior, Hatecrest Wave Rider, Hatecrest Myrmidon
@@ -170,6 +173,14 @@ step
   talk Jer'kai Moonweaver##7957
   accept Doling Justice##2972 |goto Feralas 65.95,45.61
 step
+  only level>=45
+  talk Zorbin Fandazzle##14637
+  accept Zapped Giants##7003 |goto Feralas 44.81,43.42
+step
+  only level>=45
+  talk Zorbin Fandazzle##14637
+  accept Fuel for the Zapping##7721 |goto Feralas 44.81,43.42
+step
   talk Pratt McGrubben##7852
   turnin The Mark of Quality##2821 |goto Feralas 30.63,42.71
 step
@@ -205,17 +216,6 @@ step
 step
   talk Shandris Feathermoon##3936
   accept Rise of the Silithid##4267 |goto Feralas 30.28,46.17
-step
-  talk Troyas Moonbreeze##7764
-  accept In Search of Knowledge##2939 |goto Feralas 31.78,45.5
-step
-  only level>=45
-  talk Zorbin Fandazzle##14637
-  accept Zapped Giants##7003 |goto Feralas 44.81,43.42
-step
-  only level>=45
-  talk Zorbin Fandazzle##14637
-  accept Fuel for the Zapping##7721 |goto Feralas 44.81,43.42
 step
   only haveq(7003)
   note Use Zorbin's Ultra-Shrinker to zap any kind of giant found in Feralas into a more manageable form. Bring 15 Miniaturization Residues found on the zapped versions of these giants to Zorbin Fandazzle at the docks of the Forgotten Coast, Feralas.

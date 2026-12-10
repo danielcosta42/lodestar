@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Zephras Isle (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "f2176220",
+	rev = "488d60dd",
 }, [[
 step
   only level>=1
@@ -80,6 +80,17 @@ step
   talk Blademaster Ren##251964
   turnin The Warrior's Path##92532 |goto Zephras Isle 43.65,24.11
 step
+  only completed(92461)
+  talk Dalia the Collector##251363
+  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
+step
+  only Skyborne
+  talk Myriaal Mistwake##263113
+  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
+step
+  talk Halaan Hawk-Eye##257554
+  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
+step
   only haveq(92462)
   note Slay 8 Pesky Cirrusflies in Thendal Grove.
   kill Pesky Cirrusfly##251169 |q 92462 |goto Zephras Isle 45.65,27
@@ -91,17 +102,6 @@ step
   only completed(92462)
   talk Elatrell Featherlight##251368
   accept The Cirrusfly Queen##92463 |goto Zephras Isle 43.44,24.79
-step
-  only completed(92461)
-  talk Dalia the Collector##251363
-  accept Harvesting Windstones##93552 |goto Zephras Isle 43.37,23.98
-step
-  only Skyborne
-  talk Myriaal Mistwake##263113
-  accept Falling With Style##92474 |goto Zephras Isle 43.68,24.09
-step
-  talk Halaan Hawk-Eye##257554
-  accept The Anchors of Zephras##94414 |goto Zephras Isle 43.76,24.06
 step
   only haveq(93552)
   note Collect 15 Windstone Clusters from Raw Windstones in Thendal Grove.
@@ -209,9 +209,6 @@ step
   talk Aetheen of the Gales##251366
   turnin Foul Matriarch##92470 |goto Zephras Isle 42.76,23.66
 step
-  talk Valreaa Valewind##257551
-  turnin Aggressive Encroachment##92473 |goto Zephras Isle 42.41,25.17
-step
   only Shaman not completed(1517) not completed(1520) not completed(94374) not haveq(1517) not haveq(1520) not haveq(94374)
   talk Windshaper Boro##251374
   accept Call of Earth##92467 |goto Zephras Isle 42.79,23.58
@@ -222,6 +219,9 @@ step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96652) not completed(96656) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96652) not haveq(96656) not haveq(96659)
   talk Aetheen of the Gales##251366
   accept The Adventurer##96638 |goto Zephras Isle 42.76,23.66
+step
+  talk Valreaa Valewind##257551
+  turnin Aggressive Encroachment##92473 |goto Zephras Isle 42.41,25.17
 step
   only Shaman not completed(1517) not completed(1520) not completed(94374) not haveq(1517) not haveq(1520) not haveq(94374)
   note Find the Rise of Spirits and drink the Earth Sapta.
@@ -244,6 +244,9 @@ step
   talk Constable Aonda##251523
   turnin The Next Step##92472 |goto Zephras Isle 45.67,45.5
 step
+  talk Illaya Amberwind##251902
+  accept The Windshapers##92595 |goto Zephras Isle 43.51,44.77
+step
   only not completed(96627) not completed(96628) not completed(96630) not completed(96652) not completed(96656) not completed(96659) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96652) not haveq(96656) not haveq(96659)
   note Speak to Raan Wildwind near Shen'dar Village.
   talk Raan Wildwind##263664
@@ -252,9 +255,6 @@ step
   only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   talk Raan Wildwind##263664
   accept The Great Outdoors##96101 |goto Zephras Isle 41.66,44.8
-step
-  talk Illaya Amberwind##251902
-  accept The Windshapers##92595 |goto Zephras Isle 43.51,44.77
 step
   note Speak with Illaya Amberwind and Coriella Calmbreeze in Shen'dar Village.
   talk Illaya Amberwind##251902 |q 92514/1 |goto Zephras Isle 43.51,44.77
@@ -266,12 +266,6 @@ step
   only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   note Sit near Raan's Basic Campfire and wait until you receive the Boosted Rest buff.
   click Basic Campfire##460003 |q 96101 |goto Zephras Isle 41.73,44.78
-step
-  talk Illaya Amberwind##251902
-  turnin The Windshapers##92595 |goto Zephras Isle 43.51,44.77
-step
-  talk Illaya Amberwind##251902
-  accept Meddlesome Mages##94411 |goto Zephras Isle 43.51,44.77
 step
   only not completed(95998) not completed(96604) not completed(96605) not completed(96606) not completed(96607) not completed(96608) not haveq(95998) not haveq(96604) not haveq(96605) not haveq(96606) not haveq(96607) not haveq(96608)
   talk Raan Wildwind##263664
@@ -295,6 +289,12 @@ step
 step
   talk Teeri Wellwind##251906
   accept Pilfered Windstones##93319 |goto Zephras Isle 44.46,44.96
+step
+  talk Illaya Amberwind##251902
+  turnin The Windshapers##92595 |goto Zephras Isle 43.51,44.77
+step
+  talk Illaya Amberwind##251902
+  accept Meddlesome Mages##94411 |goto Zephras Isle 43.51,44.77
 step
   note Collect 10 Prideclaw Pelts from the Prideclaws in Shen'dar Highlands.
   collect 10 Prideclaw Pelt##252670 |q 92515 |goto Zephras Isle 42.8,47.26 |tip {dropsfrom}Prideclaw
@@ -556,10 +556,6 @@ step
   talk Nyalah Brightfire##257006
   turnin Crab Season##93317 |goto Zephras Isle 60.64,72.66
 step
-  only Skyborne Druid
-  talk Lotheluum Starbreeze##252359
-  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
-step
   only not Orc not Skyborne not Troll not Undead
   talk Ayessa Dawnsinger##251968
   turnin A Firm Response##93746 |goto Zephras Isle 59.15,79.78
@@ -596,6 +592,10 @@ step
   only Shaman not Orc not Tauren not Troll not Undead not completed(1524) not haveq(1524)
   talk Olariaan Swiftburn##268592
   accept Call of Fire##97244 |goto Zephras Isle 51.24,86.19
+step
+  only Skyborne Druid
+  talk Lotheluum Starbreeze##252359
+  accept The Great Ursera Spirit##94006 |goto Zephras Isle 63.99,75.08
 step
   only not Orc not Skyborne not Troll not Undead
   note Report to Valennia Stormfist and let her know that the Windshapers are with them in their fight against the Al'Aketh.

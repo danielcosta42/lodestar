@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Eastern Plaguelands (56-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Mount Hyjal (56-59)",
-	rev = "c4b29968",
+	rev = "1b91437e",
 }, [[
 step
   ding 55
@@ -84,6 +84,9 @@ step
   talk Pamela Redpath##10926
   accept Uncle Carlin##5241 |goto Eastern Plaguelands 31.15,77.98
 step
+  talk Emmisary Whitebeard##17069
+  accept Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
+step
   note {fp}Khaelyn Steelwing
   goto Eastern Plaguelands 71.81,49.6 |tip {vendor}
 step
@@ -120,8 +123,17 @@ step
   note Travel to Northdale, in the northeastern region of the Eastern Plaguelands, and recover the Symbol of Lost Honor. Return to Tirion Fordring upon completion of your objective.
   collect Symbol of Lost Honor##14625 |q 5845 |goto Eastern Plaguelands 62.53,26.81
 step
-  talk Emmisary Whitebeard##17069
-  accept Establishing New Outposts##9664 |goto Eastern Plaguelands 71.51,49.66
+  only level>=55
+  talk Korfax, Champion of the Light##16112
+  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
+step
+  only level>=55
+  talk Rohan the Assassin##16131
+  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
+step
+  only level>=55
+  talk Huntsman Leopold##16132
+  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
 step
   talk Carlin Redpath##11063
   turnin Defenders of Darrowshire##5211 |goto Eastern Plaguelands 71.7,50.04
@@ -150,22 +162,10 @@ step
   talk Leonid Barthalomew the Revered##11036
   accept Betina Bigglezink##5531 |goto Eastern Plaguelands 71.89,48.29
 step
-  only level>=55
-  talk Rohan the Assassin##16131
-  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
-step
-  only level>=55
-  talk Huntsman Leopold##16132
-  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
-step
   only completed(5522) haveq(5531)
   note Bring the Frozen Eggs to Betina Bigglezink.
   talk Betina Bigglezink##11035
   turnin Betina Bigglezink##5531 |goto Eastern Plaguelands 71.66,49.94
-step
-  only level>=55
-  talk Korfax, Champion of the Light##16112
-  accept Binding the Dreadnaught##9131 |goto Eastern Plaguelands 71.95,48.52
 step
   note Kill Infiltrator Hameya. Use his key on the Mound of Dirt behind the Undercroft.
   collect Hameya's Key##15767 |q 6024 |goto Eastern Plaguelands 61.96,11.11 |tip {dropsfrom}Infiltrator Hameya

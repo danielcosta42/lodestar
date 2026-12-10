@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/The Barrens (12-19)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stonetalon Mountains (19-26)",
-	rev = "5d74040d",
+	rev = "6ada01de",
 }, [[
 step
   ding 11
@@ -488,6 +488,9 @@ step
   note Protect Wizzlecrank and the stolen goblin shredder on the way to Sputtervalve in Ratchet.
   goto The Barrens 55.36,7.68 |tip Escort Wizzlecrank out of the Venture Co. drill site
 step
+  talk Wenikee Boltbucket##9316
+  accept Rilli Greasygob##3923 |goto The Barrens 49.05,11.17
+step
   talk Vrang Wildgore##3682
   accept Bruised Pride and Lion Hides##95494 |goto The Barrens 43.77,12.17
 step
@@ -593,8 +596,14 @@ step
   talk Kadrak##8582
   turnin The Warsong Reports##6543 |goto The Barrens 48.12,5.42
 step
-  talk Wenikee Boltbucket##9316
-  accept Rilli Greasygob##3923 |goto The Barrens 49.05,11.17
+  talk Regthar Deathgate##3389
+  accept Counterattack!##4021 |goto The Barrens 45.34,28.41
+step
+  note Bring a Piece of Krom'zar's Banner to Regthar Deathgate, west of the Crossroads.
+  collect Piece of Krom'zar's Banner##11227 |q 4021 |goto The Barrens 44.53,28.15 |tip {dropsfrom}Krom'zar's Banner
+step
+  talk Regthar Deathgate##3389
+  turnin Counterattack!##4021 |goto The Barrens 45.34,28.41
 step
   talk Darsok Swiftdagger##3449
   accept Serena Bloodfeather##876 |goto The Barrens 51.62,30.9
@@ -604,15 +613,6 @@ step
 step
   talk Mankrik##3432
   accept Lost in Battle##4921 |goto The Barrens 51.95,31.58
-step
-  talk Regthar Deathgate##3389
-  accept Counterattack!##4021 |goto The Barrens 45.34,28.41
-step
-  note Bring a Piece of Krom'zar's Banner to Regthar Deathgate, west of the Crossroads.
-  collect Piece of Krom'zar's Banner##11227 |q 4021 |goto The Barrens 44.53,28.15 |tip {dropsfrom}Krom'zar's Banner
-step
-  talk Regthar Deathgate##3389
-  turnin Counterattack!##4021 |goto The Barrens 45.34,28.41
 step
   talk Captain Thalo'thas Brightsun##3339
   accept The Guns of Northwatch##891 |goto The Barrens 62.29,39.03

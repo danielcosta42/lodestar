@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Riverglades (38-44)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Stranglethorn Vale (43-50)",
-	rev = "fecfac28",
+	rev = "2201fd1d",
 }, [[
 step
   ding 37
@@ -174,8 +174,18 @@ step
   talk Ember Bladewhisper##260080
   accept Stuff 'Em and Stick 'Em##95156 |goto Riverglades 66.15,79.62
 step
+  talk Ashe Amberhall##257591
+  accept Scraps of Knowledge##94879 |goto Riverglades 66.75,81.1
+step
+  talk Ashe Amberhall##257591
+  accept Curious Trinkets##94881 |goto Riverglades 66.75,81.1
+step
   talk Demar Brant##257558
   accept Saving Sunnyglade##94877 |goto Riverglades 66.67,81.01
+step
+  only completed(96081)
+  talk Brother Lowley##263613
+  accept Doctor's Orderly##96082 |goto Riverglades 65.55,78.97
 step
   only haveq(94885)
   talk Demar Brant##257558
@@ -198,21 +208,11 @@ step
   talk Demar Brant##257558
   accept My Kingdom for a Horse##94613 |goto Riverglades 66.67,81.01
 step
-  talk Ashe Amberhall##257591
-  accept Curious Trinkets##94881 |goto Riverglades 66.75,81.1
-step
-  talk Ashe Amberhall##257591
-  accept Scraps of Knowledge##94879 |goto Riverglades 66.75,81.1
-step
   talk Cassandra Wheeler##259863
   accept Love Thy Neighbor##95330 |goto Riverglades 64.63,82.89
 step
   talk Bertrand Ironbrow##260070
   accept Foreman's Plight##95943 |goto Riverglades 63.39,80.64
-step
-  only completed(96081)
-  talk Brother Lowley##263613
-  accept Doctor's Orderly##96082 |goto Riverglades 65.55,78.97
 step
   only completed(96081)
   note Bandage up 3 Wounded Soldiers for Brother Lowley.
@@ -410,10 +410,6 @@ step
   accept High Stakes##96009 |goto Riverglades 63.39,80.64
 step
   only level>=42
-  click WANTED!##645166
-  accept WANTED: Ghostmaw##95991 |goto Riverglades 65.61,80.79
-step
-  only level>=42
   click Wanted##707245
   accept WANTED: Blademaster Kaijo##95912 |goto Riverglades 65.92,81.08
 step
@@ -446,6 +442,10 @@ step
 step
   talk Ember Bladewhisper##260080
   turnin Stuff 'Em and Stick 'Em##95156 |goto Riverglades 66.15,79.62
+step
+  only level>=42
+  click WANTED!##645166
+  accept WANTED: Ghostmaw##95991 |goto Riverglades 65.61,80.79
 step
   talk Tessa Dawnbright##263089
   accept Apple of My Eye##95561 |goto Riverglades 63.84,82.22
@@ -480,17 +480,17 @@ step
   note Collect 10 Wood Bundles from Turner's Logging Camp for Bertrand Ironbrow in Farholde Keep.
   collect 10 Wood Bundle##271877 |q 96009 |goto Riverglades 38.73,62.49 |tip {dropsfrom}Bundle of Wood
 step
-  talk Gelinda Coppergleam##262399
-  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
-step
-  talk Gelinda Coppergleam##262399
-  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
-step
   only not completed(94532) not haveq(94532)
   note Kill 8 Redridge Mystics, 8 Redridge Trappers, and 6 Redridge Brutes for Cedric Dalton at Southern Watch.
   kill Redridge Trapper##255772 |q 94678/2 |goto Riverglades 29.17,65.93
   kill Redridge Brute##255769 |q 94678/3 |goto Riverglades 29.37,65.55
   kill Redridge Mystic##255770 |q 94678 |goto Riverglades 29.37,64.79
+step
+  talk Gelinda Coppergleam##262399
+  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
+step
+  talk Gelinda Coppergleam##262399
+  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
 step
   note Kill 8 Cinderscale Whelps and 4 Cinderscale Warriors for Gelinda Coppergleam.
   kill Cinderscale Whelp##262473 |q 95792/1 |goto Riverglades 30,73.04
@@ -570,6 +570,13 @@ step
   click Painted Hide##629761
   accept Terrors From the Deep##95260 |goto Riverglades 72.36,61.9
 step
+  only level>=42
+  click WANTED!##628948
+  accept WANTED: Old Rot-Chum##95120 |goto Riverglades 78.49,53.94
+step
+  click WANTED!##628948
+  accept WANTED: Trapclaw##95254 |goto Riverglades 78.49,53.94
+step
   talk Fimbo Greasemitz##259962
   turnin A Taste of the Sea##95121 |goto Riverglades 79.02,54.2
 step
@@ -580,22 +587,15 @@ step
   talk Argo Brinewhistle##260231
   accept It Takes Guts##95261 |goto Riverglades 79.95,52.49
 step
-  note Find Gray Dawnbright in Powderfuse Port.
-  talk Gray Dawnbright##263120
-  turnin Stepped Out##95961 |goto Riverglades 78.85,54.23
-step
-  only level>=42
-  click WANTED!##628948
-  accept WANTED: Old Rot-Chum##95120 |goto Riverglades 78.49,53.94
-step
-  click WANTED!##628948
-  accept WANTED: Trapclaw##95254 |goto Riverglades 78.49,53.94
+  talk Wharfmaster Whizzbuzz##259961
+  accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
 step
   talk Wharfmaster Whizzbuzz##259961
   accept Saltwater Savages##95118 |goto Riverglades 79.45,52.71
 step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
+  note Find Gray Dawnbright in Powderfuse Port.
+  talk Gray Dawnbright##263120
+  turnin Stepped Out##95961 |goto Riverglades 78.85,54.23
 step
   note Bring Trapclaw's Pincer to Fimbo Greasemitz.
   collect Trapclaw's Pincer##268586 |q 95254 |goto Riverglades 84.38,51.2 |tip {dropsfrom}Trapclaw

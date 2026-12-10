@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tirisfal Glades (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silverpine Forest (11-20)",
-	rev = "6b4e4ba4",
+	rev = "d7f53895",
 }, [[
 step
   only Undead level>=1
@@ -263,10 +263,6 @@ step
   talk Eleanor Shackleton##265812
   accept Camping 101: Cooking##96658 |goto Tirisfal Glades 57.28,55.49
 step
-  only not Tauren not Troll not Skyborne
-  talk Shari Stilwell##246152
-  turnin Seeking Refuge##99144 |goto Tirisfal Glades 60.22,52.66
-step
   only Undead Priest
   talk Dark Cleric Beryl##2129
   accept Garments of Darkness##5650 |goto Tirisfal Glades 61.57,52.19
@@ -275,6 +271,10 @@ step
   note Speak to Dark Cleric Beryl in Tirisfal Glades.
   talk Dark Cleric Beryl##2129
   turnin In Favor of Darkness##5651 |goto Tirisfal Glades 61.57,52.19
+step
+  only not Tauren not Troll not Skyborne
+  talk Shari Stilwell##246152
+  turnin Seeking Refuge##99144 |goto Tirisfal Glades 60.22,52.66
 step
   note Deliver the Nondescript Letter to Innkeeper Renee in Tirisfal Glades.
   talk Innkeeper Renee##5688
@@ -289,20 +289,6 @@ step
   talk Apothecary Johaan##1518
   accept Fields of Grief##407 |goto Tirisfal Glades 59.45,52.4
 step
-  note Deliver the Scarlet Crusade Documents to Executor Zygand in Brill.
-  talk Executor Zygand##1515
-  turnin Vital Intelligence##383 |goto Tirisfal Glades 60.59,51.76
-step
-  talk Junior Apothecary Holland##10665
-  turnin Gordo's Task##5481 |goto Tirisfal Glades 57.44,48.85
-step
-  talk Junior Apothecary Holland##10665
-  accept Doom Weed##5482 |goto Tirisfal Glades 57.44,48.85
-step
-  only not Troll not Skyborne
-  talk Deathguard Bartholomew##1742
-  accept Sticks and Bones##86784 |goto Tirisfal Glades 58.47,51.39
-step
   talk Executor Zygand##1515
   accept Discipline##99134 |goto Tirisfal Glades 60.59,51.76
 step
@@ -311,6 +297,20 @@ step
 step
   talk Executor Zygand##1515
   accept At War With The Scarlet Crusade##427 |goto Tirisfal Glades 60.59,51.76
+step
+  note Deliver the Scarlet Crusade Documents to Executor Zygand in Brill.
+  talk Executor Zygand##1515
+  turnin Vital Intelligence##383 |goto Tirisfal Glades 60.59,51.76
+step
+  only not Troll not Skyborne
+  talk Deathguard Bartholomew##1742
+  accept Sticks and Bones##86784 |goto Tirisfal Glades 58.47,51.39
+step
+  talk Junior Apothecary Holland##10665
+  turnin Gordo's Task##5481 |goto Tirisfal Glades 57.44,48.85
+step
+  talk Junior Apothecary Holland##10665
+  accept Doom Weed##5482 |goto Tirisfal Glades 57.44,48.85
 step
   note Apothecary Johaan in the town of Brill wants you to collect 5 Vials of Darkhound Blood.
   collect 5 Darkhound Blood##2858 |q 367 |goto Tirisfal Glades 57.81,52.71 |tip {dropsfrom}Decrepit Darkhound, Cursed Darkhound, Ravenous Darkhound

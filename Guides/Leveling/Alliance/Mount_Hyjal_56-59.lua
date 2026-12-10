@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Mount Hyjal (56-59)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Winterspring (54-60)",
-	rev = "f7ab6709",
+	rev = "65d39253",
 }, [[
 step
   ding 55
@@ -71,6 +71,12 @@ step
   talk Felflick##263757
   turnin Crystalline Collection##95319 |goto Mount Hyjal 48.58,73.54
 step
+  talk Felflick##263757
+  accept The Hydra's Head##95378 |goto Mount Hyjal 48.58,73.54
+step
+  talk Felflick##263757
+  accept A Revenge So Sweet##95379 |goto Mount Hyjal 48.58,73.54
+step
   note Collect 12 Verdant Leaves from Tainted Shrubbery in the foothills of Mount Hyjal.
   collect 12 Verdant Leaves##247892 |q 91755 |goto Mount Hyjal 62.8,70.02 |tip {dropsfrom}Tainted Shrubbery
 step
@@ -87,17 +93,17 @@ step
   talk Ketharas##256222
   turnin The Source of the Corruption##91952 |goto Mount Hyjal 73.34,81.88
 step
+  note Gather 8 Fel-Slime Ooze.
+  collect 8 Fel-Slime Ooze##273008 |q 95380 |goto Mount Hyjal 71.05,77.5 |tip {dropsfrom}Noxious Slime
+step
+  click Loose Cog##650234
+  accept One Person's Trash##94479 |goto Mount Hyjal 75.27,77.39
+step
   talk Ketharas##256222
   accept Seeds for a New Season##95568 |goto Mount Hyjal 73.34,81.88
 step
   talk Ketharas##256222
   accept Hope for Hatchlings##95569 |goto Mount Hyjal 73.34,81.88
-step
-  click Loose Cog##650234
-  accept One Person's Trash##94479 |goto Mount Hyjal 75.27,77.39
-step
-  note Gather 8 Fel-Slime Ooze.
-  collect 8 Fel-Slime Ooze##273008 |q 95380 |goto Mount Hyjal 71.05,77.5 |tip {dropsfrom}Noxious Slime
 step
   note Search the Tainted Foothills for someone interested in the metallic piece you found.
   talk Ketharas##256222
@@ -246,12 +252,6 @@ step
   talk Phoebe Highfeather##260825
   turnin Tarnished Treasures##96252 |goto Mount Hyjal 54.48,63.91
 step
-  talk Felflick##263757
-  accept The Hydra's Head##95378 |goto Mount Hyjal 48.58,73.54
-step
-  talk Felflick##263757
-  accept A Revenge So Sweet##95379 |goto Mount Hyjal 48.58,73.54
-step
   note Retrieve the bones of Frezzlie Popwhiz, Tyaeha Darkoath and Dazka Shadowsleep.
   collect Bones of Tyaeha Darkoath##273291 |q 95378/1 |goto Mount Hyjal 46.4,68.98 |tip {dropsfrom}Tyaeha Darkoath
   collect Bones of Dazka Shadowsleep##273292 |q 95378/2 |goto Mount Hyjal 45.17,69.42 |tip {dropsfrom}Dazka Shadowsleep
@@ -385,6 +385,9 @@ step
   talk Dala Fairmaw##256629
   accept Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
 step
+  talk Elder Mistpaw##256627
+  accept Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
+step
   note Locate a sturdy branch capable of reaching Fenwick Togglespring.
   collect Sturdy Tree Branch##274617 |q 92702 |goto Mount Hyjal 24.76,77.68
 step
@@ -394,18 +397,8 @@ step
   talk Dala Fairmaw##256629
   turnin Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
 step
-  talk Fenwick Togglespring##249549
-  turnin Branch Out##92702 |goto Mount Hyjal 25.31,75.87
-step
-  talk Fenwick Togglespring##249549
-  accept Tree Free##92064 |goto Mount Hyjal 25.31,75.87
-step
-  talk Elder Mistpaw##256627
-  accept Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
-step
-  note Raise your reputation with the Barkskin Burrow to Neutral.
-  talk Elder Mistpaw##256627
-  turnin Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
+  talk Elder Pinespeaker##256650
+  accept Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
 step
   talk Elder Pinespeaker##256650
   accept Mystic Mix##95108 |goto Mount Hyjal 21.77,79.37
@@ -413,14 +406,25 @@ step
   talk Elder Pinespeaker##256650
   accept Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
 step
-  talk Elder Pinespeaker##256650
-  accept Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
-step
   talk Elder Mistpaw##256627
   accept Shatter the Stonewatchers##93832 |goto Mount Hyjal 21.77,78.98
 step
   talk Elder Mistpaw##256627
   accept Deeproar Down##95107 |goto Mount Hyjal 21.77,78.98
+step
+  note Kill two Deadwood Death Mystics and destroy two Deadwood Cauldrons within Deadwood Den.
+  talk Elder Mistpaw##256627
+  turnin Mystic Mix##95108 |goto Mount Hyjal 21.77,78.98
+step
+  talk Fenwick Togglespring##249549
+  turnin Branch Out##92702 |goto Mount Hyjal 25.31,75.87
+step
+  talk Fenwick Togglespring##249549
+  accept Tree Free##92064 |goto Mount Hyjal 25.31,75.87
+step
+  note Raise your reputation with the Barkskin Burrow to Neutral.
+  talk Elder Mistpaw##256627
+  turnin Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
 step
   note Break the tree branch to free Fenwick Togglespring.
   kill Tree Branch##254501 |q 92064 |goto Mount Hyjal 25.27,76.31
@@ -430,10 +434,6 @@ step
 step
   talk Fenwick Togglespring##249549
   accept Supply Drop##96559 |goto Mount Hyjal 25.31,75.87
-step
-  note Kill two Deadwood Death Mystics and destroy two Deadwood Cauldrons within Deadwood Den.
-  talk Elder Mistpaw##256627
-  turnin Mystic Mix##95108 |goto Mount Hyjal 21.77,78.98
 step
   note Raise your reputation with the Barkskin Burrow to Friendly.
   talk Elder Pinespeaker##256650
@@ -493,12 +493,12 @@ step
   talk Galvinquam Leafsyre##267109
   accept Sacred Refreshment##96979 |goto Mount Hyjal 32.89,54.44
 step
+  talk Shalla'kal##255683
+  accept Kits and Cats##93615 |goto Mount Hyjal 31.3,50.3
+step
   note Look through the burned buildings in the Cradle of Tranquility for 6 Metal Brackets and 30 Nails and return to Johun "Punchy" Dillas in Hyjal.
   collect 30 Nail##276087 |q 96992/1 |goto Mount Hyjal 33.85,48.16 |tip {dropsfrom}Pile of Nails
   collect 6 Metal Bracket##276088 |q 96992 |goto Mount Hyjal 33.32,42.28 |tip {dropsfrom}Bracket
-step
-  talk Shalla'kal##255683
-  accept Kits and Cats##93615 |goto Mount Hyjal 31.3,50.3
 step
   note Find Shalla'kal's kittens in the wilds of Mount Hyjal.
   talk Shalla'kal##255683
@@ -693,6 +693,9 @@ step
   talk Witherbeard##249052
   accept Stemming the Demon Tide##95793 |goto Mount Hyjal 43.74,31.94
 step
+  talk Yashiro##267121
+  accept Blademaster's Bonfires##96959 |goto Mount Hyjal 49.33,32.63
+step
   note Fill Galvinquam Leafsyre's drinking gourd at the waterfall ahead.
   goto Mount Hyjal 41.48,44.96 |tip Galvinquam's Drinking Gourd refilled
 step
@@ -730,9 +733,6 @@ step
 step
   note Slay 12 Felguard Sentinels in Dae'gun.
   kill Felguard Sentinel##249229 |q 95793 |goto Mount Hyjal 50.86,36.41
-step
-  talk Yashiro##267121
-  accept Blademaster's Bonfires##96959 |goto Mount Hyjal 49.33,32.63
 step
   note Light the two bonfires in Dae'gun and return to Yashiro.
   talk Yashiro##267121

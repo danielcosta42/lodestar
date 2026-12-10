@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Azshara (48-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Un'Goro Crater (50-55)",
-	rev = "f84be4aa",
+	rev = "d31a0065",
 }, [[
 step
   ding 47
@@ -88,6 +88,18 @@ step
   talk Berdun Cliffbrew##240482
   turnin Gettin' Buzzed##89013 |goto Azshara 12.6,77.36
 step
+  only Priest completed(8254) level>=50
+  talk Ogtinc##8405
+  accept Of Coursers We Know##8255 |goto Azshara 42.4,42.62
+step
+  only level>=47
+  talk Ekkal##235903
+  accept The Legashi Threat##86746 |goto Azshara 42,38.88
+step
+  only level>=47
+  talk Ekkal##235903
+  accept Report to Rageroar##86752 |goto Azshara 42,38.88
+step
   only haveq(88821)
   note Find the Kaldorei woman last seen on the Shattered Strand.
   talk Saria Fairmoon##239831
@@ -122,18 +134,6 @@ step
   only completed(88884) level>=47
   talk Saria Fairmoon##239831
   accept Murloc Thieves##89037 |goto Azshara 50.56,42.7
-step
-  only Priest completed(8254) level>=50
-  talk Ogtinc##8405
-  accept Of Coursers We Know##8255 |goto Azshara 42.4,42.62
-step
-  only level>=47
-  talk Ekkal##235903
-  accept The Legashi Threat##86746 |goto Azshara 42,38.88
-step
-  only level>=47
-  talk Ekkal##235903
-  accept Report to Rageroar##86752 |goto Azshara 42,38.88
 step
   talk Gatekeeper Rageroar##236573
   accept Timbermaw Reinforcements##86798 |goto Azshara 42.28,20.13

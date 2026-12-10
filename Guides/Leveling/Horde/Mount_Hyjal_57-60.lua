@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mount Hyjal (57-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Silithus (55-60)",
-	rev = "dc405c92",
+	rev = "5ec11160",
 }, [[
 step
   ding 56
@@ -195,12 +195,6 @@ step
   note Hunt down and destroy the corrupted ancient Sunderbark, then plant a seed in his remains.
   goto Mount Hyjal 63.49,74.29 |tip Seed planted in Sunderbark's remains
 step
-  talk Kaylaena Springwhisper##249235
-  accept Premiere Parts##92008 |goto Mount Hyjal 60.1,61.18
-step
-  talk Kaylaena Springwhisper##249235
-  accept Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
-step
   talk Phoebe Highfeather##260825
   accept Highfeather Helper##92147 |goto Mount Hyjal 54.48,63.91
 step
@@ -360,8 +354,17 @@ step
   talk Phoebe Highfeather##260825
   turnin Fetid Corruption##96296 |goto Mount Hyjal 54.48,63.91
 step
+  talk Kaylaena Springwhisper##249235
+  accept Premiere Parts##92008 |goto Mount Hyjal 60.1,61.18
+step
+  talk Kaylaena Springwhisper##249235
+  accept Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
+step
   note Destroy 15 Tainted Shrubbery for Kaylaena Springwhisper at the workshop in the Tainted Foothills.
   kill Tainted Shrubbery##248395 |q 92594 |goto Mount Hyjal 62.8,70.02
+step
+  talk Kaylaena Springwhisper##249235
+  turnin Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
 step
   note Take the Faintly Glowing Branch to Ketharas.
   talk Ketharas##256222
@@ -371,13 +374,26 @@ step
   talk Thark Gorax##266802
   accept Farsight Guided##96830 |goto Mount Hyjal 79.94,70.69
 step
-  talk Kaylaena Springwhisper##249235
-  turnin Kindling, Kinda##92594 |goto Mount Hyjal 60.1,61.18
+  talk Sebelia##243815
+  accept Mending Communications##93197 |goto Mount Hyjal 70.87,51.55
+step
+  only level>=57
+  talk Tiala Whitemane##40833
+  accept A Thorn in the Paw##93407 |goto Mount Hyjal 68.85,50.6
+step
+  talk Tiala Whitemane##40833
+  accept Return to Jereman##99670 |goto Mount Hyjal 68.85,50.6
 step
   only haveq(92020)
   note Take Hol'anyee's Big Book of Big Lizards to a druid at the summit of Mount Hyjal.
   talk Tiala Whitemane##40833
   turnin Hol'anyee's Big Book of Big Lizards##92020 |goto Mount Hyjal 68.85,50.6
+step
+  talk Thisalee Crow##254915
+  accept Cult Closure##93584 |goto Mount Hyjal 68.99,49.99
+step
+  talk Toron Rockhoof##243855
+  accept Twisted Tools##92533 |goto Mount Hyjal 68.88,48.35
 step
   note Deliver Galvinquam's Belongings to Marn Euhron in the Summit.
   talk Marn Euhorn##264795
@@ -391,19 +407,6 @@ step
 step
   note Enter the Well of Eternity and observe its effects on the Venom-dripping Heart.
   collect Vacant Heart##274163 |q 96301 |goto Mount Hyjal 68.3,46.71
-step
-  talk Toron Rockhoof##243855
-  accept Twisted Tools##92533 |goto Mount Hyjal 68.88,48.35
-step
-  talk Thisalee Crow##254915
-  accept Cult Closure##93584 |goto Mount Hyjal 68.99,49.99
-step
-  only level>=57
-  talk Tiala Whitemane##40833
-  accept A Thorn in the Paw##93407 |goto Mount Hyjal 68.85,50.6
-step
-  talk Tiala Whitemane##40833
-  accept Return to Jereman##99670 |goto Mount Hyjal 68.85,50.6
 step
   talk Marn Euhorn##264795
   turnin Power Wash##96301 |goto Mount Hyjal 68.3,46.71
@@ -471,12 +474,12 @@ step
   talk Maerion Thaelemaches##267097
   accept Maerion's Misery##97009 |goto Mount Hyjal 63.41,26.1
 step
+  talk Yashiro##267121
+  accept Blademaster's Bonfires##96959 |goto Mount Hyjal 49.33,32.63
+step
   note Collect 1 Horde Flag and 3 Scraps of Horde Heraldry for Kal'tinzan at Elderwild.
   collect 1 Horde Flag##253249 |q 91794/1 |goto Mount Hyjal 53.07,33.83
   collect 3 Scrap of Horde Heraldry##274949 |q 91794 |goto Mount Hyjal 50.86,36.41 |tip {dropsfrom}Felguard Sentinel, Doomguard, Mazzogore
-step
-  talk Yashiro##267121
-  accept Blademaster's Bonfires##96959 |goto Mount Hyjal 49.33,32.63
 step
   note Light the two bonfires in Dae'gun and return to Yashiro.
   talk Yashiro##267121
@@ -579,17 +582,17 @@ step
   talk Dala Fairmaw##256629
   turnin Burrow Beetles##93834 |goto Mount Hyjal 21.08,78.51
 step
-  talk Elder Pinespeaker##256650
-  accept Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
-step
-  talk Elder Pinespeaker##256650
-  accept Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
-step
   talk Elder Mistpaw##256627
   accept Deeproar Down##95107 |goto Mount Hyjal 21.77,78.98
 step
   talk Elder Mistpaw##256627
   accept Barkskin Beginnings##94504 |goto Mount Hyjal 21.77,78.98
+step
+  talk Elder Pinespeaker##256650
+  accept Wicked Wisdom##93833 |goto Mount Hyjal 21.77,79.37
+step
+  talk Elder Pinespeaker##256650
+  accept Burrow Bonding##96666 |goto Mount Hyjal 21.77,79.37
 step
   talk Elder Mistpaw##256627
   accept Shatter the Stonewatchers##93832 |goto Mount Hyjal 21.77,78.98
@@ -776,9 +779,6 @@ step
 step
   talk Marn Euhorn##264795
   turnin Arch Absolution##96302 |goto Mount Hyjal 68.3,46.71
-step
-  talk Sebelia##243815
-  accept Mending Communications##93197 |goto Mount Hyjal 70.87,51.55
 step
   talk Fraxinus##248366
   turnin The Dying Ancients##92959 |goto Mount Hyjal 53.33,84.26

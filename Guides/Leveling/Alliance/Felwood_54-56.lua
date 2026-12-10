@@ -5,34 +5,38 @@ ns:RegisterGuide("Leveling/Alliance/Felwood (54-56)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Western Plaguelands (53-60)",
-	rev = "6a12106b",
+	rev = "78d29b30",
 }, [[
 step
   ding 53
+step
+  talk Grazle##11554
+  accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
 step
   only Druid
   talk Mathrengyl Bearwalker##4217
   accept Torwa Pathfinder##9063 |goto Darnassus 35.37,8.4
 step
-  talk Grazle##11554
-  accept Timbermaw Ally##8460 |goto Felwood 50.93,85.01
-step
   talk Greta Mosshoof##10922
   accept Forces of Jaedenar##5155 |goto Felwood 51.21,82.11
+step
+  talk Kelek Skykeeper##10920
+  accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
+step
+  talk Taronn Redfeather##10921
+  accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
 step
   only completed(5159)
   talk Greta Mosshoof##10922
   accept Dousing the Flames of Protection##5165 |goto Felwood 51.21,82.11
 step
-  talk Kelek Skykeeper##10920
-  accept A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
-step
   note Bring 8 Putrescent Bear Organs and 10 Putrescent Wolf Organs to Kelek Skykeeper.
   collect 10 Putrescent Wolf Organs##277959 |q 86577/2 |goto Felwood 49.62,81.94 |tip {dropsfrom}Felpaw Wolf, Felpaw Scavenger, Felpaw Ravager
   collect 8 Putrescent Bear Organs##277958 |q 86577 |goto Felwood 48.43,78.77 |tip {dropsfrom}Angerclaw Bear, Angerclaw Grizzly, Angerclaw Mauler
 step
-  talk Taronn Redfeather##10921
-  accept Verifying the Corruption##5156 |goto Felwood 50.89,81.62
+  only not completed(5250) not haveq(5250)
+  talk Ivy Leafrunner##10924
+  accept To Winterspring!##5249 |goto Felwood 50.96,81.58
 step
   talk Kelek Skykeeper##10920
   turnin A Sampling of Putrescence##86577 |goto Felwood 51.14,81.75
@@ -220,10 +224,6 @@ step
 step
   note Bring the Flute of Xavaric and 5 Jadefire Felbind samples to Eridan Bluewind in southern Felwood.
   collect 5 Jadefire Felbind##11674 |q 939 |goto Felwood 41.61,85.68 |tip {dropsfrom}Jadefire Satyr, Jadefire Rogue, Jadefire Trickster
-step
-  only not completed(5250) not haveq(5250)
-  talk Ivy Leafrunner##10924
-  accept To Winterspring!##5249 |goto Felwood 50.96,81.58
 step
   talk Eridan Bluewind##9116
   turnin Further Corruption##4906 |goto Felwood 51.35,81.51

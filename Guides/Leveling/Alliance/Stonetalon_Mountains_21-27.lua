@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Stonetalon Mountains (21-27)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Ashenvale (21-30)",
-	rev = "2cc7d624",
+	rev = "b447c75a",
 }, [[
 step
   ding 20
@@ -45,6 +45,12 @@ step
   talk Gaxim Rustfizzle##4077
   turnin A Gnome's Respite##1071 |goto Stonetalon Mountains 59.52,67.15
 step
+  talk Gaxim Rustfizzle##4077
+  accept An Old Colleague##1072 |goto Stonetalon Mountains 59.52,67.15
+step
+  talk Gaxim Rustfizzle##4077
+  accept A Scroll from Mauren##1075 |goto Stonetalon Mountains 59.52,67.15
+step
   note Deliver the Unidentified Ore to Ziz Fizziks in the Stonetalon Mountains.
   talk Ziz Fizziks##4201
   turnin Gerenzo's Orders##1092 |goto Stonetalon Mountains 58.99,62.6
@@ -54,12 +60,6 @@ step
 step
   talk Ziz Fizziks##4201
   accept Further Instructions##1094 |goto Stonetalon Mountains 58.99,62.6
-step
-  talk Gaxim Rustfizzle##4077
-  accept An Old Colleague##1072 |goto Stonetalon Mountains 59.52,67.15
-step
-  talk Gaxim Rustfizzle##4077
-  accept A Scroll from Mauren##1075 |goto Stonetalon Mountains 59.52,67.15
 step
   only level>=20
   talk Night Elf Courier##268925

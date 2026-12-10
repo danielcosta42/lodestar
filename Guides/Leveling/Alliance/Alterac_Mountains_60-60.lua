@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Alterac Mountains (60-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "86d84d56",
+	rev = "1d582680",
 }, [[
 step
   ding 57
@@ -26,6 +26,9 @@ step
   only haveq(95924)
   note Slay 6 Ravasaur Matriarchs, 9 Ironhide Ravasaurs and Venomridge in Shaper's Terrace.
   kill Venomridge##261813 |q 95924 |elite
+step
+  talk Curator Thorius##8256
+  accept Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74
 step
   only Rogue
   note Speak with Lord Jorach Ravenholdt in Ravenholdt Manor.
@@ -68,9 +71,6 @@ step
   note Deliver the Free Ticket Voucher to Gelvas Grimgate, located inside the Darkmoon Faire carnival.
   talk Gelvas Grimegate##14828
   turnin The Darkmoon Faire##7905 |goto Elwynn Forest 41.5,68.87 |tip {turninat}Elwynn Forest
-step
-  talk Curator Thorius##8256
-  accept Mapping the Way Forward##95925 |goto Ironforge 71.5,15.74
 step
   only haveq(95924)
   talk Curator Thorius##8256

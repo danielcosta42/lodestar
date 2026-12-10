@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Un'Goro Crater (51-55)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Azshara (52-56)",
-	rev = "b886a9fd",
+	rev = "3db94503",
 }, [[
 step
   ding 50
@@ -62,6 +62,15 @@ step
 step
   click A Small Pack##161504
   accept It's a Secret to Everybody##3845 |goto Un'Goro Crater 63.11,69.06
+step
+  talk Torwa Pathfinder##9619
+  accept The Apes of Un'Goro##4289 |goto Un'Goro Crater 71.64,75.96
+step
+  talk Torwa Pathfinder##9619
+  accept Uncanny Crystal##87492 |goto Un'Goro Crater 71.64,75.96
+step
+  talk Torwa Pathfinder##9619
+  accept Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
 step
   talk Torwa Pathfinder##9619
   accept The Fare of Lar'korwi##4290 |goto Un'Goro Crater 71.64,75.96
@@ -225,15 +234,6 @@ step
   note Kill 10 Pterrordax and 15 Frenzied Pterrordax, then speak to Spraggle Frock at Marshal's Refuge.
   kill Frenzied Pterrordax##9167 |q 4501/2 |goto Un'Goro Crater 32.4,42
   kill Pterrordax##9166 |q 4501 |goto Un'Goro Crater 56.2,88.2
-step
-  talk Torwa Pathfinder##9619
-  accept The Apes of Un'Goro##4289 |goto Un'Goro Crater 71.64,75.96
-step
-  talk Torwa Pathfinder##9619
-  accept Uncanny Crystal##87492 |goto Un'Goro Crater 71.64,75.96
-step
-  talk Torwa Pathfinder##9619
-  accept Microcrystal Contamination##87494 |goto Un'Goro Crater 71.64,75.96
 step
   note Bring 1 Damaged Blue Crystal back to Torwa Pathfinder.
   collect 1 Damaged Blue Crystal##280417 |q 87492 |goto Un'Goro Crater 66.19,75.12

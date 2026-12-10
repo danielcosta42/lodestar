@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Riverglades (39-43)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Desolace (40-45)",
-	rev = "9b71038f",
+	rev = "47dd4dd9",
 }, [[
 step
   ding 38
@@ -69,6 +69,12 @@ step
   talk Neza Bloodsnout##258031
   turnin A Feast for Buzzards##96103 |goto Riverglades 60.46,47.86
 step
+  talk Neza Bloodsnout##258031
+  accept Song of the Strider##96104 |goto Riverglades 60.46,47.86
+step
+  talk Neza Bloodsnout##258031
+  accept Feathers for Fletching##96107 |goto Riverglades 60.46,47.86
+step
   talk Krom'rosh##256418
   accept A Message in Blood##93786 |goto Riverglades 59.39,45.63
 step
@@ -80,12 +86,6 @@ step
 step
   note Collect Wood Bundles from Peasant Woodpiles in Turner's Logging Camp then fletch them into 20 Makeshift Stickin' Spears.
   collect 20 Makeshift Stickin' Spear##271630 |q 95951 |goto Riverglades 58.13,45.32
-step
-  talk Neza Bloodsnout##258031
-  accept Song of the Strider##96104 |goto Riverglades 60.46,47.86
-step
-  talk Neza Bloodsnout##258031
-  accept Feathers for Fletching##96107 |goto Riverglades 60.46,47.86
 step
   talk Tan'jani##263190
   turnin Fetch 'n' Fletch##95951 |goto Riverglades 58.13,45.32
@@ -233,13 +233,13 @@ step
   talk Neza Bloodsnout##258031
   turnin A Hunter's Quiver##96109 |goto Riverglades 60.46,47.86
 step
-  only not completed(94678) not haveq(94678)
-  talk Neza Bloodsnout##258031
-  accept Gnoll Infestation##94532 |goto Riverglades 60.46,47.86
-step
   only not completed(94679) not haveq(94679) level>=40
   talk Neza Bloodsnout##258031
   accept Snargl's Snout##94533 |goto Riverglades 60.46,47.86
+step
+  only not completed(94678) not haveq(94678)
+  talk Neza Bloodsnout##258031
+  accept Gnoll Infestation##94532 |goto Riverglades 60.46,47.86
 step
   talk Kreza Darkthorn##256657
   accept Bristle Hills Bandits##94535 |goto Riverglades 59.92,45.97
@@ -302,12 +302,6 @@ step
   talk Clubtoe##260931
   accept Spread the Word##95418 |goto Riverglades 49.95,46.99
 step
-  talk Gelinda Coppergleam##262399
-  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
-step
-  talk Gelinda Coppergleam##262399
-  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
-step
   only not completed(94678) not haveq(94678)
   note Kill 8 Redridge Mystics, 8 Redridge Trappers, and 6 Redridge Brutes for Neza Bloodsnout at Rog'mar.
   kill Redridge Trapper##255772 |q 94532/2 |goto Riverglades 29.17,65.93
@@ -316,6 +310,12 @@ step
 step
   note Gather 40 Stolen Ore from gnolls in the Bristle Hills for Kreza Darkthorn.
   collect 40 Stolen Ore##265358 |q 94535 |goto Riverglades 29.37,65.55 |tip {dropsfrom}Redridge Brute, Redridge Mystic, Redridge Trapper
+step
+  talk Gelinda Coppergleam##262399
+  accept Clear 'em Out##95792 |goto Riverglades 30.21,69.07
+step
+  talk Gelinda Coppergleam##262399
+  accept Proof of Profit##95934 |goto Riverglades 30.21,69.07
 step
   note Kill 8 Cinderscale Whelps and 4 Cinderscale Warriors for Gelinda Coppergleam.
   kill Cinderscale Whelp##262473 |q 95792/1 |goto Riverglades 30,73.04
@@ -469,6 +469,12 @@ step
 step
   talk Wharfmaster Whizzbuzz##259961
   turnin Unfriendly Competition##95119 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
+  accept Unchecked Expansion##95122 |goto Riverglades 79.45,52.71
+step
+  talk Wharfmaster Whizzbuzz##259961
+  accept A Blast Ye Scurvy Dogs!##95123 |goto Riverglades 79.45,52.71
 step
   talk Friz Frazzlespark##255897
   turnin Smuggler's Paradise##95288 |goto Riverglades 77.1,52.9
@@ -669,12 +675,6 @@ step
   only haveq(94965)
   talk Jezap Jinglesprocket##257062
   turnin Bloodmaster's Ring##94965 |goto Riverglades 65.59,21.32
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept Unchecked Expansion##95122 |goto Riverglades 79.45,52.71
-step
-  talk Wharfmaster Whizzbuzz##259961
-  accept A Blast Ye Scurvy Dogs!##95123 |goto Riverglades 79.45,52.71
 step
   note Kill 8 Eastsea Raiders and 8 Eastsea Bombardiers for Wharfmaster Whizzbuzz.
   kill Eastsea Bombardier##257916 |q 95122/2 |goto Riverglades 79.15,33.34

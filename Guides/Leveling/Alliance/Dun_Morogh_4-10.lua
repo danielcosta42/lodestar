@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Dun Morogh (4-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "bf22eafa",
+	rev = "8d4411b3",
 }, [[
 step
   only level>=1
@@ -307,15 +307,6 @@ step
   talk Eric Brighthammer##265813
   accept The Great Outdoors##96608 |goto Dun Morogh 46.7,53.94
 step
-  talk Pilot Bellowfiz##1378
-  accept Stocking Jetsteam##317 |goto Dun Morogh 49.43,48.41
-step
-  talk Pilot Stonegear##1377
-  accept The Grizzled Den##313 |goto Dun Morogh 49.62,48.61
-step
-  talk Tharek Blackstone##1872
-  accept Tools for Steelgrill##400 |goto Dun Morogh 46.02,51.68
-step
   only not Human not NightElf not Skyborne Priest
   note Find Mountaineer Dolf and heal his wounds using Lesser Heal (Rank 2). Afterwards, grant him Power Word: Fortitude and then return to Maxan Anvol in Kharanos.
   talk Mountaineer Dolf##12427 |q 5625 |goto Dun Morogh 45.81,54.57
@@ -335,9 +326,18 @@ step
   talk Senir Whitebeard##1252
   accept Secure the Mountain##98322 |goto Dun Morogh 46.73,53.83
 step
+  talk Tharek Blackstone##1872
+  accept Tools for Steelgrill##400 |goto Dun Morogh 46.02,51.68
+step
   only not Human not NightElf not Skyborne Priest
   talk Maxan Anvol##1226
   turnin Garments of the Light##5625 |goto Dun Morogh 47.34,52.19
+step
+  talk Pilot Bellowfiz##1378
+  accept Stocking Jetsteam##317 |goto Dun Morogh 49.43,48.41
+step
+  talk Pilot Stonegear##1377
+  accept The Grizzled Den##313 |goto Dun Morogh 49.62,48.61
 step
   note Deliver Steelgrill's Tools to Beldin Steelgrill.
   talk Beldin Steelgrill##1376

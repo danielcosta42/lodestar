@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Feralas (43-50)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Stranglethorn Vale (43-47)",
-	rev = "4fe128d7",
+	rev = "3e8f5f9d",
 }, [[
 step
   ding 41
@@ -114,14 +114,14 @@ step
   talk Rok Orhan##7777
   turnin The Gordunni Scroll##2978 |goto Feralas 75.8,43.58
 step
-  talk Orwin Gizzmick##8021
-  turnin Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
-step
   talk Rok Orhan##7777
   accept The Ogres of Feralas##2980 |goto Feralas 75.8,43.58
 step
   talk Rok Orhan##7777
   accept Dark Ceremony##2979 |goto Feralas 75.8,43.58
+step
+  talk Orwin Gizzmick##8021
+  turnin Gordunni Cobalt##2987 |goto Feralas 75.7,44.31
 step
   note Bring 20 Grimtotem Horns to Krueg Skullsplitter in Camp Mojache.
   collect 20 Grimtotem Horn##9460 |q 2974 |goto Feralas 67.22,46.37 |tip {dropsfrom}Grimtotem Raider, Grimtotem Naturalist, Grimtotem Shaman
@@ -228,6 +228,13 @@ step
   kill Northspring Slayer##5364 |q 3063/3 |goto Feralas 38.86,14.63
   kill Northspring Roguefeather##5363 |q 3063 |goto Feralas 41.55,14.39
 step
+  talk Witch Doctor Uzer'i##8115
+  accept A Strange Request##3121 |goto Feralas 74.42,43.36
+step
+  only level>=46
+  talk Witch Doctor Uzer'i##8115
+  accept The Sunken Temple##3380 |goto Feralas 74.42,43.36
+step
   only haveq(3062)
   talk Talo Thornhoof##7776
   turnin Dark Heart##3062 |goto Feralas 76.18,43.83
@@ -235,13 +242,6 @@ step
   only haveq(3063)
   talk Talo Thornhoof##7776
   turnin Vengeance on the Northspring##3063 |goto Feralas 76.18,43.83
-step
-  talk Witch Doctor Uzer'i##8115
-  accept A Strange Request##3121 |goto Feralas 74.42,43.36
-step
-  only level>=46
-  talk Witch Doctor Uzer'i##8115
-  accept The Sunken Temple##3380 |goto Feralas 74.42,43.36
 step
   only level>=47
   talk Talo Thornhoof##7776

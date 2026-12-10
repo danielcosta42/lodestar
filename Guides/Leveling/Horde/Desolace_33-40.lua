@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Desolace (33-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Dustwallow Marsh (35-44)",
-	rev = "b9ca05da",
+	rev = "231fa77f",
 }, [[
 step
   ding 32
@@ -13,6 +13,15 @@ step
   only not completed(93224) not haveq(93224)
   talk Gurda Wildmane##5412
   accept Carved Centaur Totems##93225 |goto Desolace 56.29,59.68
+step
+  talk Gurda Wildmane##5412
+  accept Magram Alliance##1367 |goto Desolace 56.29,59.68
+step
+  talk Gurda Wildmane##5412
+  accept Gelkis Alliance##1368 |goto Desolace 56.29,59.68
+step
+  talk Felgur Twocuts##5395
+  accept Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
 step
   only haveq(1362)
   note Speak with Felgur Twocuts at Ghost Walker Post in Desolace.
@@ -32,15 +41,6 @@ step
   note Deliver Cliffwatcher Longhorn Report to Nataka Longhorn at Ghost Walker Post in Desolace.
   talk Nataka Longhorn##11259
   turnin Family Tree##5361 |goto Desolace 55.41,55.81
-step
-  talk Gurda Wildmane##5412
-  accept Magram Alliance##1367 |goto Desolace 56.29,59.68
-step
-  talk Gurda Wildmane##5412
-  accept Gelkis Alliance##1368 |goto Desolace 56.29,59.68
-step
-  talk Felgur Twocuts##5395
-  accept Khan Dez'hepah##1365 |goto Desolace 56.19,59.57
 step
   only completed(1431)
   talk Takata Steelblade##5641

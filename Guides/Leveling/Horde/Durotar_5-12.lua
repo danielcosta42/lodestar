@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Durotar (5-12)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "4d92b738",
+	rev = "f5355865",
 }, [[
 step
   only level>=1
@@ -36,10 +36,6 @@ step
   only haveq(788)
   talk Gornek##3143
   turnin Cutting Teeth##788 |goto Durotar 42.06,68.33
-step
-  only haveq(97279)
-  talk Kzan Thornslash##3159
-  turnin Wayward Weapons##97279 |goto Durotar 40.47,68
 step
   only completed(788)
   talk Gornek##3143
@@ -96,6 +92,10 @@ step
   only Orc Mage completed(788)
   talk Gornek##3143
   accept Glyphic Parchment##98576 |goto Durotar 42.06,68.33
+step
+  only haveq(97279)
+  talk Kzan Thornslash##3159
+  turnin Wayward Weapons##97279 |goto Durotar 40.47,68
 step
   only Orc Warrior haveq(2383)
   note Read the Simple Parchment and speak to Frang in the Valley of Trials.

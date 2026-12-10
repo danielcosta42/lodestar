@@ -4,7 +4,7 @@ if not ns then return end
 ns:RegisterGuide("Leveling/Alliance/Silithus (57-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
-	rev = "bf0aa730",
+	rev = "4b314a77",
 }, [[
 step
   ding 55
@@ -180,14 +180,14 @@ step
   collect Twilight Lexicon - Chapter 1##20394 |q 8279/1 |goto Silithus 26.35,36.62 |tip {dropsfrom}Twilight Keeper Mayna
   collect Twilight Lexicon - Chapter 2##20395 |q 8279 |goto Silithus 16.09,86.37 |tip {dropsfrom}Twilight Keeper Exeter
 step
+  only completed(8304) level>=60
+  talk Frankal Stonebridge##15171
+  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
+step
   only haveq(8308)
   note Take Brann Bronzebeard's Letter to Bronzebeard's Encampment in southern Silithus.
   talk Rutgar Glyphshaper##15170
   turnin Brann Bronzebeard's Lost Letter##8308 |goto Silithus 41.28,88.45
-step
-  only completed(8304) level>=60
-  talk Frankal Stonebridge##15171
-  accept Breaking the Code##8310 |goto Silithus 40.81,88.86
 step
   only completed(8304) level>=58
   talk Rutgar Glyphshaper##15170

@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Mulgore (4-10)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "ca739e04",
+	rev = "34868d4d",
 }, [[
 step
   only level>=1
@@ -143,6 +143,14 @@ step
   talk Chief Hawkwind##2981
   turnin Rite of Strength##757 |goto Mulgore 43.89,76.66
 step
+  only completed(757)
+  talk Chief Hawkwind##2981
+  accept Rites of the Earthmother##763 |goto Mulgore 43.89,76.66
+step
+  only not completed(96627) not completed(96628) not completed(96630) not completed(96638) not completed(96652) not completed(96656) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96656) completed(757)
+  talk Chief Hawkwind##2981
+  accept The Adventurer##96659 |goto Mulgore 43.89,76.66
+step
   only haveq(780)
   talk Grull Hawkwind##2980
   turnin The Battleboars##780 |goto Mulgore 44.47,77.5
@@ -153,14 +161,6 @@ step
 step
   talk Brave Windfeather##3209
   turnin Break Sharptusk!##3376 |goto Mulgore 44.18,77.03
-step
-  only completed(757)
-  talk Chief Hawkwind##2981
-  accept Rites of the Earthmother##763 |goto Mulgore 43.89,76.66
-step
-  only not completed(96627) not completed(96628) not completed(96630) not completed(96638) not completed(96652) not completed(96656) not haveq(96627) not haveq(96628) not haveq(96630) not haveq(96638) not haveq(96652) not haveq(96656) completed(757)
-  talk Chief Hawkwind##2981
-  accept The Adventurer##96659 |goto Mulgore 43.89,76.66
 step
   only Shaman not completed(1516) not completed(92466) not haveq(1516) not haveq(92466)
   note Bring 2 applications of Ritual Salve to Seer Ravenfeather in Camp Narache.
@@ -197,6 +197,12 @@ step
   turnin The Adventurer##96659 |goto Mulgore 46.13,67.4
 step
   talk Baine Bloodhoof##2993
+  accept Sharing the Land##745 |goto Mulgore 46.67,63.38
+step
+  talk Baine Bloodhoof##2993
+  accept Dwarven Digging##746 |goto Mulgore 46.67,63.38
+step
+  talk Baine Bloodhoof##2993
   accept Rite of Vision##767 |goto Mulgore 46.67,63.38
 step
   only haveq(763)
@@ -210,6 +216,10 @@ step
 step
   talk Zarlman Two-Moons##3054
   accept Rite of Vision##771 |goto Mulgore 46.88,61.19
+step
+  only completed(757)
+  talk Yaw Sharpmane##3065
+  accept Chakuyak##96130 |goto Mulgore 46.93,59.65
 step
   talk Ahab Wheathoof##277182
   accept Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
@@ -253,16 +263,6 @@ step
 step
   talk Ahab Wheathoof##277182
   turnin Kyle's Gone Missing!##99411 |goto Mulgore 47.28,57.63
-step
-  only completed(757)
-  talk Yaw Sharpmane##3065
-  accept Chakuyak##96130 |goto Mulgore 46.93,59.65
-step
-  talk Baine Bloodhoof##2993
-  accept Sharing the Land##745 |goto Mulgore 46.67,63.38
-step
-  talk Baine Bloodhoof##2993
-  accept Dwarven Digging##746 |goto Mulgore 46.67,63.38
 step
   only not completed(96626) not completed(96629) not completed(96634) not completed(96646) not completed(96655) not completed(96658) not haveq(96626) not haveq(96629) not haveq(96634) not haveq(96646) not haveq(96655) not haveq(96658)
   note Speak with Pyall Silentstride in Bloodhoof Village to learn to become a cook.
@@ -552,13 +552,11 @@ step
   talk Mull Thunderhorn##2948
   accept Thunderhorn's Report##98435 |goto Mulgore 47.52,63.58
 step
-  only Tauren Hunter not completed(6066) not completed(6067) not haveq(6066) not haveq(6067)
-  talk Kary Thunderhorn##3038
-  accept The Hunter's Path##6065 |goto Thunder Bluff 58.49,88.33
+  talk Eyahn Eagletalon##2987
+  accept Preparation for Ceremony##744 |goto Thunder Bluff 37.75,59.57
 step
-  only not completed(844) not haveq(844)
-  talk Melor Stonehoof##3441
-  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
+  talk Eylah Sunhorn##269068
+  accept Traditions of the Bluff##97485 |goto Thunder Bluff 38,55.9
 step
   talk Cairne Bloodhoof##3057
   turnin The Longwalkers##98430 |goto Thunder Bluff 60.3,51.68 |tip {turninat}Thunder Bluff
@@ -575,11 +573,13 @@ step
   talk Cairne Bloodhoof##3057
   accept Rites of the Earthmother##776 |goto Thunder Bluff 60.3,51.68
 step
-  talk Eylah Sunhorn##269068
-  accept Traditions of the Bluff##97485 |goto Thunder Bluff 38,55.9
+  only not completed(844) not haveq(844)
+  talk Melor Stonehoof##3441
+  turnin The Hunter's Way##861 |goto Thunder Bluff 61.54,80.92 |tip {turninat}Thunder Bluff
 step
-  talk Eyahn Eagletalon##2987
-  accept Preparation for Ceremony##744 |goto Thunder Bluff 37.75,59.57
+  only Tauren Hunter not completed(6066) not completed(6067) not haveq(6066) not haveq(6067)
+  talk Kary Thunderhorn##3038
+  accept The Hunter's Path##6065 |goto Thunder Bluff 58.49,88.33
 step
   note Purchase a Bundle of Herbs from Nida the herbalist, a Bundle of Cedar Twigs from Nata the enchanting supplier, and Sinew Thread from Mahu the leatherworking supplier and Ceremonial Flint and Tinder from Naal the cooking supplier.
   click Incense Burner##665373 |q 97485 |goto Thunder Bluff 53.02,87.84

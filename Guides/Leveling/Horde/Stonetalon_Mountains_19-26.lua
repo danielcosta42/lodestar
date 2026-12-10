@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Stonetalon Mountains (19-26)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Ashenvale (22-27)",
-	rev = "223163e1",
+	rev = "57cf4aea",
 }, [[
 step
   ding 18
@@ -36,6 +36,12 @@ step
   talk Tammra Windfield##11864
   accept Cycle of Rebirth##6301 |goto Stonetalon Mountains 47.46,58.38
 step
+  talk Maggran Earthbinder##11860
+  accept Harpies Threaten##6282 |goto Stonetalon Mountains 47.2,61.16
+step
+  talk Maggran Earthbinder##11860
+  accept Bloodfury Trinkets##86576 |goto Stonetalon Mountains 47.2,61.16
+step
   talk Mor'rogal##11861
   turnin Boulderslide Ravine##6421 |goto Stonetalon Mountains 47.22,64.04
 step
@@ -62,6 +68,13 @@ step
   only haveq(6481)
   talk Mor'rogal##11861
   turnin Earthen Arise##6481 |goto Stonetalon Mountains 47.22,64.04
+step
+  only level>=19
+  talk Tsunaman##11862
+  accept Elemental War##6393 |goto Stonetalon Mountains 47.36,64.25
+step
+  talk Tsunaman##11862
+  accept Trouble in the Deeps##6562 |goto Stonetalon Mountains 47.36,64.25
 step
   talk Ziz Fizziks##4201
   accept Super Reaper 6000##1093 |goto Stonetalon Mountains 58.99,62.6
@@ -100,19 +113,12 @@ step
   talk Tammra Windfield##11864
   accept New Life##6381 |goto Stonetalon Mountains 47.46,58.38
 step
-  note {fp}Tharm
-  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
-step
   only level>=20
   talk Braelyn Firehand##4198
   accept Cenarius' Legacy##1087 |goto Stonetalon Mountains 45.94,60.42
 step
-  talk Tsunaman##11862
-  accept Trouble in the Deeps##6562 |goto Stonetalon Mountains 47.36,64.25
-step
-  only level>=19
-  talk Tsunaman##11862
-  accept Elemental War##6393 |goto Stonetalon Mountains 47.36,64.25
+  note {fp}Tharm
+  goto Stonetalon Mountains 45.12,59.84 |tip {vendor}
 step
   only haveq(6393)
   note Bring 10 Incendrites to Tsunaman at Sun Rock Retreat.
@@ -142,16 +148,6 @@ step
   talk Tsunaman##11862
   turnin Elemental War##6393 |goto Stonetalon Mountains 47.36,64.25
 step
-  only level>=23
-  talk Maggran Earthbinder##11860
-  accept Calling in the Reserves##5881 |goto Stonetalon Mountains 47.2,61.16
-step
-  talk Maggran Earthbinder##11860
-  accept Harpies Threaten##6282 |goto Stonetalon Mountains 47.2,61.16
-step
-  talk Maggran Earthbinder##11860
-  accept Bloodfury Trinkets##86576 |goto Stonetalon Mountains 47.2,61.16
-step
   only level>=20
   talk Witch Doctor Jin'Zil##3995
   accept Jin'Zil's Forest Magic##1058 |goto Stonetalon Mountains 74.54,97.94
@@ -174,6 +170,10 @@ step
 step
   note Bring 15 Glittering Sunstones to Mor'rogal.
   collect 15 Glittering Sunstone##277936 |q 86576 |goto Stonetalon Mountains 32.57,60.66 |tip {dropsfrom}Bloodfury Harpy, Bloodfury Roguefeather, Bloodfury Slayer
+step
+  only level>=23
+  talk Maggran Earthbinder##11860
+  accept Calling in the Reserves##5881 |goto Stonetalon Mountains 47.2,61.16
 step
   talk Maggran Earthbinder##11860
   turnin Harpies Threaten##6282 |goto Stonetalon Mountains 47.2,61.16

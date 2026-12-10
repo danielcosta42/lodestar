@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Tanaris (43-48)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Feralas (43-50)",
-	rev = "6ca82515",
+	rev = "925baebc",
 }, [[
 step
   ding 41
@@ -17,6 +17,21 @@ step
   talk Yeh'kinya##8579
   accept Screecher Spirits##3520 |goto Tanaris 66.99,22.36
 step
+  click Wanted Poster##142122
+  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
+step
+  click Wanted Poster##142122
+  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
+step
+  talk Haughty Modiste##15165
+  accept Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
+step
+  talk Security Chief Bilgewhizzle##7882
+  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
+step
+  talk Stoley##7881
+  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
+step
   only completed(95296)
   note Deliver Friz's Secret Stash to Tazzik in Steamwheedle Port.
   talk Tazzik##260857
@@ -25,6 +40,13 @@ step
   only completed(95296)
   talk Tazzik##260857
   accept Coming to Collect##95312 |goto Tanaris 67.35,23.98
+step
+  only level>=44
+  talk Andi Lynn##11758
+  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
+step
+  talk Spigot Operator Luglunket##7408
+  accept Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
 step
   only completed(95296)
   note Speak with Fizbuz Mithril in Gadgetzan.
@@ -38,9 +60,6 @@ step
   only completed(1188)
   talk Shreev##4708
   accept Safety First##1189 |goto Tanaris 50.96,27.24
-step
-  talk Spigot Operator Luglunket##7408
-  accept Water Pouch Bounty##1707 |goto Tanaris 52.49,28.45
 step
   talk Chief Engineer Bilgewhizzle##7407
   accept Wastewander Justice##1690 |goto Tanaris 52.46,28.51
@@ -102,23 +121,8 @@ step
   turnin Gadgetzan Water Survey##992 |goto Tanaris 50.21,27.48
 step
   only level>=44
-  talk Andi Lynn##11758
-  accept The Dunemaul Compound##5863 |goto Tanaris 52.82,27.4
-step
-  talk Haughty Modiste##15165
-  accept Pirate Hats Ahoy!##8365 |goto Tanaris 66.56,22.27
-step
-  click Wanted Poster##142122
-  accept WANTED: Andre Firebeard##2875 |goto Tanaris 66.82,22.29
-step
-  click Wanted Poster##142122
-  accept WANTED: Caliph Scorpidsting##2781 |goto Tanaris 66.82,22.29
-step
-  talk Security Chief Bilgewhizzle##7882
-  accept Southsea Shakedown##8366 |goto Tanaris 67.06,23.89
-step
-  talk Stoley##7881
-  accept Stoley's Shipment##2873 |goto Tanaris 67.11,23.98
+  talk Marin Noggenfogger##7564
+  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
 step
   note Bring Stoley's Shipment to Stoley in Steamwheedle Port.
   collect Stoley's Shipment##9244 |q 2873 |goto Tanaris 72.17,46.76 |tip {dropsfrom}Stolen Cargo
@@ -171,10 +175,6 @@ step
 step
   talk Chief Engineer Bilgewhizzle##7407
   turnin WANTED: Caliph Scorpidsting##2781 |goto Tanaris 52.46,28.51
-step
-  only level>=44
-  talk Marin Noggenfogger##7564
-  accept The Thirsty Goblin##2605 |goto Tanaris 51.81,28.66
 step
   talk Senior Surveyor Fizzledowser##7724
   accept Noxious Lair Investigation##82 |goto Tanaris 50.21,27.48

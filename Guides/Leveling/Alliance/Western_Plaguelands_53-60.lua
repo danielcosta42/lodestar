@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Western Plaguelands (53-60)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Swamp of Sorrows (55-57)",
-	rev = "5bda91d4",
+	rev = "3fbf0a49",
 }, [[
 step
   ding 52
@@ -62,8 +62,24 @@ step
   talk Commander Ashlam Valorfist##10838
   accept Dispelling Evil##8414 |goto Western Plaguelands 42.7,84.03
 step
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
+step
+  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
+  talk Argent Officer Pureheart##10840
+  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
+step
   talk Mulgris Deepriver##10739
   accept The Wildlife Suffers Too##4984 |goto Western Plaguelands 53.73,64.66
+step
+  only level>=52
+  click Mrs. Dalson's Diary##175926
+  accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
+step
+  only haveq(5058)
+  click Mrs. Dalson's Diary##175926
+  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
   only level>=52
   click Locked Cabinet##175924
@@ -119,14 +135,6 @@ step
   talk High Priestess MacDonnell##11053
   accept Target: Felstone Field##5216 |goto Western Plaguelands 42.97,84.5
 step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  accept Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
-step
-  only not completed(5405) not completed(5503) not haveq(5405) not haveq(5503)
-  talk Argent Officer Pureheart##10840
-  turnin Argent Dawn Commission##5401 |goto Western Plaguelands 42.97,83.55
-step
   note Go to Felstone Field in Western Plaguelands to locate and defeat the Cauldron Lord present there. It may have a key that will allow access to the cauldron. You must have the Empty Felstone Field Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Felstone Field Cauldron Key##13194 |q 5216 |goto Western Plaguelands 36.93,57.41 |tip {dropsfrom}Cauldron Lord Bilemaw
 step
@@ -152,14 +160,6 @@ step
 step
   note Go to Dalson's Tears in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Dalson's Tears Bottle with you to secure a sample of the poisons used inside the cauldron.
   collect Dalson's Tears Cauldron Key##13195 |q 5219 |goto Western Plaguelands 46.11,52.61 |tip {dropsfrom}Cauldron Lord Malvinious
-step
-  only level>=52
-  click Mrs. Dalson's Diary##175926
-  accept Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
-step
-  only haveq(5058)
-  click Mrs. Dalson's Diary##175926
-  turnin Mrs. Dalson's Diary##5058 |goto Western Plaguelands 47.8,50.67
 step
   only haveq(5060)
   click Locked Cabinet##175924

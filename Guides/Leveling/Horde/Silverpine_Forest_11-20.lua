@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Silverpine Forest (11-20)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/The Barrens (12-19)",
-	rev = "127ea4da",
+	rev = "589312b4",
 }, [[
 step
   ding 10
@@ -202,14 +202,14 @@ step
   click Dalaran Crate##1627
   accept Maps and Runes##478 |goto Silverpine Forest 49.89,60.33
 step
+  only level>=12
+  talk Deathstalker Faerleia##2058
+  accept Pyrewood Ambush##452 |goto Silverpine Forest 46.5,74.39
+step
   only haveq(99)
   note Bring 6 Pyrewood Shackles to Dalar Dawnweaver at the Sepulcher.
   kill Pyrewood Watcher##1891 |q 99 |goto Silverpine Forest 45.35,72.52 |elite
   collect 6 Pyrewood Shackle##3218 |q 99 |goto Silverpine Forest 45.35,72.52
-step
-  only level>=12
-  talk Deathstalker Faerleia##2058
-  accept Pyrewood Ambush##452 |goto Silverpine Forest 46.5,74.39
 step
   only haveq(452)
   note Help Deathstalker Faerleia kill the Pyrewood Council.

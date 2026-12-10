@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Eastern Plaguelands (56-60)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Winterspring (54-60)",
-	rev = "b0c8f63d",
+	rev = "0a276407",
 }, [[
 step
   ding 55
@@ -94,6 +94,13 @@ step
   note {fp}Georgia
   goto Eastern Plaguelands 70.53,47.55 |tip {vendor}
 step
+  only level>=55
+  talk Emmisary Gormok##17072
+  accept Bolstering Our Defenses##9665 |goto Eastern Plaguelands 70.37,47.94
+step
+  talk Caretaker Alen##11038
+  accept Zaeldarr the Outcast##6021 |goto Eastern Plaguelands 69.93,53.72
+step
   note Find Carlin Redpath.
   talk Carlin Redpath##11063
   turnin Uncle Carlin##5241 |goto Eastern Plaguelands 71.7,50.04
@@ -105,8 +112,21 @@ step
   talk Duke Nicholas Zverenhoff##11039
   accept Argent Dawn Commission##5503 |goto Eastern Plaguelands 71.63,50.09
 step
-  talk Caretaker Alen##11038
-  accept Zaeldarr the Outcast##6021 |goto Eastern Plaguelands 69.93,53.72
+  only completed(5464) level>=57
+  talk Leonid Barthalomew the Revered##11036
+  accept Soulbound Keepsake##5465 |goto Eastern Plaguelands 71.89,48.29
+step
+  only completed(5522) level>=57
+  talk Leonid Barthalomew the Revered##11036
+  accept Betina Bigglezink##5531 |goto Eastern Plaguelands 71.89,48.29
+step
+  only level>=55
+  talk Huntsman Leopold##16132
+  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
+step
+  only level>=55
+  talk Rohan the Assassin##16131
+  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
 step
   only completed(6026)
   talk Smokey LaRue##11033
@@ -158,26 +178,6 @@ step
   only level>=55
   talk Caretaker Alen##11038
   accept The Restless Souls##5281 |goto Eastern Plaguelands 69.93,53.72
-step
-  only completed(5464) level>=57
-  talk Leonid Barthalomew the Revered##11036
-  accept Soulbound Keepsake##5465 |goto Eastern Plaguelands 71.89,48.29
-step
-  only completed(5522) level>=57
-  talk Leonid Barthalomew the Revered##11036
-  accept Betina Bigglezink##5531 |goto Eastern Plaguelands 71.89,48.29
-step
-  only level>=55
-  talk Huntsman Leopold##16132
-  accept Cryptstalker Armor Doesn't Make Itself...##9124 |goto Eastern Plaguelands 71.69,48.94
-step
-  only level>=55
-  talk Rohan the Assassin##16131
-  accept Bonescythe Digs##9126 |goto Eastern Plaguelands 71.62,48.91
-step
-  only level>=55
-  talk Emmisary Gormok##17072
-  accept Bolstering Our Defenses##9665 |goto Eastern Plaguelands 70.37,47.94
 step
   only haveq(9665)
   note Capture Crown Guard Tower, Eastwall Tower, Northpass Tower and Plaguewood Tower in the Eastern Plaguelands, then return to Emmisary Gormok at Light's Hope Chapel.

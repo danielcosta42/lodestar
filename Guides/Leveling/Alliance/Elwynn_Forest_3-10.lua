@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Elwynn Forest (3-10)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Westfall (10-16)",
-	rev = "96fa2c1d",
+	rev = "b3c9f754",
 }, [[
 step
   only level>=1
@@ -295,6 +295,9 @@ step
   talk Marshal Dughan##240
   turnin Report to Goldshire##54 |goto Elwynn Forest 42.11,65.93
 step
+  talk William Pestle##253
+  accept Kobold Candles##60 |goto Elwynn Forest 43.32,65.7
+step
   note Speak with Innkeeper Farley at the Lion's Pride Inn.
   talk Innkeeper Farley##295
   turnin Rest and Relaxation##2158 |goto Elwynn Forest 43.77,65.8
@@ -392,9 +395,6 @@ step
 step
   talk Marshal Dughan##240
   turnin The Fargodeep Mine##62 |goto Elwynn Forest 42.11,65.93
-step
-  talk William Pestle##253
-  accept Kobold Candles##60 |goto Elwynn Forest 43.32,65.7
 step
   note Take Gramma Stonefield's Note to William Pestle.
   talk William Pestle##253
@@ -588,12 +588,6 @@ step
   kill Hogger##448 |q 176 |goto Elwynn Forest 25.02,92.9 |elite
   collect Huge Gnoll Claw##1931 |q 176 |goto Elwynn Forest 25.02,92.9
 step
-  talk Blixie Fitzwink##248248
-  accept Stolen Enchanting Supplies##91725 |goto Elwynn Forest 63.2,72.6
-step
-  talk Hamish Bergwort##248242
-  accept Delicate Instruments##91723 |goto Elwynn Forest 65.1,69.84
-step
   only level>=11
   kill Croaky##248278 |goto Elwynn Forest 76.41,84.79 |elite |tip Loot the quest item here — it starts the quest.
   accept Croaky's Head##91740 |goto Elwynn Forest 76.41,84.79
@@ -627,6 +621,12 @@ step
   note Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.
   kill Prowler##118 |q 52/1 |goto Elwynn Forest 83.83,71.99
   kill Young Forest Bear##822 |q 52 |goto Elwynn Forest 63.4,76.8
+step
+  talk Blixie Fitzwink##248248
+  accept Stolen Enchanting Supplies##91725 |goto Elwynn Forest 63.2,72.6
+step
+  talk Hamish Bergwort##248242
+  accept Delicate Instruments##91723 |goto Elwynn Forest 65.1,69.84
 step
   talk Guard Thomas##261
   turnin Protect the Frontier##52 |goto Elwynn Forest 73.97,72.18

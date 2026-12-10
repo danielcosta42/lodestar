@@ -5,13 +5,20 @@ ns:RegisterGuide("Leveling/Alliance/Darkshore (13-20)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/The Barrens (14-20)",
-	rev = "c454f510",
+	rev = "e4fae728",
 }, [[
 step
   ding 12
 step
   talk Wizbang Cranktoggle##3666
   accept Buzzbox 827##983 |goto Darkshore 36.97,44.13
+step
+  only NightElf completed(6342)
+  talk Laird##4200
+  accept Return to Nessa##6343 |goto Darkshore 36.77,44.28
+step
+  note {fp}Caylais Moonfeather
+  goto Darkshore 36.34,45.58 |tip {vendor}
 step
   only Warrior completed(1683,1678,1639)
   talk Elanaria##4088
@@ -22,40 +29,27 @@ step
   collect Elunite Ore##6808 |q 1686/1 |goto Darkshore 32.21,44.42 |tip {dropsfrom}Crate of Elunite
   collect Elura's Medallion##6809 |q 1686 |goto Darkshore 31.64,44.86 |tip {dropsfrom}Shade of Elura
 step
-  talk Thundris Windweaver##3649
-  accept Bashal'Aran##954 |goto Darkshore 37.4,40.13
-step
-  talk Thundris Windweaver##3649
-  accept Tools of the Highborne##958 |goto Darkshore 37.4,40.13
-step
-  only NightElf completed(6342)
-  talk Laird##4200
-  accept Return to Nessa##6343 |goto Darkshore 36.77,44.28
-step
-  note {fp}Caylais Moonfeather
-  goto Darkshore 36.34,45.58 |tip {vendor}
+  note Collect 6 Crawler Legs and place them in Buzzbox 827.
+  collect 6 Crawler Leg##5385 |q 983 |goto Darkshore 36.2,44.48 |tip {dropsfrom}Pygmy Tide Crawler, Young Reef Crawler, Tide Crawler
 step
   talk Gwennyth Bly'Leggonde##10219
   accept Washed Ashore##3524 |goto Darkshore 36.62,45.59
-step
-  talk Terenthis##3693
-  accept How Big a Threat?##984 |goto Darkshore 39.37,43.48
-step
-  talk Tharnariun Treetender##3701
-  accept Plagued Lands##2118 |goto Darkshore 38.84,43.42
-step
-  only level>=12
-  talk Sentinel Glynda Nal'Shea##2930
-  accept The Red Crystal##4811 |goto Darkshore 37.7,43.41
-step
-  note Collect 6 Crawler Legs and place them in Buzzbox 827.
-  collect 6 Crawler Leg##5385 |q 983 |goto Darkshore 36.2,44.48 |tip {dropsfrom}Pygmy Tide Crawler, Young Reef Crawler, Tide Crawler
 step
   click Buzzbox 827##17182
   turnin Buzzbox 827##983 |goto Darkshore 36.64,46.26
 step
   click Buzzbox 827##17182
   accept Buzzbox 411##1001 |goto Darkshore 36.64,46.26
+step
+  only level>=12
+  talk Sentinel Glynda Nal'Shea##2930
+  accept The Red Crystal##4811 |goto Darkshore 37.7,43.41
+step
+  talk Thundris Windweaver##3649
+  accept Bashal'Aran##954 |goto Darkshore 37.4,40.13
+step
+  talk Thundris Windweaver##3649
+  accept Tools of the Highborne##958 |goto Darkshore 37.4,40.13
 step
   note Collect 3 Thresher Eyes from Darkshore Threshers in the deep sea near Buzzbox 411.
   collect 3 Thresher Eye##5412 |q 1001 |goto Darkshore 33.77,38.38 |tip {dropsfrom}Darkshore Thresher, Elder Darkshore Thresher
@@ -124,6 +118,12 @@ step
 step
   talk Gwennyth Bly'Leggonde##10219
   turnin Washed Ashore##4681 |goto Darkshore 36.62,45.59
+step
+  talk Tharnariun Treetender##3701
+  accept Plagued Lands##2118 |goto Darkshore 38.84,43.42
+step
+  talk Terenthis##3693
+  accept How Big a Threat?##984 |goto Darkshore 39.37,43.48
 step
   only haveq(4812)
   click Mysterious Red Crystal##175524

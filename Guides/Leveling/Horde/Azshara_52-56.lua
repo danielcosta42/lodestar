@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Horde/Azshara (52-56)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Felwood (54-58)",
-	rev = "e11d4557",
+	rev = "ab940b9b",
 }, [[
 step
   ding 51
@@ -128,17 +128,6 @@ step
   talk Jediga##8587
   turnin Stealing Knowledge##3517 |goto Azshara 22.56,51.42
 step
-  only not completed(89001) not haveq(89001)
-  talk Kurll##3621
-  turnin Home on the Range##91488 |goto Azshara 21.82,52.1
-step
-  only not completed(89013) not haveq(89013)
-  talk Kurll##3621
-  accept Gettin' Buzzed##91608 |goto Azshara 21.82,52.1
-step
-  talk Izvi Gildfizz##247473
-  turnin Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
-step
   talk Jediga##8587
   accept Delivery to Magatha##3518 |goto Azshara 22.56,51.42
 step
@@ -150,6 +139,17 @@ step
 step
   talk Jediga##8587
   accept Delivery to Archmage Xylem##3561 |goto Azshara 22.56,51.42
+step
+  only not completed(89001) not haveq(89001)
+  talk Kurll##3621
+  turnin Home on the Range##91488 |goto Azshara 21.82,52.1
+step
+  only not completed(89013) not haveq(89013)
+  talk Kurll##3621
+  accept Gettin' Buzzed##91608 |goto Azshara 21.82,52.1
+step
+  talk Izvi Gildfizz##247473
+  turnin Long Walks on the Beach##91568 |goto Azshara 22.46,51.89
 step
   only not completed(89013) not haveq(89013)
   note Gather 5 Wild Honey from Wasp Nests using Kurll's Pellet Gun.
@@ -232,15 +232,6 @@ step
   note Search the Thalassian Base Camp for Kim'jael's Compass, Scope, Stuffed Chicken and Wizzlegoober, then return them to him in Azshara.
   collect Kim'Jael's Compass##10717 |q 3601 |goto Azshara 58.9,28.4 |tip {dropsfrom}Kim'jael's Equipment
 step
-  talk Korsa##236770
-  accept Master Feardred##86777 |goto Azshara 63.01,21.43
-step
-  talk Korsa##236770
-  accept Return to Rageroar##86797 |goto Azshara 63.01,21.43
-step
-  talk Korsa##236770
-  accept Thinning Their Forces##86792 |goto Azshara 63.01,21.43
-step
   only Warlock not completed(8420) not haveq(8420)
   note Bring a piece of felcloth to Impsy in Felwood.
   collect Felcloth##14256 |q 8419 |goto Azshara 61.79,23.59 |tip {dropsfrom}Legashi Satyr, Legashi Rogue, Legashi Hellcaller
@@ -256,6 +247,15 @@ step
   note Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold.
   talk Korsa##236770
   turnin Later, Satyr##86796 |goto Azshara 63.01,21.43
+step
+  talk Korsa##236770
+  accept Master Feardred##86777 |goto Azshara 63.01,21.43
+step
+  talk Korsa##236770
+  accept Return to Rageroar##86797 |goto Azshara 63.01,21.43
+step
+  talk Korsa##236770
+  accept Thinning Their Forces##86792 |goto Azshara 63.01,21.43
 step
   note Kill Master Feardred, and bring his amulet to Korsa.
   collect Feardred's Amulet##235334 |q 86777 |goto Azshara 61.44,24.87 |tip {dropsfrom}Master Feardred

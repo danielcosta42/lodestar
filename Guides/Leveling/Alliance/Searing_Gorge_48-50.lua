@@ -5,7 +5,7 @@ ns:RegisterGuide("Leveling/Alliance/Searing Gorge (48-50)", {
 	faction = "Alliance",
 	author = "Lodestar Generator",
 	next = "Leveling/Alliance/Teldrassil (48-55)",
-	rev = "7739e680",
+	rev = "a16ad166",
 }, [[
 step
   ding 46
@@ -21,6 +21,24 @@ step
 step
   talk Kalaran Windblade##8479
   accept The Flawless Flame##3442 |goto Searing Gorge 39.06,38.99
+step
+  note {fp}Lanie Reed
+  goto Searing Gorge 37.94,30.86 |tip {vendor}
+step
+  click Wanted/Missing/Lost & Found##179827
+  accept STOLEN: Smithing Tuyere and Lookout's Spyglass##7728 |goto Searing Gorge 37.65,26.47
+step
+  click Wanted/Missing/Lost & Found##179827
+  accept JOB OPPORTUNITY: Culling the Competition##7729 |goto Searing Gorge 37.65,26.47
+step
+  talk Hansel Heavyhands##14627
+  accept Curse These Fat Fingers##7723 |goto Searing Gorge 38.58,27.81
+step
+  talk Hansel Heavyhands##14627
+  accept Fiery Menace!##7724 |goto Searing Gorge 38.58,27.81
+step
+  talk Hansel Heavyhands##14627
+  accept Incendosaurs? Whateverosaur is More Like It##7727 |goto Searing Gorge 38.58,27.81
 step
   talk Dorius Stonetender##8284
   accept Suntara Stones##3367 |goto Searing Gorge 63.92,60.99
@@ -50,24 +68,6 @@ step
   note Collect 4 Hearts of Flame and 4 globes of Golem Oil and return the items to Kalaran Windblade.
   collect 4 Heart of Flame##10509 |q 3442/1 |goto Searing Gorge 57.56,46.7 |tip {dropsfrom}Blazing Elemental, Inferno Elemental, Magma Elemental
   collect Golem Oil##10511 |q 3442 |goto Searing Gorge 62.56,59.8 |tip {dropsfrom}Tempered War Golem, Heavy War Golem, Magma Elemental
-step
-  note {fp}Lanie Reed
-  goto Searing Gorge 37.94,30.86 |tip {vendor}
-step
-  click Wanted/Missing/Lost & Found##179827
-  accept STOLEN: Smithing Tuyere and Lookout's Spyglass##7728 |goto Searing Gorge 37.65,26.47
-step
-  click Wanted/Missing/Lost & Found##179827
-  accept JOB OPPORTUNITY: Culling the Competition##7729 |goto Searing Gorge 37.65,26.47
-step
-  talk Hansel Heavyhands##14627
-  accept Curse These Fat Fingers##7723 |goto Searing Gorge 38.58,27.81
-step
-  talk Hansel Heavyhands##14627
-  accept Fiery Menace!##7724 |goto Searing Gorge 38.58,27.81
-step
-  talk Hansel Heavyhands##14627
-  accept Incendosaurs? Whateverosaur is More Like It##7727 |goto Searing Gorge 38.58,27.81
 step
   note Hansel Heavyhands wants you to kill 20 Incendosaurs.
   kill Incendosaur##9318 |q 7727 |goto Searing Gorge 48.46,26.48

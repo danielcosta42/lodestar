@@ -5,20 +5,20 @@ ns:RegisterGuide("Leveling/Horde/Hillsbrad Foothills (32-40)", {
 	faction = "Horde",
 	author = "Lodestar Generator",
 	next = "Leveling/Horde/Arathi Highlands (34-40)",
-	rev = "898b50b8",
+	rev = "7cfad2c0",
 }, [[
 step
   ding 31
-step
-  only Rogue completed(6681)
-  talk Myrokos Silentform##13085
-  accept Syndicate Sabotage##96779 |goto Alterac Mountains 84.93,80.38
 step
   talk Deathguard Humbert##2419
   accept Humbert's Sword##547 |goto Hillsbrad Foothills 62.76,20.21
 step
   talk Novice Thaivand##2429
   accept Helcular's Revenge##552 |goto Hillsbrad Foothills 63.88,19.66
+step
+  only Rogue completed(6681)
+  talk Myrokos Silentform##13085
+  accept Syndicate Sabotage##96779 |goto Alterac Mountains 84.93,80.38
 step
   only completed(539)
   talk High Executor Darthalia##2215
@@ -30,6 +30,9 @@ step
   note {fp}Zarise
   goto Hillsbrad Foothills 60.14,18.62 |tip {vendor}
 step
+  talk Keeper Bel'varil##2437
+  accept Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
+step
   talk Magus Wordeen Voidglare##2410
   accept Prison Break In##544 |goto Hillsbrad Foothills 61.6,20.85
 step
@@ -39,9 +42,6 @@ step
   only completed(92458,96984)
   talk Magus Wordeen Voidglare##2410
   accept Shrewd Negotiations##97287 |goto Hillsbrad Foothills 61.6,20.85
-step
-  talk Keeper Bel'varil##2437
-  accept Stone Tokens##556 |goto Hillsbrad Foothills 61.5,20.93
 step
   only Rogue completed(6681)
   note Find Lord Tomas inside Durnholde Keep, in Hillsbrad Foothills, and kill him. Then, return to Myrokos Silentform.

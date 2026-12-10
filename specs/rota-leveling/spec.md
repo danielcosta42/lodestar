@@ -234,9 +234,18 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       aceitar) vai ao lugar de menor rota somada entre os de um passo cujo caminho passa a até 300 jd de quem a dá,
       antes dele ou depois, até o primeiro passo que usa a quest. Só antes, se o objetivo dela está só na nota da
       entrega, que não diz onde ele se faz: Blademaster's Bonfires, em Mount Hyjal, ia para depois de Dae'gun, onde
-      ficam as fogueiras. Aceites e entregas voltam, até 4 vezes, enquanto
-      as entregas mudam: um abre o outro (The Bloodsail Buccaneers, em Stranglethorn 33-40, ficava pronta no
-      caminho depois de um aceite levado antes).
+      ficam as fogueiras.
+      - A passada é gulosa, e a ordem pesa: roda duas vezes e fica com a de menor soma (no empate, a primeira).
+        Na primeira, a volta inicial só leva aceites para antes, e o aceite cedo abre a entrega no caminho:
+        Messenger to Stormwind, em Redridge, ia para o fim e levava a entrega a uma ida só a Stormwind; pega na
+        primeira visita a Lakeshire, ela é entregue na compra do Merlot. Na segunda, os aceites vão para os dois
+        lados desde a volta inicial, o que dá mais em Azshara e em Winterspring.
+      - Depois dos passos, os grupos: dois ou mais passos seguidos de só pegar quest ou aprender o voo, a até 150 jd
+        do primeiro, vão juntos (o voo, só para antes). Mover um de cada vez não desfaz a visita: os cinco aceites
+        de Steamwheedle Port, em Tanaris, ficavam numa volta de Gadgetzan; Madame Eva e o voo de Darkshire, em
+        Duskwood, entre Raven Hill e Sven's Camp.
+      - Aceites e entregas voltam, até 4 vezes, enquanto as entregas mudam: um abre o outro (The Bloodsail
+        Buccaneers, em Stranglethorn 33-40, ficava pronta no caminho depois de um aceite levado antes).
       - Só se a soma cai 50 jd e nenhum perfil anda mais de 30 jd acima da rota de antes da passada, perde nada,
         pega a quest antes do nível ou do pré-requisito, entrega antes do objetivo, para numa entrega sem a quest
         ou passa de 18 no diário, e o caminho que a simulação não cobre não alonga. A conta é contra a rota de
@@ -300,23 +309,26 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       braçadeiras) e passava do `ding` da entrada (Tanaris 41-48). Não olhava os aceites de novo depois das
       entregas (Luck Be With You), começava o guia inicial de graça (Dun Morogh) e deixava o voo no lugar do
       roteador quando um lugar de antes cabia sem encurtar (Duskwood).
+    - A décima (74dc86d) já na primeira volta levava aceite para depois (Messenger to Stormwind, em Redridge, foi
+      para o fim), movia um passo de cada vez (Steamwheedle Port, em Tanaris; Madame Eva e o voo, em Duskwood; três
+      aceites numa segunda visita a Light's Hope) e levava para depois o aceite com o objetivo só na nota da entrega
+      (Blademaster's Bonfires).
   - **Resultado** (90 guias de leveling, 31 perfis por facção mais os dos guias fora da cadeia; antes = aa53f9b, o
     commit anterior ao #151, e depois pela mesma auditoria final):
-    - Antes: PASSA 177, SEMNPC 165, ATOA 1 e FICA 57. Depois: 0, 0, 0 e 54 FICA.
-    - 949 mudanças de aceite (contando cada volta) e 193 entregas antecipadas; 4 com cópia `not <classe ou raça>`:
+    - Antes: PASSA 177, SEMNPC 165, ATOA 1 e FICA 57. Depois: 0, 0, 0 e 53 FICA.
+    - 1026 mudanças de aceite (contando cada volta) e 207 entregas antecipadas; 4 com cópia `not <classe ou raça>`:
       Zalazane em Durotar (o caçador volta a Sen'jin pelo Hunter's Path), Elmore's Task em Elwynn (o sacerdote),
-      The Ashenvale Hunt em Stonetalon (o bruxo) e Fillion's Mission em Zephras da Aliança (o mago pega antes
-      Speak with Belann, ao lado). Messenger to Stormwind, em Redridge, não pede mais a cópia do ladino: Redridge
-      Rendezvous vai para a mesma ida a Stormwind. Speak with Shoni, em Dun Morogh, fica: a cópia `not Mage`
-      alongaria o caminho do bruxo gnomo.
+      The Ashenvale Hunt em Stonetalon (o bruxo) e Messenger to Stormwind em Redridge (o ladino, que pega
+      Redridge Rendezvous na mesma ida a Stormwind, entrega a Solomon depois de Lucius). Speak with Shoni, em Dun
+      Morogh, fica: a cópia `not Mage` alongaria o caminho do bruxo gnomo.
     - Rota somada dos 2445 pares guia × perfil da cadeia (sem os guias fora dela), desde a chegada (no guia
-      inicial, de onde a raça nasce): −6,60 milhões de jd (−5,72%). Nenhum par ficou mais longo; 2101 encurtaram
+      inicial, de onde a raça nasce): −7,22 milhões de jd (−6,27%). Nenhum par ficou mais longo; 2163 encurtaram
       mais de 100 jd.
-    - Os que mais encurtaram, em média por perfil: Western Plaguelands da Aliança (−15297 jd), Barrens 12-19
-      (−14566), Azshara da Horda (−10086), Stonetalon (−9620) e Winterspring da Horda (−8931).
-    - As 54 FICA:
+    - Os que mais encurtaram, em média por perfil: Barrens 12-19 (−15482 jd), Western Plaguelands da Aliança
+      (−15325), Redridge (−11823), Azshara da Horda (−10308) e Stonetalon (−10099).
+    - As 53 FICA:
       - 32 em que um perfil andaria mais;
-      - 6 em que a rota volta lá depois;
+      - 5 em que a rota volta lá depois;
       - 5 em que um aceite que iria junto pede uma entrega que fica (Tears of the Lady e Feathers for Binding, em
         Zephras, com o aceite seguinte pedindo também a das heranças, que o jogador ainda junta);
       - 4 em que um perfil pegaria quest antes do nível ou do pré-requisito (Plagued Lands em Darkshore, Report to
@@ -327,12 +339,12 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       - 1 pelo vizinho não simulado (Cleansing Winds, em Mount Hyjal);
       - 1 em que um perfil perderia uma entrega ou um aceite (The Cliffspring River, o guerreiro elfo).
     - Harpy Lieutenants, do feedback, fica para o tauren: ele sai do norte para Camp Taurajo pegar Journey to the
-      Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 110 jd a mais. O
+      Crossroads, volta à Crossroads e entrega as duas juntas. Antecipar faria o tauren andar 104 jd a mais. O
       tauren chega de Mulgore passando por Camp Taurajo, mas o guia de antes acaba na Crossroads, e a simulação o
       faz chegar ali: pegar Journey na chegada fica para #152.
     - Southsea Freebooters vai, com a cadeia de The Missing Shipment, para a primeira passada por Ratchet.
-    - A geração leva uns 16 min e é determinística (duas rodadas, os mesmos bytes). `guide_integrity`: 1255
-      ocorrências, todas LOW/MED.
+    - A geração leva uns 39 min (a passada roda as duas ordens em cada guia) e é determinística (duas rodadas, os
+      mesmos bytes). `guide_integrity`: 1255 ocorrências, todas LOW/MED.
   - **Fica para #152** (já era assim antes):
     - A Barrens começa mandando de volta à capital para quest que o guia anterior podia ter dado ali.
     - Call of Earth do Shaman vai na variante da outra raça.
