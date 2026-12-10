@@ -391,6 +391,11 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       nenhum perfil anda, e o que fica no caminho deles a auditoria não vê. Threat from Below, do caçador em
       Durotar 5-12, passa pronta por Orgnil, em Razor Hill, e é entregue 1107 jd depois; Keep An Eye Out, em
       Stranglethorn 43-47, fica para depois dos navios.
+    - O passo de `level>=` que nenhum perfil anda fica onde o roteador o pôs, e quem chega acima do nível estimado
+      paga a volta: em Hillsbrad 32-40, o morto-vivo já com 34 em Undercity sai de Varimathras para Faranell e
+      Parqual e volta a Sharlindra (The Crown of Will), 250 a 325 jd a mais que antes da regra (dois ou três níveis
+      acima); levar o passo para antes faria quem chega abaixo perdê-lo. Uma cópia do passo junto da visita daria
+      os dois.
     - Deepmoss Spider Eggs, na Barrens 12-19, é uma ida a Ratchet só para Mebok Mizzyrix (5618 jd), e Stonetalon
       19-26 passa ali logo depois: entregar no guia seguinte pede mudar a cadeia.
     - A nota da entrega é o objetivo da quest: a de Return to the Crossroads. manda comprar o voo em Orgrimmar
