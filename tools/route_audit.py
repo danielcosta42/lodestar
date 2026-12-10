@@ -793,14 +793,15 @@ def _janelas(passos):
     return out
 
 
-def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False):
+def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False, fica=frozenset()):
     """(passos com a entrega `i` antes do ponto `m` do passo `onde` — partido em dois ali —, None, (início, tamanho)
     do bloco que entrou) ou (None, o porquê não dá, None). O porquê começa com "!" quando é uma falha do gerador, não
     uma razão para a entrega ficar.
     - `leva`: o aceite da seguinte no mesmo NPC, logo depois, vai junto.
     - `grupo`: vão junto os outros passos de só entregar ou só aceitar da mesma visita (o vilarejo), e a visita de
       depois some.
-    - `fora` (uma classe ou raça): vai uma cópia com `not <fora>`, e a original fica para quem ela deixa de fora."""
+    - `fora` (uma classe ou raça): vai uma cópia com `not <fora>`, e a original fica para quem ela deixa de fora.
+    - `fica`: os passos (pelo texto) que não vão junto, nem com a visita nem pela cadeia (`_nunca`)."""
     T = passos[i]
     if not _so_entrega(T):
         return None, "!o passo da entrega faz mais que entregar", None
@@ -832,7 +833,8 @@ def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False):
     def vai(k):
         return carta(k) is not None
     if grupo and not fora:
-        mover = [k for k in V if k == i or k > onde and _da_visita(passos[k], E) and vai(k)]
+        mover = [k for k in V if k == i or k > onde and _da_visita(passos[k], E) and vai(k) and
+                 "\n".join(passos[k].texto) not in fica]
     else:                                         # a seguinte no mesmo NPC, se só pede a entrega
         pode, n = set(_tokens(T.cond)) | {"completed(%d)" % q}, i + 1
         while leva and n < len(passos) and _so_aceite(passos[n]) and vai(n) and passos[n].pts and \
@@ -858,8 +860,8 @@ def antecipa(passos, i, q, onde, m, fora=None, leva=True, grupo=False):
                 continue
             for u in range(k + 1, len(passos)):
                 pu = passos[u]
-                if u in mover or not (_so_aceite(pu) and pu.pts and all(_perto(pt[0], pk.pts[-1][0], HUB)
-                                                                         for pt in pu.pts)):
+                if u in mover or "\n".join(pu.texto) in fica or \
+                        not (_so_aceite(pu) and pu.pts and all(_perto(pt[0], pk.pts[-1][0], HUB) for pt in pu.pts)):
                     continue
                 if not pede(pu) & {t[0] for t in pk.turnins} or \
                         any(_na_hora(a) for a, _, _ in pu.accepts):
@@ -1035,6 +1037,7 @@ def plano(perfis, passos, i, q, onde, m, junto=False, base=None, pre=None):
     dela, vai uma cópia que os deixa de fora."""
     andou = {(pf.fac, pf.nome): pf.anda(passos) for pf in perfis}
     antes = {n: r for n, (_, r) in andou.items()}
+    nunca = _nunca(passos, [fs for fs, _ in andou.values()])   # o de `level>=` que ninguém anda não vai junto
     T = passos[i]
 
     def fantasma(novo, bloco, feitos):
@@ -1065,7 +1068,7 @@ def plano(perfis, passos, i, q, onde, m, junto=False, base=None, pre=None):
         return None
 
     def testa(fora, leva, grupo):
-        novo, porque, bloco = antecipa(passos, i, q, onde, m, fora, leva, grupo)
+        novo, porque, bloco = antecipa(passos, i, q, onde, m, fora, leva, grupo, nunca)
         if not novo:
             return None, porque, []
         novo, piores, ganho, feitos = le_corpo(_corpo(novo)), [], 0, []
@@ -1212,19 +1215,29 @@ def _so_voo(p):
         not (p.accepts or p.turnins or p.faz)
 
 
-def _grupos(passos):
+def _nunca(passos, feitos):
+    """Os passos (pelo texto) de `level>=` que nenhum perfil anda: a simulação não prova o nível deles, e mais cedo o
+    jogador chega mais baixo — a passada não os leva para antes, nem junto de outro passo."""
+    andados = {p.i for fs in feitos for p, _, _, _ in fs}
+    anda = {"\n".join(p.texto) for p in passos if p.i in andados}
+    return {"\n".join(p.texto) for p in passos
+            if p.i not in andados and any(t.startswith("level") for t in _tokens(p.cond))} - anda
+
+
+def _grupos(passos, fora=frozenset()):
     """[(i0, i1)]: dois ou mais passos seguidos que só pegam quest (`_so_pegar`) ou aprendem o voo (`_so_voo`), a até
-    HUB do primeiro: a visita que mover um de cada vez não desfaz (os cinco aceites de Steamwheedle Port, em Tanaris,
-    numa volta de Gadgetzan; Madame Eva e o voo de Darkshire, em Duskwood, entre Raven Hill e Sven's Camp)."""
+    HUB do primeiro: a visita que mover um de cada vez não desfaz (Madame Eva e o voo de Darkshire, em Duskwood,
+    entre Raven Hill e Sven's Camp). O passo de `fora` (`_nunca`) não entra: fica, e o grupo vai sem ele."""
+    def membro(p):
+        return (_so_pegar(p) or _so_voo(p)) and p.pts and "\n".join(p.texto) not in fora
     out, i = [], 0
     while i < len(passos):
         p = passos[i]
-        if not ((_so_pegar(p) or _so_voo(p)) and p.pts):
+        if not membro(p):
             i += 1
             continue
         E, j = p.pts[-1][:2], i + 1
-        while j < len(passos) and (_so_pegar(passos[j]) or _so_voo(passos[j])) and passos[j].pts and \
-                all(_perto(pt[0], E[0], HUB) for pt in passos[j].pts):
+        while j < len(passos) and membro(passos[j]) and all(_perto(pt[0], E[0], HUB) for pt in passos[j].pts):
             j += 1
         if j - i >= 2:
             out.append((i, j))
@@ -1257,16 +1270,16 @@ def _no_npc(feitos, qs):
     return out
 
 
-def _com_entrega(novo, k, n, qs):
+def _com_entrega(novo, k, n, qs, fica=frozenset()):
     """`novo` com a entrega de cada quest de `qs` logo depois do bloco de `n` passos que entrou em `k` (`antecipa`,
-    com a seguinte no mesmo NPC), ou None se uma não vai."""
+    com a seguinte no mesmo NPC, sem os passos de `fica`), ou None se uma não vai."""
     for q in qs:
         kt = next((j for j in range(k + n, len(novo)) if any(t[0] == q for t in novo[j].turnins)), None)
         onde = next((j for j in range(k + n, len(novo)) if novo[j].pts), None)
         if kt is None or onde is None or onde >= kt:
             return None
         for leva in (True, False):
-            novo2, _, _ = antecipa(novo, kt, q, onde, 0, None, leva, False)
+            novo2, _, _ = antecipa(novo, kt, q, onde, 0, None, leva, False, fica)
             if novo2:
                 novo = le_corpo(_corpo(novo2))
                 break
@@ -1303,9 +1316,9 @@ def _lugar(perfis, passos, i0, i1, andou, agora, s0, base, pre, depois):
                                                   # faz: depois, o aceite podia passar dele (Blademaster's Bonfires,
                                                   # em Mount Hyjal, ia para depois de Dae'gun, onde estão as fogueiras)
     ali = {n: _no_npc(fs, qs) for n, (fs, _) in andou.items()}
-    andados = {p.i for fs, _ in andou.values() for p, _, _, _ in fs}   # o de `level>=` que ninguém anda: a
-    cedo = not any(t.startswith("level") for p in B if p.i not in andados for t in _tokens(p.cond))   # simulação
-    janelas, melhor, ant = _janelas(resto), None, None   # não prova o nível dele, e mais cedo o jogador chega mais
+    nunca = _nunca(passos, [fs for fs, _ in andou.values()])
+    cedo = not any("\n".join(p.texto) in nunca for p in B)
+    janelas, melhor, ant = _janelas(resto), None, None
     pubs = [[t for t in _tokens(p.cond) if t.split()[-1] in PUBLICO] for p in B]   # quem não é da classe/raça de
     anda_ = [any(all(Jogador(pf.fac, pf.raca, pf.classe).token(t) for t in pub) for pub in pubs)   # nenhum, não muda
              for pf in perfis]
@@ -1314,7 +1327,7 @@ def _lugar(perfis, passos, i0, i1, andou, agora, s0, base, pre, depois):
             ant = None                            # o lugar deles: o par de vizinhos de depois é outro
             continue
         if k < i0 and not cedo:
-            continue                              # baixo: não vai para antes
+            continue                              # o de `level>=` que ninguém anda: não vai para antes
         a = next((p.pts[-1][:2] for p in reversed(resto[:k]) if p.pts), None)
         b = next((p.pts[0][:2] for p in resto[k:] if p.pts), None)
         if (a, b) == ant or b is None or any(ja < k <= u for ja, u, _, _ in janelas):
@@ -1336,10 +1349,10 @@ def _lugar(perfis, passos, i0, i1, andou, agora, s0, base, pre, depois):
         if s0 - soma < GANHO or melhor and soma >= melhor[0]:
             continue
         no_npc = set().union(*(_no_npc(fs, qs) - ali[pf.fac, pf.nome] for pf, (fs, _) in zip(perfis, anda1)))
-        if no_npc:                                # pronta ao lado de quem a recebe: a entrega vem junto (Argent Dawn
-            novo = _com_entrega(novo, k, len(B), sorted(no_npc))   # Commission, em Western Plaguelands), ou fica
-            if novo is None:                      # (Threat From the Sea, em Swamp of Sorrows: a entrega a Katar
-                continue                          # logo depois de Tok'Kar faria o guerreiro orc andar mais)
+        if no_npc:                                # pronta ao lado de quem a recebe: a entrega vem junto (Argent
+            novo = _com_entrega(novo, k, len(B), sorted(no_npc), nunca)   # Dawn Commission, em Western
+            if novo is None:                      # Plaguelands), ou fica (Threat From the Sea, em Swamp of Sorrows:
+                continue                          # a entrega a Katar logo depois de Tok'Kar faria a soma subir)
             anda1 = [pf.anda(novo) for pf in perfis]
             soma = sum(r[0] for _, r in anda1)
             if s0 - soma < GANHO or melhor and soma >= melhor[0] or \
@@ -1397,7 +1410,7 @@ def aceite_no_caminho(perfis, passos, base, pre, depois=True):
                 if melhor[2] > i - 1:
                     i -= 1                        # foi para depois: o passo seguinte está agora no índice i - 1
         while True:                               # os grupos: um de cada vez, até nenhum novo
-            g = next(((i0, i1) for i0, i1 in _grupos(passos)
+            g = next(((i0, i1) for i0, i1 in _grupos(passos, _nunca(passos, [fs for fs, _ in andou.values()]))
                       if "\n\n".join("\n".join(p.texto) for p in passos[i0:i1]) not in tentados), None)
             if g is None:
                 break
@@ -1464,7 +1477,7 @@ def polir(limite=400):
         passos, _ = voo_no_lugar(perfis, passos)
         # a passada é gulosa e a ordem pesa: a primeira volta só com aceites para antes ganha em Redridge (Messenger
         # to Stormwind ia para o fim e levava a entrega a uma ida só a Stormwind); com aceites para os dois lados, em
-        # Azshara e em Winterspring. Roda as duas e fica com a de menor soma (no empate, a primeira)
+        # Azshara da Horda e noutros 15. Roda as duas e fica com a de menor soma (no empate, a primeira)
         melhor = None
         for dois_lados in (False, True):
             r = _voltas(perfis, passos, base, pre, dois_lados, limite)

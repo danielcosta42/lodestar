@@ -256,7 +256,9 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
         Tok'Kar faria o guerreiro orc andar 68 jd a mais). A passagem mais adiante fica para as entregas: o crachá
         de Lieutenant Paval Reethe, em Dustwallow, é pego em Shady Rest e entregue na ida a Theramore.
       - O passo de `level>=` que nenhum perfil anda não vai para antes: a simulação não prova o nível dele, e mais
-        cedo o jogador chega mais baixo.
+        cedo o jogador chega mais baixo. Nem sozinho, nem num grupo (o grupo vai sem ele), nem com uma entrega (a
+        visita ou a cadeia que vai junto com ela): em Stranglethorn 35-41 da Horda, Excelsior e The Bloodsail
+        Buccaneers subiam com as entregas de Booty Bay; em Hillsbrad 32-40, The Crown of Will com a de Undercity.
       - Só se a soma cai 50 jd e nenhum perfil anda mais de 30 jd acima da rota de antes da passada, perde nada,
         pega a quest antes do nível ou do pré-requisito, entrega antes do objetivo, para numa entrega sem a quest
         ou passa de 18 no diário, e o caminho que a simulação não cobre não alonga. A conta é contra a rota de
@@ -328,6 +330,8 @@ parava no 57 e a Horda no 58 só com quests. Sobravam grind (599k XP na Aliança
       57 jd de Katar, ficava pronta durante uma volta de 3200 jd. Não tentava a cópia `not Rogue` de Return to
       the Crossroads. (o passo do ladino vem logo depois da entrega); e um grupo levava para antes passos de
       `level>=` que nenhum perfil anda.
+    - A décima segunda (6bbca1d) ainda levava esses passos de `level>=` para antes com as entregas (Excelsior e
+      The Bloodsail Buccaneers em Stranglethorn 35-41, The Crown of Will em Hillsbrad 32-40).
   - **Resultado** (90 guias de leveling, 31 perfis por facção mais os dos guias fora da cadeia; antes = aa53f9b, o
     commit anterior ao #151, e depois pela mesma auditoria final):
     - Antes: PASSA 177, SEMNPC 165, ATOA 1 e FICA 57. Depois: 0, 0, 0 e 51 FICA.
