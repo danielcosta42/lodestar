@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: |cff66ccffLodestar|r
 ## Notes: Free & open in-game leveling guides for WoW: Forever — Alliance & Horde routes, waypoint arrow, quest automation and XP pace. Collects the quest data this client keeps server-side, so the guides grow as people play.
 ## Notes-ptBR: Guias de leveling livres para WoW: Forever — rotas de Aliança e Horda, seta de waypoint, automação de quests e ritmo de XP. Colhe o dado de quest que este cliente guarda no servidor, então os guias crescem conforme se joga.
