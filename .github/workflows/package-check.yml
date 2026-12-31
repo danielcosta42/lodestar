@@ -1,11 +1,10 @@
 name: Package check
 
 # Builds the addon package WITHOUT uploading — catches .toc/.pkgmeta packaging
-# errors on every push to main and on pull requests. No secrets required.
+# errors and failing harnesses on pull requests and before every release. No secrets required.
 on:
-  push:
-    branches: [ main ]
   pull_request:
+  workflow_call: # auto-release.yml runs it on main, before any release
 
 jobs:
   package:
@@ -20,6 +19,15 @@ jobs:
       # todo addon da família: uma cópia editada à mão aqui se perde no próximo sync e nunca chega aos outros.
       - name: ChehulNet copies match chehulnet.lock
         run: bash tools/chehulnet-lock.sh
+
+      - name: Install LuaJIT
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq luajit > /dev/null
+
+      - name: Harnesses
+        run: |
+          for f in tools/*-tests.lua tools/ui-smoke.lua; do
+            luajit "$f" || { echo "::error::$f failed"; exit 1; }
+          done
 
       - name: Build package (dry run, no upload)
         uses: BigWigsMods/packager@v2
