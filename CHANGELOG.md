@@ -1,7 +1,7 @@
-## [2.30.0](https://github.com/danielcosta42/lodestar/compare/v2.29.0...v2.30.0) (2026-12-10)
+## [2.30.1](https://github.com/danielcosta42/lodestar/compare/v2.30.0...v2.30.1) (2026-12-31)
 
 
-### Features
+### Bug Fixes
 
-* **profs:** rotas de up das 12 profissões e rota de leveling revisada ([#149](https://github.com/danielcosta42/lodestar/issues/149), [#151](https://github.com/danielcosta42/lodestar/issues/151)) ([#150](https://github.com/danielcosta42/lodestar/issues/150)) ([590316a](https://github.com/danielcosta42/lodestar/commit/590316a29adba59258ecc2ef9a90fae6129c6e11)), closes [#152](https://github.com/danielcosta42/lodestar/issues/152) [#152](https://github.com/danielcosta42/lodestar/issues/152)
+* **rede:** lib ChehulNet v1.6.0, menos sussurros para quem deslogou ([#153](https://github.com/danielcosta42/lodestar/issues/153)) ([#154](https://github.com/danielcosta42/lodestar/issues/154)) ([1cd8127](https://github.com/danielcosta42/lodestar/commit/1cd812705ece73ba1a107e262aca5e9472d85373))
 
