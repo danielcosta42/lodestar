@@ -1,7 +1,7 @@
-## [2.30.1](https://github.com/danielcosta42/lodestar/compare/v2.30.0...v2.30.1) (2026-12-31)
+## [2.30.2](https://github.com/danielcosta42/lodestar/compare/v2.30.1...v2.30.2) (2026-12-31)
 
 
 ### Bug Fixes
 
-* **rede:** lib ChehulNet v1.6.0, menos sussurros para quem deslogou ([#153](https://github.com/danielcosta42/lodestar/issues/153)) ([#154](https://github.com/danielcosta42/lodestar/issues/154)) ([1cd8127](https://github.com/danielcosta42/lodestar/commit/1cd812705ece73ba1a107e262aca5e9472d85373))
+* **rede:** lib ChehulNet v1.7.0, amigos em grupo deixam de ficar isolados ([#155](https://github.com/danielcosta42/lodestar/issues/155)) ([#156](https://github.com/danielcosta42/lodestar/issues/156)) ([9858228](https://github.com/danielcosta42/lodestar/commit/9858228b882568e0a29d4ecac5328978ba7c0ca1))
 
