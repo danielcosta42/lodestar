@@ -1,7 +1,7 @@
-## [2.30.3](https://github.com/danielcosta42/lodestar/compare/v2.30.2...v2.30.3) (2026-12-31)
+## [2.30.4](https://github.com/danielcosta42/lodestar/compare/v2.30.3...v2.30.4) (2026-12-31)
 
 
 ### Bug Fixes
 
-* **compat:** pronto para o patch 1.60.2 do jogo ([#159](https://github.com/danielcosta42/lodestar/issues/159)) ([#160](https://github.com/danielcosta42/lodestar/issues/160)) ([6b983ef](https://github.com/danielcosta42/lodestar/commit/6b983efbbaf1832e0a21ec7cfc2c3cb5b23c0b46))
+* **rede:** canal da ChehulNet nunca ocupa /1 ou /2 (lib v1.7.1) ([#161](https://github.com/danielcosta42/lodestar/issues/161)) ([#162](https://github.com/danielcosta42/lodestar/issues/162)) ([c4824be](https://github.com/danielcosta42/lodestar/commit/c4824be6d30020833e9ea71bab1ce827fc13f00c))
 
